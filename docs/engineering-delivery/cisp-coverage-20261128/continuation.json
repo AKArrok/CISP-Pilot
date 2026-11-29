@@ -1,12 +1,12 @@
 {
-  "status": "scope_open_live_completed_anchor_followup_frozen",
+  "status": "anchor_open_live_completed_coverage_followup_frozen",
   "baseline": "acfa9072fe09a979b01a056018dea7fc5f3b82ee",
   "baseline_ci": 46052236566,
   "report": "README.md",
-  "new_model_calls": 334,
-  "new_estimate_usd": 0.1955589,
-  "new_peak_uncached_estimate_cny": 1.303726,
-  "accounted_with_reservations_usd": 2.1900542,
+  "new_model_calls": 342,
+  "new_estimate_usd": 0.1976358,
+  "new_peak_uncached_estimate_cny": 1.317572,
+  "accounted_with_reservations_usd": 2.1921311,
   "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
   "local": {"focused_tests": 43, "development_generation_fixtures": 4, "historical_generation_fixtures": 4, "negative_review_fixtures": 5, "evaluation_runs": 2, "evaluation_rows": 13, "snapshots": 2, "issue_notes": 4},
   "egress": {
@@ -88,5 +88,7 @@
   "judgment_open_live": {"report": "JUDGMENT_OPEN_RESULTS.md", "dispatched": 30, "receipts": 30, "unknown_calls": 0, "estimate_usd": 0.0155748, "estimate_cny": 0.103832, "review_pass": 17, "review_fail": 3, "review_attribution_errors": 0, "historical_dual_review_pass": 5, "structural_blocks": ["CISP-06-01"], "open_local": ["CISP-01-01", "CISP-02-02", "CISP-03-02", "CISP-05-02", "CISP-06-01"], "platform_cases": 11, "platform_snapshots": 1, "platform_notes": 7},
   "scope_open": {"status": "live_completed_three_local_open", "report": "SCOPE_OPEN_RESULTS.md", "cases": 6, "course_fragments": 30, "calls": 19, "max_usd": 0.1378944, "max_cny": 0.919296, "cumulative_max_cny": 2.161882, "review_sha256": "37205333f09d268195cb9352d4853f3b61dcbddfcca519f617e59812477a3e1c", "packet_sha256": "ce41c97d90872c5a4b04ff1273ad85888313140760c0d31eeb13553b29557447", "positive_mock_stages": 19, "negative_mock_stages": 17, "external_calls": 17},
   "scope_open_live": {"report": "SCOPE_OPEN_RESULTS.md", "dispatched": 17, "receipts": 17, "unknown_calls": 0, "estimate_usd": 0.009171, "estimate_cny": 0.06114, "review_pass": 10, "review_fail": 0, "historical_dual_review_pass": 4, "structural_blocks": ["CISP-01-01"], "open_local": ["CISP-01-01", "CISP-02-02", "CISP-03-02"], "platform_cases": 6, "platform_snapshots": 1, "platform_notes": 5},
-  "anchor_open": {"status": "frozen_pending_authorization", "report": "SCOPE_OPEN_RESULTS.md", "cases": 4, "calls": 13, "max_usd": 0.0943488, "max_cny": 0.628992, "cumulative_max_cny": 1.932718, "review_sha256": "8093806c48e2584739379e31e877486ad4d4cbbb7e633e72ec36de79e74965b4", "packet_sha256": "6c3f0bf2f3fb353f546587fed943d6bdf3d5f0043707a459b7261887a9dc6f12", "positive_mock_stages": 13, "negative_mock_stages": 8, "external_calls": 0}
+  "anchor_open": {"status": "live_completed_two_open", "report": "ANCHOR_OPEN_RESULTS.md", "cases": 4, "calls": 13, "max_usd": 0.0943488, "max_cny": 0.628992, "cumulative_max_cny": 1.932718, "review_sha256": "8093806c48e2584739379e31e877486ad4d4cbbb7e633e72ec36de79e74965b4", "packet_sha256": "6c3f0bf2f3fb353f546587fed943d6bdf3d5f0043707a459b7261887a9dc6f12", "positive_mock_stages": 13, "negative_mock_stages": 8, "external_calls": 8},
+  "anchor_open_live": {"report": "ANCHOR_OPEN_RESULTS.md", "dispatched": 8, "receipts": 8, "unknown_calls": 0, "estimate_usd": 0.0020769, "estimate_cny": 0.013846, "review_pass": 4, "review_fail": 0, "historical_dual_review_pass": 1, "structural_blocks": ["CISP-01-01", "CISP-02-02"], "platform_cases": 4, "platform_snapshots": 1, "platform_notes": 3},
+  "coverage_bound": {"status": "frozen_pending_authorization", "report": "ANCHOR_OPEN_RESULTS.md", "cases": 3, "calls": 10, "max_usd": 0.072576, "max_cny": 0.48384, "cumulative_max_cny": 1.801412, "review_sha256": "cec09ed37e72509106c57cad85ddce4d57050985f529916585bb434c9cf68694", "packet_sha256": "472177596b99b48778e382062f415ebd04fad3e32a67b7390a88859579ff3650", "positive_mock_stages": 10, "negative_mock_stages": 5, "external_calls": 0}
 }

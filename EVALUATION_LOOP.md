@@ -4,6 +4,8 @@
 
 ## 总目标与本轮入口
 
+- **11月29日分项锚点实测完成，01-01与02-02仍开放**。8次/8回执，估算0.013846元。01-01分项正确，等价分段误拦截；02-02漏范围标题；03-02说明只据AES原文并双审通过。双中台已更新。逐行等价和范围标题已在本机验证，新批最多10次、0.483840元，待批。见[实测](docs/engineering-delivery/cisp-coverage-20261128/ANCHOR_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
+
 - **11月29日最小原文窗口实测完成，3道仍有结构或来源问题**。17次/17回执，估算0.061140元。01-01二次选对两页却因首轮合并问项拦截，02-02已直接作答，03-02解释引用未选依据，05-02、06-01双审通过。两个中台已更新。下一批最多13次、0.628992元，待批准。见[本轮实测](docs/engineering-delivery/cisp-coverage-20261128/SCOPE_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
 
 - **11月29日明确判断实测完成，仍有5个本机来源与范围问题**。30次/30回执，估算0.103832元。原题5/7双审通过。01-01保留联合条件但双审分歧，02-02明确作答仍多选，06-01输出拦截。合成正反审阅符合预期。本机两中台已更新，下一批最多19次、0.919296元，待批。见[实测报告](docs/engineering-delivery/cisp-coverage-20261128/JUDGMENT_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
