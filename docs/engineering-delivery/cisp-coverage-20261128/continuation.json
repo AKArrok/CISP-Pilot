@@ -1,5 +1,5 @@
 {
-  "status": "final_multiturn_live_completed_holdout_authoring_local",
+  "status": "final_multiturn_live_completed_holdout_sealed_local",
   "baseline": "acfa9072fe09a979b01a056018dea7fc5f3b82ee",
   "baseline_ci": 46052236566,
   "report": "README.md",
@@ -101,5 +101,5 @@
   "final_original_20_live": {"cases": 20, "dual_pass": 19, "review_pass": 38, "review_fail": 2, "target_hits": 16, "verified_citations": 20, "dispatched": 80, "receipts": 80, "unknown_calls": 0, "estimate_usd": 0.0384513, "estimate_cny": 0.256342, "local_open": ["CISP-01-01", "CISP-02-02", "CISP-06-02"]},
   "final_multiturn_relation": {"status": "live_completed_quality_open", "report": "FINAL_REACCEPTANCE_MULTITURN_RESULTS.md", "turns": 6, "fragments": 40, "calls": 29, "max_usd": 0.075, "max_cny": 0.5, "cumulative_max_cny": 2.15451, "review_sha256": "cc6665ccb5caf4e1b662a1863997fe994c241a54e642214e93653d2e88034ae5", "manifest_sha256": "488f396479c540f118af5c0c7eb55a377795f2fea37f778d74e914848fb9d081", "external_calls": 29},
   "final_multiturn_live": {"turns": 6, "source_hits": 6, "dual_pass": 6, "review_pass": 12, "review_fail": 0, "dispatched": 29, "receipts": 29, "unknown_calls": 0, "estimate_usd": 0.0145179, "estimate_cny": 0.096786, "a1_independent_selection": true, "b2_scope_pass": true, "local_open": ["M-B1"]},
-  "next_holdout_local_author": {"status": "local_authoring_unadjudicated", "domains": 10, "source_candidates": 30, "outgoing_calls": 0}
+  "next_holdout_local_author": {"status": "local_sealed_pending_common_candidate", "domains": 10, "questions": 10, "source_candidates": 30, "questions_sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b", "outgoing_calls": 0}
 }
