@@ -4,6 +4,8 @@
 
 ## 总目标与本轮入口
 
+- **11月29日02-02编号及范围实测通过，原20题最终首批已冻结**。3次/3回执，估算0.006362元，双审2/2。两个中台已更新。原20题20次隔离断网问答、40份模拟审阅通过；正式最多80次、0.900000元，待批。完整多轮和新封存仍待。见[单题实测和最终准备](docs/engineering-delivery/cisp-coverage-20261128/PROJECTION_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
+
 - **11月29日检索衔接实测完成，02-02仅编号仍待真实复测**。8次/8回执，估算0.036108元。合成题和01-01双审通过；02-02实际找回第5页，单来源编号错配拦截。两个中台已更新，真实返回本机重放通过，下一批最多3次、0.145152元，待批。见[实测及最终准备](docs/engineering-delivery/cisp-coverage-20261128/RETRIEVAL_PILOT_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
 
 - **11月29日等价分段实测完成，隔离检索预检已完成**。10次/10回执，估算0.038126元。01-01、02-02双审通过，01-01复述仍改变原文语气，合成题仍有跨阶段推断。两个中台已更新，45种冻结检索原前6保持，02-02辅助命中第2。下一批最多10次、0.483840元，待批。见[实测与衔接预检](docs/engineering-delivery/cisp-coverage-20261128/COVERAGE_BOUND_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
