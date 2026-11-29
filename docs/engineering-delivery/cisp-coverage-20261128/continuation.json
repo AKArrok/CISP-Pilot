@@ -1,12 +1,12 @@
 {
-  "status": "projection_live_passed_final_original_20_frozen",
+  "status": "final_original_20_live_completed_quality_failed_multiturn_frozen",
   "baseline": "acfa9072fe09a979b01a056018dea7fc5f3b82ee",
   "baseline_ci": 46052236566,
   "report": "README.md",
-  "new_model_calls": 363,
-  "new_estimate_usd": 0.2097252,
-  "new_peak_uncached_estimate_cny": 1.398168,
-  "accounted_with_reservations_usd": 2.2042205,
+  "new_model_calls": 443,
+  "new_estimate_usd": 0.2481765,
+  "new_peak_uncached_estimate_cny": 1.654510,
+  "accounted_with_reservations_usd": 2.2426718,
   "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
   "local": {"focused_tests": 43, "development_generation_fixtures": 4, "historical_generation_fixtures": 4, "negative_review_fixtures": 5, "evaluation_runs": 2, "evaluation_rows": 13, "snapshots": 2, "issue_notes": 4},
   "egress": {
@@ -97,5 +97,7 @@
   "projection_open": {"status": "live_passed", "report": "PROJECTION_OPEN_RESULTS.md", "cases": 1, "calls": 3, "max_usd": 0.0217728, "max_cny": 0.145152, "cumulative_max_cny": 1.536958, "review_sha256": "be73114d768a2845f4050cd7aeb876df51612f231b355ace32cd5c64deaa06d6", "packet_sha256": "671cd030178b02447b2dec77283ff60b25c489d35e6a13d9e1da268d6292ded1", "positive_mock_stages": 3, "negative_mock_stages": 1, "external_calls": 3},
   "final_reacceptance_preflight": {"status": "inventory_only", "original": 20, "multiturn": 6, "unseen_to_prepare": 10, "preserved_retrieval_options": 45, "remaining_cny": 1.608194, "remaining_after_projection_cap_cny": 1.463042},
   "projection_open_live": {"report": "PROJECTION_OPEN_RESULTS.md", "dispatched": 3, "receipts": 3, "unknown_calls": 0, "estimate_usd": 0.0009543, "estimate_cny": 0.006362, "review_pass": 2, "source_page": 5, "scope_preserved": true, "platform_cases": 1, "platform_snapshots": 1, "platform_notes": 1},
-  "final_original_20": {"status": "frozen_pending_authorization", "report": "PROJECTION_OPEN_RESULTS.md", "cases": 20, "course_fragments": 94, "calls": 80, "max_usd": 0.135, "max_cny": 0.9, "cumulative_max_cny": 2.298168, "review_sha256": "49b80ec180e7480f97faa7e3770f0236fdf9c50b0479e70935983e53a2460f35", "manifest_sha256": "dc001f60af7b8dac3f74f89eec261bab3be1d9c808af4f09ca6d91a6a2674bad", "mock_http": 20, "mock_reviews": 40, "external_calls": 0}
+  "final_original_20": {"status": "live_completed_quality_failed", "report": "FINAL_REACCEPTANCE_ORIGINAL20_RESULTS.md", "cases": 20, "course_fragments": 94, "calls": 80, "max_usd": 0.135, "max_cny": 0.9, "cumulative_max_cny": 2.298168, "review_sha256": "49b80ec180e7480f97faa7e3770f0236fdf9c50b0479e70935983e53a2460f35", "manifest_sha256": "dc001f60af7b8dac3f74f89eec261bab3be1d9c808af4f09ca6d91a6a2674bad", "mock_http": 20, "mock_reviews": 40, "external_calls": 80},
+  "final_original_20_live": {"cases": 20, "dual_pass": 19, "review_pass": 38, "review_fail": 2, "target_hits": 16, "verified_citations": 20, "dispatched": 80, "receipts": 80, "unknown_calls": 0, "estimate_usd": 0.0384513, "estimate_cny": 0.256342, "local_open": ["CISP-01-01", "CISP-02-02", "CISP-06-02"]},
+  "final_multiturn_relation": {"status": "frozen_pending_authorization", "report": "FINAL_REACCEPTANCE_ORIGINAL20_RESULTS.md", "turns": 6, "fragments": 40, "calls": 29, "max_usd": 0.075, "max_cny": 0.5, "cumulative_max_cny": 2.15451, "review_sha256": "cc6665ccb5caf4e1b662a1863997fe994c241a54e642214e93653d2e88034ae5", "manifest_sha256": "488f396479c540f118af5c0c7eb55a377795f2fea37f778d74e914848fb9d081", "external_calls": 0}
 }
