@@ -4,6 +4,8 @@
 
 ## 总目标与本轮入口
 
+- **11月29日原20题11道未达标题实测完成，剩7道待修**。30次/30回执，估算0.166652元。01-01保留第3页条件并说明缺证，双审一过一败；02-02选中直接原文仍漏判断。4道原答重审通过，其他题仍有5份审阅错认题设。两个中台已更新。新批已冻结，最多32次、1.548288元，待批准。见[实测报告](docs/engineering-delivery/cisp-coverage-20261128/ORIGINAL_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
+
 - **11月29日关系绑定实测，A1选段通过、完整回答仍未通过**。23次/23回执，估算0.092380元。A1留住第3页 BCM 与 DRP 联合条件，双审仍判更一般关系及缺证界限说明不足。3道合成题、07-01和B2通过。两中台已更新。原20题的11道未达标题已冻结，最多30次、1.451520元，待批准。见[实测与外发清单说明](docs/engineering-delivery/cisp-coverage-20261128/RELATION_BOUND_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
 
 - **11月29日本机收尾核对完成，真实门禁未通过**。从原始日志复算148次回执；原20题11个未达标案例逐题定位，发现7份审阅把题设当成回答断言，6道固定证据回放通过，02-02找到直接原文。双中台已更新，55项测试及23个断网模拟步骤通过，外发0。定向批仍待批准，后续真实验收依赖该批结果。见[本机收尾报告](docs/engineering-delivery/cisp-coverage-20261128/LOCAL_CLOSEOUT.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
