@@ -4,6 +4,8 @@
 
 ## 总目标与本轮入口
 
+- **11月29日完整A/B两组三轮实测完成**。29次/29回执，估算0.096786元。A1自主选中第3页，B2范围准确，12/12双审通过。B1说明仍有未落在引用窗口的内容，整体门槛未过。两个中台已更新，十领域封存进入本机独立命题。见[实测与封存准备](docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_MULTITURN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
+
 - **11月29日最终原20题实测完成，门槛未通过**。80次/80回执，估算0.256342元，模型双审19/20。01-01召回但漏选第3页，02-02找回并引用第5页、范围仍漏。两个中台已更新。完整A/B关系复核候选断网通过，最多29次、0.500000元，待批。见[实测与多轮准备](docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_ORIGINAL20_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
 
 - **11月29日02-02编号及范围实测通过，原20题最终首批已冻结**。3次/3回执，估算0.006362元，双审2/2。两个中台已更新。原20题20次隔离断网问答、40份模拟审阅通过；正式最多80次、0.900000元，待批。完整多轮和新封存仍待。见[单题实测和最终准备](docs/engineering-delivery/cisp-coverage-20261128/PROJECTION_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
