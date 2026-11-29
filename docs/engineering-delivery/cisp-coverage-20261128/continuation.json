@@ -1,12 +1,12 @@
 {
-  "status": "coverage_bound_live_completed_retrieval_pilot_frozen",
+  "status": "retrieval_pilot_live_completed_projection_followup_frozen",
   "baseline": "acfa9072fe09a979b01a056018dea7fc5f3b82ee",
   "baseline_ci": 46052236566,
   "report": "README.md",
-  "new_model_calls": 352,
-  "new_estimate_usd": 0.2033547,
-  "new_peak_uncached_estimate_cny": 1.355698,
-  "accounted_with_reservations_usd": 2.1978500,
+  "new_model_calls": 360,
+  "new_estimate_usd": 0.2087709,
+  "new_peak_uncached_estimate_cny": 1.391806,
+  "accounted_with_reservations_usd": 2.2032662,
   "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
   "local": {"focused_tests": 43, "development_generation_fixtures": 4, "historical_generation_fixtures": 4, "negative_review_fixtures": 5, "evaluation_runs": 2, "evaluation_rows": 13, "snapshots": 2, "issue_notes": 4},
   "egress": {
@@ -92,5 +92,8 @@
   "anchor_open_live": {"report": "ANCHOR_OPEN_RESULTS.md", "dispatched": 8, "receipts": 8, "unknown_calls": 0, "estimate_usd": 0.0020769, "estimate_cny": 0.013846, "review_pass": 4, "review_fail": 0, "historical_dual_review_pass": 1, "structural_blocks": ["CISP-01-01", "CISP-02-02"], "platform_cases": 4, "platform_snapshots": 1, "platform_notes": 3},
   "coverage_bound": {"status": "live_completed_source_audit_open", "report": "COVERAGE_BOUND_RESULTS.md", "cases": 3, "calls": 10, "max_usd": 0.072576, "max_cny": 0.48384, "cumulative_max_cny": 1.801412, "review_sha256": "cec09ed37e72509106c57cad85ddce4d57050985f529916585bb434c9cf68694", "packet_sha256": "472177596b99b48778e382062f415ebd04fad3e32a67b7390a88859579ff3650", "positive_mock_stages": 10, "negative_mock_stages": 5, "external_calls": 10},
   "coverage_bound_live": {"report": "COVERAGE_BOUND_RESULTS.md", "dispatched": 10, "receipts": 10, "unknown_calls": 0, "estimate_usd": 0.0057189, "estimate_cny": 0.038126, "review_pass": 5, "review_fail": 1, "historical_dual_review_pass": 2, "structural_blocks": 0, "open_local": ["SCOPE-DEV-01", "CISP-01-01"], "platform_cases": 3, "platform_snapshots": 1, "platform_notes": 2},
-  "retrieval_pilot": {"status": "frozen_pending_authorization", "report": "COVERAGE_BOUND_RESULTS.md", "cases": 3, "calls": 10, "max_usd": 0.072576, "max_cny": 0.48384, "cumulative_max_cny": 1.839538, "review_sha256": "2a1da0e60935daab58ffbb4a1fa5e7af3625e27e08bbbce7de0727c09af1eda9", "packet_sha256": "0099147ccdd7af9ce8957dab0a19efa7c329e356a692e1a94c941aca96bfec69", "protected_top6_options": 45, "advanced_variant_rank": 2, "positive_mock_stages": 10, "negative_mock_stages": 5, "external_calls": 0}
+  "retrieval_pilot": {"status": "live_completed_projection_open", "report": "RETRIEVAL_PILOT_RESULTS.md", "cases": 3, "calls": 10, "max_usd": 0.072576, "max_cny": 0.48384, "cumulative_max_cny": 1.839538, "review_sha256": "2a1da0e60935daab58ffbb4a1fa5e7af3625e27e08bbbce7de0727c09af1eda9", "packet_sha256": "0099147ccdd7af9ce8957dab0a19efa7c329e356a692e1a94c941aca96bfec69", "protected_top6_options": 45, "advanced_variant_rank": 2, "positive_mock_stages": 10, "negative_mock_stages": 5, "external_calls": 8},
+  "retrieval_pilot_live": {"report": "RETRIEVAL_PILOT_RESULTS.md", "dispatched": 8, "receipts": 8, "unknown_calls": 0, "estimate_usd": 0.0054162, "estimate_cny": 0.036108, "review_pass": 4, "review_fail": 0, "source_and_order_verified": true, "structural_blocks": ["CISP-02-02"], "platform_cases": 3, "platform_snapshots": 1, "platform_notes": 2},
+  "projection_open": {"status": "frozen_pending_authorization", "report": "RETRIEVAL_PILOT_RESULTS.md", "cases": 1, "calls": 3, "max_usd": 0.0217728, "max_cny": 0.145152, "cumulative_max_cny": 1.536958, "review_sha256": "be73114d768a2845f4050cd7aeb876df51612f231b355ace32cd5c64deaa06d6", "packet_sha256": "671cd030178b02447b2dec77283ff60b25c489d35e6a13d9e1da268d6292ded1", "positive_mock_stages": 3, "negative_mock_stages": 1, "external_calls": 0},
+  "final_reacceptance_preflight": {"status": "inventory_only", "original": 20, "multiturn": 6, "unseen_to_prepare": 10, "preserved_retrieval_options": 45, "remaining_cny": 1.608194, "remaining_after_projection_cap_cny": 1.463042}
 }
