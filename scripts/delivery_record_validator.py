@@ -71,7 +71,7 @@ def main() -> int:
     parser.add_argument("--file", default="README.md",
                         help="main report file name inside the directory (default: README.md)")
     args = parser.parse_args()
-    if args.report is not None and args.file != "README.md" and args.report.name == args.file:
+    if args.report is not None and args.report.resolve() == (args.delivery_dir / args.file).resolve():
         parser.error("--report output must not overwrite the record being checked")
     result = validate_directory(args.delivery_dir, args.file)
     if args.report is not None:

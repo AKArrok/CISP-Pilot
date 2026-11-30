@@ -76,3 +76,16 @@
 ## 停止原因
 
 四项交付物（模板、脚本、测试、记录）已完成且聚焦测试全绿、ruff 通过；接入 CI 与历史目录全量盘点超出本轮授权边界（不得修改 `tests/run_ci_suite.py`），故在本轮验收边界处停止。
+
+## 验收后修复
+
+监督代理 D 验收本轮交付为 PASS，但实测复现一个边界缺陷：当 `--report` 输出路径指向被检记录文件本身、且 `--file` 为默认 `README.md` 时，防覆盖护栏不触发，被检 `README.md` 被直接改写为 JSON 内容——「只读」承诺在该误用路径上失效（D 实测 md5 前后变化）。本机复现一致：`/tmp/drv-repro/round/README.md` 在 `--report` 指向自身后 md5 由 `fb39faf3e50349d7c7ddcc4adbdbed71` 变为 `53fd2dbb97fb18e6ee20e13c8b4a865b`。
+
+按 TDD 修复（父提交 `73de0f5`，不 amend、不 force）：
+
+1. 新增负例 `test_report_output_refuses_to_overwrite_the_checked_record`：`--report` 指向被检 `README.md` 时必须退出非零且被检文件字节不变。Red 摘录：`1 failed, 7 passed in 0.89s`，失败点 `assert 0 != 0`（校验器退出 0 且已改写文件）。
+2. 最小修复：原护栏 `args.file != "README.md" and args.report.name == args.file` 在 `--file` 为默认值时短路失效；改为在写 report 前比对绝对路径 `args.report.resolve() == (args.delivery_dir / args.file).resolve()`，相同则 `parser.error` 退出非零，不写任何字节。未重构其他部分。
+3. Green 摘录：`8 passed in 0.89s`；`"C:/Users/ASUS/miniconda3/Scripts/ruff" check scripts/delivery_record_validator.py tests/test_delivery_record_validator.py`（ruff 0.16.0）→ `All checks passed!`。修复后三路实测：默认 `--file` 与显式 `--file FINAL.md` 的自覆盖均被拒绝且原文件 md5 不变；常规 `--report gap.json` 用法不受影响。
+4. 修复 commit：`Refuse report output that would overwrite the checked record`（见本节末尾提交哈希，提交后回填）。
+
+本轮修复外部调用 0 次、费用 0，未触碰 `data/` 与任何禁改文件。

@@ -103,6 +103,15 @@ def test_template_and_this_round_record_pass_validation():
     assert result.returncode == 0, result.stdout
 
 
+def test_report_output_refuses_to_overwrite_the_checked_record(tmp_path):
+    """--report pointing at the checked file itself must fail without writing a byte."""
+    record_dir = write_record(tmp_path / "round")
+    before = (record_dir / "README.md").read_bytes()
+    result = run_validator(record_dir, ["--report", str(record_dir / "README.md")])
+    assert result.returncode != 0
+    assert (record_dir / "README.md").read_bytes() == before
+
+
 def test_historical_record_checked_readonly_without_rewrite():
     """History keeps its gaps; the check must report them, never edit the file."""
     history = REPO / "docs" / "engineering-delivery" / "cisp-coverage-20261128"
