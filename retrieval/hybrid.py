@@ -110,6 +110,7 @@ class HybridRetriever:
             f"dense{int(config.ENABLE_DENSE_RETRIEVAL and not self._dense_degraded)}|"
             f"d{config.DENSE_K}|s{config.SPARSE_K}|rrf{config.RRF_K}|"
             f"feature{config.ENABLE_FEATURE_RERANKING}|"
+            f"course_titles{config.CISP_COURSE_EVIDENCE_MODE}|"
             f"learned{config.ENABLE_LEARNED_RANKING}:{config.LEARNED_RANKER_QUERY_TYPES}:{config.LEARNED_RANKER_PATH}|"
             f"rerank{config.ENABLE_RERANKING}:{config.RERANK_BACKEND}:{config.RERANK_TOP_K}"
         )
@@ -214,7 +215,8 @@ class HybridRetriever:
             dense = []
             dense_scores = {}
         sparse_k = config.SPARSE_K if query_vec is not None else config.DENSE_DEGRADED_SPARSE_K
-        sparse = self._bm25.search(retrieval_query, sparse_k)
+        search = self._bm25.search_with_titles if config.CISP_COURSE_EVIDENCE_MODE else self._bm25.search
+        sparse = search(retrieval_query, sparse_k)
         fused = _rrf_fuse(dense, sparse, k=config.RRF_K)
         # 统一补全 chunk 元数据（向量库 metadata 只含 id）；
         # dense_score 供回答层做相关性门限判断，不参与排序。
@@ -231,7 +233,7 @@ class HybridRetriever:
             # 域内过滤后不足时，用 BM25 域内结果补
             if len(full) < config.RETRIEVER_K:
                 seen = {c["id"] for c in full}
-                extra = [c for c in self._bm25.search(retrieval_query, config.SPARSE_K * 2)
+                extra = [c for c in search(retrieval_query, config.SPARSE_K * 2)
                          if c["domain"] == domain and c["id"] not in seen]
                 full.extend(extra[:config.RETRIEVER_K - len(full)])
         return full

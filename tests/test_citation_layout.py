@@ -62,7 +62,7 @@ def test_saved_provider_text_is_unchanged_except_newline_at_every_split():
         assert formatter.feed(raw[:split]) + formatter.feed(raw[split:]) + formatter.finish() == expected
 
 
-@pytest.mark.parametrize("bad_citation", [False, True, "selected"])
+@pytest.mark.parametrize("bad_citation", [False, True, "selected", "internal_selection"])
 def test_actual_http_model_stream_and_sql_history_agree(accounts, monkeypatch, bad_citation):
     from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
     from agents import memory, sources
@@ -73,7 +73,7 @@ def test_actual_http_model_stream_and_sql_history_agree(accounts, monkeypatch, b
     if bad_citation == "selected":
         raw = "依据[资料1]，需要备份。"
         expected = raw + "\n\n【出处】[资料1]《NIST SP 800-53 5.2.0 OSCAL》定位【cp-9】"
-    elif bad_citation:
+    elif bad_citation is True:
         raw = "仅依据所给片段，无法确定。"
         expected = raw + "\n\n" + sources.CITATION_WARNING
 
@@ -91,6 +91,13 @@ def test_actual_http_model_stream_and_sql_history_agree(accounts, monkeypatch, b
 
     async def invoke(model, messages):
         # The fake model does not honor ChatOpenAI's streaming=True; explicitly exercise its real stream API.
+        if bad_citation == "internal_selection":
+            for draft in ('{"parts":[]}', '{"status":"insufficient"}'):
+                selector = GenericFakeChatModel(messages=iter([AIMessage(content=draft)]))
+                chunks = [chunk.content async for chunk in selector.with_config(
+                    tags=["course_evidence_selection"]).astream(messages)]
+                assert "".join(chunks) == draft
+            return AIMessage(content=raw)
         parts = [part.content async for part in model.astream(messages)]
         return AIMessage(content="".join(parts))
 
@@ -114,7 +121,8 @@ def test_actual_http_model_stream_and_sql_history_agree(accounts, monkeypatch, b
     assert output[-1]["type"] == "done"
     streamed = "".join(event.get("content", "") for event in output if event["type"] == "token")
     assert streamed == expected
-    assert len(fed) > 1  # Graph normalization plus actual model stream, not only final-answer fallback.
+    if bad_citation != "internal_selection":
+        assert len(fed) > 1  # Graph normalization plus actual model stream, not only final-answer fallback.
     saved = clients[0].get("/api/history", params={"thread_id": threads[0]}).json()
     assert saved[-1]["content"] == streamed
 

@@ -95,6 +95,8 @@ RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "30"))
 # ── 检索参数 ──
 # RETRIEVER_K=5 是 gold 集（80 题）上 100% 召回的最小 k，依据与边界见 docs/05-检索测试集评测.md 第 7 节
 RETRIEVER_K = int(os.getenv("RETRIEVER_K", "5"))
+# Candidate evaluated against frozen course evidence before enabling it for users.
+CISP_COURSE_EVIDENCE_MODE = os.getenv("CISP_COURSE_EVIDENCE_MODE", "false").lower() == "true"
 DENSE_K = int(os.getenv("DENSE_K", "10"))
 SPARSE_K = int(os.getenv("SPARSE_K", "20"))
 RRF_K = int(os.getenv("RRF_K", "20"))

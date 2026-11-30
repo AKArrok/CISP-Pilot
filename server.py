@@ -223,6 +223,9 @@ async def chat_stream(req: ChatRequest, user: dict = WRITE_DEPENDENCY):
                 from agents.sources import source_preview
                 yield sse({"type": "contexts", "contexts": [source_preview(c) for c in contexts]})
             elif kind == "on_chat_model_stream" and node == "answer":
+                # Evidence selectors stream internal JSON. Only their rendered answer belongs in chat.
+                if "course_evidence_selection" in (ev.get("tags") or ()):
+                    continue
                 chunk = ev["data"]["chunk"]
                 if chunk.content:
                     content = citation_lines.feed(str(chunk.content))
@@ -254,6 +257,7 @@ async def chat_stream(req: ChatRequest, user: dict = WRITE_DEPENDENCY):
 
         usage = add_receipts((final.values or {}).get("usage") or {})
         if sent_tokens == 0 and answer:
+            stamps["first_token_ms"] = total_ms
             yield sse({"type": "token", "content": answer})
         try:
             from agents.metrics import record

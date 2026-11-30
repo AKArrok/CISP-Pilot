@@ -47,7 +47,7 @@ def render_course_answer_with_relation_check(
 ) -> str:
     """Replace relationship parts with separately checked line ranges and their limits."""
     asks = course_relation_questions(question)
-    baseline = render_course_question_parts(selection, question, contexts)
+    baseline = render_course_question_parts(selection, question, contexts, allow_qualified=True, allow_explanation=True)
     if not asks:
         if check is not None or evidence is not None:
             raise ValueError("Unexpected relationship check")

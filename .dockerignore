@@ -42,5 +42,7 @@
 !scripts/audit_flash_answers.py
 !scripts/migrate_evaluation.py
 !scripts/migrate_data_catalog.py
+!scripts/course_excerpt_answer.py
+!scripts/course_relation_check.py
 **/__pycache__/
 **/*.pyc

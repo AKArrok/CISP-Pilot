@@ -22,13 +22,15 @@ def packet(*parts):
 
 
 def test_relation_check_finds_omitted_question_and_uses_all_evidence():
-    selected = packet({"ask": "设备监测是什么", "ranges": [{"source": 1, "start": 1, "end": 1}]})
+    selected = packet({"ask": "设备监测是什么", "ranges": [{"source": 1, "start": 1, "end": 1}],
+                       "explanation": "设备状态是监测记录的对象。"})
     message = build_course_relation_check_message(QUESTION, selected, CONTEXTS)
     assert f'["{ASK}"]' in message
     assert "共同\nL2 降低漏报。" in message
     checked = packet({"ask": ASK, "status": "conditional", "ranges": [{"source": 2, "start": 1, "end": 2}],
                       "explanation": "仅在设备隔离后，监测和巡查共同降低漏报。"})
     output = render_course_answer_with_relation_check(selected, checked, QUESTION, CONTEXTS)
+    assert "设备状态是监测记录的对象。 [资料1]" in output
     assert "2. 本问「监测与减少漏报有什么关系？」" in output
     assert "仅当设备完成隔离，监测与人工巡查共同\n降低漏报。 [资料2]" in output
     assert "仅在设备隔离后，监测和巡查共同降低漏报。 [资料2]" in output

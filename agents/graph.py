@@ -207,6 +207,14 @@ async def retrieve(state: AgentState) -> dict:
     contexts = await asyncio.to_thread(
         HybridRetriever.get().retrieve, state["search_query"], config.RETRIEVER_K,
         None, prev_pages, state.get("query_variants") or [])
+    if contexts and config.CISP_COURSE_EVIDENCE_MODE:
+        from agents.course_evidence import supplemental_course_query
+
+        supplemental = supplemental_course_query(state["question"])
+        if supplemental:
+            existing = {c["id"] for c in contexts}
+            extra = await asyncio.to_thread(HybridRetriever.get().retrieve, supplemental, 2)
+            contexts = contexts + [c for c in extra if c["id"] not in existing]
     return {"contexts": contexts, "evidence_report": evidence_report}
 
 
@@ -235,6 +243,10 @@ async def answer(state: AgentState) -> dict:
             "answer": NO_ANSWER,
             "usage": add_receipts(agent_usage),
         }
+    if config.CISP_COURSE_EVIDENCE_MODE:
+        from agents.course_evidence import answer_from_course_evidence
+
+        return await answer_from_course_evidence(state, get_answer_llm(), agent_usage)
     context_text = "\n\n".join(
         f"<chunk id={i} 来源《{c['source']}》{source_location(c)} 知识域[{c['domain']}]>\n{c['text']}\n</chunk>"
         for i, c in enumerate(contexts, 1)
