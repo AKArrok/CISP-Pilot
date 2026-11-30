@@ -1,0 +1,1151 @@
+{
+  "generated_at": "2026-11-30",
+  "docs_root": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs",
+  "loop_path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\EVALUATION_LOOP.md",
+  "recent_cutoff": "2026-11-28",
+  "summary": {
+    "total": 48,
+    "counts": {
+      "needs_manual_recheck": 10,
+      "undated": 8,
+      "reporting_only": 30
+    },
+    "roadmap_backed_with_open_terms": 0,
+    "roadmap_backed_without_open_terms": 0,
+    "undated_with_conclusions": 6,
+    "with_scope_claims": 36
+  },
+  "total": 48,
+  "records": [
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\01-技术选型.md",
+      "sha256": "ef91f17d1b9f0d985d4c310c4a3f592015f294483836e44224412a7630a582ca",
+      "bytes": 4185,
+      "dates": [
+        "2026-08-29"
+      ],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": false,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期，无法确证是否仍有效，宁可复核"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\02-PRD.md",
+      "sha256": "358e29da3cb67acff0904fdf3cde98da516570bc32c4aae28b6f7c759f112655",
+      "bytes": 3929,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\03-架构设计.md",
+      "sha256": "9704d91e0a5e9c7f74d2f439e92804f6e74e550f85472fe4dbac96814f36c2de",
+      "bytes": 12999,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\04-切片评测.md",
+      "sha256": "9abc57342496496e74a0ee1c3ee2943a12bc5e9e28ae54c686e0895f87ac48b9",
+      "bytes": 4114,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": false,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\05-检索测试集评测.md",
+      "sha256": "5bbb7969e92113e3814fc6953841bc0bbf545e543ae43d437f02bc769151f565",
+      "bytes": 35204,
+      "dates": [
+        "2026-11-30"
+      ],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [
+        "2026-11-30"
+      ],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "结论仍要克制：60 题 Recall@1 仍过 90%，所以本轮不继续调排序",
+        "本轮实测受 embedding 额度耗尽影响，全部在 **dense 降级（BM25 召回）** 口径下跑，与 3.1 节 dense 口径的数字**不可直接对比**：",
+        "1. **text-rerank 在闭集外 holdout 上 +11.25pp R1**（72.5% → 83.75%），是本轮最大的单项收益",
+        "本轮打磨前，process 类主要不是候选召回问题，因为 Recall@3 已经是 100%",
+        "本轮只补了一个等价 gold：`assurance_security_views` 增加 V4.2 课程页，因为它完整列出国家/企业/个人三个视角"
+      ],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "含近期日期且含未定项词"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\06-回答质量评测.md",
+      "sha256": "594b2c9185a7d1d77f5a11068e87e106b372046a8f65773aab26006f90173ab8",
+      "bytes": 4888,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": false,
+      "has_open_terms": false,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\07-模拟用户评测.md",
+      "sha256": "a287d52360e25e9d21a1fc8c791380b4402d41532095ca343f22ab5b39ed9620",
+      "bytes": 8514,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\08-诊断流程设计.md",
+      "sha256": "d36e78ad93f76937c32750642ba2279c61b2964efbae9ffd3a3b3a9de9cdf215",
+      "bytes": 3816,
+      "dates": [
+        "2026-11-01"
+      ],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": false,
+      "has_open_terms": false,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期，无法确证是否仍有效，宁可复核"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\09-知识点首批人工审校.md",
+      "sha256": "d5b291f095775726c179ad00ab2f7d6b3612001f874e4dcd3f0443a0e9a2550b",
+      "bytes": 1311,
+      "dates": [
+        "2026-09-12"
+      ],
+      "head_dates": [
+        "2026-09-12"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": false,
+      "has_open_terms": false,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "本轮范围是生成器标记为 `recommended=true` 的首批候选"
+      ],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期，无法确证是否仍有效，宁可复核"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\10-用户画像准确度评测.md",
+      "sha256": "9362999847b155cfa12575dceccf025251f173dfa87578844383ee41a1ff9656",
+      "bytes": 5675,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\11-知识点标签开发与外部验收.md",
+      "sha256": "6660c115ab13b16e2b4ff31f4ea90563f059a82d7df231d8e9c0f32aa3f232c9",
+      "bytes": 10648,
+      "dates": [
+        "2026-09-15",
+        "2026-09-17",
+        "2026-09-23"
+      ],
+      "head_dates": [],
+      "section_dates": [
+        "2026-09-23",
+        "2026-09-23"
+      ],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期且含未定项词"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\12-外部holdout双人盲审执行.md",
+      "sha256": "92825c7c11766e459a76f49852a8fc779c4b0edf88f732b1127ca4ac0c19fc85",
+      "bytes": 5270,
+      "dates": [
+        "2026-09-18",
+        "2026-09-14"
+      ],
+      "head_dates": [
+        "2026-09-18",
+        "2026-09-14"
+      ],
+      "section_dates": [
+        "2026-09-18"
+      ],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期且含未定项词"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\13-归因纠错与画像重放.md",
+      "sha256": "fbeb9f119716e7b3a44f9d0cb494fff5f24ee8cbb97fde20294fec5e5a66c5f7",
+      "bytes": 12459,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "本闭环处理“题目被归到了错误知识点”这一类反馈"
+      ],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\14-可复现可靠性门禁.md",
+      "sha256": "c259248226d07bacaf9c81be1dcaae6354d6336aa0336de6d2f62a131a7aaf6b",
+      "bytes": 7417,
+      "dates": [
+        "2026-09-24",
+        "2026-09-15"
+      ],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "本门禁证明当前代码可以在隔离环境中完成数据库初始化和自动化回归，并约束测试不得污染开发集构建产物",
+        "它不证明题目归因的泛化准确率，也不替代独立双人盲审 holdout",
+        "二者都不证明 holdout 泛化准确率"
+      ],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期且含未定项词"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\61-冻结新题批评测与检索对照.md",
+      "sha256": "8173eb5853ebf5d6c7a9ef5943e599ddb06b82ad2adffcf30a2b53d5e339fd08",
+      "bytes": 3777,
+      "dates": [
+        "2026-10-30"
+      ],
+      "head_dates": [
+        "2026-10-30"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "本轮执行计划1—4中的 AT-2 原问题复测、统一批评测入口、32题开发预验集和三组检索对照",
+        "题目均在四个控制范围，成绩不能外推全库召回",
+        "33份获得本轮AI辅助开发预验接受",
+        "AT-2 new-02存在将literacy training部分直译为“读写能力培训”的措辞问题，记录术语改进，不把本轮接受外推为生产质量",
+        "计划1—4的本轮开发范围已完成：AT-2复测、批入口与审计、32题AI预验、三组隔离检索对照",
+        "本轮GitHub分支 codex/nist-evaluation-20261030"
+      ],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期且含未定项词"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\62-审阅校准与结构化来源集成.md",
+      "sha256": "f19b92cf502bed0e4b63a5ff6c19e6bcdffe6d9e22760bbe1c84603ec1744da7",
+      "bytes": 6461,
+      "dates": [
+        "2026-10-30",
+        "2026-11-01"
+      ],
+      "head_dates": [
+        "2026-10-30",
+        "2026-11-01"
+      ],
+      "section_dates": [
+        "2026-11-01"
+      ],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "不得以历史Docker通过记录代替本轮容器验证",
+        "不是生产或云恢复验收"
+      ],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期且含未定项词"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\63-隔离运行时验收与回退.md",
+      "sha256": "4beefd0a0a6ed46747c3421aad81c0a77fbd49d1492fb3fed1de36e8b9bbba2a",
+      "bytes": 2369,
+      "dates": [
+        "2026-11-01"
+      ],
+      "head_dates": [
+        "2026-11-01"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "本记录对应2026-11-01本机工程验收，不是生产迁移、云部署或模型泛化结果",
+        "本轮已有合成库验证记录",
+        "测试容器仅按本轮所有权标签清理"
+      ],
+      "reporting_only": false,
+      "status_ref": "needs_manual_recheck",
+      "reason": "日期均为非近期且含未定项词"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\64-审阅分数与风险证据一致性.md",
+      "sha256": "991261cde072b03fbcb44b38fc9281b764cf68002ac1477e9cad934714ab94e2",
+      "bytes": 2439,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": false,
+      "status_ref": "undated",
+      "reason": "无任何 20xx-xx-xx 日期信号"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\auth-limit-20261109\\README.md",
+      "sha256": "92b39f5f63bdb1a007d2d03b974380b50b470a844f4505e63a60e23532c88d46",
+      "bytes": 2453,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "本轮无生产认证代码修复需求"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\auth-profile-20261106-r4\\README.md",
+      "sha256": "52b70ef750d9c3521ab6193eddca86963da9619d557eb3b75e9a168f2dcdfba8",
+      "bytes": 2298,
+      "dates": [
+        "2026-11-06"
+      ],
+      "head_dates": [
+        "2026-11-06"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\auth-profile-20261106-r6\\README.md",
+      "sha256": "bf26e2aafec9bb85f20192fb85d974b37996c17e2dc8253551aca27d18f14cdd",
+      "bytes": 1195,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "该机本轮密码计算约2.18—2.29秒，较r4约1.23秒变慢，因此不将不同轮P95当作软件总性能改善",
+        "小样本本机SQLite，不是生产容量、云端SLA或真实模型压力结果"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-citation-identity-20261111\\README.md",
+      "sha256": "8e6251e1feb58cb36df3d8ea5be061943e60c4439667069160573d6d32bd8795",
+      "bytes": 5472,
+      "dates": [
+        "2026-11-11"
+      ],
+      "head_dates": [
+        "2026-11-11"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "实际应用代码对明确的资料编号生成出处后，20/20通过身份检查，上轮缺名称的3/3在本轮输出了资料名称及页码",
+        "本轮60次调用按官方峰值估算0.0191481美元，旧总占用1.6264325美元，加计后1.6455806/3美元（含旧未知费用预留）"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-closeout-20261119\\README.md",
+      "sha256": "3bb0cfe3953a787694de66916e7ba79d18233f6179702d68ed99a480bbe493d7",
+      "bytes": 5906,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "历史清单中的06-02重复了同一个问题ID，原始记录继续保留，本轮按不同ID追加一次",
+        "- 历史累计含旧未知预留1.8578513美元，本轮新增外部模型调用0，剩余1.1421487美元",
+        "按已核对的历史题和证据页以及本轮回归的96段范围做隔离"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-course-preparation-20261111\\README.md",
+      "sha256": "093d6a87bf2914f7908ae9fd19970bc225f4017f86d2c25c5a85022796c8d38a",
+      "bytes": 8395,
+      "dates": [
+        "2026-11-11"
+      ],
+      "head_dates": [
+        "2026-11-11"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "只凭题集通过不证明实际使用零错误",
+        "其余17题写出原始来源名称及页码，只是字面检查，不证明引用真正支持全部结论",
+        "本轮为直接provider固定单片段、单轮开发预检，没有运行实际应用HTTP、检索、多轮或封存集，不能证明当前项目回答质量或上线门槛通过"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-course-real-20261111\\README.md",
+      "sha256": "cf1b992391ad14d497372588377ac1b882d2a1bea3d93fa3cd73b4b2a02cac88",
+      "bytes": 16221,
+      "dates": [
+        "2026-11-11"
+      ],
+      "head_dates": [
+        "2026-11-11"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "题目质量及同义证据尚需评估，且已用于本轮离线检索观察，不能再当作今后调优后的未见验收集",
+        "既有检索holdout参与过先前调参，也不能冒称本轮独立验收",
+        "现有离线审计使用的非贪婪解析可匹配这些样例，但身份匹配仍不证明语义支持",
+        "两者是单例观察，不证明普遍因果",
+        "本轮成功获取回执143条、已知新增峰值估算0.1080978美元"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-coverage-20261128\\README.md",
+      "sha256": "538caad43692b33f6ee8bbcc839b8239b899141d6e04505fb06f02d5183fffdf",
+      "bytes": 4520,
+      "dates": [
+        "2026-11-28"
+      ],
+      "head_dates": [
+        "2026-11-28"
+      ],
+      "section_dates": [],
+      "recent_dates": [
+        "2026-11-28"
+      ],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "在隔离的课程行号协议中，模型逐项列出本轮问题中的原文字段及相应行号",
+        "本轮本机阶段外部调用及费用均为0",
+        "按旧账本含预留累计1.9944953美元，本轮按上限累计2.2412537/3美元"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-excerpt-20261125\\README.md",
+      "sha256": "2565911ef8d786e236f0976b4819741eeb59aa6d77ea138d63b8e4cc3b470a46",
+      "bytes": 3901,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮验证一个可选候选：模型只提交来源编号及连续完整原文行，程序逐条核对后排列摘录并生成引用",
+        "本轮新增外部调用及费用为0"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-focus-20261126\\README.md",
+      "sha256": "59ca91d6f1aad0d2443c29a2215ad0239e6c62df1f731c8696c0934f3b116581",
+      "bytes": 4074,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮候选在行号协议上明确要求先呈现有依据部分，再说明缺口",
+        "模拟只覆盖请求构造、会话指代传递和判定逻辑"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-followup-20261125\\README.md",
+      "sha256": "7a8745e17ac221b136e85b0d8491752c4ad2b4ebcb9201823f5e72d7a888745a",
+      "bytes": 3108,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "| 历史题 | 实际回放 | 本轮决定 |",
+        "本轮新增外部调用0，默认库 SHA256 仍为 `3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62`"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-followup-holdout-20261111\\README.md",
+      "sha256": "9630f3e024d5319d00d29098e0d98146999c5e5785a333c3362ad173dd46ba9c",
+      "bytes": 3952,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "免认证 GET 的代理和直连探测均返回 401，证明当时 TLS 和 HTTP 可达，不证明后续生成必然成功",
+        "本轮初始化失败零调用"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-independent-holdout-20261111\\README.md",
+      "sha256": "517f0ea25d84a5067b1147681850832dafa07fd7e6abee1ef6f73c3317253f3d",
+      "bytes": 11767,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "这只证明与可检查记录的页/目标身份不重叠，不证明语义、来源文档或模型训练数据独立",
+        "已停止本轮启动的本地模型服务",
+        "本轮的新审阅分项与原始判定均追加到私有测评中台副本，未覆盖历史"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-lines-20261125\\README.md",
+      "sha256": "28297e773bbdfa73efad525af664f9a0b3074a8b2a214cbe241c6029255ba69a",
+      "bytes": 3431,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮候选让模型只返回资料编号、起止行号和证据覆盖状态，程序从已冻结的原文取出完整行，并用现有摘录渲染器生成引用"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-pdf-visibility-audit-20261112\\README.md",
+      "sha256": "a93245ec0bce695b8158434f18fe028eb5cbaa4612ca3eabd63e09ff3dc30bf5",
+      "bytes": 2607,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮目标是提供只读、可复现的遮挡候选提示，供核对原页，不自动改写资料、删除文字、重建索引或宣布原库干净",
+        "该方法是**候选筛查**：包围盒不是实际绘制形状，不处理剪裁/蒙版、后绘制图像及透明叠色，不证明可见性，也不能将未报警视为真实干净",
+        "不证明它们无其他形式的隐藏内容"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-pdf-visibility-shapes-20261116\\README.md",
+      "sha256": "4360c174fb493e3821f74cfb2bd4b37643b15afbfa0f85c519bbf6e6445daae8",
+      "bytes": 1008,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": false,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "未报警不证明PDF干净"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-recall-20261116\\README.md",
+      "sha256": "1bd1181fb25240d07343dff0409cb14a2f30a0baa64ddd2edbaeff4ab74a3fe2",
+      "bytes": 6883,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "自动排名只能给出诊断线索，不替代人工相关性金标",
+        "组件与完整检索路径不是同一个指标，全部保留，不只报告较好的组件成绩",
+        "本轮零新增付费调用，账本含旧未知预留仍1.8200708/3美元，默认库SHA256 `3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62`"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-review-retrieval-20261116\\README.md",
+      "sha256": "70425f5431a30fd9c4a6051f0dbcbcbe04b0cd113f2925bd0d51c2366295bd1e",
+      "bytes": 2405,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": false,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "保留原始记录，工具的passed只代表模型报告结构一致，不证明资料支持"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-source-conditions-20261112\\README.md",
+      "sha256": "faff660344d2f81ea58b223a40b8d03dc571e0a2f0568617f3c3a477ad7bd7fd",
+      "bytes": 13988,
+      "dates": [],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮新外发、真实付费调用尚未授权",
+        "该再次修改发生在本轮9次调用之后，因而该9次不能用于证明最终提示已修复",
+        "离线绿灯只证明工程回归，不证明模型语义可靠性",
+        "本轮两次历史复测18次和10题预检30次合计48次、0.0447747美元，均无新增未知费用",
+        "10题的程序出处身份检查10/10通过，但仅证明文件、页码和引用身份匹配，不证明引用语义"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\cisp-source-grade-veto-20261112\\README.md",
+      "sha256": "54198cbe9ed44dfd61afb58779f07c13b1085320416c98e896a06a3a5a7f6c5a",
+      "bytes": 2325,
+      "dates": [
+        "2026-11-12"
+      ],
+      "head_dates": [
+        "2026-11-12"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "用户本轮明确要求持续工作直到 Codex 额度用完，该新指令覆盖早期“五小时剩10%暂停”的旧阈值"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\concise-regression-20261110\\README.md",
+      "sha256": "17f7e133af0d07a42c5b0df27a775b0ba7063071d83f226799ea0609f8bc1246",
+      "bytes": 11575,
+      "dates": [
+        "2026-11-10"
+      ],
+      "head_dates": [
+        "2026-11-10"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮不复用旧批次锁，先冻结新批次",
+        "本轮只计一次观察，不声称稳定修复",
+        "本轮未发现当前40题“重复检索挤掉相关证据”的失败，因此释放0.10USD条件预留，不追加付费重复检索臂，不盲删切片",
+        "该结论不覆盖任意问题、其他dense/rerank配置或语义近重复，也不证明答案中的重复叙述由检索引起",
+        "Ruff对本轮变更通过",
+        "[费用账本](budget-ledger.json)：本轮92次HTTP、192次Flash调用（原40各80、多轮各16，含路由及多轮改写），保守估算0.0976107USD",
+        "## 下一步与本轮停止原因",
+        "本轮请求的格式修复、原40题/多轮回归、检索重复调查及双中台记录已完成"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\data-platform-v1\\README.md",
+      "sha256": "819d86cfb6983d874ef82e7393adb87d40a8d6dd7a1db0b655b2aa7e36f151d7",
+      "bytes": 7086,
+      "dates": [
+        "2026-11-10"
+      ],
+      "head_dates": [
+        "2026-11-10"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮沿用既有相关代码推送授权",
+        "已有其他文档、认证测试等工作区修改不纳入本轮"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\evaluation-20261106\\README.md",
+      "sha256": "426d1d7b60325add49ac5bef19be575535320e9b06bb01f0291cfebcbd53e941",
+      "bytes": 31767,
+      "dates": [
+        "2026-11-06"
+      ],
+      "head_dates": [
+        "2026-11-06"
+      ],
+      "section_dates": [
+        "2026-11-06"
+      ],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "本轮承接 35d2b47，不重跑旧 dispatch 锁，不将已失败候选设为默认",
+        "本轮开始未新增模型调用",
+        "ASGI进程内链路，不是生产TCP并发",
+        "旧CP9候选失败本轮不复现",
+        "作用域机械测试不证明回答语义正确，仍须真实原问题与回归",
+        "当前所有本轮批次均固定0.3，尚未把此源码观察称运行故障",
+        "下一项转审阅能力测量：先用既有v12对本轮真实4正4负保存回答做新校准，检验能否捕捉条件串用、误译与范围泛化，再决定逐主张生成/复查协议",
+        "从本轮已保存答案冻结4正4负，标签来自原AI原文复查，不是人工金标，未为审阅结果重新改标：AC8风险串用/正确、AT2误译/正确、CP9两份精确/两份范围不明"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\evaluation-platform-reference-20261109\\README.md",
+      "sha256": "5d507c61d143647bbd93d166d2112d2fb93343e92b55e6dbb6077b23e716697c",
+      "bytes": 15344,
+      "dates": [
+        "2026-11-09"
+      ],
+      "head_dates": [
+        "2026-11-09"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮只新增调研文档与入口链接，不改应用逻辑、不改变V1验收结果、不宣称以上缺口已补齐",
+        "本轮若提交文档，需单独核对新提交CI"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\evaluation-platform-v1\\README.md",
+      "sha256": "76612d0c7425ab3676d3ac73f9a59d11189ab70c86e9711bd3d2bed8e9141e10",
+      "bytes": 6278,
+      "dates": [
+        "2026-11-09"
+      ],
+      "head_dates": [
+        "2026-11-09"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "列清本轮文件后提交相关变更，核实精确提交的远端与 CI，不部署"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\evaluation-platform-v2\\README.md",
+      "sha256": "37e64e4c10353f9652719b03d00c73ae3381ec37cd342ac2df172c145235f04c",
+      "bytes": 5928,
+      "dates": [
+        "2026-11-09"
+      ],
+      "head_dates": [
+        "2026-11-09"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "提交仅本轮文件，推送后核实精确提交CI",
+        "6. 列出本轮文件并提交、推送，核实新提交CI",
+        "工作区原有README、认证测试及历史记录等修改不属于本轮，不提交或覆盖",
+        "本轮零模型调用，不复用付费授权",
+        "- 本轮首轮lint发现两个新增未用import并已移除"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\evaluation-resume-20261106\\README.md",
+      "sha256": "c22791ff903cde60971d0eb917e61d15f135c150dca63745a423ad7ebdacd163",
+      "bytes": 32372,
+      "dates": [
+        "2026-11-06",
+        "2026-11-07"
+      ],
+      "head_dates": [
+        "2026-11-06"
+      ],
+      "section_dates": [
+        "2026-11-06"
+      ],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "AT2本轮用泄露但非该因素因果证据",
+        "不是旧830本机全量快照，也不替代新提交CI或语义验收",
+        "本轮AC8风险前提串用未出现，但CP9厂商题仍泛化备份对象范围，按原保守标准拒绝",
+        "本轮覆盖旧10%阈值，使用当前窗口到真实额度限制，不使用重置券",
+        "原参数范围问题本轮未出现，但不能宣称整体语义已修好",
+        "上一业务轮刷题max约935ms但原request_traces只覆盖聊天，因此不能据此改SQLite",
+        "这个结果支持继续细化引用定位，不证明细粒度引用本身会修复语义"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\evaluation-window2-20261107\\README.md",
+      "sha256": "809b7506d53a9a066aa6882ba3b3c606972d331513e8eccee6669a43d0846784",
+      "bytes": 29761,
+      "dates": [
+        "2026-11-07"
+      ],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "工作区其他既有改动保留，不纳入本轮提交",
+        "本轮方向为先选细原文单元、再用所选原文生成中文：第一阶段只输出实际单元ID及证据是否充分",
+        "AC8原句选择正确后本轮未串用风险",
+        "本轮后续新源角色/HTTP审计尚需新提交CI",
+        "基线31/32，顺序ASGI平均3.314s/本轮1.776s，费用0.0386388/0.0323307",
+        "本轮用量持续计同3美元",
+        "AU6缺口范围/参数、IR4两种计划与环节正确，原两个fallback无本轮错误",
+        "IR4本轮compromise为失陷、联邦PII前提完整"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\evaluation-window3-20261107\\README.md",
+      "sha256": "82ac7ea4272711faaa5c94905786561bc38e96aff01f321dfa6f92d1b4b73e1b",
+      "bytes": 20421,
+      "dates": [
+        "2026-11-07"
+      ],
+      "head_dates": [],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "",
+      "scope_claims": [
+        "当前额度2%已用，按本轮明确恢复和此前本窗口用完方向执行，不用重置券、不跨重置自动继续",
+        "清理了本轮continuation中继承的旧mixed_source_bound.repeat_pending误导标记：依据旧真实重复摘要记为已完成3/4，旧记录/失败不变，避免将历史待办再跑一次",
+        "这是质量门禁之外可独立完成的授权边界工作，不替代未通过的语义验收"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\docs-deep-audit\\docs\\engineering-delivery\\live-platform-four-20261110\\README.md",
+      "sha256": "b485d21ed60854f7ea1f34b652bc6bd52ffeb132bd2fb877a7332667655ab3e6",
+      "bytes": 7813,
+      "dates": [
+        "2026-11-10"
+      ],
+      "head_dates": [
+        "2026-11-10"
+      ],
+      "section_dates": [],
+      "recent_dates": [],
+      "frontmatter": false,
+      "frontmatter_status": "",
+      "has_conclusion_terms": true,
+      "has_open_terms": true,
+      "roadmap_anchor": "总目标与本轮入口",
+      "scope_claims": [
+        "本轮不是历史回放或模型替身",
+        "本轮预留两批共0.20USD，每批最多12次调用/0.10USD，均在总授权内",
+        "Git原有其他修改保留，不纳入本轮提交",
+        "H2若为检索问题应缺目标来源，但本轮四题均目标前二命中",
+        "正文字符中位数减少72.7%，本轮延迟中位数下降43.2%",
+        "实际导入发现原schema2打包未单独记录回答提示覆盖身份，可能把本轮真实不同提示的配置显示为相同",
+        "旧全量2项时序失败保持历史限制，本轮未重跑全项目压力测试，不复用旧全量绿灯"
+      ],
+      "reporting_only": true,
+      "status_ref": "reporting_only",
+      "reason": "engineering-delivery README 仅报告，不判历史可信度"
+    }
+  ]
+}
