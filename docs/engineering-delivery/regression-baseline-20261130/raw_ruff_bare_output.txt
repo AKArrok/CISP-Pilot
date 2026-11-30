@@ -1,0 +1,451 @@
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound0\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound0\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound10\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound10\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound11\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound11\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound1\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound1\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound2\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound2\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound3\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound3\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound4\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound4\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound5\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound5\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound6\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound6\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound7\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound7\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound8\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound8\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound9\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_card_gate_rejects_unbound9\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_transformed_card_requires0\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_transformed_card_requires0\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_transformed_card_requires1\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_transformed_card_requires1\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130-skipcheck\test_transformed_card_requires2\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130-skipcheck\test_transformed_card_requires2\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound0\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound0\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound10\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound10\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound11\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound11\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound1\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound1\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound2\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound2\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound3\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound3\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound4\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound4\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound5\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound5\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound6\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound6\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound7\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound7\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound8\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound8\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound9\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_card_gate_rejects_unbound9\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_transformed_card_requires0\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_transformed_card_requires0\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_transformed_card_requires1\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_transformed_card_requires1\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+invalid-syntax: Simple statements must be separated by newlines or semicolons
+ --> .pytest-regression-baseline-20261130\test_transformed_card_requires2\output\executor.py:1:11
+  |
+1 | synthetic executor
+  |           ^^^^^^^^
+  |
+
+W292 No newline at end of file
+ --> .pytest-regression-baseline-20261130\test_transformed_card_requires2\output\executor.py:1:19
+  |
+1 | synthetic executor
+  |                   ^
+  |
+help: Add trailing newline
+
+Found 60 errors.
