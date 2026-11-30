@@ -1,0 +1,1036 @@
+{
+  "schema": "docs-status-index/1",
+  "summary": {
+    "total": 113,
+    "by_status": {
+      "current": 0,
+      "needs-recheck": 0,
+      "historical": 0,
+      "unknown": 113
+    },
+    "unmatched_seeds": [
+      "AGENTS.md",
+      "EVALUATION_LOOP.md",
+      "docs/56-四题拒答证据复查与追踪改进.md"
+    ]
+  },
+  "entries": [
+    {
+      "path": "docs/01-技术选型.md",
+      "sha256": "ef91f17d1b9f0d985d4c310c4a3f592015f294483836e44224412a7630a582ca",
+      "bytes": 4185,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/02-PRD.md",
+      "sha256": "358e29da3cb67acff0904fdf3cde98da516570bc32c4aae28b6f7c759f112655",
+      "bytes": 3929,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/03-架构设计.md",
+      "sha256": "9704d91e0a5e9c7f74d2f439e92804f6e74e550f85472fe4dbac96814f36c2de",
+      "bytes": 12999,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/04-切片评测.md",
+      "sha256": "9abc57342496496e74a0ee1c3ee2943a12bc5e9e28ae54c686e0895f87ac48b9",
+      "bytes": 4114,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/05-检索测试集评测.md",
+      "sha256": "5bbb7969e92113e3814fc6953841bc0bbf545e543ae43d437f02bc769151f565",
+      "bytes": 35204,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/06-回答质量评测.md",
+      "sha256": "594b2c9185a7d1d77f5a11068e87e106b372046a8f65773aab26006f90173ab8",
+      "bytes": 4888,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/07-模拟用户评测.md",
+      "sha256": "a287d52360e25e9d21a1fc8c791380b4402d41532095ca343f22ab5b39ed9620",
+      "bytes": 8514,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/08-诊断流程设计.md",
+      "sha256": "d36e78ad93f76937c32750642ba2279c61b2964efbae9ffd3a3b3a9de9cdf215",
+      "bytes": 3816,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/09-知识点首批人工审校.md",
+      "sha256": "d5b291f095775726c179ad00ab2f7d6b3612001f874e4dcd3f0443a0e9a2550b",
+      "bytes": 1311,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/10-用户画像准确度评测.md",
+      "sha256": "9362999847b155cfa12575dceccf025251f173dfa87578844383ee41a1ff9656",
+      "bytes": 5675,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/11-知识点标签开发与外部验收.md",
+      "sha256": "6660c115ab13b16e2b4ff31f4ea90563f059a82d7df231d8e9c0f32aa3f232c9",
+      "bytes": 10648,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/12-外部holdout双人盲审执行.md",
+      "sha256": "92825c7c11766e459a76f49852a8fc779c4b0edf88f732b1127ca4ac0c19fc85",
+      "bytes": 5270,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/13-归因纠错与画像重放.md",
+      "sha256": "fbeb9f119716e7b3a44f9d0cb494fff5f24ee8cbb97fde20294fec5e5a66c5f7",
+      "bytes": 12459,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/14-可复现可靠性门禁.md",
+      "sha256": "c259248226d07bacaf9c81be1dcaae6354d6336aa0336de6d2f62a131a7aaf6b",
+      "bytes": 7417,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/61-冻结新题批评测与检索对照.md",
+      "sha256": "8173eb5853ebf5d6c7a9ef5943e599ddb06b82ad2adffcf30a2b53d5e339fd08",
+      "bytes": 3777,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/62-审阅校准与结构化来源集成.md",
+      "sha256": "f19b92cf502bed0e4b63a5ff6c19e6bcdffe6d9e22760bbe1c84603ec1744da7",
+      "bytes": 6461,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/63-隔离运行时验收与回退.md",
+      "sha256": "4beefd0a0a6ed46747c3421aad81c0a77fbd49d1492fb3fed1de36e8b9bbba2a",
+      "bytes": 2369,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/64-审阅分数与风险证据一致性.md",
+      "sha256": "991261cde072b03fbcb44b38fc9281b764cf68002ac1477e9cad934714ab94e2",
+      "bytes": 2439,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/auth-limit-20261109/README.md",
+      "sha256": "92b39f5f63bdb1a007d2d03b974380b50b470a844f4505e63a60e23532c88d46",
+      "bytes": 2453,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/auth-profile-20261106-r4/README.md",
+      "sha256": "52b70ef750d9c3521ab6193eddca86963da9619d557eb3b75e9a168f2dcdfba8",
+      "bytes": 2298,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/auth-profile-20261106-r6/README.md",
+      "sha256": "bf26e2aafec9bb85f20192fb85d974b37996c17e2dc8253551aca27d18f14cdd",
+      "bytes": 1195,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-citation-identity-20261111/README.md",
+      "sha256": "8e6251e1feb58cb36df3d8ea5be061943e60c4439667069160573d6d32bd8795",
+      "bytes": 5472,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-closeout-20261119/README.md",
+      "sha256": "3bb0cfe3953a787694de66916e7ba79d18233f6179702d68ed99a480bbe493d7",
+      "bytes": 5906,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-closeout-20261119/REAL_ACCEPTANCE.md",
+      "sha256": "6a043bce081a8cdbe98ccf287e15b67e5fd163f07dae5fe270bd5dd80a5b936a",
+      "bytes": 3553,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-course-preparation-20261111/README.md",
+      "sha256": "093d6a87bf2914f7908ae9fd19970bc225f4017f86d2c25c5a85022796c8d38a",
+      "bytes": 8395,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-course-real-20261111/README.md",
+      "sha256": "cf1b992391ad14d497372588377ac1b882d2a1bea3d93fa3cd73b4b2a02cac88",
+      "bytes": 16221,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/ANCHOR_OPEN_RESULTS.md",
+      "sha256": "ea8398ed1148e5ffc15a6734a78763e4d2af5c5d2939c394af3f46c8f1cbc255",
+      "bytes": 3647,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/COMPOSITION_RESULTS.md",
+      "sha256": "1eff93a1fd03144efec55c45f56747b632baebb662c5eeced84e56d12d7de35f",
+      "bytes": 2350,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/COVERAGE_BOUND_RESULTS.md",
+      "sha256": "7e9be78c9f5babad5dc2612ee6a7267b9485859a5e98a8722ecc0fdf6faee0ee",
+      "bytes": 3741,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/FINAL_ACCEPTANCE_PREPARATION.md",
+      "sha256": "7cf58d7ac9d95ed49919880e63066f7941e5a98c2de30f8939cc566b8313c70a",
+      "bytes": 3847,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/FINAL_ACCEPTANCE_RESULTS.md",
+      "sha256": "2307d556a05093a747aa4153ff968773e4a27bd8d78824896a8d67f46a9e8d72",
+      "bytes": 3776,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_MULTITURN_RESULTS.md",
+      "sha256": "88a9cfd6e47a8ca11e4b62de2457262ae72a150e270a839806ba6819dfe311af",
+      "bytes": 3499,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_ORIGINAL20_RESULTS.md",
+      "sha256": "5ec8baae4b8a7e2cb4bb061a1f074c181f0e14280959f9f8a4aa5d77f4e03f5f",
+      "bytes": 3793,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/FOLLOWUP_RESULTS.md",
+      "sha256": "8516f8758fb875173f3adf3d30201ad0ce809e9221a23b3b50ded2883b07f033",
+      "bytes": 3460,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/GATE_PROBE_RESULTS.md",
+      "sha256": "2de027baaab3ce548d0025649d871fdb9f19ee215a89947da2e3a485f3f3278b",
+      "bytes": 3670,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/JUDGMENT_OPEN_RESULTS.md",
+      "sha256": "9a9edcb03ec4ef7e04cfee95f87c37d61d226b2ffa6d42bed2edfc0a583c5991",
+      "bytes": 3978,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/LOCAL_CLOSEOUT.md",
+      "sha256": "3696fd43715e022b8494c8ec142c3022113eb1d054644e28eacab68a9415bf9c",
+      "bytes": 4288,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/ORIGINAL_OPEN_RESULTS.md",
+      "sha256": "02adcfdb522f947738b47a74b2f32dc150cef7f43dc70e7f1744cbf081dbb49a",
+      "bytes": 4240,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/PROJECTION_OPEN_RESULTS.md",
+      "sha256": "2a8d253521f1c63a82f692ef24fedfbad2743f718106a8786df2340bf68d6985",
+      "bytes": 3666,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/QUALIFIED_RESULTS.md",
+      "sha256": "c76066cbaa3e538346c907c1c2e95699e69826f3cca9be4ba67f24462ee30c9e",
+      "bytes": 2952,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/README.md",
+      "sha256": "538caad43692b33f6ee8bbcc839b8239b899141d6e04505fb06f02d5183fffdf",
+      "bytes": 4520,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/REAL_RESULTS.md",
+      "sha256": "9a1c57078bbd1b5dda818422bfc0b6f1513373218c4c6e6f2b1f3ec721e492d1",
+      "bytes": 4680,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/RECOVERED_RESULTS.md",
+      "sha256": "73b7acebb00c1e8cdce66a3795c6ab924f9bbd5ba4a02769be9579aa21f3449a",
+      "bytes": 3148,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/RELATION_BOUND.md",
+      "sha256": "5b296f0f77ee49682abd623e893fbbd231a20b3e6293aa8daa28268b54c64154",
+      "bytes": 3285,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/RELATION_BOUND_RESULTS.md",
+      "sha256": "d5eab9c62c4cd8ad4e79e03525ee17cdd49663151ea4b81b113226260e6af2a1",
+      "bytes": 4055,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/RELATION_RECHECK.md",
+      "sha256": "88c5d0d59a81a1ffd0bf966cafaa8374ece48e16817b729c51ce09c1531cfb6f",
+      "bytes": 3887,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/RELATION_RECHECK_RESULTS.md",
+      "sha256": "705480f4c002f18981bd1a7b40c2b62f7e9990429670b0bbf1a8c140ebf4b3fc",
+      "bytes": 3620,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/RETRIEVAL_PILOT_RESULTS.md",
+      "sha256": "48fb45a7efb11c9cf0b32475211d2b71497061d9085a14f267c771cbc7f61c33",
+      "bytes": 3762,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-coverage-20261128/SCOPE_OPEN_RESULTS.md",
+      "sha256": "df0d83f8137da697ed9107382f6dba2dbd5f88f88c527e2745211d317b2f8f74",
+      "bytes": 3771,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-excerpt-20261125/README.md",
+      "sha256": "2565911ef8d786e236f0976b4819741eeb59aa6d77ea138d63b8e4cc3b470a46",
+      "bytes": 3901,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-excerpt-20261125/REAL_RESULTS.md",
+      "sha256": "86a724a88885bfd2558319278119490b11dea5ed128ac4e188a11fdc52612b19",
+      "bytes": 3359,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-focus-20261126/README.md",
+      "sha256": "59ca91d6f1aad0d2443c29a2215ad0239e6c62df1f731c8696c0934f3b116581",
+      "bytes": 4074,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-focus-20261126/REAL_RESULTS.md",
+      "sha256": "dc6bdce62f57cedb99206a0095fedb6adbd97eac0f531d3d0f4d9bcce940d0e7",
+      "bytes": 4287,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-followup-20261125/README.md",
+      "sha256": "7a8745e17ac221b136e85b0d8491752c4ad2b4ebcb9201823f5e72d7a888745a",
+      "bytes": 3108,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-followup-20261125/TARGETED_RESULTS.md",
+      "sha256": "3c884bd4cb3f7589ab607902cb761dd9aac16ceee96b2ad230f2bbb2ee7b290d",
+      "bytes": 3032,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-followup-holdout-20261111/README.md",
+      "sha256": "9630f3e024d5319d00d29098e0d98146999c5e5785a333c3362ad173dd46ba9c",
+      "bytes": 3952,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-independent-holdout-20261111/README.md",
+      "sha256": "517f0ea25d84a5067b1147681850832dafa07fd7e6abee1ef6f73c3317253f3d",
+      "bytes": 11767,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-lines-20261125/README.md",
+      "sha256": "28297e773bbdfa73efad525af664f9a0b3074a8b2a214cbe241c6029255ba69a",
+      "bytes": 3431,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-lines-20261125/REAL_RESULTS.md",
+      "sha256": "58b501c342b4eef243ae843ffcfe67febf25ddb9c3036dbfd8b30dd96559812f",
+      "bytes": 3054,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-pdf-visibility-audit-20261112/README.md",
+      "sha256": "a93245ec0bce695b8158434f18fe028eb5cbaa4612ca3eabd63e09ff3dc30bf5",
+      "bytes": 2607,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-pdf-visibility-shapes-20261116/README.md",
+      "sha256": "4360c174fb493e3821f74cfb2bd4b37643b15afbfa0f85c519bbf6e6445daae8",
+      "bytes": 1008,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-recall-20261116/README.md",
+      "sha256": "1bd1181fb25240d07343dff0409cb14a2f30a0baa64ddd2edbaeff4ab74a3fe2",
+      "bytes": 6883,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-recall-20261116/REAL_RESULTS.md",
+      "sha256": "46c477697ac339267d06ea4fa51e3fa02f77887584fd662d5597ec89d3dca112",
+      "bytes": 6266,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-review-retrieval-20261116/README.md",
+      "sha256": "70425f5431a30fd9c4a6051f0dbcbcbe04b0cd113f2925bd0d51c2366295bd1e",
+      "bytes": 2405,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-source-conditions-20261112/README.md",
+      "sha256": "faff660344d2f81ea58b223a40b8d03dc571e0a2f0568617f3c3a477ad7bd7fd",
+      "bytes": 13988,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/cisp-source-grade-veto-20261112/README.md",
+      "sha256": "54198cbe9ed44dfd61afb58779f07c13b1085320416c98e896a06a3a5a7f6c5a",
+      "bytes": 2325,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/concise-regression-20261110/QA_COMPARISON.md",
+      "sha256": "2baaf4f30e583cb0414c368ce071e6a968c6d3578d00f9f6cbaf74820c0909a4",
+      "bytes": 98634,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/concise-regression-20261110/README.md",
+      "sha256": "17f7e133af0d07a42c5b0df27a775b0ba7063071d83f226799ea0609f8bc1246",
+      "bytes": 11575,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/data-platform-v1/README.md",
+      "sha256": "819d86cfb6983d874ef82e7393adb87d40a8d6dd7a1db0b655b2aa7e36f151d7",
+      "bytes": 7086,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/data-platform-v1/USER_GUIDE.md",
+      "sha256": "253b5c4492ad2592b1785a86d6d42a78948b8989ca97fde040f0dcb568e2f337",
+      "bytes": 8035,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/data-platform-v1/VALIDATION.md",
+      "sha256": "a0786166fc689ae87f988c993e358786901060e403a7c93361d60449691c44c0",
+      "bytes": 7071,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-20261106/README.md",
+      "sha256": "426d1d7b60325add49ac5bef19be575535320e9b06bb01f0291cfebcbd53e941",
+      "bytes": 31767,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-20261106/source-layout-prototype/README.md",
+      "sha256": "e73321f9a3edacdd9c4d73da93983f7000cb067b947c1a8a3c545213f2d33e3f",
+      "bytes": 719,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-reference-20261109/README.md",
+      "sha256": "5d507c61d143647bbd93d166d2112d2fb93343e92b55e6dbb6077b23e716697c",
+      "bytes": 15344,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-v1/IMPLEMENTATION.md",
+      "sha256": "7536018b7b13880ee1a0e8708409610798f7d24acd91618597f0f7ff89f5e14f",
+      "bytes": 7741,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-v1/README.md",
+      "sha256": "76612d0c7425ab3676d3ac73f9a59d11189ab70c86e9711bd3d2bed8e9141e10",
+      "bytes": 6278,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-v1/USER_GUIDE.md",
+      "sha256": "f3af0c8b8fee3d01101f5add95f711fc3796d379d660d6c7e8120ddf46ff7d6c",
+      "bytes": 8152,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-v1/VALIDATION.md",
+      "sha256": "e92588a59e8ad6ba29b5b34c93d743284e8a80b0b8d1296e8a9b02da42f4c349",
+      "bytes": 3315,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-v2/README.md",
+      "sha256": "37e64e4c10353f9652719b03d00c73ae3381ec37cd342ac2df172c145235f04c",
+      "bytes": 5928,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-v2/USER_GUIDE.md",
+      "sha256": "7ed2b0171b7feb741e5e49bcf057b8a5c588bed7b8c6c841514da5890c7a97f6",
+      "bytes": 10414,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-platform-v2/VALIDATION.md",
+      "sha256": "fc834712428e635616972d4e1f5ab3f0c44c0805f70542fc8eb61670b60b9f6c",
+      "bytes": 3791,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-resume-20261106/README.md",
+      "sha256": "c22791ff903cde60971d0eb917e61d15f135c150dca63745a423ad7ebdacd163",
+      "bytes": 32372,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-window2-20261107/README.md",
+      "sha256": "809b7506d53a9a066aa6882ba3b3c606972d331513e8eccee6669a43d0846784",
+      "bytes": 29761,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-window3-20261107/README.md",
+      "sha256": "82ac7ea4272711faaa5c94905786561bc38e96aff01f321dfa6f92d1b4b73e1b",
+      "bytes": 20421,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/evaluation-window3-20261107/next-polarity-contract-design.md",
+      "sha256": "eb820c21e5e2159b600baa769ba49b6f862edc3b2be43af87dfcaa11cda21cdc",
+      "bytes": 2705,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/judge-calibration-20261102-protocol/continuation.md",
+      "sha256": "a7299b3e9ee766a6f50c170fcb8d63e8b11cc4678c2eeb6ab6c20accae573c55",
+      "bytes": 1854,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/judge-calibration-20261102-v12/continuation.md",
+      "sha256": "4c85131579ed890b1d9ca214021de7fa60662e37ad2c062287932555a293d78e",
+      "bytes": 1796,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/judge-calibration-20261102-v6-preflight/continuation.md",
+      "sha256": "e4b92bb00b8ca2a174c2de28870974f76e9eb4880ef5f169ad6052243da5cd2e",
+      "bytes": 1307,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/judge-calibration-20261102-v8/continuation.md",
+      "sha256": "1998e97151626d2a01d2b3567d5065c5ece9332d639bdfcc50cfee1d87b6568a",
+      "bytes": 1332,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/judge-calibration-scope-20261102-live/continuation.md",
+      "sha256": "ce53edf9bdb21bd30b5e6fc2e515e1d748ef2b830fa1865d4262b47e266bfeb7",
+      "bytes": 2415,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/judge-nist-adversarial-20261102-live/continuation.md",
+      "sha256": "3f283a7f87c711a4398961ff186d36b9ff8e08de0bb7cf2022502f46787a6479",
+      "bytes": 2038,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/judge-scope-unambiguous-20261102-live/continuation.md",
+      "sha256": "9df7c46a2c77d077adb2c2d6d58d0616372bf1ccf0013c83d88bda7f6e64d2d2",
+      "bytes": 1334,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/live-platform-four-20261110/QA_COMPARISON.md",
+      "sha256": "228a959553e625e008f25f584a9014b00606786b26e973fb9a1dc344cc8b71b5",
+      "bytes": 10176,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/live-platform-four-20261110/README.md",
+      "sha256": "b485d21ed60854f7ea1f34b652bc6bd52ffeb132bd2fb877a7332667655ab3e6",
+      "bytes": 7813,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/loadtest-20261102/continuation.md",
+      "sha256": "286af21e4daf6b7ab9c078822921959bd39e23f60f9afb0bd713938d72c61042",
+      "bytes": 2814,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/loadtest-20261102/steady-followup.md",
+      "sha256": "480bd70c506c40fa200e3ce704d4c7a745cc20ed6785520eaf429af03c50e6ee",
+      "bytes": 2529,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/memory-rate-window-20261104/continuation.md",
+      "sha256": "267109f61b30b40ec88f9a46df7c3e4f25d334da691313e323ebe9b4279b5948",
+      "bytes": 1456,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-answer-quality-20261102/continuation.md",
+      "sha256": "a74724d6dd39dbde0b4fb396401e415a1cbbad934edc5a4f23edb6d5a9ce9b4e",
+      "bytes": 3435,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-large-pool-20261104-offline/continuation.md",
+      "sha256": "56fcd25c26b44d0d419180a389cb13a964e86c061d2f6bd0158a906b131b4ffc",
+      "bytes": 2366,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-mixed-quality-20261104/continuation.md",
+      "sha256": "abd9953d32a5a5643f76523c8ee2c65a7b63f82af32a9d1073c4a617ade37774",
+      "bytes": 4983,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-new-controls-20261104-r2-live/continuation.md",
+      "sha256": "4af20f5ad3afdf15a6123eaf43858dab50fed44266f97f12e552ed5a6b8f2af2",
+      "bytes": 2975,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-20261104-live/continuation.md",
+      "sha256": "bfe2a7b63c256c78169dd100be853b458cc04826019d0371c69f04ebbbc3c640",
+      "bytes": 2949,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-insufficient-20261104-live/continuation.md",
+      "sha256": "c59ebeecfa713a478539c334569898dba2d5a690861821b292c580c365060ccc",
+      "bytes": 1654,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-interleaved-20261104-live/continuation.md",
+      "sha256": "50056d3a09a7c8d1f4fa5b2656f78f159d5c0da571fc111643869efa0b6b1d7a",
+      "bytes": 1051,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-leading-20261104-live/continuation.md",
+      "sha256": "7d9ba07230288118c2b4c62931b8476d0672cac9e822ac10dff8ef510e630c72",
+      "bytes": 288,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-leading-20261104-r2-live/continuation.md",
+      "sha256": "b8360630e312ace3d1f1fba0f2a0f85e68ae7b035e8c90215e8125c8d175cb3c",
+      "bytes": 1797,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-natural-zh-20261104-live/continuation.md",
+      "sha256": "0bdcc459e65eefff2742a08f3b8c9fa786c91f8762e51d4378ff64a14aa8d551",
+      "bytes": 884,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-natural-zh-20261104-r2-live/continuation.md",
+      "sha256": "43a77470bb4cb8461e4d39b00f67c855e7109be3a8b8785ee914df0979f76ece",
+      "bytes": 1068,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-natural-zh-20261104-repeat-live/continuation.md",
+      "sha256": "43a77470bb4cb8461e4d39b00f67c855e7109be3a8b8785ee914df0979f76ece",
+      "bytes": 1068,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-paramfix-regression-20261104-live/continuation.md",
+      "sha256": "43a77470bb4cb8461e4d39b00f67c855e7109be3a8b8785ee914df0979f76ece",
+      "bytes": 1068,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-public-http-switch-20261104-live/continuation.md",
+      "sha256": "15a0cf00a9f0b5df3e78a4e3e667878113499e28d5ac42afe0b3d0d25adc86ff",
+      "bytes": 1537,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/nist-search-translation-20261104-live/continuation.md",
+      "sha256": "40d62631be3bf90c0a36c81d2253975e150f7c759a2b3a24c83563023d9754f5",
+      "bytes": 1991,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    },
+    {
+      "path": "docs/engineering-delivery/retrieval-cache-corpus-20261104/continuation.md",
+      "sha256": "d1de0667ebdfcae0ca517edc6593b7668f35fb24a0f73262b6f5a94f782675b8",
+      "bytes": 917,
+      "status": "unknown",
+      "status_source": "none",
+      "frontmatter_status": null,
+      "justification": "无 frontmatter 状态声明且无种子依据，状态 unknown，需人工核对"
+    }
+  ]
+}

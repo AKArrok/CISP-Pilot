@@ -1,0 +1,16 @@
+{
+  "statuses": {
+    "AGENTS.md": {
+      "status": "current",
+      "justification": "AGENTS.md《每轮必须先读》第1条要求每轮先读该文件本身；《执行与记录》固定其稳定执行规则地位。它是当前轮次的执行入口文件。"
+    },
+    "EVALUATION_LOOP.md": {
+      "status": "current",
+      "justification": "AGENTS.md《每轮必须先读》第1条：EVALUATION_LOOP.md 顶部是当前目标与续跑路线图入口；第2条要求核对其指向的 continuation.json。"
+    },
+    "docs/56-四题拒答证据复查与追踪改进.md": {
+      "status": "historical",
+      "justification": "AGENTS.md《每轮必须先读》第3条：docs/56 仅作为历史背景读入，且其旧日期状态与授权不能覆盖较新用户指令；不能当现状依据。"
+    }
+  }
+}
