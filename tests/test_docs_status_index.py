@@ -245,3 +245,43 @@ def test_cli_check_reports_drift_and_exits_nonzero(docs_tree):
                            cwd=ROOT, capture_output=True, text=True, check=False)
     assert clean.returncode == 0
     assert json.loads(clean.stdout)["clean"] is True
+
+
+def test_cli_check_human_readable_output_does_not_crash(docs_tree):
+    write_doc(docs_tree, "docs/labeled.md", "---\nstatus: current\n---\n正文\n")
+    seed_path = docs_tree / "seeds.json"
+    seed_path.write_text(json.dumps({"statuses": {
+        "docs/labeled.md": {"status": "current", "justification": "入口"}}}),
+        encoding="utf-8")
+    baseline_path = docs_tree / "baseline.json"
+    base_cmd = [sys.executable, "-m", "scripts.docs_status_index",
+                "--root", str(docs_tree / "docs"), "--seeds", str(seed_path)]
+    first = subprocess.run(base_cmd + ["--output", str(baseline_path)],
+                           cwd=ROOT, capture_output=True, text=True, check=False)
+    assert first.returncode == 0
+
+    # 干净基线：人类可读输出必须正常退出 0，不崩溃。
+    clean = subprocess.run(base_cmd + ["--check", str(baseline_path)],
+                          cwd=ROOT, capture_output=True, text=True, check=False)
+    assert clean.returncode == 0, clean.stderr
+    assert "KeyError" not in clean.stderr
+    assert "Traceback" not in clean.stderr
+    assert "clean: true" in clean.stdout
+
+    # 有漂移：人类可读输出必须打印差异报告并以退出码 2 结束，不崩溃。
+    # labeled.md 有标签且被改写，须提示“标签可能已过期”；plain.md 无标签
+    # 也被改写，计入 changed 但不带过期提示；新增文档计入 added。
+    write_doc(docs_tree, "docs/plain.md", "# 改动后的正文\n")
+    write_doc(docs_tree, "docs/labeled.md", "---\nstatus: current\n---\n正文已改\n")
+    write_doc(docs_tree, "docs/new.md", "新文档\n")
+    drift = subprocess.run(base_cmd + ["--check", str(baseline_path)],
+                           cwd=ROOT, capture_output=True, text=True, check=False)
+    assert drift.returncode == 2, drift.stderr
+    assert "KeyError" not in drift.stderr
+    assert "Traceback" not in drift.stderr
+    assert "changed: 2" in drift.stdout
+    assert "added: 1" in drift.stdout
+    assert "changed: docs/plain.md\n" in drift.stdout
+    assert "changed: docs/labeled.md 标签可能已过期" in drift.stdout
+    assert "added: docs/new.md" in drift.stdout
+    assert "label_stale_candidates: 1" in drift.stdout

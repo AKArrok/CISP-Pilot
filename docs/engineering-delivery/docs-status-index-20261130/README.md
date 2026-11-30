@@ -196,3 +196,57 @@ unmatched_seeds: ['AGENTS.md', 'EVALUATION_LOOP.md', 'docs/56-四题拒答证据
 ## 停止原因
 
 任务范围（扫描器 + 种子 + 测试 + 记录 + 提交）已在截止前完成，验收条件全部满足；剩余为合并后事项与人工复核，超出本轮授权范围（不 push、不合并、不改 CI）。
+
+## 验收后修复（2026-12-01）：--check 人类可读输出崩溃
+
+**缺陷现象**：监督代理 D 验收 PASS 但实测发现：`--check` 模式不带 `--json`（人类可读输出）时必然崩溃——`scripts/docs_status_index.py` 第 271 行 `KeyError: 'by_status'`，因为 compare 模式返回的 summary dict 没有 `by_status` 键，而人类可读分支假定该键存在。原有 16 项测试全程带 `--json`，未覆盖该路径；README 记录的命令都带 `--json` 故此前未暴露。
+
+**修复流程（TDD，同前一轮闭环）**：
+
+1. 先补失败测试 `test_cli_check_human_readable_output_does_not_crash`（第 17 项）：覆盖 `--check` 不带 `--json` 的干净基线（退出码 0）与漂移场景（退出码 2 + 人类可读差异报告 + 有标签文档的“标签可能已过期”提示），断言 stderr 无 KeyError/Traceback。运行确认 Red。
+2. 最小修复：`main()` 人类可读分支拆为三路——`--output`/`--json` 不变；`--check` 分支单独打印“docs 状态索引比对”头部与漂移摘要；普通扫描分支保留原 by_status 输出但改 `.get()` 防御。不动 compare、扫描、种子逻辑。
+3. 测试修正说明（如实记录）：首版新测试把基线后新建的 `labeled.md` 误断言为 changed，实际它是 added（compare 语义正确）；改为把带种子标签的 `labeled.md` 纳入基线后改写，让过期提示走真实 changed 路径，另新增 `new.md` 验证 added。该修正是修正测试预期与 compare 语义对齐，不是放水。
+
+Red 摘录（修复前）：
+
+```
+$ "$PY" -m pytest tests/test_docs_status_index.py -q
+1 failed, 16 passed in 1.17s
+# 失败详情：
+E   AssertionError: Traceback (most recent call last):
+E     File "...\scripts\docs_status_index.py", line 271, in main
+E       by_status = report["summary"]["by_status"]
+E                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+E   KeyError: 'by_status'
+```
+
+Green 摘录（修复后）：
+
+```
+$ "$PY" -m pytest tests/test_docs_status_index.py -q
+.................                                                         [100%]
+17 passed in 1.05s
+
+$ "C:/Users/ASUS/miniconda3/Scripts/ruff" check scripts/docs_status_index.py tests/test_docs_status_index.py
+All checks passed!
+```
+
+真实仓库人类可读路径复验（只读，零外部调用）：
+
+```
+$ "$PY" -m scripts.docs_status_index --root docs --root AGENTS.md --root EVALUATION_LOOP.md \
+        --check docs/engineering-delivery/docs-status-index-20261130/baseline.json
+docs 状态索引比对（schema docs-status-index/1）
+changed: 0
+added: 1
+removed: 0
+label_stale_candidates: 0
+added: docs/engineering-delivery/docs-status-index-20261130/README.md
+# 退出码 2：README.md 在 baseline.json 之后新增，属真实 added 漂移（非崩溃）
+
+# 用含 README 的临时重置基线复验干净路径：
+... same header ...
+clean: true（与基线一致，无漂移）        # 退出码 0
+```
+
+费用：外部调用 0（零网络、零模型、`data/` 未触碰）。修复 commit：见本轮 git log（父提交 f5aa25b，不 amend、不 force）。

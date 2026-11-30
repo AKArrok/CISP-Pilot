@@ -267,8 +267,22 @@ def main() -> None:
         args.output.write_text(payload + "\n", encoding="utf-8")
     elif args.json:
         print(payload)
+    elif args.check is not None:
+        # --check 报告与扫描报告结构不同：打印人类可读的漂移对照。
+        print(f"docs 状态索引比对（schema {SCHEMA}）")
+        for key, value in report["summary"].items():
+            print(f"{key}: {value}")
+        if report["clean"]:
+            print("clean: true（与基线一致，无漂移）")
+        for item in report.get("changed", []):
+            mark = " 标签可能已过期" if item["label_stale_risk"] else ""
+            print(f"changed: {item['path']}{mark}")
+        for item in report.get("added", []):
+            print(f"added: {item['path']}")
+        for item in report.get("removed", []):
+            print(f"removed: {item['path']}")
     else:
-        by_status = report["summary"]["by_status"]
+        by_status = report["summary"].get("by_status", {})
         print(f"docs 状态索引（schema {SCHEMA}）")
         print(f"总计 {report['summary'].get('total', len(entries))} 份："
               + "，".join(f"{k}={by_status[k]}" for k in STATUSES
