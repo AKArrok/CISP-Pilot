@@ -107,15 +107,121 @@
 6. **费用上限待批**：每批单独报批冻结上限；旧单轮额度不可自动复用；五小时额度剩 10% 保存现场并暂停。
 7. 组③先补 HOLDOUT-EGRESS-PACKET（每题上下文与外发清单），再回到第 1 步。
 
-## 停止原因
+## 冻结批次声明（组①+组② 真实复测，2026-12-01 准备，零派发）
 
-本轮目标（零外发的冻结准备）已达成：三组清单产出并通过机器校验，哈希核对与不一致项如实记录，测试与 ruff 通过。后续动作（清单正式冻结、派发、真实验证）均需用户授权，按边界不在本轮执行。
+用户已授权 DeepSeek 预算用于真实测试，并冻结本批上限：**最多 24 次调用 / 0.72 元**。付费前核对已由主会话完成：总授权 3.00 USD、已入账（含旧未知预留）2.2572 USD、剩余约 0.74 USD ≈ 4.9 元。本批按下列声明准备，**派发等待两个前置都满足：① 监督代理 D 对冻结清单的验收通过；② 用户明确发令。在此之前零派发。**
 
-## 本轮文件清单
+### 批次参数（冻结值）
 
-- `docs/engineering-delivery/freeze-prep-20261130/README.md`（本文件）
+| 项 | 冻结值 |
+|---|---|
+| source_commit | `8cfc41c843a8d45cbbb44b97f311eca877236271`（本 sprint 各 worktree 同源，互不影响；主工作区该提交对应产品代码文件与提交内容一致，仅两个未跟踪测试辅助脚本不属于产品代码） |
+| 本地 CI 证据 | G 代理在本机 CI 形态全量回归 **716 passed / 13 skipped / 0 failed**（本地证据；远端 CI 待推送后核实，此前不得引用任何远端绿灯） |
+| 输入哈希 | 引用 `manifests/group1-original-open.json`、`manifests/group2-multiturn-b1.json` 的 frozen-ready 条目（组①五件套 + 组②六件，含同候选草案 `81679306…` 与 relation 执行器 `94141eeecbdc…`）；执行前重算并与清单一致 |
+| 执行器 | `data/evaluation/cisp-coverage-20261128/final_reacceptance_relation_executor.py`（SHA256 `94141eeecbdcf9ad…51341a70d25b`，与同候选草案声明一致，已实测核对；派发时校验器再验 `executor_sha256`） |
+| 模型 | 仅官方 DeepSeek Flash（`https://api.deepseek.com/v1`，执行器硬校验主机与凭据） |
+| 思考 | 显式关闭（`extra_body={"thinking":{"type":"disabled"}}`，与历史批次同） |
+| 自动重试 | 无：批内 `max_attempts_per_call=1`（执行器设 `CHAT_MAX_ATTEMPTS_PER_CALL=1`，审阅器 `max_retries=0`，budget 机制二次封顶） |
+| max_calls | **24**（批级硬上限，回执计数器超限即 `Batch dispatch stopped`） |
+| budget_usd | **0.108**（=0.72 元，项目口径 1 USD = 6.6667 元；批级硬上限，`cost + 0.0072576 > budget` 即停） |
+| 单次输入字节界 | 16000 字节（执行器预检） |
+| 上下文/检索 | k=6 稀疏标题检索、无稠密、无变体、无向量记忆；02-02 保留 pattern 触发的辅助检索（实测匹配该问项） |
+| 派发节奏 | 案例间 ≥3.1 秒（低于应用 20 新线程/分钟限） |
+| 默认库 | 派发前后 SHA256 均须等于 `3d6d7866…`（执行器自动记录 `default-db.json`） |
+| 组③ | **本轮不派发**：HOLDOUT-EGRESS-PACKET 未生成，且派发会曝光新封存集；维持 blocked |
+
+### 调用数逐项列出（计划 17 次，≤24 上限，余量 7）
+
+| 条目 | route | answer | 关系复核 | review×2 | 小计 | 依据 |
+|---|---|---|---|---|---|---|
+| CISP-01-01 | 1 | 1 | 1（关系问项触发二次核对） | 2 | 5 | 原批实测每案例 route+answer+2审；01-01 为关系问项（`course_relation_questions` 实测 True），按 multiturn 实测 answer 阶段对关系问项加 1 次二次核对 |
+| CISP-02-02 | 1 | 1 | 0 | 2 | 4 | 非关系问项（实测 False） |
+| CISP-06-02 | 1 | 1 | 0 | 2 | 4 | 非关系问项（实测 False）；原批已完成 route+answer+2审，检索上下文存在 |
+| M-B1 | 1 | 1 | 0 | 2 | 4 | B 组第一轮，空会话起步，无 rewrite（首轮不改写）；非关系问项（实测 False） |
+| **合计** | 4 | 4 | 1 | 8 | **17** | 计划值；执行器硬停在 24 |
+
+重试说明：无自动重试；若某案例检索空（`no_retrieval_context`）则该案例只计 route+answer、省 2 次审阅，实际调用只减不增；上限 24 覆盖一切意外路径（批内每请求另有 `CHAT_MAX_CALLS=6` 单请求封顶）。
+
+### 逐调用费用估算（历史账本口径：DeepSeek Flash 输入 0.30 USD/百万、输出 1.20 USD/百万，由两个真实批次账单反解并复核）
+
+依据：原20题批 97,003 输入/7,792 输出 token = 0.0384513 USD；多轮批 38,629/2,441 = 0.0145179 USD（两组账单精确反解得 0.30/1.20）。各阶段每调用 token 均值取自对应真实回执（route 309/15、answer 1360/121、review 1591/127、关系复核 ~1875/90）。
+
+| 条目 | 估算输入 tok | 估算输出 tok | 估算 USD | 估算元 |
+|---|---|---|---|---|
+| CISP-01-01（含关系复核） | 6,726 | 480 | 0.002594 | 0.0173 |
+| CISP-02-02（上下文 8 段） | 4,851 | 390 | 0.001923 | 0.0128 |
+| CISP-06-02 | 4,851 | 390 | 0.001923 | 0.0128 |
+| M-B1 | 5,366 | 359 | 0.002041 | 0.0136 |
+| **计划合计（17 次）** | 21,794 | 1,619 | **0.008481** | **0.0565** |
+| 最坏情形：17 次全按历史最大单调用（2,345 入/680 出） | — | — | 0.025801 | 0.1722 |
+| 上限情形：24 次全按历史最大单调用 | — | — | 0.036468 | **0.2431** |
+
+结论：计划估算 **0.0565 元**，远低于历史同类批次量级（用户预计 0.1–0.2 元口径成立）；即便 24 次全部按历史最大单调用计也只 0.2431 元，双硬上限（24 次 + 0.108 USD）由执行器强制执行，**不可能超过 0.72 元**。0.108 USD 预算内含执行器 0.0072576 USD 单调用预留余量。
+
+### 派发前 7 步检查单逐项落实情况
+
+1. **输入哈希核对**：manifest 已载（commit `ea9fe76`），派发时执行器自动校验 packet 内 `frozen_sha256` 与 `executor_sha256`；派发代理须先跑 `scripts/freeze_manifest_check.py` 全绿。
+2. **候选版本统一**：派发包的 `runtime-source-hashes.json` 必须按**当前**工作区字节重算（旧包内 11-29 哈希与 `8cfc41c` 有 5 个文件版本差，沿用会直接触发 `Frozen application source changed`）；重算口径与 `final-closeout-20261130/candidate-lock.json` 的 25 文件一致（已实测 25/25 匹配当前工作区）。
+3. **上下文冻结**：子集包 cases/egress-plan 从已冻结原包过滤生成，不改动问题、上下文序与 guard 选择集；`egress_guard.py` 不变（哈希 `59b251c9…`）；每案例空会话。
+4. **审阅标准版本**：review_system 取自原包 prompts（`7f6030ec…`），acceptance 口径 "not human gold" 保持，AI 评测不称独立人工测试。
+5. **回执记账**：批后从 `receipts.jsonl` 逐条对账（回执含原始 LangChain LLMResult、非 HTTP 体），0 未对账、0 未知费用方可关账；写入两个中台。
+6. **费用上限**：本批冻结 24 次/0.72 元（用户 2026-12-01 授权）；旧单轮额度不复用；五小时额度剩 10% 保存现场暂停。
+7. **组③**：不派发、不准备派发（blocked 维持）。
+
+### 派发命令序列（准备件；仅在前置①②都满足后执行）
+
+**第 0 步（包准备，主工作区 `D:/Users/ASUS/Desktop/学习资料/代码/CISP` 下执行；产物放本机 data/evaluation，不 commit 私有正文）**
+
+包准备要点：从 `final-reacceptance/original-20/` 过滤出 3 个开放案例生成 `retest-open-3/` 子集包；从 `final-reacceptance/multiturn/` 过滤出 M-B1 生成 `retest-b1/` 子集包；两包均复用原包 chunks/prompts/seed-history/egress_guard（哈希不变），重写 manifest（max_calls=24、budget_usd=0.108、executor_sha256=`94141eee…`）并按当前工作区重算 `runtime-source-hashes.json`；`egress-plan.json` 只保留对应案例（`course_context_pool` 保留原集，guard 按题匹配不受影响）。子集包内不含私有正文新增外发（与原包同一范围）。
+
+**第 1 步（静态校验，不派发）**
+
+```bash
+# 1a. 清单校验（冻结清单全绿）
+"D:/Users/ASUS/Desktop/学习资料/代码/CISP/.venv-win/Scripts/python.exe" scripts/freeze_manifest_check.py --root "D:/Users/ASUS/Desktop/学习资料/代码/CISP"
+
+# 1b. 执行器干跑（不 --execute，打印 manifest 并完成全部冻结校验：executor/源码/输入哈希、授权文件匹配）
+"D:/Users/ASUS/Desktop/学习资料/代码/CISP/.venv-win/Scripts/python.exe" data/evaluation/cisp-coverage-20261128/final_reacceptance_relation_executor.py --packet data/evaluation/cisp-coverage-20261128/final-reacceptance/retest-open-3 --output <工作区独立临时目录>
+# 对 retest-b1 同样干跑一次
+```
+
+**第 2 步（写授权文件；格式与原包一致，manifest_sha256 为对应子集包 manifest 实际哈希）**
+
+```json
+{"max_calls": 24, "budget_usd": 0.108, "manifest_sha256": "<子集包 manifest.json 实际 SHA256>"}
+```
+
+**第 3 步（真实派发；go 信号后执行，隔离运行目录放工作区 `.cisp-closeout-runtime-20261119/` 下，禁入默认 data 目录）**
+
+```bash
+# 3a. 组①：3 案例真实复测（预期 13 次调用）
+"D:/Users/ASUS/Desktop/学习资料/代码/CISP/.venv-win/Scripts/python.exe" data/evaluation/cisp-coverage-20261128/final_reacceptance_relation_executor.py --packet data/evaluation/cisp-coverage-20261128/final-reacceptance/retest-open-3 --output ".cisp-closeout-runtime-20261119/retest-open-3-real" --execute
+
+# 3b. 组②：M-B1 真实复测（预期 4 次调用）
+"D:/Users/ASUS/Desktop/学习资料/代码/CISP/.venv-win/Scripts/python.exe" data/evaluation/cisp-coverage-20261128/final_reacceptance_relation_executor.py --packet data/evaluation/cisp-coverage-20261128/final-reacceptance/retest-b1 --output ".cisp-closeout-runtime-20261119/retest-b1-real" --execute
+```
+
+执行器自动产出并须逐项复核：`summary.json`（dispatch_attempts=17、cost、stopped=false、completed_http_requests=4）、`receipts.jsonl`（逐条 token 回执）、`reviews.jsonl`（8 份审阅）、`relation-checks.jsonl`（01-01 的 1 条二次核对）、`actual-contexts.jsonl`、`default-db.json`（before==after）、`dispatch.lock`（一次性，永不删除重试）。
+
+**第 4 步（批后）**：从回执复算费用（对照上表口径）、对账 0 未知、检查 01-01 是否覆盖第3页联合条件与关系二次核对、02-02 是否只引 V4.2 第5页范围标题与直接正文且无邻近多选、06-02 是否点明频次缺证且无附带流程、M-B1 引用窗口是否完整覆盖第9-10行（信息安全分析入窗）；用 `record_*` 脚本写入两个中台并保留全部失败轮次。
+
+### 本批次声明小结
+
+- 计划 17 次调用、估算 0.0565 元；硬上限 24 次/0.72 元由执行器双重强制（调用数 + 预算），任何路径都不可能超上限。
+- DeepSeek Flash、思考关闭、无自动重试、仅官方端点。
+- 输入哈希以 `ea9fe76` 的 manifests 为准；运行时源哈希按当前工作区重算并如实记录版本差（相对 11-29 包的 5 文件演进属 `8cfc41c` 候选改动，已在上一轮 README 归因）。
+- 本地 CI 证据 716 passed/13 skipped/0 failed（G 代理本机全量回归）；远端 CI 待推送后核实。
+- **派发前置：① 监督代理 D 验收通过本冻结清单；② 用户明确 go。两个前置缺一不可；当前状态：零派发，等待中。**
+
+
+
+## 本轮文件清单（含 2026-12-01 批次声明轮）
+
+- `docs/engineering-delivery/freeze-prep-20261130/README.md`（本文件，含冻结批次声明）
 - `docs/engineering-delivery/freeze-prep-20261130/manifests/group1-original-open.json`
 - `docs/engineering-delivery/freeze-prep-20261130/manifests/group2-multiturn-b1.json`
 - `docs/engineering-delivery/freeze-prep-20261130/manifests/group3-holdout-candidates.json`
 - `scripts/freeze_manifest_check.py`
 - `tests/test_freeze_manifest_check.py`
+
+批次声明轮（2026-12-01）只修改本 README（追加冻结批次声明、派发命令序列与逐调用估算），不改代码与清单文件；零派发、零外部调用、零费用。
