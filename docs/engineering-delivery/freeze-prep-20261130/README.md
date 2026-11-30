@@ -225,3 +225,61 @@
 - `tests/test_freeze_manifest_check.py`
 
 批次声明轮（2026-12-01）只修改本 README（追加冻结批次声明、派发命令序列与逐调用估算），不改代码与清单文件；零派发、零外部调用、零费用。
+
+## 实测记录：组①+组②真实复测（2026-12-01 执行，GO 信号后）
+
+前置满足情况：监督代理 D 对冻结清单验收 PASS；用户明确授权动用 DeepSeek 预算并确认上限 24 次/0.72 元。按本 README 命令序列执行，全程 DeepSeek Flash、思考关闭、无自动重试、仅官方端点。
+
+### 实际动作与命令
+
+- 步骤 0：构建 `retest-open-3`（manifest SHA256 `5e890d6d…afad1e5`）与 `retest-b1`（`4c6ad3bb…e57a54`）子集包：cases/egress-plan 从已冻结原包过滤，chunks/prompts/seed/guard 复用（哈希不变），system_instructions 采用同候选草案（`81679306…`）四件；`runtime-source-hashes.json` 按当前工作区重算（14 文件）；manifest max_calls=24、budget_usd=0.108、executor=`94141eee…`。
+- 步骤 1：`scripts/freeze_manifest_check.py` 三份清单全绿；两包执行器干跑（不 `--execute`）通过全部冻结校验（执行器/源码/输入哈希、模型/思考/重试标志）。干跑输出临时目录已删除。
+- 步骤 2：两包写入 authorization.json（max_calls=24、budget_usd=0.108、各自 manifest_sha256）。派发前默认库 SHA256 `3d6d7866…` 一致。
+- 步骤 3a：派发 retest-open-3（`--execute`，输出 `.cisp-closeout-runtime-20261119/retest-open-3-real`）。
+- 步骤 3b：派发 retest-b1（输出 `.cisp-closeout-runtime-20261119/retest-b1-real`）。
+- 步骤 4：逐回执对账、四题逐项质量检查、双中台隔离副本记录（`record_freeze_prep_retest.py`，隔离库 `platform-freeze-prep-retest-20261201.sqlite3`，完整性通过）、账本与 continuation 更新。
+
+### 结果：逐案例（原样记录，未放宽任何标准）
+
+| 案例 | 结果 | 具体差异 |
+|---|---|---|
+| CISP-01-01 | **对上**（双审 pass 2/2） | 首轮定义选 V4.2 第4页 2-11 行；关系问项空 ranges 缺证后，独立关系二次核对自选第3页 6-8 行（灾难情境、DRP、BCM 与 DRP 共同作用）+ 第4页 7-11 行；解释保留前提与共同作用、无单方保证提升；窗口内容一致性检查通过 |
+| CISP-02-02 | **对上**（双审 pass 2/2） | 唯一来源 资料8=《信息安全保障_V4.2》第5页（8-10 行），保留广义信息安全范围标题与直接正文，无邻近条目、无 V4.1 重复摘引 |
+| CISP-06-02 | **未对上（OPEN）** | 模型返回空 ranges 却带非空 explanation（"仅说明渗透测试…覆盖率较低…缺证"），违反冻结指令"无直接原文则空 ranges 且省略 explanation"；`render_course_question_parts` 护栏按协议拒绝（A bounded explanation needs original evidence），HTTP 未完成，批在该案例停止；route+answer 2 次调用已消耗、未进审阅。无自动重试，原样记录 |
+| M-B1 | **未对上（OPEN）** | 选行 1-9 行（end=9），explanation 却声称"信息安全分析（安全要求、安全环境）"——该内容在第 10 行，窗口未选入：FINAL_OPEN_CASE_REPLAYS 记录的引用范围缺口在本轮真实复测中**重现**。两份 AI 审阅均判 pass、未检出该缺口；本批程序级窗口一致性检查判 failed。双审漏检如实记录 |
+
+### 回执与费用对账
+
+- retest-open-3：11 次回执（route 3、answer 4、review_1 2、review_2 2），重算 0.0076113 USD 与 summary 一致；status=stopped（06-02 渲染拒绝后停止，非护栏预算停止）；cost_unknown=false。
+- retest-b1：4 次回执（route 1、answer 1、review_1 1、review_2 1），重算 0.0016536 USD 与 summary 一致；status=completed；cost_unknown=false。
+- 合计 **15 次回执 / 24 上限**，**0.0092649 USD = 0.0618 元 / 0.72 元上限**，未知回执 0。计划 17 次中 06-02 少 2 次审阅（护栏在渲染时拦截），总调用只减不增。
+- 默认库 SHA256 派发前后均 `3d6d7866…`（两包 `default-db.json` unchanged=true）。
+
+### 护栏触发情况
+
+- `dispatch.lock`：两包均已锁（一次性批，永不删除重试）。
+- 预算护栏：未触发（15/24、0.0093/0.108 USD）。
+- 结构护栏：触发 1 次——06-02 的渲染器协议检查拒绝空 ranges 带说明的模型输出（fail-closed，按冻结协议正确行为）。
+- 检索范围护栏（egress_guard）：未触发（检索命中均在冻结选择集内，`scope-violation-local.jsonl` 未生成）。
+
+### 双中台记录
+
+- 测评中台：隔离副本 `data/evaluation/cisp-coverage-20261128/platform-freeze-prep-retest-20261201.sqlite3`，run `a3c89c06…a6588cb`，4 案例 4 attempts；每案例带 metrics（01-01 关系二次核对 passed、02-02 单源 passed、06-02 渲染协议 error、M-B1 引用窗口 failed + 双审记录）；SQLite 完整性检查 ok。
+- 数据中台：snapshot `cce4bd58…e48e64d`（retest 检索证据，namespace cisp-freeze-prep-retest）；回执 `final-reacceptance/retest-platform-receipt.json`。
+- 账本：`ledger-reconciliation.json` 追加两批（合计 24 批、487 唯一回执）；覆盖期估算 0.2719593 USD=1.8130711 元；含 11-30 意外外发预留后已记账 1.8614463 元，10 元口径余 **8.1385537 元**。
+- continuation：`docs/engineering-delivery/cisp-coverage-20261128/continuation.json` 追加 `freeze_prep_retest`（status=live_completed_two_open，release_gate 仍 failed）。
+
+### 失败归因
+
+- 06-02：模型未遵守冻结 line_system 的"空 ranges 省略 explanation"约束；渲染器按协议拒绝是正确拦截。该题缺证口径（不补充流程、点明频次缺证）在历史回放中已通过，本轮真实调用未复现，属开放。
+- M-B1：模型选行止于第9行、说明越窗引用第10行内容（并列子项逐项引用约束未满足）；两份 AI 审阅均未按冻结 review_system 的"只根据实际引用的行核对解释"要求发现该缺口，审阅层漏检一并如实记录。
+
+### 下一步（待批准，本轮不自行派发）
+
+1. 06-02 与 M-B1 维持 open；下一候选须修复"空 ranges 带说明"的输出约束执行与"说明-窗口一致性"的审阅检查，再按同样 7 步检查单重新冻结派发。
+2. 组③ HOLDOUT-EGRESS-PACKET 仍未生成，维持 blocked；其派发会曝光新封存集，须单独授权。
+3. 两个已锁包永不重试；新批须新包新授权。
+
+### 停止原因
+
+GO 授权的批次（组①+组②、24 次/0.72 元上限）已全部派发并对账完毕；两个开放项结果如实记录为未达标。继续任何新派发需新的用户授权。本轮到此停止。
