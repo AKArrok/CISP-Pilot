@@ -1,0 +1,792 @@
+{
+  "docs/01-技术选型.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "结论：**不直接采用外部开源平台，自研轻量 RAG 流水线（LangGraph 编排）**"
+      }
+    ],
+    "notes": "项目立项与架构方向文档；决策（自研流水线、混合检索+RRF、不采用外部平台）仍是当前代码基础，docs/03 与 EVALUATION_LOOP 路线图均沿用。属稳态设计文档；与当前代码一致性需代码核对。"
+  },
+  "docs/02-PRD.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 19,
+        "quote": "拒答 | 检索无相关内容时明确说\"知识库中未覆盖\"，禁止编造"
+      }
+    ],
+    "notes": "PRD 定义的核心功能需求（知识库问答+出处引用+拒答）仍是当前开发口径，拒答边界在 docs/56 与后续轮次保持。Out of Scope 的“多用户/登录系统”已被 M3 身份隔离（docs/24）扩展，属需求演进而非矛盾。契约内容与当前代码一致性需代码核对。"
+  },
+  "docs/03-架构设计.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 7,
+        "quote": "config.py              # 配置（环境变量驱动：LLM + DashScope/Ark/本地 embedding）"
+      }
+    ],
+    "notes": "总体架构图与模块清单（config/llms/data_ingest/retrieval/agents）与当前仓库结构一致，是架构讲解入口 docs/30 的图源依据之一。稳态架构文档；与当前代码一致性需代码核对。"
+  },
+  "docs/04-切片评测.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 1,
+        "quote": "切片策略 A/B/C 评测（legacy / fixed / structured）"
+      }
+    ],
+    "notes": "2026-09 早期切片 A/B/C 消融实验记录，结论（structured_v1 采用）已固化进当前构建产物；文档本身是历史实验快照，不作为当前开发入口。"
+  },
+  "docs/05-检索测试集评测.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "`tests/fixtures/retrieval_gold.json` 当前共 **80 条人工 gold case**"
+      },
+      {
+        "line": 15,
+        "quote": "另有独立 holdout 集：`tests/fixtures/retrieval_holdout.json`，当前 100 题"
+      }
+    ],
+    "notes": "定义当前检索评测金标（80 gold + 100 holdout）与评测口径，是后续所有检索实验（docs/19-22、26、47）引用的测试集基础，文件至今仍为活跃 fixture。评测口径本身仍是当前依据；具体指标数字随轮次更新以最新报告为准。"
+  },
+  "docs/06-回答质量评测.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 7,
+        "quote": "`tests/eval_answer_quality.py`，完整跑 `route → rewrite → retrieve → answer` 生产链路"
+      }
+    ],
+    "notes": "回答层质量评测脚本与基线方法仍是当前工具（AGENTS.md 评审维度：检索命中/结构检查/AI 语义复查沿此分层）。首轮基线数字是 2026-09 历史快照，但方法与工具未被取代。契约与当前代码一致性需代码核对。"
+  },
+  "docs/07-模拟用户评测.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "没有真实用户时，用两类模拟暴露真实使用场景下的问题"
+      }
+    ],
+    "notes": "问法鲁棒性与模拟闭环的实验记录；BM25 自适应混词修复已合入代码，文档保留的是当时测量数字（−13pp 等），属历史实验证据，非当前入口。"
+  },
+  "docs/08-诊断流程设计.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "诊断和普通刷题是两条路径。普通刷题仍使用 `/quiz/next`；诊断使用持久化会话"
+      }
+    ],
+    "notes": "诊断会话 API（start/next/answer/report）与确定性判分设计仍是当前实现口径，docs/13 灰度观测与 docs/25 恢复契约均引用诊断路径。稳态设计文档；与当前代码一致性需代码核对。"
+  },
+  "docs/09-知识点首批人工审校.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "审校版本：`manual-v1-2026-09-12`。"
+      }
+    ],
+    "notes": "2026-09-12 首批 246 条知识点人工审校记录；结论已固化为 taxonomy 的 active/rejected 状态，审校过程本身是历史记录。"
+  },
+  "docs/10-用户画像准确度评测.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "当前系统可以输出“初步知识域画像”，但证据不足以支持“准确知识点画像”。"
+      }
+    ],
+    "notes": "画像准确度评测基线（3200 轮模拟）与结论是 2026-09 快照；后续 docs/11-13 与 11 月轮次已推进并部分覆盖该短板，本文不再是画像工作的最新状态。"
+  },
+  "docs/11-知识点标签开发与外部验收.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "`tests/fixtures/profile_accuracy_dev.json` 是允许用于错误分析和参数选择的开发集。"
+      }
+    ],
+    "notes": "知识点标签开发集与 Dense A/B 实验记录；开发集文件仍存在，但实验结论（confirmed 精度等）是当时快照，后续以 docs/13 与 11 月画像轮次为准。"
+  },
+  "docs/12-外部holdout双人盲审执行.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "最终外部 holdout 仍是 `blocked`，不是 `passed`。"
+      }
+    ],
+    "notes": "外部 holdout 双人盲审门禁的执行契约与 blocked 状态。该门禁至今仍未通过（11 月路线图与 docs/47、docs/22 均确认人类盲审仍缺），文档声明与当前状态一致，仍是外部验收的当前依据。"
+  },
+  "docs/13-归因纠错与画像重放.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 7,
+        "quote": "它解决的是归因可靠性与画像可逆性，不是泛化准确率评测。"
+      },
+      {
+        "line": 31,
+        "quote": "同一线程同一题纠正到当前有效知识点时是幂等 no-op"
+      }
+    ],
+    "notes": "归因纠错运行规则、409 边界与灰度观测口径（metric_semantics=operational_feedback_not_accuracy）是当前实现契约；docs/16 的 840 条缺点账本与 docs/14 的审计均引用本文规则。稳态契约；与当前代码一致性需代码核对。【主工作区存在未提交改动，判定基于磁盘当前版本：git diff --stat 显示 3 处增量——新增 legacy_applied_attempts_without_point 审计提示段（每线程缺精确 attribution_point_id 的已入画像作答计数、页面禁用纠错入口）、browser E2E 覆盖项同步、行数 4 ++--】"
+  },
+  "docs/14-可复现可靠性门禁.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "本门禁证明当前代码可以在隔离环境中完成数据库初始化和自动化回归"
+      },
+      {
+        "line": 12,
+        "quote": "python tests/run_isolated_suite.py"
+      }
+    ],
+    "notes": "隔离回归门禁（run_isolated_suite.py）仍是当前可复现入口，docs/63 与 EVALUATION_LOOP 多处沿用。契约与当前代码一致性需代码核对。【主工作区存在未提交改动，判定基于磁盘当前版本：git diff --stat 显示 2 处增量——新增 Windows 入口说明（pwsh -File scripts/verify_windows.ps1 指向 docs/15）、新增 /api/ready 与 audit_db_readiness 双门禁边界段（schema_assets/historical_replay 分开报告），行数 4 ++】"
+  },
+  "docs/15-Windows环境踩坑与隔离回归.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "更新时间：2026-09-28。本文记录实际遇到的环境问题、已验证的排查结果和可重建的 Windows 测试入口。"
+      }
+    ],
+    "notes": "Windows 环境验证入口（PYTHONUTF8/PYTHONIOENCODING、--basetemp）仍是当前本机工作口径；docs/14 未提交增量显式引用本文。属本机环境稳态参考；踩坑条目本身是历史快照。"
+  },
+  "docs/16-默认库副本升级预演.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-09-28。此预演只写系统临时目录中的 SQLite 副本，不修改 `data/cisp_qa.db`。"
+      }
+    ],
+    "notes": "2026-09-28/29 默认库副本迁移预演的历史执行记录；审计脚本 audit_db_readiness 已是常驻工具（docs/14 引用），但预演结论（840 条缺精确点、historical_replay.ready=false）作为事实仍被后续文档引用。实验过程本身已结束。"
+  },
+  "docs/17-真实LLM接口验证.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-09-29。使用仓库 `.venv-win`、`.env` 中已配置的凭据和项目 `llms.py` 工厂，实际向 `api.deepseek.com` 发起两次 OpenAI 兼容模型请求。"
+      }
+    ],
+    "notes": "2026-09-29/30 两次真实 DeepSeek 接口验证与 max_tokens 字段修正的历史记录；接口验证与重试边界后续由 docs/33（M2/M6/M7）扩展，本文实验已被取代。"
+  },
+  "docs/18-证据子代理实验.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "结论：实现可运行，但当前小样本没有检索覆盖增益，继续默认关闭。"
+      }
+    ],
+    "notes": "2026-09-30 证据子代理实验记录；后续 docs/19-21 继续该线实验且结论保持默认关闭，本实验为历史起点记录。"
+  },
+  "docs/19-复杂问题完整RAG对照.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-09-30。用户选择保留 `qwen3.7-text-embedding-flash`，关闭不可用的外部精排。"
+      }
+    ],
+    "notes": "八题筛查与三题对照实验（2026-09-30）已被 docs/20 回放与 docs/21 离线审计接续，随后被 docs/26（M5, 20案例）与 11 月 CISP 轮次完全取代；实验授权边界仍被 docs/26 引用（不能外发本20案例）。"
+  },
+  "docs/20-复杂问题上下文选择回放.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-10-01（Asia/Shanghai）。接续 [原三组实验](19-复杂问题完整RAG对照.md)，仅在原三个授权问题内修正资料选择并回放。"
+      }
+    ],
+    "notes": "2026-10-01 选择器回放实验记录；选择器留在实验脚本未接入在线检索，后续开发对照以 docs/26 为准，本文为历史实验链一环。"
+  },
+  "docs/21-上下文选择器离线反例审计.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-10-02（Asia/Shanghai）。接续 [上下文选择回放](20-复杂问题上下文选择回放.md)。"
+      }
+    ],
+    "notes": "2026-10-02 离线反例审计，结论（缩写优先规则不具推广依据、选择器不接入在线）已定案，实验链在 docs/22 契约化后收束。历史记录。"
+  },
+  "docs/22-RAG评测harness契约.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "更新时间：2026-10-02（Asia/Shanghai）。本文件定义实验结果能支持哪些结论，以及答案审阅与未来封存评测的门禁。"
+      },
+      {
+        "line": 10,
+        "quote": "Answer quality、citation quality 默认写为 `not_scored_without_bound_human_review`。"
+      }
+    ],
+    "notes": "RAG 评测 harness 契约（run_manifest、双人盲审包、locked_test 历史门禁）是后续所有评测实验（docs/26、37、47、53）的约束依据，契约仍然有效。稳态契约；契约内容与当前代码一致性需代码核对。"
+  },
+  "docs/23-两周工程交付计划.md": {
+    "verdict": "needs-recheck",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "开始：2026-10-04；复核截止：2026-10-18；时区：Asia/Shanghai。"
+      },
+      {
+        "line": 38,
+        "quote": "更新现有 automation `cisp`，接到当前聊天，每日 10:00（Asia/Shanghai）继续一个有界任务。"
+      }
+    ],
+    "notes": "计划期（10-04 至 10-18）早已过去；任务表状态停在 2026-10-16（“10-16当前241源码…仍在运行，尚无终态”），M1“原工作树仍未提交”与现状矛盾（主仓库已有完整提交历史且 8cfc41c 为 HEAD）。每日 10:00 automation 与“10-18截止复核后暂停”已过期，M5/M6/M8 未完项已被 10 月下旬—11 月轮次接管。作为计划文档已被取代，但其中 M1-M8 验收口径仍被 docs/24-49 引用；建议保留为历史计划或明确标注已被后续轮次覆盖。"
+  },
+  "docs/24-身份与会话隔离契约.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-10-04。任务 M3。来源：gpt-6-sol / high 的只读源码审计，主线程复核。"
+      },
+      {
+        "line": 4,
+        "quote": "客户端的 thread_id 只用于定位，必须先通过服务端所有权校验"
+      }
+    ],
+    "notes": "身份与会话隔离契约（users/web_sessions/threads、旧线程不认领、明文令牌不落库）仍是当前实现基础，docs/30 讲解入口与 docs/62 结构化来源集成均沿用。稳态契约；契约内容与当前代码一致性需代码核对。"
+  },
+  "docs/25-状态恢复与故障边界契约.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "任务 M4。来源：源码审计、实施及主线程复核。A 故障门禁、普通作答与诊断事务幂等本地验收通过"
+      },
+      {
+        "line": 7,
+        "quote": "`storage/db.py` 将显式 DATABASE_URL 或凭据启用的 MySQL 连接错误吞掉后切到默认 SQLite。"
+      }
+    ],
+    "notes": "状态恢复与故障边界契约；M4 后续在本文件内追加 2026-10-07 SQL 历史恢复验收，验收状态自洽。恢复矩阵与 409/幂等边界仍是当前实现口径。稳态契约；与当前代码一致性需代码核对。"
+  },
+  "docs/26-RAG开发对照与错误分类.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "2026-10-07，M5 离线检索切片。"
+      },
+      {
+        "line": 3,
+        "quote": "**截至2026-10-16：20案例检索代理对照与40份真实回答生成已完成，人工答案/引用质量及外部独立审核尚未完成。**"
+      }
+    ],
+    "notes": "M5 开发对照（20案例/40回答）冻结执行记录，含 10-16 汇总。实验本身已结束；40 份人类评分门禁保持未填，后续答案质量线由 docs/49-56（OpenJudge/Flash/裁决）与 11 月 CISP 轮次接管。作为 M5 历史证据保留，不是当前入口。"
+  },
+  "docs/27-请求追踪与调用预算.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "M6进行中，2026-10-07先验收用量未知值切片。"
+      },
+      {
+        "line": 7,
+        "quote": "agents/usage.py统一读取provider usage_metadata。非负整数有效，明确0保留；缺失、负数、布尔、字符串、非整数为None。"
+      }
+    ],
+    "notes": "请求追踪与调用预算契约：usage 未知值语义、共享预算（12派发/每调用2尝试）、0 与未知分开，是当前费用账本口径（AGENTS.md 与 11 月路线图沿用）。M6 状态行“进行中”是 10-07 时点状态，但核心契约未被取代。稳态契约；与当前代码一致性需代码核对。"
+  },
+  "docs/28-容器与合成演示交付.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "任务 M2，2026-10-07。本轮交付云端运行依赖锁、受限构建上下文和可独立生成的原创合成演示数据。"
+      },
+      {
+        "line": 3,
+        "quote": "镜像构建/启动、两账号容器隔离及重启、默认真实 dense/LLM 链路一致性尚未验收。"
+      }
+    ],
+    "notes": "M2 早期交付（依赖锁+合成数据）记录；其“尚未验收”项已被 docs/39（10-12 镜像/restart）、docs/41（云单例）、docs/49（10-15 当前配置镜像）逐项接管并验收，本文快照已过时。历史记录。"
+  },
+  "docs/29-请求追踪产品展示.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "本轮对应 M6 的产品展示与 M8 演示能力。"
+      },
+      {
+        "line": 40,
+        "quote": "当前新界面与 20261007 镜像审计快照仅 static/app.js、index.html、style.css 三文件存在哈希差异。"
+      }
+    ],
+    "notes": "M6/M8 请求追踪产品展示记录（2026-10-08）；其“旧镜像不含新界面、需重建快照”的待办已由 docs/39/49 完成。展示契约本身被 docs/62 第6项扩展（结构化来源显示）。属两周计划期的历史切片。"
+  },
+  "docs/30-架构与设计讲解入口.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-08，M8 的逻辑架构与三个设计决策切片。它解释当前工作树，不能替代实际演示、线上部署或本人理解验证。"
+      },
+      {
+        "line": 22,
+        "quote": "当前工作树未提交，HEAD 不能唯一标识新实现。"
+      }
+    ],
+    "notes": "架构讲解入口与模块-源码对照表仍是讲解 M8 材料的主入口（docs/31 引用）。但第 28 行“当前工作树未提交，HEAD 不能唯一标识新实现”已与现状矛盾：主仓库当前 HEAD=8cfc41c 且工作树有大量已提交历史。架构内容仍可作讲解依据，该句状态声明过时，需在下一轮讲解材料更新时修正。"
+  },
+  "docs/31-三个设计决策与讲解证据.md": {
+    "verdict": "needs-recheck",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "阅读入口：[交付计划](23-两周工程交付计划.md)、[最新状态](../PROJECT_STATE.md)"
+      },
+      {
+        "line": 7,
+        "quote": "**最新证据导航（2026-10-16）：** [开发评测报告](26-RAG开发对照与错误分类.md)现已分列20案例检索代理结果、40份真实回答的逐组用量与人工质量缺口；80份评分和40份裁决仍待填。"
+      }
+    ],
+    "notes": "讲解证据主体（三个决策+追问+预算/恢复证据）仍有效，但其导航锚点已过时：PROJECT_STATE.md 在干净检出不存在（AGENTS.md 已声明以路线图核实）、docs/23 已过期、“80评分40裁决待填”状态与 11 月路线图的实际进度（多轮真实验收已完成、CISP 收尾中）不再同步。文档自称“依据2026-10-08当时源码”，作为讲解材料可用，状态导航需按 11 月现状重做。"
+  },
+  "docs/32-工程演示录制与复现.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "M8，2026-10-09。已录制 **4 分 03.68 秒**、1440×1000 的本地工程演示"
+      }
+    ],
+    "notes": "2026-10-09 演示录像交付与 10-16 播放页补充的历史记录；录像本身是冻结工件，复现入口仍可用，但作为交付证据快照不再更新。历史记录。"
+  },
+  "docs/33-真实模型链路与重试边界.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "M2/M6/M7，2026-10-09。本轮只执行一次有预算的真实供应商验证，仅发送新生成的原创合成资料。**真实 embedding 已验证；完整问答链路未通过。**"
+      }
+    ],
+    "notes": "2026-10-09 真实链路首轮验证（链路未通过）已被 docs/34（10-10 通过）接续修复，本文保留失败现场与边界。历史记录。"
+  },
+  "docs/34-真实合成问答链路验收.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "M2/M6，2026-10-10。复用上一轮已绑定的真实向量，仅执行一次新的真实 HTTP chat，**dense 检索、真实回答、SQL 保存的本地工程链路已通过**。"
+      }
+    ],
+    "notes": "2026-10-10 合成问答链路验收（单请求通过）记录；后续 docs/41（容器云单例）扩展验证范围。历史记录。"
+  },
+  "docs/35-简历工程证据与责任边界.md": {
+    "verdict": "needs-recheck",
+    "basis": [
+      {
+        "line": 5,
+        "quote": "**全文为内部草稿，不用于投递、公开展示或对外沟通。模块级候选表达均【待补：架构决策与理解确认】。**"
+      },
+      {
+        "line": 17,
+        "quote": "**最新证据导航（2026-10-16）：** [开发评测报告](26-RAG开发对照与错误分类.md)现已分列20案例检索代理结果"
+      }
+    ],
+    "notes": "责任边界（用户提供思路/架构、代码由 AI 编写）与证据口径仍是当前有效的责任声明，但其“最新证据导航”停在 2026-10-16（695 passed 等），与 11 月路线图（747 通过快照、CISP 真实验收轮次）脱节；模块级候选与本人讲解仍待验收的状态延续。内部草稿用途不变，作为证据导航需要更新或标注过时。"
+  },
+  "docs/36-人工答案审阅导出与未知值.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-10，M5 审阅工具修补。仅调整新导出模板和私有映射的绑定"
+      }
+    ],
+    "notes": "审阅导出工具修补（null 未知计数、Windows 摘要绑定）的历史记录；修补已固化在 rag_answer_review.py，导出流程仍按 docs/22/26 使用，本文为过程记录。"
+  },
+  "docs/37-有预算答案执行与外发范围.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "任务 M5；2026-10-12。先完成离线实现和验证，随后取得用户对这20题/最多40次回答的明确授权，并完成真实生成与本地审阅包导出。"
+      }
+    ],
+    "notes": "20题/40次真实回答执行的授权与完成记录；人类审阅包仍待填写，后续质量线由 docs/49-56 接管。授权边界（execution_allowed、不重用旧授权）仍被 AGENTS.md 延续，但本文实验已闭环。历史记录。"
+  },
+  "docs/38-当前代码LinuxCI门禁.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "任务 M7；2026-10-12。当前工作树的新干净代码/测试快照已通过本地 Ubuntu WSL 离线 CI"
+      },
+      {
+        "line": 36,
+        "quote": "本轮只读docker info仍因dockerDesktopLinuxEngine管道不存在而退出1"
+      }
+    ],
+    "notes": "2026-10-12 225 文件 Linux 离线 CI 快照；后续 docs/43（656 passed）、docs/47（695 passed）、docs/62（292/747 等多轮）逐次取代，计数不可相加。本文为历史快照，“当前”指 10-12 时点。"
+  },
+  "docs/39-当前镜像与容器重启门禁.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "M2/M4/M7，2026-10-12。本轮恢复本机 Docker 引擎，构建当前 UI/重试修补的新镜像，并完成真实容器的合成 sparse + SQLite 门禁。"
+      },
+      {
+        "line": 3,
+        "quote": "容器默认真实 dense/LLM 链路、远程CI仍待验收。"
+      }
+    ],
+    "notes": "2026-10-12 镜像构建与容器 restart 门禁记录；“dense/LLM 链路待验收”由 docs/41 同日完成，“当前配置”由 docs/49（10-15 新 tag）取代。历史记录。"
+  },
+  "docs/40-CI镜像门禁接入与命令链验证.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "M7；2026-10-12。现有test job已加入Linux镜像build与合成Docker runtime smoke"
+      },
+      {
+        "line": 3,
+        "quote": "代码与本地命令链验收通过；没有push、远程GitHub job或artifact上传。"
+      }
+    ],
+    "notes": "CI 镜像门禁接入与后续（同日补充+10-15/16）远端 run 取证的历史记录；“没有push/远程 job”的当时状态已被后续真实远端 run（38696287982 success、38865139850 failure 取证、Actions 41291222535）取代。workflow 配置本身仍是当前 CI 基础。历史记录。"
+  },
+  "docs/41-容器默认云模型链路验收.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-12；任务 M2/M6。本轮使用 docs/39 已审计的当前镜像，只对 MIT 合成材料做一次真实 HTTP 问答。"
+      }
+    ],
+    "notes": "固定旧镜像默认云链路单例验收记录；docs/43 明确“docs/39–41 镜像/云单例仍属于旧配置快照”，不能套用到当前配置镜像（docs/49）。历史记录。"
+  },
+  "docs/42-发布候选范围与许可门禁.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-12；M7/M8 发布前置审计。当前产物是本地 review-only 快照，publish_allowed=false；"
+      },
+      {
+        "line": 7,
+        "quote": "共 237 文件：236 个原文件与当时工作树逐字节相等"
+      }
+    ],
+    "notes": "10-12 起发布候选审计系列（237/238/241 文件快照）与后续私有上传/故障取证记录；236 候选已获准上传私有仓库并完成真实 CI（docs/23 M1 行已更新），publish_allowed=false 是当时本地状态。历史记录；对外发布范围与许可确认仍是开放事项。"
+  },
+  "docs/43-原始资料路径可移植与隔离回归.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-13；M2/M7。docs/42 发布审计发现 config.py 仍包含作者桌面资料路径，本轮只改两个默认表达式"
+      },
+      {
+        "line": 30,
+        "quote": "HEAD仍4e02ffacb5d9857f54e4ea34fd5b77016d675aba。"
+      }
+    ],
+    "notes": "路径可移植修补与 656 passed 快照的历史记录；其“后续候选和镜像应从新源重新绑定”已由 docs/44-49 执行。修补本身（COURSE_DIR/EXAM_DIR 默认）仍在当前代码。历史记录。"
+  },
+  "docs/44-解析结构合成样本与来源审计.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-13；M7 发布前置切片。tests/fixtures/questions_sample.json 和 kb_chunks_sample.json 的课程/真题正文已替换为本轮 AI 编写的玩具字面规则。"
+      }
+    ],
+    "notes": "合成 parser fixtures 交付记录；fixtures 仍在当前测试使用（provenance 声明 AI authored），交付过程与 657 passed 快照为历史。"
+  },
+  "docs/45-画像工程契约与真实评测数据分离.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-13；M7 发布前置切片。新增独立 profile_schema_contract.synthetic.json，只供工程结构测试"
+      },
+      {
+        "line": 32,
+        "quote": "另在 rag_harness_contract._known_development_material 中，缺少retrieval/private历史资料会被跳过"
+      }
+    ],
+    "notes": "画像 schema 契约分离交付记录；分离方案（合成契约样本+真实金标保留集成测试）仍是当前结构，但其发现的缺失历史风险已由 docs/47 门禁处理。交付过程为历史记录。"
+  },
+  "docs/46-排序与选例算法契约分离.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-13；M7 发布前置切片。排序器 split 和开发选例的工程测试现在读取独立合成输入；"
+      }
+    ],
+    "notes": "排序 split/选例契约分离交付记录；合成契约 fixture 仍在使用，661 passed 快照与后续候选线（docs/47-48）为历史过程。"
+  },
+  "docs/47-历史排除材料可用性门禁.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-14；M7 有界交付。修复原RAG harness在历史文件缺失、损坏或没有题目时静默忽略，从而可能把不完整检查当作 locked_test 隔离通过的问题。"
+      },
+      {
+        "line": 7,
+        "quote": "固定必需输入为 retrieval_gold.json、retrieval_holdout.json、docs/rag-complex-experiment/cases.json、其 offline-selector-audit/cases.json。"
+      }
+    ],
+    "notes": "locked_test 历史排除材料可用性门禁（四份必需输入+损坏拒绝）仍由 rag_harness_contract.py 执行，是当前评测隔离门禁的一部分（docs/22 契约的补强）。稳态门禁；与当前代码一致性需代码核对。"
+  },
+  "docs/48-排除私有评测资料的本地候选.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-15；M7 有界交付。生成当前源码的本地审查候选，验证省略全部六份私人评测 JSON 后，离线工程 CI 仍可执行。"
+      },
+      {
+        "line": 40,
+        "quote": "下一项可验证当前配置的新镜像"
+      }
+    ],
+    "notes": "六份私人评测 JSON 排除候选（235+README）交付记录；“下一项新镜像”已由 docs/49 同日完成。候选线随 docs/42 后续推进，本文为历史切片。"
+  },
+  "docs/49-OpenJudge离线评测与下一步.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-10-28。OpenJudge 使用 `py-openjudge==0.2.4` 的 `FunctionGrader` 包装现有检索证据代理"
+      },
+      {
+        "line": 11,
+        "quote": "拟议的下一轮真实调用（尚未执行）"
+      }
+    ],
+    "notes": "OpenJudge 离线评测（120 次离线检索）记录；其拟议的“下一轮三题真实调用”已由 docs/50（Flash 无思考三题对照，18 次执行）实现并完成，本文的提议状态已被取代。历史记录。"
+  },
+  "docs/49-当前配置镜像与合成运行验收.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-15；M2/M7 有界交付。用独立新tag构建包含可移植资料路径配置的镜像，验证源码与锁包绑定，并复用现有容器smoke完成合成SQLite运行。"
+      }
+    ],
+    "notes": "2026-10-15 当前配置镜像（cisp-engineering:20261015-84641208）构建与合成运行验收记录；--no-cache 重建与本地 clone 验证同日补充。镜像证据链至此固化，后续发布/远程验证由 docs/42 系列与 docs/62 接管。历史记录。"
+  },
+  "docs/50-Flash无思考三题对照.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-28，用户同意上一轮提出的小规模课件外发范围，并要求使用 Flash、关闭思考。"
+      }
+    ],
+    "notes": "Flash 关闭思考 18 次三题对照实验记录；PPDR“方向相反”疑点由 docs/51（提示词调优 18 次）接续修正。实验链已完成，历史记录。"
+  },
+  "docs/51-适用条件核对提示词调优.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-28。延续三题开发对照，用相同六份固定上下文、相同 Flash 非思考参数和三次重复，对候选提示词再执行 18 次回答。"
+      },
+      {
+        "line": 9,
+        "quote": "核对候选结果后，将相同文本应用至 `agents/prompts.py`。"
+      }
+    ],
+    "notes": "规则5提示词调优实验记录；候选提示已应用至 agents/prompts.py（通用约束），无特征组的额外解释问题留待后续审阅（docs/52-55 接续）。实验与 36 份回答的后续审阅已由 docs/52-55 完成。历史记录。"
+  },
+  "docs/52-答案审阅错误清单与评分标准.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-28。本轮只使用本地已生成的36份回答和原始上下文；新增模型调用0。"
+      },
+      {
+        "line": 3,
+        "quote": "完整性、依据支持和语义引用分数继续保持not_scored"
+      }
+    ],
+    "notes": "36 份回答结构检查与评分规则草案（rubric-v1）记录；评分器后续由 docs/53 的 OpenJudge 评分实现接管，草案口径（0-2 分、unknown 不当 0 分）被沿用。作为过程记录保留。"
+  },
+  "docs/53-答案评测调优流程交付.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-28。覆盖此前1—5项的本地工程工作：已有回答审阅、OpenJudge答案评分、合成回归案例、单因素改进与对照、离线CI入口。**工程流程已实现并运行；质量发布门禁尚未通过**。"
+      },
+      {
+        "line": 52,
+        "quote": "当前发布状态blocked：需要核对两个unknown及模型评分误判"
+      }
+    ],
+    "notes": "答案评测调优流程交付汇总；“发布 blocked、unknown 待复核”的待办由 docs/54（unknown 复核）与 docs/55（AI 裁决）接续处理。工程流程是当前工具链基础，但本文状态停在 10-28，后续 11 月 CISP 轮次已大幅推进真实验收。历史记录。"
+  },
+  "docs/54-真实链路与本地部署验收.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "日期：2026-10-28。本轮执行用户确认的四项工作。所有课程问答仍在既有三题主题内；"
+      },
+      {
+        "line": 39,
+        "quote": "修复后的最终完整回归为 **716 passed、3 skipped、2 warnings**"
+      }
+    ],
+    "notes": "unknown 复核、拒绝本地运行与 716 passed 全量回归的 10-28 快照记录；评分器误判与 AI 裁决由 docs/55 接续。回归计数（716）已被后续多轮（docs/62 的 747 等）取代且不可相加。历史记录。"
+  },
+  "docs/55-AI辅助裁决与第三方新题预验.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-28。用户明确选择先执行AI辅助裁决与第三方新题预验。本报告不把它们称为已完成独立人类裁决或正式locked_test。"
+      }
+    ],
+    "notes": "七份争议回答的 AI 辅助裁决与第三方 20 题预验记录；裁决口径（保留窄扣分、否决过严扣分）与 16/4 拒答结果成为 docs/56 的输入。历史记录。"
+  },
+  "docs/56-四题拒答证据复查与追踪改进.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-28。继续使用上一轮第三方预验已冻结的四份拒答记录。本轮新增provider调用0，未重写原20题成绩、未降相关性阈值、未将公布答案加入知识库。"
+      },
+      {
+        "line": 18,
+        "quote": "当前证据不足以认定降低0.45阈值是正确修复。"
+      }
+    ],
+    "notes": "AGENTS.md 每轮必读第 3 条指定的历史背景文档。拒答追踪事件（abstained_low_relevance 等）与“不降阈值”结论仍是当前检索/拒答口径的一部分；补充语料线的后续（docs/57-59）以本文为起点。作为背景文档被持续引用，判 current（背景入口），其中实验数字是 10-28 快照。"
+  },
+  "docs/57-长期优化首轮隔离补充语料实验.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-29。完成来源核实、四个 NIST 控制的隔离提取和八条开发探针的离线 BM25 对照。"
+      }
+    ],
+    "notes": "NIST OSCAL 四控制提取与隔离实验首轮记录；中文检索未命中问题由 docs/58 修复，本实验线随后进入 docs/59-60 真实闭环。历史记录。"
+  },
+  "docs/58-中文检索修复与闭环执行.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "2026-10-29。承接第 57 份报告的中文词法检索未命中问题，在同一次运行中完成失败复现、两版修复、固定查询复测和回归。"
+      },
+      {
+        "line": 35,
+        "quote": "项目根目录新增 `EVALUATION_LOOP.md`"
+      }
+    ],
+    "notes": "中文检索修复（双语索引 8/8）与 EVALUATION_LOOP.md 建立记录；修复方案（双语 embedding_text 索引、原文 text 保留）被 docs/61 对照保留为现有方案。本文实验已闭环，历史记录。"
+  },
+  "docs/59-引用定位与真实评测闭环.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "当前结论：引用定位与离线协议验收通过；真实答案的完整语义验收尚未通过。"
+      },
+      {
+        "line": 41,
+        "quote": "`continuation.json`：下次从此处接续，禁止重跑已消耗的 dispatch lock。"
+      }
+    ],
+    "notes": "EVALUATION_LOOP.md 历史节（2026-10-30）曾以本文与 source-locator-loop continuation.json 为最新位置；该状态已被 docs/60 与 11 月轮次取代（路线图顶部明确“历史等待授权/未推送不能当现状”）。原文裁决门禁在 docs/60 实现。历史记录。"
+  },
+  "docs/60-原文裁决门禁与CP9复测.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "CP-9 的参数含义及强制动作错误已在同一原问题的真实复测中修正；原文复查通过的是这份具体答案版本。"
+      },
+      {
+        "line": 3,
+        "quote": "进一步复查发现 AT-2 拒答中的否定范围过大，已完成提示修复，但尚未真实复测。"
+      }
+    ],
+    "notes": "原文裁决门禁实现与 CP-9 复测记录；“AT-2 待真实复测”已由 docs/61 完成复测，该待办状态过时。门禁机制（原文否决覆盖 AI 满分、SHA 绑定）仍是当前评分链一部分。历史记录。"
+  },
+  "docs/61-冻结新题批评测与检索对照.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "本轮执行计划1—4中的 AT-2 原问题复测、统一批评测入口、32题开发预验集和三组检索对照。"
+      },
+      {
+        "line": 30,
+        "quote": "计划1—4的本轮开发范围已完成：AT-2复测、批入口与审计、32题AI预验、三组隔离检索对照。"
+      }
+    ],
+    "notes": "EVALUATION_LOOP.md 历史节（2026-10-30/11-01）曾以本文为最新接续；已被 docs/62-64 与 11 月轮次取代。双语检索方案对照结论（保留现有双语方案）与批入口审计仍有效。历史记录。"
+  },
+  "docs/62-审阅校准与结构化来源集成.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "执行开始于2026-10-30，2026-11-01从中断现场接续。当前第5项未通过；"
+      },
+      {
+        "line": 57,
+        "quote": "第5项独立Flash审阅仍6/8未验收，不随CI绿勾冒称完成。"
+      }
+    ],
+    "notes": "EVALUATION_LOOP.md 历史节（2026-11-01）以本文与 integration-20261030 continuation.json 为最新位置；该轮次已结束（远端 CI 30bc190 success 已记录），第5项 8/8 的未完成状态由 docs/64 第五版复核推进（仍 5/8 未通过）。11 月中下旬 CISP 轮次已接管当前工作。历史记录。【主工作区存在未提交改动，判定基于磁盘当前版本：git diff --stat 显示文末新增『最终远端结果』一节（运行时集成提交 30bc190 已推送、Actions 41291222535 success、origin 更新为 AKArrok/CISP-Pilot），行数 4 ++】"
+  },
+  "docs/63-隔离运行时验收与回退.md": {
+    "verdict": "current",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "本记录对应2026-11-01本机工程验收，不是生产迁移、云部署或模型泛化结果。默认数据库保持原版本、只读；"
+      },
+      {
+        "line": 12,
+        "quote": "官方`api.deepseek.com`请求由回答、简单路由及证据模型工厂统一应用`deepseek-flash`和`thinking.type=disabled`。"
+      }
+    ],
+    "notes": "可重复工程门禁入口清单（run_isolated_suite.py、run_browser_e2e.py、docker smoke、audit_judge_calibration）与运行时策略（DeepSeek Flash 关闭思考）与 AGENTS.md 当前口径一致，仍是当前本机验收入口。稳态参考；各命令与当前代码一致性需代码核对。"
+  },
+  "docs/64-审阅分数与风险证据一致性.md": {
+    "verdict": "historical",
+    "basis": [
+      {
+        "line": 3,
+        "quote": "在第4版6/8的基础上，离线复现到一个额外契约缺口：若审阅器自己明确将某条来源支持风险判定为contradicted，却给source_support满分，原校验仍接受该自相矛盾的输出。"
+      },
+      {
+        "line": 13,
+        "quote": "第五版题包、提示词、第四版原始结果副本及摘要已冻结在evaluation/judge-calibration-v5"
+      }
+    ],
+    "notes": "EVALUATION_LOOP.md 历史节以本文为审阅一致性最新续跑（v5 组合 5/8、不启用自动满分验收）；一致性护栏已固化进评分契约，但“8/8 验收仍未通过、额度耗尽”的状态已被 11 月多轮真实验收（judge-calibration 各轮、cisp-closeout/coverage 系列）推进与取代。历史记录。"
+  }
+}

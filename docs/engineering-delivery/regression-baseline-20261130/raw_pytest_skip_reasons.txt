@@ -1,0 +1,31 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+................................................s.s..................... [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 59%]
+..................................sss........s..ss...................... [ 69%]
+........................................................................ [ 79%]
+........................................................ss......ss...... [ 88%]
+........................................................................ [ 98%]
+.........                                                                [100%]
+============================== warnings summary ===============================
+..\..\.venv-win\Lib\site-packages\starlette\testclient.py:53
+  D:\Users\ASUS\Desktop\学习资料\代码\CISP\.venv-win\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_dense_taxonomy.py:117: 当前 checkout 不含真实题库资产
+SKIPPED [1] tests\test_dense_taxonomy.py:151: 当前 checkout 不含真实题库资产
+SKIPPED [1] tests\test_parsers.py:141: 本地 data/ 不存在（CI 环境）
+SKIPPED [1] tests\test_parsers.py:144: 本地 data/ 不存在（CI 环境）
+SKIPPED [1] tests\test_parsers.py:147: 本地 data/ 不存在（CI 环境）
+SKIPPED [1] tests\test_profile_accuracy_eval.py:71: 当前 checkout 不含真实知识点与题目标签资产
+SKIPPED [1] tests\test_profile_holdout_eval.py:16: 当前 checkout 不含真实题库资产
+SKIPPED [1] tests\test_profile_holdout_eval.py:35: 当前 checkout 不含真实知识点与题目标签资产
+SKIPPED [1] tests\test_reranker_backend.py:79: 当前 checkout 不含真实课件切片资产
+SKIPPED [1] tests\test_reranker_backend.py:119: 当前 checkout 不含真实课件切片资产
+SKIPPED [1] tests\test_retrieval_gold.py:20: 当前 checkout 不含真实课件切片资产
+SKIPPED [1] tests\test_retrieval_gold.py:57: 当前 checkout 不含真实课件切片资产
+717 passed, 12 skipped, 1 warning in 376.18s (0:06:16)

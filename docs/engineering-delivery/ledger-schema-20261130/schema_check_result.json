@@ -1,0 +1,1936 @@
+{
+  "schema_version": "ledger-schema-20261130",
+  "roles": [
+    "accounted_with_reservations",
+    "allocation",
+    "batch_ceiling",
+    "budget_cap",
+    "estimate",
+    "known_estimate",
+    "remaining",
+    "reservation",
+    "unit_price"
+  ],
+  "field_count": 47,
+  "ledger_count": 15,
+  "ledgers": [
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\cisp-citation-identity-20261111\\budget-ledger.json",
+      "sha256": "43b59b8184ba4457e3c394cc46f6718738b987fd67a26a3515ec0baebe6c36d5",
+      "role_field_counts": {
+        "accounted_with_reservations": 2,
+        "reservation": 1,
+        "known_estimate": 1,
+        "budget_cap": 1,
+        "batch_ceiling": 1,
+        "remaining": 1
+      },
+      "amount_fields": {
+        "prior_accounted_usd": {
+          "value": 1.6264325,
+          "role": "accounted_with_reservations"
+        },
+        "old_unknown_reserved_usd": {
+          "value": 0.0656585,
+          "role": "reservation"
+        },
+        "new_known_estimate_usd": {
+          "value": 0.0191481,
+          "role": "known_estimate"
+        },
+        "accounted_total_usd": {
+          "value": 1.6455806,
+          "role": "accounted_with_reservations"
+        },
+        "budget_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "batch_ceiling_usd": {
+          "value": 0.289728,
+          "role": "batch_ceiling"
+        },
+        "remaining_usd": {
+          "value": 1.3544194,
+          "role": "remaining"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "new_calls",
+          "value": 60
+        },
+        {
+          "path": "new_cost_unknown",
+          "value": false
+        },
+        {
+          "path": "method",
+          "value": "Peak input 0.30/output 1.20 USD per million tokens; not provider invoice"
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\cisp-course-preparation-20261111\\budget-ledger.json",
+      "sha256": "5d00bacf4fc56ce57e8244fb6e629e903534df47780c732e925e70a2424c0f14",
+      "role_field_counts": {
+        "accounted_with_reservations": 2,
+        "reservation": 1,
+        "known_estimate": 1,
+        "budget_cap": 1,
+        "batch_ceiling": 1,
+        "remaining": 1
+      },
+      "amount_fields": {
+        "prior_accounted_usd": {
+          "value": 1.6081916,
+          "role": "accounted_with_reservations"
+        },
+        "old_unknown_reserved_usd": {
+          "value": 0.0656585,
+          "role": "reservation"
+        },
+        "new_known_estimate_usd": {
+          "value": 0.018240900000000008,
+          "role": "known_estimate"
+        },
+        "accounted_total_usd": {
+          "value": 1.6264325000000002,
+          "role": "accounted_with_reservations"
+        },
+        "budget_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "batch_ceiling_usd": {
+          "value": 0.289728,
+          "role": "batch_ceiling"
+        },
+        "remaining_usd": {
+          "value": 1.3735674999999998,
+          "role": "remaining"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "new_calls",
+          "value": 60
+        },
+        {
+          "path": "new_cost_unknown",
+          "value": false
+        },
+        {
+          "path": "method",
+          "value": "peak USD .30 input / 1.20 output per million tokens; provider invoice not observed"
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\cisp-course-real-20261111\\budget-ledger.json",
+      "sha256": "3fe1f55d92fa6fd523350998da1f1140f8e983f64ce2c91a1743ff0a776b8611",
+      "role_field_counts": {
+        "accounted_with_reservations": 2,
+        "known_estimate": 1,
+        "reservation": 1,
+        "remaining": 1,
+        "budget_cap": 1
+      },
+      "amount_fields": {
+        "previous_accounted_usd_including_old_unknown_reserve": {
+          "value": 1.6455806,
+          "role": "accounted_with_reservations"
+        },
+        "initial_batch_known_cost_usd": {
+          "value": 0.1080978,
+          "role": "known_estimate"
+        },
+        "rewrite_retest_unknown_reserve_usd": {
+          "value": 0.0048288,
+          "role": "reservation"
+        },
+        "accounted_with_reservations_usd": {
+          "value": 1.7585072,
+          "role": "accounted_with_reservations"
+        },
+        "remaining_from_3_usd": {
+          "value": 1.2414928,
+          "role": "remaining"
+        },
+        "budget_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "initial_batch_attempts",
+          "value": 143
+        },
+        {
+          "path": "initial_batch_unknown",
+          "value": false
+        },
+        {
+          "path": "rewrite_retest_attempts",
+          "value": 1
+        },
+        {
+          "path": "rewrite_retest_receipts",
+          "value": 0
+        },
+        {
+          "path": "rewrite_retest_cost_unknown",
+          "value": true
+        },
+        {
+          "path": "method",
+          "value": "DeepSeek Flash peak: input 0.30 / output 1.20 USD per million tokens; maximum unknown call assumes input 12000/output 1024. Estimates are not invoice."
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\cisp-recall-20261116\\budget-ledger.json",
+      "sha256": "27be3ef06659ece0c9a274d34484052e9e95ccb1aacea9e5b0f2f74755e805b4",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "accounted_with_reservations": 2,
+        "estimate": 3,
+        "remaining": 1,
+        "allocation": 1,
+        "batch_ceiling": 1
+      },
+      "amount_fields": {
+        "total_budget_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "previous_accounted_including_unknown_reservations_usd": {
+          "value": 1.8200708,
+          "role": "accounted_with_reservations"
+        },
+        "initial_estimate_usd": {
+          "value": 0.0051366,
+          "role": "estimate"
+        },
+        "resume_estimate_usd": {
+          "value": 0.0326439,
+          "role": "estimate"
+        },
+        "new_peak_estimate_usd": {
+          "value": 0.0377805,
+          "role": "estimate"
+        },
+        "accounted_with_reservations_usd": {
+          "value": 1.8578513,
+          "role": "accounted_with_reservations"
+        },
+        "remaining_usd": {
+          "value": 1.1421487,
+          "role": "remaining"
+        },
+        "next_batch_allocated_usd": {
+          "value": 0,
+          "role": "allocation"
+        },
+        "approved_batch_cap_usd": {
+          "value": 0.580608,
+          "role": "batch_ceiling"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "initial_calls",
+          "value": 9
+        },
+        {
+          "path": "resume_calls",
+          "value": 71
+        },
+        {
+          "path": "new_calls",
+          "value": 80
+        },
+        {
+          "path": "receipts",
+          "value": 80
+        },
+        {
+          "path": "new_cost_unknown",
+          "value": false
+        },
+        {
+          "path": "old_unknown_reservations_released",
+          "value": false
+        },
+        {
+          "path": "note",
+          "value": "Conservative peak token-price estimate, not provider bill; per-case costs unallocated in platform"
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\concise-regression-20261110\\budget-ledger.json",
+      "sha256": "f2a6634cc3ef4757fa34cbbfd610068c2434f3ea1af60c82ed83bb77ce41ea36",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 6,
+        "reservation": 1,
+        "accounted_with_reservations": 2,
+        "allocation": 7,
+        "batch_ceiling": 1,
+        "estimate": 1,
+        "remaining": 1
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 1.4449224,
+          "role": "known_estimate"
+        },
+        "old_unknown_reservation_usd": {
+          "value": 0.0656585,
+          "role": "reservation"
+        },
+        "prior_accounted_usd": {
+          "value": 1.5105809,
+          "role": "accounted_with_reservations"
+        },
+        "planned_allocations/0/allocation_usd": {
+          "value": 0.3,
+          "role": "allocation"
+        },
+        "planned_allocations/1/allocation_usd": {
+          "value": 0.3,
+          "role": "allocation"
+        },
+        "planned_allocations/2/allocation_usd": {
+          "value": 0.1,
+          "role": "allocation"
+        },
+        "planned_allocations/3/allocation_usd": {
+          "value": 0.1,
+          "role": "allocation"
+        },
+        "conditional_retrieval_allocation_usd": {
+          "value": 0,
+          "role": "allocation"
+        },
+        "total_reserved_usd": {
+          "value": 0.9,
+          "role": "allocation"
+        },
+        "max_accounted_usd": {
+          "value": 2.4105809,
+          "role": "batch_ceiling"
+        },
+        "new_batches/0/known_cost_estimate_usd": {
+          "value": 0.044642999999999995,
+          "role": "known_estimate"
+        },
+        "new_batches/1/known_cost_estimate_usd": {
+          "value": 0.037629,
+          "role": "known_estimate"
+        },
+        "new_batches/2/known_cost_estimate_usd": {
+          "value": 0.0085941,
+          "role": "known_estimate"
+        },
+        "new_batches/3/known_cost_estimate_usd": {
+          "value": 0.0067446,
+          "role": "known_estimate"
+        },
+        "known_estimate_usd": {
+          "value": 1.5425331,
+          "role": "known_estimate"
+        },
+        "accounted_with_old_unknown_usd": {
+          "value": 1.6081916,
+          "role": "accounted_with_reservations"
+        },
+        "pending_allocations_usd": {
+          "value": 0,
+          "role": "allocation"
+        },
+        "new_cost_estimate_usd": {
+          "value": 0.09761070000000001,
+          "role": "estimate"
+        },
+        "remaining_usd": {
+          "value": 1.3918084,
+          "role": "remaining"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 2029
+        },
+        {
+          "path": "planned_allocations/0/id",
+          "value": "concise-40-baseline-20261110"
+        },
+        {
+          "path": "planned_allocations/0/max_calls",
+          "value": 80
+        },
+        {
+          "path": "planned_allocations/0/status",
+          "value": "completed"
+        },
+        {
+          "path": "planned_allocations/1/id",
+          "value": "concise-40-candidate-20261110"
+        },
+        {
+          "path": "planned_allocations/1/max_calls",
+          "value": 80
+        },
+        {
+          "path": "planned_allocations/1/status",
+          "value": "completed"
+        },
+        {
+          "path": "planned_allocations/2/id",
+          "value": "concise-multi-baseline-20261110"
+        },
+        {
+          "path": "planned_allocations/2/max_calls",
+          "value": 24
+        },
+        {
+          "path": "planned_allocations/2/status",
+          "value": "completed"
+        },
+        {
+          "path": "planned_allocations/3/id",
+          "value": "concise-multi-candidate-20261110"
+        },
+        {
+          "path": "planned_allocations/3/max_calls",
+          "value": 24
+        },
+        {
+          "path": "planned_allocations/3/status",
+          "value": "completed"
+        },
+        {
+          "path": "new_batches/0/id",
+          "value": "concise-40-baseline-20261110"
+        },
+        {
+          "path": "new_batches/0/dispatch_attempts",
+          "value": 80
+        },
+        {
+          "path": "new_batches/0/cost_unknown",
+          "value": false
+        },
+        {
+          "path": "new_batches/0/stopped",
+          "value": false
+        },
+        {
+          "path": "new_batches/0/completed_http_requests",
+          "value": 40
+        },
+        {
+          "path": "new_batches/0/recorded_http_requests",
+          "value": 40
+        },
+        {
+          "path": "new_batches/0/status",
+          "value": "completed"
+        },
+        {
+          "path": "new_batches/0/client_min_interval_seconds",
+          "value": 3.1
+        },
+        {
+          "path": "new_batches/0/transport",
+          "value": "in-process ASGI TestClient; real provider"
+        },
+        {
+          "path": "new_batches/0/dense",
+          "value": false
+        },
+        {
+          "path": "new_batches/0/vector_memory",
+          "value": false
+        },
+        {
+          "path": "new_batches/1/id",
+          "value": "concise-40-candidate-20261110"
+        },
+        {
+          "path": "new_batches/1/dispatch_attempts",
+          "value": 80
+        },
+        {
+          "path": "new_batches/1/cost_unknown",
+          "value": false
+        },
+        {
+          "path": "new_batches/1/stopped",
+          "value": false
+        },
+        {
+          "path": "new_batches/1/completed_http_requests",
+          "value": 40
+        },
+        {
+          "path": "new_batches/1/recorded_http_requests",
+          "value": 40
+        },
+        {
+          "path": "new_batches/1/status",
+          "value": "completed"
+        },
+        {
+          "path": "new_batches/1/client_min_interval_seconds",
+          "value": 3.1
+        },
+        {
+          "path": "new_batches/1/transport",
+          "value": "in-process ASGI TestClient; real provider"
+        },
+        {
+          "path": "new_batches/1/dense",
+          "value": false
+        },
+        {
+          "path": "new_batches/1/vector_memory",
+          "value": false
+        },
+        {
+          "path": "new_batches/2/id",
+          "value": "concise-multi-baseline-20261110"
+        },
+        {
+          "path": "new_batches/2/dispatch_attempts",
+          "value": 16
+        },
+        {
+          "path": "new_batches/2/cost_unknown",
+          "value": false
+        },
+        {
+          "path": "new_batches/2/stopped",
+          "value": false
+        },
+        {
+          "path": "new_batches/2/completed_http_requests",
+          "value": 6
+        },
+        {
+          "path": "new_batches/2/recorded_http_requests",
+          "value": 6
+        },
+        {
+          "path": "new_batches/2/status",
+          "value": "completed"
+        },
+        {
+          "path": "new_batches/2/client_min_interval_seconds",
+          "value": 3.1
+        },
+        {
+          "path": "new_batches/2/transport",
+          "value": "in-process ASGI TestClient; real provider"
+        },
+        {
+          "path": "new_batches/2/dense",
+          "value": false
+        },
+        {
+          "path": "new_batches/2/vector_memory",
+          "value": false
+        },
+        {
+          "path": "new_batches/3/id",
+          "value": "concise-multi-candidate-20261110"
+        },
+        {
+          "path": "new_batches/3/dispatch_attempts",
+          "value": 16
+        },
+        {
+          "path": "new_batches/3/cost_unknown",
+          "value": false
+        },
+        {
+          "path": "new_batches/3/stopped",
+          "value": false
+        },
+        {
+          "path": "new_batches/3/completed_http_requests",
+          "value": 6
+        },
+        {
+          "path": "new_batches/3/recorded_http_requests",
+          "value": 6
+        },
+        {
+          "path": "new_batches/3/status",
+          "value": "completed"
+        },
+        {
+          "path": "new_batches/3/client_min_interval_seconds",
+          "value": 3.1
+        },
+        {
+          "path": "new_batches/3/transport",
+          "value": "in-process ASGI TestClient; real provider"
+        },
+        {
+          "path": "new_batches/3/dense",
+          "value": false
+        },
+        {
+          "path": "new_batches/3/vector_memory",
+          "value": false
+        },
+        {
+          "path": "retrieval_allocation_released_reason",
+          "value": "Current parent fold already removes duplicates; offline public40 and local10 probes have no duplicate finalTop2, no justified paid retrieval arm"
+        },
+        {
+          "path": "new_calls",
+          "value": 192
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\live-platform-four-20261110\\budget-ledger.json",
+      "sha256": "9edf24e1c043d6656e64d0b9e69c05d4cad2c942c04ac61162ef0de62a4510cc",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 4,
+        "reservation": 1,
+        "accounted_with_reservations": 2,
+        "allocation": 4,
+        "batch_ceiling": 1,
+        "unit_price": 2,
+        "estimate": 1,
+        "remaining": 1
+      },
+      "amount_fields": {
+        "standing_authorization_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 1.4353062,
+          "role": "known_estimate"
+        },
+        "prior_unknown_reserved_usd": {
+          "value": 0.0656585,
+          "role": "reservation"
+        },
+        "prior_accounted_usd": {
+          "value": 1.5009647,
+          "role": "accounted_with_reservations"
+        },
+        "new_total_reserved_usd": {
+          "value": 0.2,
+          "role": "allocation"
+        },
+        "baseline_allocation_usd": {
+          "value": 0.1,
+          "role": "allocation"
+        },
+        "candidate_allocation_reserved_usd": {
+          "value": 0.1,
+          "role": "allocation"
+        },
+        "max_accounted_with_new_reservation_usd": {
+          "value": 1.7009647,
+          "role": "batch_ceiling"
+        },
+        "conservative_usd_per_1m_input": {
+          "value": 0.3,
+          "role": "unit_price"
+        },
+        "conservative_usd_per_1m_output": {
+          "value": 1.2,
+          "role": "unit_price"
+        },
+        "batches/0/known_cost_estimate_usd": {
+          "value": 0.0052635,
+          "role": "known_estimate"
+        },
+        "batches/1/known_cost_estimate_usd": {
+          "value": 0.004352699999999999,
+          "role": "known_estimate"
+        },
+        "known_total_estimate_usd": {
+          "value": 1.4449224,
+          "role": "known_estimate"
+        },
+        "accounted_with_old_unknown_usd": {
+          "value": 1.5105809,
+          "role": "accounted_with_reservations"
+        },
+        "candidate_pending_allocation_usd": {
+          "value": 0.1,
+          "role": "allocation"
+        },
+        "new_cost_estimate_usd": {
+          "value": 0.009616199999999998,
+          "role": "estimate"
+        },
+        "remaining_authorization_usd": {
+          "value": 1.4894191,
+          "role": "remaining"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_dispatch_attempts",
+          "value": 2013
+        },
+        {
+          "path": "max_calls_per_batch",
+          "value": 12
+        },
+        {
+          "path": "max_calls_both_batches",
+          "value": 24
+        },
+        {
+          "path": "model",
+          "value": "deepseek-flash"
+        },
+        {
+          "path": "thinking",
+          "value": "disabled"
+        },
+        {
+          "path": "automatic_retries",
+          "value": 0
+        },
+        {
+          "path": "pricing_reference",
+          "value": "https://api-docs.deepseek.com/quick_start/pricing/"
+        },
+        {
+          "path": "authorization_basis",
+          "value": "Current user asks real questions and optimization; existing 3USD total authorization remains with verified balance"
+        },
+        {
+          "path": "private_material_outgoing",
+          "value": false
+        },
+        {
+          "path": "status",
+          "value": "two_batches_completed_unused_allocation_released"
+        },
+        {
+          "path": "batches/0/id",
+          "value": "baseline"
+        },
+        {
+          "path": "batches/0/dispatch_attempts",
+          "value": 8
+        },
+        {
+          "path": "batches/0/cost_unknown",
+          "value": false
+        },
+        {
+          "path": "batches/0/stopped",
+          "value": false
+        },
+        {
+          "path": "batches/0/completed_http_requests",
+          "value": 4
+        },
+        {
+          "path": "batches/0/recorded_http_requests",
+          "value": 4
+        },
+        {
+          "path": "batches/0/status",
+          "value": "completed"
+        },
+        {
+          "path": "batches/0/client_min_interval_seconds",
+          "value": 3.1
+        },
+        {
+          "path": "batches/0/transport",
+          "value": "in-process ASGI TestClient; real provider"
+        },
+        {
+          "path": "batches/0/dense",
+          "value": false
+        },
+        {
+          "path": "batches/0/vector_memory",
+          "value": false
+        },
+        {
+          "path": "batches/1/id",
+          "value": "candidate"
+        },
+        {
+          "path": "batches/1/dispatch_attempts",
+          "value": 8
+        },
+        {
+          "path": "batches/1/cost_unknown",
+          "value": false
+        },
+        {
+          "path": "batches/1/stopped",
+          "value": false
+        },
+        {
+          "path": "batches/1/completed_http_requests",
+          "value": 4
+        },
+        {
+          "path": "batches/1/recorded_http_requests",
+          "value": 4
+        },
+        {
+          "path": "batches/1/status",
+          "value": "completed"
+        },
+        {
+          "path": "batches/1/client_min_interval_seconds",
+          "value": 3.1
+        },
+        {
+          "path": "batches/1/transport",
+          "value": "in-process ASGI TestClient; real provider"
+        },
+        {
+          "path": "batches/1/dense",
+          "value": false
+        },
+        {
+          "path": "batches/1/vector_memory",
+          "value": false
+        },
+        {
+          "path": "new_actual_dispatch_attempts",
+          "value": 16
+        },
+        {
+          "path": "total_dispatch_attempts",
+          "value": 2029
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-mixed-quality-20261104\\budget-ledger.json",
+      "sha256": "b7792543e95989aebf23f44a7b5fafbb2522402bed1aa3fc10c1e54695932762",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 36
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "anchor_known_estimate_usd": {
+          "value": 0.2726898,
+          "role": "known_estimate"
+        },
+        "batches/0/known_estimate_usd": {
+          "value": 0.0060228,
+          "role": "known_estimate"
+        },
+        "batches/1/known_estimate_usd": {
+          "value": 0.0045564,
+          "role": "known_estimate"
+        },
+        "batches/2/known_estimate_usd": {
+          "value": 0.0010296,
+          "role": "known_estimate"
+        },
+        "batches/3/known_estimate_usd": {
+          "value": 0.0009738,
+          "role": "known_estimate"
+        },
+        "batches/4/known_estimate_usd": {
+          "value": 0.0044724,
+          "role": "known_estimate"
+        },
+        "batches/5/known_estimate_usd": {
+          "value": 0.0079998,
+          "role": "known_estimate"
+        },
+        "batches/6/known_estimate_usd": {
+          "value": 0.0047148,
+          "role": "known_estimate"
+        },
+        "batches/7/known_estimate_usd": {
+          "value": 0.0044376,
+          "role": "known_estimate"
+        },
+        "batches/8/known_estimate_usd": {
+          "value": 0.0079791,
+          "role": "known_estimate"
+        },
+        "batches/9/known_estimate_usd": {
+          "value": 0.00435,
+          "role": "known_estimate"
+        },
+        "batches/10/known_estimate_usd": {
+          "value": 0.0035952000000000002,
+          "role": "known_estimate"
+        },
+        "batches/11/known_estimate_usd": {
+          "value": 0.0036588000000000002,
+          "role": "known_estimate"
+        },
+        "batches/12/known_estimate_usd": {
+          "value": 0.0036528000000000008,
+          "role": "known_estimate"
+        },
+        "batches/13/known_estimate_usd": {
+          "value": 0.0066357,
+          "role": "known_estimate"
+        },
+        "batches/14/known_estimate_usd": {
+          "value": 0.021264000000000005,
+          "role": "known_estimate"
+        },
+        "batches/15/known_estimate_usd": {
+          "value": 0.0050121,
+          "role": "known_estimate"
+        },
+        "batches/16/known_estimate_usd": {
+          "value": 0.022647299999999995,
+          "role": "known_estimate"
+        },
+        "batches/17/known_estimate_usd": {
+          "value": 0.0122538,
+          "role": "known_estimate"
+        },
+        "batches/18/known_estimate_usd": {
+          "value": 0.013821899999999996,
+          "role": "known_estimate"
+        },
+        "batches/19/known_estimate_usd": {
+          "value": 0.013821299999999998,
+          "role": "known_estimate"
+        },
+        "batches/20/known_estimate_usd": {
+          "value": 0.0037103999999999995,
+          "role": "known_estimate"
+        },
+        "batches/21/known_estimate_usd": {
+          "value": 0.003752399999999999,
+          "role": "known_estimate"
+        },
+        "batches/22/known_estimate_usd": {
+          "value": 0.0037871999999999997,
+          "role": "known_estimate"
+        },
+        "batches/23/known_estimate_usd": {
+          "value": 0.019032900000000002,
+          "role": "known_estimate"
+        },
+        "batches/24/known_estimate_usd": {
+          "value": 0.0070734,
+          "role": "known_estimate"
+        },
+        "batches/25/known_estimate_usd": {
+          "value": 0.036241499999999996,
+          "role": "known_estimate"
+        },
+        "batches/26/known_estimate_usd": {
+          "value": 0.0043343999999999995,
+          "role": "known_estimate"
+        },
+        "batches/27/known_estimate_usd": {
+          "value": 0.0043392,
+          "role": "known_estimate"
+        },
+        "batches/28/known_estimate_usd": {
+          "value": 0.0032237999999999998,
+          "role": "known_estimate"
+        },
+        "batches/29/known_estimate_usd": {
+          "value": 0.0356412,
+          "role": "known_estimate"
+        },
+        "batches/30/known_estimate_usd": {
+          "value": 0.0037571999999999996,
+          "role": "known_estimate"
+        },
+        "batches/31/known_estimate_usd": {
+          "value": 0.014222699999999998,
+          "role": "known_estimate"
+        },
+        "batches/32/known_estimate_usd": {
+          "value": 0.00405,
+          "role": "known_estimate"
+        },
+        "batches/33/known_estimate_usd": {
+          "value": 0.0045179999999999994,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.5732733,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "anchor_calls",
+          "value": 323
+        },
+        {
+          "path": "batches/0/batch",
+          "value": "public-translation"
+        },
+        {
+          "path": "batches/0/calls",
+          "value": 22
+        },
+        {
+          "path": "batches/0/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/0/raw_evidence_scope",
+          "value": "public original source only"
+        },
+        {
+          "path": "batches/1/batch",
+          "value": "mixed-baseline"
+        },
+        {
+          "path": "batches/1/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/1/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/1/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/2/batch",
+          "value": "temporal-r1"
+        },
+        {
+          "path": "batches/2/calls",
+          "value": 2
+        },
+        {
+          "path": "batches/2/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/2/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/3/batch",
+          "value": "temporal-r2"
+        },
+        {
+          "path": "batches/3/calls",
+          "value": 2
+        },
+        {
+          "path": "batches/3/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/3/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/4/batch",
+          "value": "temporal-r2-repeat"
+        },
+        {
+          "path": "batches/4/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/4/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/4/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/5/batch",
+          "value": "public-temporal-v1"
+        },
+        {
+          "path": "batches/5/calls",
+          "value": 13
+        },
+        {
+          "path": "batches/5/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/5/raw_evidence_scope",
+          "value": "public original source only"
+        },
+        {
+          "path": "batches/6/batch",
+          "value": "temporal-r3"
+        },
+        {
+          "path": "batches/6/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/6/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/6/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/7/batch",
+          "value": "mixed-multiscale"
+        },
+        {
+          "path": "batches/7/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/7/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/7/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/8/batch",
+          "value": "public-temporal-v2"
+        },
+        {
+          "path": "batches/8/calls",
+          "value": 13
+        },
+        {
+          "path": "batches/8/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/8/raw_evidence_scope",
+          "value": "public original source only"
+        },
+        {
+          "path": "batches/9/batch",
+          "value": "mixed-temp0"
+        },
+        {
+          "path": "batches/9/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/9/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/9/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/10/batch",
+          "value": "mixed-focused"
+        },
+        {
+          "path": "batches/10/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/10/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/10/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/11/batch",
+          "value": "mixed-focused-complete"
+        },
+        {
+          "path": "batches/11/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/11/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/11/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/12/batch",
+          "value": "mixed-focused-complete-repeat"
+        },
+        {
+          "path": "batches/12/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/12/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/12/raw_evidence_scope",
+          "value": "local only; approved private source excerpts excluded from Git"
+        },
+        {
+          "path": "batches/13/batch",
+          "value": "public-focused-regression"
+        },
+        {
+          "path": "batches/13/calls",
+          "value": 13
+        },
+        {
+          "path": "batches/13/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/13/raw_evidence_scope",
+          "value": "public original source only"
+        },
+        {
+          "path": "batches/14/batch",
+          "value": "public-full32-first-stopped"
+        },
+        {
+          "path": "batches/14/calls",
+          "value": 39
+        },
+        {
+          "path": "batches/14/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/14/raw_evidence_scope",
+          "value": "public original source only"
+        },
+        {
+          "path": "batches/15/batch",
+          "value": "public-route-fix"
+        },
+        {
+          "path": "batches/15/calls",
+          "value": 10
+        },
+        {
+          "path": "batches/15/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/15/raw_evidence_scope",
+          "value": "public original source only"
+        },
+        {
+          "path": "batches/16/batch",
+          "value": "public-full32-second-stopped"
+        },
+        {
+          "path": "batches/16/calls",
+          "value": 40
+        },
+        {
+          "path": "batches/16/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/16/raw_evidence_scope",
+          "value": "public original source only"
+        },
+        {
+          "path": "batches/17/batch",
+          "value": "public-remainder"
+        },
+        {
+          "path": "batches/17/calls",
+          "value": 24
+        },
+        {
+          "path": "batches/17/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/17/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/18/batch",
+          "value": "public-scopefix-v1"
+        },
+        {
+          "path": "batches/18/calls",
+          "value": 25
+        },
+        {
+          "path": "batches/18/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/18/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/19/batch",
+          "value": "public-scopefix-v2"
+        },
+        {
+          "path": "batches/19/calls",
+          "value": 25
+        },
+        {
+          "path": "batches/19/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/19/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/20/batch",
+          "value": "mixed-scopefix"
+        },
+        {
+          "path": "batches/20/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/20/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/20/raw_evidence_scope",
+          "value": "local only, specifically approved4private excerpts; excluded fromGit"
+        },
+        {
+          "path": "batches/21/batch",
+          "value": "mixed-citationfix"
+        },
+        {
+          "path": "batches/21/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/21/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/21/raw_evidence_scope",
+          "value": "local only, specifically approved4private excerpts; excluded fromGit"
+        },
+        {
+          "path": "batches/22/batch",
+          "value": "mixed-citation-repeat"
+        },
+        {
+          "path": "batches/22/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/22/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/22/raw_evidence_scope",
+          "value": "local only, specifically approved4private excerpts; excluded fromGit"
+        },
+        {
+          "path": "batches/23/batch",
+          "value": "public-citation-regression"
+        },
+        {
+          "path": "batches/23/calls",
+          "value": 35
+        },
+        {
+          "path": "batches/23/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/23/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/24/batch",
+          "value": "public-inference-boundary"
+        },
+        {
+          "path": "batches/24/calls",
+          "value": 12
+        },
+        {
+          "path": "batches/24/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/24/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/25/batch",
+          "value": "public-full32-final"
+        },
+        {
+          "path": "batches/25/calls",
+          "value": 64
+        },
+        {
+          "path": "batches/25/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/25/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/26/batch",
+          "value": "public-queryvariants-v1"
+        },
+        {
+          "path": "batches/26/calls",
+          "value": 9
+        },
+        {
+          "path": "batches/26/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/26/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/27/batch",
+          "value": "public-queryvariants-v2"
+        },
+        {
+          "path": "batches/27/calls",
+          "value": 9
+        },
+        {
+          "path": "batches/27/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/27/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/28/batch",
+          "value": "public-functionwords"
+        },
+        {
+          "path": "batches/28/calls",
+          "value": 6
+        },
+        {
+          "path": "batches/28/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/28/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/29/batch",
+          "value": "public-full32-functionwords"
+        },
+        {
+          "path": "batches/29/calls",
+          "value": 64
+        },
+        {
+          "path": "batches/29/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/29/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/30/batch",
+          "value": "mixed-functionwords"
+        },
+        {
+          "path": "batches/30/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/30/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/30/raw_evidence_scope",
+          "value": "local only, specifically approved4private excerpts; excluded fromGit"
+        },
+        {
+          "path": "batches/31/batch",
+          "value": "public-minimal-answer"
+        },
+        {
+          "path": "batches/31/calls",
+          "value": 25
+        },
+        {
+          "path": "batches/31/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/31/raw_evidence_scope",
+          "value": "public NIST only"
+        },
+        {
+          "path": "batches/32/batch",
+          "value": "mixed-minimal-answer"
+        },
+        {
+          "path": "batches/32/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/32/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/32/raw_evidence_scope",
+          "value": "local only, specifically approved4private excerpts; excluded fromGit"
+        },
+        {
+          "path": "batches/33/batch",
+          "value": "mixed-default-answer-retained"
+        },
+        {
+          "path": "batches/33/calls",
+          "value": 8
+        },
+        {
+          "path": "batches/33/unknown_charge",
+          "value": false
+        },
+        {
+          "path": "batches/33/raw_evidence_scope",
+          "value": "local only, same4 specifically approved private excerpts; excluded fromGit"
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 887
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        },
+        {
+          "path": "cost_basis",
+          "value": "peak cache-miss conservative estimate, not provider invoice"
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-insufficient-20261104-live\\budget-ledger.json",
+      "sha256": "1f00604d261ff638177acfea6dd843f40f37cd9a4e82db5810a16962d0001b05",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.240855,
+          "role": "known_estimate"
+        },
+        "batch_known_estimate_usd": {
+          "value": 0.0039324,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.2447874,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 270
+        },
+        {
+          "path": "batch_calls",
+          "value": 6
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 276
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-interleaved-20261104-live\\budget-ledger.json",
+      "sha256": "ffd8625dc303f8f11e18fdbfbeae2efea455ff70b8610d60ca2c56116bc2e843",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.2447874,
+          "role": "known_estimate"
+        },
+        "batch_known_estimate_usd": {
+          "value": 0.0046521,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.2494395,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 276
+        },
+        {
+          "path": "batch_calls",
+          "value": 10
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 286
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-leading-20261104-r2-live\\budget-ledger.json",
+      "sha256": "a99bdbb8c98dc53d8f95caaf26994c429c298411e02cc2505f3fa783d07edfe6",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "standing_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.2366499,
+          "role": "known_estimate"
+        },
+        "batch_known_estimate_usd": {
+          "value": 0.0042051,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.240855,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 263
+        },
+        {
+          "path": "batch_calls",
+          "value": 7
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 270
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        },
+        {
+          "path": "rate_scope",
+          "value": "conservative cache-miss peak input .3/output1.2 USD per million; not invoice"
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-natural-zh-20261104-live\\budget-ledger.json",
+      "sha256": "58f6c72c60f01bb22ebf306e6b7e28d314639c153c33045dc92a1b07ecdb5497",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.2494395,
+          "role": "known_estimate"
+        },
+        "batch_known_estimate_usd": {
+          "value": 0.0049461,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.2543856,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 286
+        },
+        {
+          "path": "batch_calls",
+          "value": 8
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 294
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-natural-zh-20261104-r2-live\\budget-ledger.json",
+      "sha256": "425b12b845cd5ccb192700b0f27f642ef8551f68946be77e77b2c698cb59464f",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.2543856,
+          "role": "known_estimate"
+        },
+        "batch_known_estimate_usd": {
+          "value": 0.0053373,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.2597229,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 294
+        },
+        {
+          "path": "batch_calls",
+          "value": 8
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 302
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-natural-zh-20261104-repeat-live\\budget-ledger.json",
+      "sha256": "1f5f4d5c0c15f248ae0cb6c481844664ce8db7e5f7a91960b842a2fb187b3528",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.2675865,
+          "role": "known_estimate"
+        },
+        "batch_known_estimate_usd": {
+          "value": 0.0051033,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.2726898,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 315
+        },
+        {
+          "path": "batch_calls",
+          "value": 8
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 323
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-paramfix-regression-20261104-live\\budget-ledger.json",
+      "sha256": "b8dd76eb4e537adc00fce7e98d3a5bc773c737281218269d0bdd1242271fac74",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.2597229,
+          "role": "known_estimate"
+        },
+        "batch_known_estimate_usd": {
+          "value": 0.0078636,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.2675865,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "prior_calls",
+          "value": 302
+        },
+        {
+          "path": "batch_calls",
+          "value": 13
+        },
+        {
+          "path": "cumulative_calls",
+          "value": 315
+        },
+        {
+          "path": "unknown_current_charge",
+          "value": false
+        }
+      ],
+      "parse_error": null
+    },
+    {
+      "path": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP\\.worktrees\\ledger-schema\\docs\\engineering-delivery\\nist-public-http-switch-20261104-live\\budget-ledger.json",
+      "sha256": "7021ba9f3d4297e0a68d00b77c5fe88207449388fa0756e198dc0a101f6ce60f",
+      "role_field_counts": {
+        "budget_cap": 1,
+        "known_estimate": 3
+      },
+      "amount_fields": {
+        "approved_total_usd": {
+          "value": 3,
+          "role": "budget_cap"
+        },
+        "prior_known_estimate_usd": {
+          "value": 0.2330544,
+          "role": "known_estimate"
+        },
+        "current_known_estimate_usd": {
+          "value": 0.0035955,
+          "role": "known_estimate"
+        },
+        "cumulative_known_estimate_usd": {
+          "value": 0.2366499,
+          "role": "known_estimate"
+        }
+      },
+      "out_of_schema_fields": [],
+      "non_amount_fields": [
+        {
+          "path": "current_attempts",
+          "value": 8
+        },
+        {
+          "path": "cumulative_attempts",
+          "value": 263
+        },
+        {
+          "path": "current_cost_unknown",
+          "value": false
+        },
+        {
+          "path": "policy",
+          "value": "peak cache-miss conservative estimates; not actual invoice; historical unknown503 outside this current grant ledger"
+        }
+      ],
+      "parse_error": null
+    }
+  ]
+}

@@ -1,0 +1,1270 @@
+{
+  "roadmap": "EVALUATION_LOOP.md",
+  "continuation": "docs/engineering-delivery/cisp-coverage-20261128/continuation.json",
+  "summary": {
+    "ok": 47,
+    "missing_file": 0,
+    "number_mismatch": 2,
+    "unverifiable": 4
+  },
+  "findings": [
+    {
+      "line": 7,
+      "section": "total-goals",
+      "title": "11月29日完整A/B两组三轮实测完成",
+      "text": "- **11月29日完整A/B两组三轮实测完成**。29次/29回执，估算0.096786元。A1自主选中第3页，B2范围准确，12/12双审通过。B1说明仍有未落在引用窗口的内容，整体门槛未过。两个中台已更新，十领域10题已在本机独立命题并封存。见[实测与封存准备](docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_MULTITURN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_MULTITURN_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "final_multiturn_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 29,
+          "continuation": 29,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 29,
+          "continuation": 29,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.096786,
+          "continuation": 0.096786,
+          "match": true
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 9,
+      "section": "total-goals",
+      "title": "11月29日最终原20题实测完成，门槛未通过",
+      "text": "- **11月29日最终原20题实测完成，门槛未通过**。80次/80回执，估算0.256342元，模型双审19/20。01-01召回但漏选第3页，02-02找回并引用第5页、范围仍漏。两个中台已更新。完整A/B关系复核候选断网通过，最多29次、0.500000元，待批。见[实测与多轮准备](docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_ORIGINAL20_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_ORIGINAL20_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "final_original_20_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 80,
+          "continuation": 80,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 80,
+          "continuation": 80,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.256342,
+          "continuation": 0.256342,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 29,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.5,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 11,
+      "section": "total-goals",
+      "title": "11月29日02-02编号及范围实测通过，原20题最终首批已冻结",
+      "text": "- **11月29日02-02编号及范围实测通过，原20题最终首批已冻结**。3次/3回执，估算0.006362元，双审2/2。两个中台已更新。原20题20次隔离断网问答、40份模拟审阅通过；正式最多80次、0.900000元，待批。完整多轮和新封存仍待。见[单题实测和最终准备](docs/engineering-delivery/cisp-coverage-20261128/PROJECTION_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/PROJECTION_OPEN_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "projection_open_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 3,
+          "continuation": 3,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 3,
+          "continuation": 3,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.006362,
+          "continuation": 0.006362,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 80,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.9,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 13,
+      "section": "total-goals",
+      "title": "11月29日检索衔接实测完成，02-02仅编号仍待真实复测",
+      "text": "- **11月29日检索衔接实测完成，02-02仅编号仍待真实复测**。8次/8回执，估算0.036108元。合成题和01-01双审通过；02-02实际找回第5页，单来源编号错配拦截。两个中台已更新，真实返回本机重放通过，下一批最多3次、0.145152元，待批。见[实测及最终准备](docs/engineering-delivery/cisp-coverage-20261128/RETRIEVAL_PILOT_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/RETRIEVAL_PILOT_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "retrieval_pilot_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 8,
+          "continuation": 8,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 8,
+          "continuation": 8,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.036108,
+          "continuation": 0.036108,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 3,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.145152,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 15,
+      "section": "total-goals",
+      "title": "11月29日等价分段实测完成，隔离检索预检已完成",
+      "text": "- **11月29日等价分段实测完成，隔离检索预检已完成**。10次/10回执，估算0.038126元。01-01、02-02双审通过，01-01复述仍改变原文语气，合成题仍有跨阶段推断。两个中台已更新，45种冻结检索原前6保持，02-02辅助命中第2。下一批最多10次、0.483840元，待批。见[实测与衔接预检](docs/engineering-delivery/cisp-coverage-20261128/COVERAGE_BOUND_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/COVERAGE_BOUND_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "coverage_bound_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 10,
+          "continuation": 10,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 10,
+          "continuation": 10,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.038126,
+          "continuation": 0.038126,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 10,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.48384,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 17,
+      "section": "total-goals",
+      "title": "11月29日分项锚点实测完成，01-01与02-02仍开放",
+      "text": "- **11月29日分项锚点实测完成，01-01与02-02仍开放**。8次/8回执，估算0.013846元。01-01分项正确，等价分段误拦截；02-02漏范围标题；03-02说明只据AES原文并双审通过。双中台已更新。逐行等价和范围标题已在本机验证，新批最多10次、0.483840元，待批。见[实测](docs/engineering-delivery/cisp-coverage-20261128/ANCHOR_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/ANCHOR_OPEN_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "anchor_open_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 8,
+          "continuation": 8,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 8,
+          "continuation": 8,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.013846,
+          "continuation": 0.013846,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 10,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.48384,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 19,
+      "section": "total-goals",
+      "title": "11月29日最小原文窗口实测完成，3道仍有结构或来源问题",
+      "text": "- **11月29日最小原文窗口实测完成，3道仍有结构或来源问题**。17次/17回执，估算0.061140元。01-01二次选对两页却因首轮合并问项拦截，02-02已直接作答，03-02解释引用未选依据，05-02、06-01双审通过。两个中台已更新。下一批最多13次、0.628992元，待批准。见[本轮实测](docs/engineering-delivery/cisp-coverage-20261128/SCOPE_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/SCOPE_OPEN_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "scope_open_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 17,
+          "continuation": 17,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 17,
+          "continuation": 17,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.06114,
+          "continuation": 0.06114,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 13,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.628992,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 21,
+      "section": "total-goals",
+      "title": "11月29日明确判断实测完成，仍有5个本机来源与范围问题",
+      "text": "- **11月29日明确判断实测完成，仍有5个本机来源与范围问题**。30次/30回执，估算0.103832元。原题5/7双审通过。01-01保留联合条件但双审分歧，02-02明确作答仍多选，06-01输出拦截。合成正反审阅符合预期。本机两中台已更新，下一批最多19次、0.919296元，待批。见[实测报告](docs/engineering-delivery/cisp-coverage-20261128/JUDGMENT_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/JUDGMENT_OPEN_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "judgment_open_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 30,
+          "continuation": 30,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 30,
+          "continuation": 30,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.103832,
+          "continuation": 0.103832,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 19,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.919296,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 23,
+      "section": "total-goals",
+      "title": "11月29日原20题11道未达标题实测完成，剩7道待修",
+      "text": "- **11月29日原20题11道未达标题实测完成，剩7道待修**。30次/30回执，估算0.166652元。01-01保留第3页条件并说明缺证，双审一过一败；02-02选中直接原文仍漏判断。4道原答重审通过，其他题仍有5份审阅错认题设。两个中台已更新。新批已冻结，最多32次、1.548288元，待批准。见[实测报告](docs/engineering-delivery/cisp-coverage-20261128/ORIGINAL_OPEN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/ORIGINAL_OPEN_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "original_open_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 30,
+          "continuation": 30,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 30,
+          "continuation": 30,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.166652,
+          "continuation": 0.166652,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 32,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 1.548288,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "open",
+          "roadmap": 7,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 25,
+      "section": "total-goals",
+      "title": "11月29日关系绑定实测，A1选段通过、完整回答仍未通过",
+      "text": "- **11月29日关系绑定实测，A1选段通过、完整回答仍未通过**。23次/23回执，估算0.092380元。A1留住第3页 BCM 与 DRP 联合条件，双审仍判更一般关系及缺证界限说明不足。3道合成题、07-01和B2通过。两中台已更新。原20题的11道未达标题已冻结，最多30次、1.451520元，待批准。见[实测与外发清单说明](docs/engineering-delivery/cisp-coverage-20261128/RELATION_BOUND_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/RELATION_BOUND_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "relation_bound_live",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 23,
+          "continuation": 23,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 23,
+          "continuation": 23,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.09238,
+          "continuation": 0.09238,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 30,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 1.45152,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 27,
+      "section": "total-goals",
+      "title": "11月29日本机收尾核对完成，真实门禁未通过",
+      "text": "- **11月29日本机收尾核对完成，真实门禁未通过**。从原始日志复算148次回执；原20题11个未达标案例逐题定位，发现7份审阅把题设当成回答断言，6道固定证据回放通过，02-02找到直接原文。双中台已更新，55项测试及23个断网模拟步骤通过，外发0。定向批仍待批准，后续真实验收依赖该批结果。见[本机收尾报告](docs/engineering-delivery/cisp-coverage-20261128/LOCAL_CLOSEOUT.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/LOCAL_CLOSEOUT.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "unverifiable",
+      "reason": "行内没有可核对数字",
+      "number_checks": []
+    },
+    {
+      "line": 29,
+      "section": "total-goals",
+      "title": "11月29日关系说明原文绑定离线通过",
+      "text": "- **11月29日关系说明原文绑定离线通过**。3道新开发题和A1、07-01、B2回放均完成。A1只选定义时阻止泛化，缺证先呈现已知事实，55项测试及23个断网模拟步骤通过。双中台已更新，外部调用0。真实清单已冻结，最多23次、1.112832元，等待确认。见[原文绑定](docs/engineering-delivery/cisp-coverage-20261128/RELATION_BOUND.md)及[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/RELATION_BOUND.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "relation_bound",
+      "number_checks": [
+        {
+          "field": "max_calls",
+          "roadmap": 23,
+          "continuation": 23,
+          "match": true
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 1.112832,
+          "continuation": 1.112832,
+          "match": true
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 31,
+      "section": "total-goals",
+      "title": "11月29日关系证据二次核对实测完成，A1仍未达标",
+      "text": "- **11月29日关系证据二次核对实测完成，A1仍未达标**。23次/23回执，估算0.089060元。原07-01和B2双审通过。A1的核对只选第4页，漏选第3页联合条件；合成缺证负例仍有覆盖争议。两个中台已更新，当前不能收尾。见[真实复测和剩余条件](docs/engineering-delivery/cisp-coverage-20261128/RELATION_RECHECK_RESULTS.md)与[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/RELATION_RECHECK_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "relation_recheck",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 23,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "receipts",
+          "roadmap": 23,
+          "continuation": 23,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.08906,
+          "continuation": 0.08906,
+          "match": true
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 33,
+      "section": "total-goals",
+      "title": "11月29日关系证据二次核对离线通过",
+      "text": "- **11月29日关系证据二次核对离线通过**。恢复后复核上一提交CI成功，53项针对性测试、6题隔离回放和23个模拟步骤通过。A1两个入口的共同条件重新核对，B2防退步。两个中台已更新，外部调用0。定向真实清单已冻结，最多23次、1.112832元，待授权。见[二次核对](docs/engineering-delivery/cisp-coverage-20261128/RELATION_RECHECK.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/RELATION_RECHECK.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "unverifiable",
+      "reason": "continuation.json 缺失、损坏或没有匹配的顶层键",
+      "number_checks": []
+    },
+    {
+      "line": 35,
+      "section": "total-goals",
+      "title": "11月28日三批CISP最终验收已完成，上线门槛未过",
+      "text": "- **11月28日三批CISP最终验收已完成，上线门槛未过**。36题次、148次/148回执，估算0.517352元，无新增未知费用。A1两条入口均取到第3页却漏选联合条件。封存指定块8/10，另两题均有等效原文并双审通过。两中台已更新。五小时额度剩9%，保存交付后暂停新实验。见[真实验收](docs/engineering-delivery/cisp-coverage-20261128/FINAL_ACCEPTANCE_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/FINAL_ACCEPTANCE_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "final_acceptance",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 148,
+          "continuation": 148,
+          "match": true
+        },
+        {
+          "field": "receipts",
+          "roadmap": 148,
+          "continuation": 148,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.517352,
+          "continuation": 0.517352,
+          "match": true
+        },
+        {
+          "field": "five_hour_remaining_percent_at_pause",
+          "roadmap": 9,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "holdout_exact_hits",
+          "roadmap": 8,
+          "continuation": 8,
+          "match": true
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 37,
+      "section": "total-goals",
+      "title": "11月28日三批CISP最终验收已冻结并通过本机预检",
+      "text": "- **11月28日三批CISP最终验收已冻结并通过本机预检**。原20题、A/B完整三轮、十领域新独立封存题均已备齐。候选源码CI成功，两个中台记录36条预检和166段资料快照，新封存前6指定页8/10，保留两条漏检。最终批零派发，最多148次、2.72元。见[最终验收准备](docs/engineering-delivery/cisp-coverage-20261128/FINAL_ACCEPTANCE_PREPARATION.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/FINAL_ACCEPTANCE_PREPARATION.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "unverifiable",
+      "reason": "continuation.json 缺失、损坏或没有匹配的顶层键",
+      "number_checks": []
+    },
+    {
+      "line": 39,
+      "section": "total-goals",
+      "title": "11月28日A1同证据编排的固定答复双审通过，推进最终验收准备",
+      "text": "- **11月28日A1同证据编排的固定答复双审通过，推进最终验收准备**。2次/2回执，估算0.017964元。两审确认关系与联合条件；两个中台已更新。两组无网演练6轮完成，新封存题在本机独立命题。见[结果和准备](docs/engineering-delivery/cisp-coverage-20261128/COMPOSITION_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/COMPOSITION_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "a1_composition",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 2,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "receipts",
+          "roadmap": 2,
+          "continuation": 2,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.017964,
+          "continuation": 0.017964,
+          "match": true
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 41,
+      "section": "total-goals",
+      "title": "11月28日A1选中第3页联合条件，整题关系表述仍待验收",
+      "text": "- **11月28日A1选中第3页联合条件，整题关系表述仍待验收**。3次/3回执，估算0.022556元。第3页原文及BCM与DRP条件均保留，关系问项重复定义且没有讲清联系，两审均判覆盖失败。两中台已更新。本机准备去重后的答案双审及最终输入盘点（26个原问、十领域30页），均未外发。见[本轮报告](docs/engineering-delivery/cisp-coverage-20261128/QUALIFIED_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/QUALIFIED_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "a1_qualified_candidate",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 3,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "receipts",
+          "roadmap": 3,
+          "continuation": 3,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.022556,
+          "continuation": 0.022556,
+          "match": true
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 43,
+      "section": "total-goals",
+      "title": "11月28日A1找回关系页后实测仍未达标",
+      "text": "- **11月28日A1找回关系页后实测仍未达标**。3次/3回执，估算0.012878元。模型选对第4页两定义，未选已送达的第3页联合条款，双审一过一败。限定关系的隔离渲染补齐，44项离线测试和3条固定回放通过，本机模型对照超时或内存不足。两个中台已更新，最终验收门槛仍开放。见[完整题复测](docs/engineering-delivery/cisp-coverage-20261128/RECOVERED_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/RECOVERED_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "a1_recovered",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 3,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "receipts",
+          "roadmap": 3,
+          "continuation": 3,
+          "match": true
+        },
+        {
+          "field": "estimate_cny",
+          "roadmap": 0.012878,
+          "continuation": 0.012878,
+          "match": true
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 45,
+      "section": "total-goals",
+      "title": "11月28日B2范围正反对照通过，A1找回原PDF关系证据",
+      "text": "- **11月28日B2范围正反对照通过，A1找回原PDF关系证据**。7次/7回执，保守估算0.0035217美元。原B2双审判范围失败，新B2双审通过；A1关系单项仍为空。原V4.2课件第3页确有关系依据，本机真实稀疏路径排行第6，旧前5漏页。双中台已更新。完整A1同题复测逐字清单已冻结，最多3次、0.145152元，等待批准。见[对照及原件检查](docs/engineering-delivery/cisp-coverage-20261128/GATE_PROBE_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/GATE_PROBE_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "gate_probe",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 7,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "receipts",
+          "roadmap": 7,
+          "continuation": 7,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 3,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.145152,
+          "continuation": 0.338688,
+          "match": false
+        }
+      ],
+      "outcome": "number_mismatch"
+    },
+    {
+      "line": 47,
+      "section": "total-goals",
+      "title": "11月28日关系证据与追问范围受控复测完成，定向门槛仍开放",
+      "text": "- **11月28日关系证据与追问范围受控复测完成，定向门槛仍开放**。14次/14回执，保守估算0.0088272美元。02-02、A2、新B2均双审通过；A1所选原文未回答关系，原B2的两次范围审阅均漏报。两个中台已更新。A1关系单项与B2正反范围对照已在本机验证切分，冻结最多7次、0.338688元，等待授权。见[真实定向复测](docs/engineering-delivery/cisp-coverage-20261128/FOLLOWUP_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/FOLLOWUP_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "followup",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 14,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "receipts",
+          "roadmap": 14,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 7,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_cny",
+          "roadmap": 0.338688,
+          "continuation": 0.677376,
+          "match": false
+        }
+      ],
+      "outcome": "number_mismatch"
+    },
+    {
+      "line": 49,
+      "section": "total-goals",
+      "title": "11月28日逐问项真实复测完成，收尾定向门槛未过",
+      "text": "- **11月28日逐问项真实复测完成，收尾定向门槛未过**。34次/34回执，保守估算新增0.0206379美元，本轮无新增未知费用。开发及负例均符合预期，02-02、新B2通过。A1漏关系依据、A2审阅分歧、原B2仅1/2正确判多选。两个中台已更新。已核对原20题和两组多轮的输入，旧封存题已曝光，最终需新封存。对照复测范围已缩小，最多14次、0.1016064美元，待授权。见[真实结果](docs/engineering-delivery/cisp-coverage-20261128/REAL_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/REAL_RESULTS.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "topic": "real",
+      "number_checks": [
+        {
+          "field": "dispatched",
+          "roadmap": 34,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "receipts",
+          "roadmap": 34,
+          "continuation": 34,
+          "match": true
+        },
+        {
+          "field": "max_calls",
+          "roadmap": 14,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        },
+        {
+          "field": "max_usd",
+          "roadmap": 0.1016064,
+          "continuation": null,
+          "match": false,
+          "note": "账本无该字段，无法核对"
+        }
+      ],
+      "outcome": "ok"
+    },
+    {
+      "line": 51,
+      "section": "total-goals",
+      "title": "11月28日逐问项作答及覆盖审阅候选离线通过，等待真实复测授权",
+      "text": "- **11月28日逐问项作答及覆盖审阅候选离线通过，等待真实复测授权**。新开发4题，历史候选4题，漏答或多选负例5份。43项针对性测试通过，两个中台已更新。本机外部调用0。两批合计最多34次、0.2467584美元。收尾须在该候选通过定向复测后，再验证原20题、完整多轮及独立封存题。见[本轮与收尾门槛](docs/engineering-delivery/cisp-coverage-20261128/README.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-coverage-20261128/README.md",
+        "docs/engineering-delivery/cisp-coverage-20261128/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "unverifiable",
+      "reason": "continuation.json 缺失、损坏或没有匹配的顶层键",
+      "number_checks": []
+    },
+    {
+      "line": 53,
+      "section": "total-goals",
+      "title": "11月28日部分作答、原B2双审与完整多轮真实复测完成，质量门槛未过",
+      "text": "- **11月28日部分作答、原B2双审与完整多轮真实复测完成，质量门槛未过**。42次/42回执，估算新增0.0161463美元，无新增未知费用。开发3题符合预期，02-02选择了原文但范围错配，原B2仅1/2审阅检出多选。A、B共6/6轮完成并命中原证据，新B2正确缩到四项准备工作；A1漏答关系，A2部分作答范围不明。两中台已更新。见[真实结果](docs/engineering-delivery/cisp-focus-20261126/REAL_RESULTS.md)和[续接](docs/engineering-delivery/cisp-focus-20261126/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-focus-20261126/REAL_RESULTS.md",
+        "docs/engineering-delivery/cisp-focus-20261126/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 55,
+      "section": "total-goals",
+      "title": "11月28日两组多轮本机演练完成",
+      "text": "- **11月28日两组多轮本机演练完成**。使用冻结执行器和本地课程检索跑通6轮及12次模拟审阅。双审收到同组必要上文，注入的B2范围失败均正确落库。两中台隔离副本已更新，外部调用与费用皆为0。真实复测仍按原两批清单等待批准。见[演练记录](docs/engineering-delivery/cisp-focus-20261126/README.md#11月28日冻结多轮本机演练)和[续接](docs/engineering-delivery/cisp-focus-20261126/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-focus-20261126/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 57,
+      "section": "total-goals",
+      "title": "11月26日部分作答与选段范围回放",
+      "text": "- **11月26日部分作答与选段范围回放**。开发3题、历史2题，本机确认范围失败可阻止顶层审阅通过。02-02部分作答与B2最小选段已回放，模型自主选择及双审识别多选仍待验证。两中台已更新，外部调用0。两批最多42次、0.3048192美元，待批准。见[本机记录](docs/engineering-delivery/cisp-focus-20261126/README.md)与[续接](docs/engineering-delivery/cisp-focus-20261126/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-focus-20261126/README.md",
+        "docs/engineering-delivery/cisp-focus-20261126/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 59,
+      "section": "total-goals",
+      "title": "11月26日行号真实验收",
+      "text": "- **11月26日行号真实验收**。A、B完整三轮均完成，6/6命中原目标且原文、SSE和落库一致。B2审阅使用上文并核对了四项准备工作，但未指出多选邻近事项。02-02仍为空选段。31次/31回执，新增估算0.0104415美元，累计含旧预留1.9783490/3美元。两中台已更新。见[真实验收](docs/engineering-delivery/cisp-lines-20261125/REAL_RESULTS.md)和[续接](docs/engineering-delivery/cisp-lines-20261125/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-lines-20261125/REAL_RESULTS.md",
+        "docs/engineering-delivery/cisp-lines-20261125/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 61,
+      "section": "total-goals",
+      "title": "行号候选与多轮审阅本机回放完成",
+      "text": "- **行号候选与多轮审阅本机回放完成**。6道开发题和4道历史题验证原文取回，三次原格式拦截保留并成功回放，02-02本机验证部分作答，B2审阅增加同组上一轮。24项针对性测试通过。两中台已更新，外部调用0。02-02与两组完整三轮清单待批准，合计最多31次、0.2249856美元。见[本机记录](docs/engineering-delivery/cisp-lines-20261125/README.md)和[续接](docs/engineering-delivery/cisp-lines-20261125/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-lines-20261125/README.md",
+        "docs/engineering-delivery/cisp-lines-20261125/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 63,
+      "section": "total-goals",
+      "title": "摘录候选真实复测完成，完整多轮未过",
+      "text": "- **摘录候选真实复测完成，完整多轮未过**。06-01和监管题自行选全原文并双审通过，02-02空摘录，固定B2和多轮A1、B3因项目符号或换行不匹配被拦截。两组完成2/6轮，实际召回回合均命中且无外发越界。两中台更新。24次/24回执，保守费用0.0099579美元，累计含旧预留1.9679075/3美元。见[真实结果](docs/engineering-delivery/cisp-excerpt-20261125/REAL_RESULTS.md)和[续接](docs/engineering-delivery/cisp-excerpt-20261125/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-excerpt-20261125/REAL_RESULTS.md",
+        "docs/engineering-delivery/cisp-excerpt-20261125/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 65,
+      "section": "total-goals",
+      "title": "摘录候选本机回放完成",
+      "text": "- **摘录候选本机回放完成**。6道开发题的错误选择均拦截，4道历史题保留原失败并完成程序渲染回放。14项针对性检查及Ruff通过。两中台已更新，外部调用0。四题固定证据和两组完整三轮已冻结，最多40次、0.290304美元，待外发批准。见[本机记录](docs/engineering-delivery/cisp-excerpt-20261125/README.md)和[续接](docs/engineering-delivery/cisp-excerpt-20261125/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-excerpt-20261125/README.md",
+        "docs/engineering-delivery/cisp-excerpt-20261125/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 67,
+      "section": "total-goals",
+      "title": "五题定向真实复测完成，质量门槛未过",
+      "text": "- **五题定向真实复测完成，质量门槛未过**。两组改写均命中目标页，B组保留具体阶段。02-02原错误措辞未重现，但仍有无依据归纳。06-01五项齐全却称六项，监管题核心内容齐全但附带主体分类无原文支持。两中台已更新。17次/17回执，0.0194529美元，累计含旧预留1.9579496/3美元。见[真实结果](docs/engineering-delivery/cisp-followup-20261125/TARGETED_RESULTS.md)和[续接](docs/engineering-delivery/cisp-followup-20261125/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-followup-20261125/TARGETED_RESULTS.md",
+        "docs/engineering-delivery/cisp-followup-20261125/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 69,
+      "section": "total-goals",
+      "title": "11月25日本机开发与历史回放",
+      "text": "- **11月25日本机开发与历史回放**。新开发8题简化前后均7/8。A组保留真实改写，B组补回具体阶段后目标命中。06-01、封存监管题候选查询找回直接证据，02-02目标仍漏。两中台已更新，新增外部调用0。五题定向复测清单待批准，最多17次、0.1233792美元。见[本机记录](docs/engineering-delivery/cisp-followup-20261125/README.md)和[续接](docs/engineering-delivery/cisp-followup-20261125/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-followup-20261125/README.md",
+        "docs/engineering-delivery/cisp-followup-20261125/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 71,
+      "section": "total-goals",
+      "title": "11月21日真实验收已记录，质量门槛未过",
+      "text": "- **11月21日真实验收已记录，质量门槛未过**。原20题完成20，多轮完成2/6，两个第2轮越界拦截，封存10题完成10且原证据页命中9。02-02仍有无依据分类，06-01及封存监管题缺直接证据，06-02原错误未重现。132份回执对账，新增保守费用0.0806454美元，累计含旧预留1.9384967/3美元。两中台已更新。见[真实验收](docs/engineering-delivery/cisp-closeout-20261119/REAL_ACCEPTANCE.md)和[续接](docs/engineering-delivery/cisp-closeout-20261119/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-closeout-20261119/REAL_ACCEPTANCE.md",
+        "docs/engineering-delivery/cisp-closeout-20261119/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 73,
+      "section": "total-goals",
+      "title": "11月19日收尾验收准备",
+      "text": "- **11月19日收尾验收准备**：历史五题影响已逐题复核并录入双中台。02-02与06-02已补候选回答依据规则，真实复测待授权。06-01缺失直接证据，仍阻塞收尾。55项离线回归通过。原20题和6轮追问的冻结外发范围含96段、最多108次、0.7838208美元，新封存10题覆盖10领域，来源页召回9/10，真实问答和双审阅待批准。两批合计最多148次、1.0741248美元。见[进度](docs/engineering-delivery/cisp-closeout-20261119/README.md)和[续接](docs/engineering-delivery/cisp-closeout-20261119/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-closeout-20261119/README.md",
+        "docs/engineering-delivery/cisp-closeout-20261119/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 75,
+      "section": "total-goals",
+      "title": "11月16日原20题真实召回问答（完成，质量门槛未过）",
+      "text": "- **11月16日原20题真实召回问答（完成，质量门槛未过）**：新开发实际召回12→17/20、原题13→15/20；用户明确批准20题/81段后，真实Flash问答完成20题、80次/80回执。出处身份20/20，双AI分项38通过/2不确定，另有当前AI复查发现06-02覆盖率与适用范围混淆；不晋级默认。首批池60配置遗漏触发范围拦截，恢复固定30，保留失败及第三题路由回执复用；实际20题上下文与冻结相同。两中台留存及6个open问题完成，默认库哈希不变。新增保守费用0.0377805美元，累计含旧未知预留1.8578513/3美元。见[真实报告](docs/engineering-delivery/cisp-recall-20261116/REAL_RESULTS.md)、[账本](docs/engineering-delivery/cisp-recall-20261116/budget-ledger.json)与[续接](docs/engineering-delivery/cisp-recall-20261116/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-recall-20261116/REAL_RESULTS.md",
+        "docs/engineering-delivery/cisp-recall-20261116/budget-ledger.json",
+        "docs/engineering-delivery/cisp-recall-20261116/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 77,
+      "section": "total-goals",
+      "title": "11月16日审阅一致性与真实本地检索诊断",
+      "text": "- **11月16日审阅一致性与真实本地检索诊断**：上一提交CI43743990437成功；原课程20题真实稀疏路径有/无特征均13/20目标命中，漏检目标BM25排248，未宣称修复。新增只读AI审阅一致性审计，26份历史审阅检出4份矛盾并保留unknown；32项测试与Ruff通过，零新模型调用。见[记录](docs/engineering-delivery/cisp-review-retrieval-20261116/README.md)和[续接](docs/engineering-delivery/cisp-review-retrieval-20261116/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-review-retrieval-20261116/README.md",
+        "docs/engineering-delivery/cisp-review-retrieval-20261116/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 79,
+      "section": "total-goals",
+      "title": "11月16日PDF形状误报修复",
+      "text": "- **11月16日PDF形状误报修复**：圆形包围盒误报合成红灯已复现，检测收紧至单个不透明矩形；19项回归及Ruff通过，真实已知遮挡2/2仍检出，零新模型调用。见[记录](docs/engineering-delivery/cisp-pdf-visibility-shapes-20261116/README.md)和[续接](docs/engineering-delivery/cisp-pdf-visibility-shapes-20261116/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-pdf-visibility-shapes-20261116/README.md",
+        "docs/engineering-delivery/cisp-pdf-visibility-shapes-20261116/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 81,
+      "section": "total-goals",
+      "title": "11月12日PDF遮挡文本只读审计（候选检测完成，待本提交CI）",
+      "text": "- **11月12日PDF遮挡文本只读审计（候选检测完成，待本提交CI）**：新增只读矢量遮挡启发式，不删除文字、不重建索引；真实已知遮挡2个span均提示，该页共23个候选，其余未人工确认；17个相关页未报警不等于干净。合成正反例及表格回归18通过、Ruff通过，零新增模型调用。详见[记录](docs/engineering-delivery/cisp-pdf-visibility-audit-20261112/README.md)及[续接](docs/engineering-delivery/cisp-pdf-visibility-audit-20261112/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-pdf-visibility-audit-20261112/README.md",
+        "docs/engineering-delivery/cisp-pdf-visibility-audit-20261112/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 83,
+      "section": "total-goals",
+      "title": "11月12日来源评分冲突门禁（实现，待本提交CI）",
+      "text": "- **11月12日来源评分冲突门禁（实现，待本提交CI）**：合成红灯重现来源维度 `unsupported` 仍获来源满分；最小修复后24项来源审阅/校准测试通过、Ruff通过，零新模型调用。只约束显式来源维度结构化风险，不能替代自由格式AI审阅核验；详见[记录](docs/engineering-delivery/cisp-source-grade-veto-20261112/README.md)与[续接](docs/engineering-delivery/cisp-source-grade-veto-20261112/continuation.json)。用户最新要求持续至额度用完，覆盖旧10%暂停阈值，不使用重置券。",
+      "refs": [
+        "docs/engineering-delivery/cisp-source-grade-veto-20261112/README.md",
+        "docs/engineering-delivery/cisp-source-grade-veto-20261112/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 85,
+      "section": "total-goals",
+      "title": "11月12日课程来源与条件忠实预检（质量未通过，不晋级）",
+      "text": "- **11月12日课程来源与条件忠实预检（质量未通过，不晋级）**：核对原10题7个同版原PDF页，3个V4.1原件缺失但V4.2另页可核；发现物理页/印刷页差异、图箭头丢失和PDF隐藏文本与可见页不一致。修订默认回答规则后，历史三题固定资料两轮仍有条件/图示问题和AI审阅矛盾；独立本地Qwen/Llama命题10题固定资料预检，出处身份10/10、AI顶层20次pass，但当前AI逐项核查5初步支持/3失败/2不确定，不是人工金标、真实检索或上线验收。用户授权本轮48次，均有回执，新费用保守估算0.0447747美元，含旧未知预留累计1.8200708/3美元。已测试题不再是未暴露封存集，详见[本轮记录](docs/engineering-delivery/cisp-source-conditions-20261112/README.md)与[续接](docs/engineering-delivery/cisp-source-conditions-20261112/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-source-conditions-20261112/README.md",
+        "docs/engineering-delivery/cisp-source-conditions-20261112/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 87,
+      "section": "total-goals",
+      "title": "11月12日历史审阅补完与命题候选（未完成独立封存）",
+      "text": "- **11月12日历史审阅补完与命题候选（未完成独立封存）**：用户批准的历史补审8次和课程命题10次已执行，18次都有回执，新增峰值保守估算0.0147429美元；含旧未知预留累计1.7752961/3美元。8份审阅顶层均通过，但5份有不支持或不确定的分项，按严格资料忠实门槛保留疑点及历史分歧。10题同DeepSeek上下文隔离命题候选中4条摘录非逐字连续匹配，且命题与被测模型相同，不构成独立模型命题或已封存验收。两中台私有副本已追加记录；后续新题答案及检索外发须另行确认。详见[本轮记录](docs/engineering-delivery/cisp-independent-holdout-20261111/README.md)与[续接](docs/engineering-delivery/cisp-independent-holdout-20261111/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-independent-holdout-20261111/README.md",
+        "docs/engineering-delivery/cisp-independent-holdout-20261111/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 89,
+      "section": "total-goals",
+      "title": "11月11日追问复测与封存候选",
+      "text": "- **11月11日追问复测与封存候选**：M-B2 在恢复 TLS 后重新执行，目标课程片段排名第 1，出处身份检查与两次 AI 审阅通过，5 次调用均有回执；这是单题对照，原批次失败保留。10 题本机候选共享已用语料且非独立命题，也尚未获新问题外发授权，不计作独立验收。上次未知费用无法从余额反推，继续预留；累计含预留 1.7605532/3 美元。详见[本轮记录](docs/engineering-delivery/cisp-followup-holdout-20261111/README.md)及[续接](docs/engineering-delivery/cisp-followup-holdout-20261111/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-followup-holdout-20261111/README.md",
+        "docs/engineering-delivery/cisp-followup-holdout-20261111/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 91,
+      "section": "total-goals",
+      "title": "11月11日 CISP 默认回答与真实课程检索（36题已尝试，有未完成项）",
+      "text": "- **11月11日 CISP 默认回答与真实课程检索（36题已尝试，有未完成项）**：默认提示改为课程依据与充分解释；真实稀疏检索和模型中35题有回答，1题因清单外片段在回答前拦截；两次AI审阅29题均通过、2题分歧、4题审阅截断。实际输出的11条出处误报已定位嵌套书名号，离线修复回放35/35身份通过，非修复后真实重跑。用户要求的独立封存验收仍未完成：10题候选同工作流生成、共享语料且已作离线观察，无独立人工金标。改写单题对照遭连接错误并触发来源边界，1次费用未知按0.0048288美元预留，暂停付费调用，不自动重试；总保守占用1.7585072/3美元。两中台记录、问题及限制见[本轮记录](docs/engineering-delivery/cisp-course-real-20261111/README.md)与[续接](docs/engineering-delivery/cisp-course-real-20261111/continuation.json)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-course-real-20261111/README.md",
+        "docs/engineering-delivery/cisp-course-real-20261111/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 93,
+      "section": "total-goals",
+      "title": "11月11日 CISP 出处身份修复（固定片段同题复测完成，实际检索验收未完成）",
+      "text": "- **11月11日 CISP 出处身份修复（固定片段同题复测完成，实际检索验收未完成）**：模型明确选择有效资料编号时由程序生成来源与页码；缺失、伪造或不匹配时保留回答并提示未核实。流式输出与SQL一致；77项相关测试通过、Ruff通过，零新增模型调用，同20题固定片段真实复测60次调用，程序出处身份20/20，上轮缺名称3/3本次写全；双AI审阅均通过，但整体评测中台仍20题证据不足，数据中台复测不标fixed。真实检索、多轮和封存验收未执行。身份校验不证明语义支持。见[本轮记录](docs/engineering-delivery/cisp-citation-identity-20261111/README.md)。",
+      "refs": [
+        "docs/engineering-delivery/cisp-citation-identity-20261111/README.md"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 95,
+      "section": "total-goals",
+      "title": "11月11日 CISP 课程问答（20题固定证据预检完成，存在出处缺失）",
+      "text": "- **11月11日 CISP 课程问答（20题固定证据预检完成，存在出处缺失）**：用户已明确以课程为依据、回答充分、来源可核验、缺口不编造，外部资料和历史回答不可自动成为知识证据；最终验收须CISP各领域、回归/封存隔离及两次AI审阅。已在本机准备10领域20题、10个对应片段和完整请求预览，固定证据单轮预检，准备期间零模型调用，未修改业务库；课程原文、版本权威性尚待核实。用户仅授权清单中的20题和10个固定课程片段发往DeepSeek，已完成60次调用，双AI审阅20/20均通过，但3题未写资料名称、审阅均漏检；保守估算0.0182409美元。私人材料仅保存在忽略的data目录，不推送。见[准备记录](docs/engineering-delivery/cisp-course-preparation-20261111/README.md)和[续接状态](docs/engineering-delivery/cisp-course-preparation-20261111/continuation.json)。真实检索、多轮及独立封存验收尚未准备，勿称已通过。",
+      "refs": [
+        "docs/engineering-delivery/cisp-course-preparation-20261111/README.md",
+        "docs/engineering-delivery/cisp-course-preparation-20261111/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 97,
+      "section": "total-goals",
+      "title": "11月10日精简回答扩大回归（实验及双中台记录完成，代码精确CI通过）",
+      "text": "- **11月10日精简回答扩大回归（实验及双中台记录完成，代码精确CI通过）**：出处标题确定性换行，SSE/SQL一致92/92；原40题两臂综合38/40→38/40（1修复/1退化/38未变），多轮两会话各3轮两臂均6/6。精简字符中位数474→189.5，但仍有虚构定位、句中出处和口头形式扩展，不晋级默认。实际Top2无重复40/40，取消已有父段折叠的诊断38/40出现重复，不新增检索去重或盲删块。4个真实批次192次Flash调用/0.0976107USD保守估算，105项相关回归通过；代码1926321已推送，[CI42849919473](https://github.com/AKArrok/CISP-Pilot/actions/runs/42849919473)637通过/13预期跳过，镜像/容器/6组Linux浏览器检查通过。源文复核为AI开发判读，非独立人工验收。见[本轮报告](docs/engineering-delivery/concise-regression-20261110/README.md)、[逐题原回答](docs/engineering-delivery/concise-regression-20261110/QA_COMPARISON.md)、[双中台记录](docs/engineering-delivery/concise-regression-20261110/platform-records.json)及[最新费用账本](docs/engineering-delivery/concise-regression-20261110/budget-ledger.json)。用户不因平台额度停止的新指令优先于下面历史暂停；默认库及索引只读，不部署。",
+      "refs": [
+        "docs/engineering-delivery/concise-regression-20261110/README.md",
+        "docs/engineering-delivery/concise-regression-20261110/QA_COMPARISON.md",
+        "docs/engineering-delivery/concise-regression-20261110/platform-records.json",
+        "docs/engineering-delivery/concise-regression-20261110/budget-ledger.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 99,
+      "section": "total-goals",
+      "title": "11月10日真实问答与优化（两批真实执行完成）",
+      "text": "- **11月10日真实问答与优化（两批真实执行完成）**：当前默认应用链路4题与同输入精简候选4题完成，共16次Flash调用/保守估算0.0096162USD，无思考/无自动重试。两批核心源文代理复核4/4、机械审计通过；字符中位数547→149.5，本轮延迟中位数5.148→2.922秒，样本小不作SLA或泛化。候选仍有题外二次通知句、1处出处未换行，不替换默认提示。实际两批/知识快照/改进复测已落入隔离中台，核心原判4项unchanged不冒称修复。真实使用发现schema2缺提示覆盖指纹，反例复现后最小补齐，49项回归通过，代码0e7d2b2的CI42783800319已success（625通过/13预期跳过）。最新额度97%已用，按剩余10%规则保存暂停，不再实验/推送；最终CI及暂停记录暂存本机。见[本轮记录](docs/engineering-delivery/live-platform-four-20261110/README.md)和[逐题原回答](docs/engineering-delivery/live-platform-four-20261110/QA_COMPARISON.md)。默认业务库哈希不变，未改默认索引或原失败。",
+      "refs": [
+        "docs/engineering-delivery/live-platform-four-20261110/README.md",
+        "docs/engineering-delivery/live-platform-four-20261110/QA_COMPARISON.md"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 101,
+      "section": "total-goals",
+      "title": "11月10日数据中台第一版（功能及限定工程验收完成）",
+      "text": "- **11月10日数据中台第一版（功能及限定工程验收完成）**：参考固定版本DataHub/OpenLineage/DVC，完成不可变知识快照、资产质量检查、失败分项/来源分析、候选切片血缘和追加改进/复测账本，见[实施记录](docs/engineering-delivery/data-platform-v1/README.md)、[使用说明](docs/engineering-delivery/data-platform-v1/USER_GUIDE.md)、[验证报告](docs/engineering-delivery/data-platform-v1/VALIDATION.md)。后端49通过，浏览器24项+重启通过；代码759a388的[CI42777739163](https://github.com/AKArrok/CISP-Pilot/actions/runs/42777739163)625通过/13预期跳过，镜像/容器/Linux浏览器通过。**本机完整回归1085通过/2失败/4跳过，非全绿**：既有50ms预算测试和恢复测试注册5秒超时，均在上一提交以相同用例复现，保留日志和缺口，未改策略或用例换绿灯。公开101块有71个重复正文、历史预览多候选；本机1077块/30来源索引对齐通过，原文指纹与历史执行未知。默认库及索引只读、零模型调用，不宣称回答质量改善、独立人工验收或部署。可读账本及收尾证据提交CI另核。",
+      "refs": [
+        "docs/engineering-delivery/data-platform-v1/README.md",
+        "docs/engineering-delivery/data-platform-v1/USER_GUIDE.md",
+        "docs/engineering-delivery/data-platform-v1/VALIDATION.md"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 103,
+      "section": "total-goals",
+      "title": "11月9日测评中台四项升级（代码与工程验收完成）",
+      "text": "- **11月9日测评中台四项升级（代码与工程验收完成）**：逐次/分项数据模型、并排比较与trace、实际离线审计任务取消恢复、审阅认领与分歧裁决均已实现，见 [实施记录](docs/engineering-delivery/evaluation-platform-v2/README.md)、[验证报告](docs/engineering-delivery/evaluation-platform-v2/VALIDATION.md)和[使用说明](docs/engineering-delivery/evaluation-platform-v2/USER_GUIDE.md)。本机1069通过/4跳过，定向31通过，浏览器19项+重启通过；800项任务保存5项后取消、恢复到800且前5项不重跑。代码d518730的[CI42644809334](https://github.com/AKArrok/CISP-Pilot/actions/runs/42644809334)成功，包含离线回归、镜像、容器及Linux浏览器门禁。两批历史原判39/40与37/40、1修复/3退化/36未变；新离线审计80项有1项引用检查失败，独立保留。默认业务库哈希不变、零新模型调用，无部署、无独立人工金标、不晋级默认回答。文档收尾提交CI另核。",
+      "refs": [
+        "docs/engineering-delivery/evaluation-platform-v2/README.md",
+        "docs/engineering-delivery/evaluation-platform-v2/VALIDATION.md",
+        "docs/engineering-delivery/evaluation-platform-v2/USER_GUIDE.md"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 105,
+      "section": "total-goals",
+      "title": "11月9日测评中台GitHub对照（调研完成，改进未实施）",
+      "text": "- **11月9日测评中台GitHub对照（调研完成，改进未实施）**：核读promptfoo、Langfuse、Phoenix、Ragas的相关执行器、数据模型、比较界面及审阅代码，固定提交/文件证据见 [调研记录](docs/engineering-delivery/evaluation-platform-reference-20261109/README.md)。下一轮优先补逐题逐次结果和分项评分、并排比较/trace、离线执行闭环、审阅队列；当前V1仍是历史证据审阅台，不以此前工程测试通过代替完整平台能力。",
+      "refs": [
+        "docs/engineering-delivery/evaluation-platform-reference-20261109/README.md"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 107,
+      "section": "total-goals",
+      "title": "11月9日测评中台交付（独立工作项）",
+      "text": "- **11月9日测评中台交付（独立工作项）**：用户授权先完成测评中台第一版，入口见 [目标与实施计划](docs/engineering-delivery/evaluation-platform-v1/README.md)。新增隔离评测库、历史导入、逐题证据、版本比较、追加复核、脱敏导出及零模型离线完整性检查；第一版代码验收完成：本机1056通过/3跳过，新中台浏览器15项+重启通过；f73b7ce的CI42577191076成功（591通过/13预期跳过、容器与Linux浏览器门禁通过）。历史同40题比较修复1/退化3/未变36，零新模型调用、默认库SHA不变；首次CI失败及夹具修正均保留。后续交付文档提交另核CI。此项不改写原历史语义结果，不代表默认回答晋级，也不替代下述认证/质量实验接续。",
+      "refs": [
+        "docs/engineering-delivery/evaluation-platform-v1/README.md"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 112,
+      "section": "total-goals",
+      "title": "最新质量与费用续跑记录",
+      "text": "- **最新质量与费用续跑记录**：[live-platform-four-20261110/continuation.json](docs/engineering-delivery/live-platform-four-20261110/continuation.json)、[账本](docs/engineering-delivery/live-platform-four-20261110/budget-ledger.json)。累计2029次调用、已知保守估算1.4449224USD＋旧未知预留0.0656585USD，合计占用1.5105809/3USD，剩余1.4894191USD，无待执行分配；不是账单。此前认证记录保留于[auth-limit-20261109](docs/engineering-delivery/auth-limit-20261109/continuation.json)。原40题质量与校准3/8未被本轮4题覆盖，不重复启动旧实验。",
+      "refs": [
+        "docs/engineering-delivery/live-platform-four-20261110/continuation.json",
+        "docs/engineering-delivery/live-platform-four-20261110/budget-ledger.json",
+        "docs/engineering-delivery/auth-limit-20261109/continuation.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    },
+    {
+      "line": 115,
+      "section": "total-goals",
+      "title": "上轮详细证据",
+      "text": "- **上轮详细证据**：[nist-mixed-quality-20261104/continuation.md](docs/engineering-delivery/nist-mixed-quality-20261104/continuation.md)；[账本](docs/engineering-delivery/nist-mixed-quality-20261104/budget-ledger.json)。",
+      "refs": [
+        "docs/engineering-delivery/nist-mixed-quality-20261104/continuation.md",
+        "docs/engineering-delivery/nist-mixed-quality-20261104/budget-ledger.json"
+      ],
+      "missing_files": [],
+      "outcome": "ok",
+      "number_checks": []
+    }
+  ],
+  "audit_context": {
+    "generated_at": "2026-11-30T23:15:00+08:00",
+    "audited_head": "8cfc41c843a8d45cbbb44b97f311eca877236271",
+    "inputs": {
+      "EVALUATION_LOOP.md": {
+        "sha256": "259f1e32a2834a495726ad3b67f97a67fcead7584c61200b0311d6743d344d8c",
+        "lines": 206
+      },
+      "docs/engineering-delivery/cisp-coverage-20261128/continuation.json": {
+        "sha256": "8da99b1ffa2acc07d9f024768e6e0e69ec07f37d68b9cd90d059c52e7d5b5b4a"
+      }
+    }
+  }
+}

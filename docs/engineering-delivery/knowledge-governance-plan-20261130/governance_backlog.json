@@ -1,0 +1,419 @@
+{
+  "schema": "knowledge-governance-backlog/1",
+  "generated_at": "2026-11-30",
+  "basis": {
+    "delivery_inventory": "worktree .worktrees/delivery-inventory, docs/engineering-delivery/delivery-inventory-20261130/inventory_result.json (SHA256 7325fbe694720a85da05b5b2fdd031b0fae10b0dfe60ef5dc1d0f5c0348f6008)",
+    "docs_deep_audit": "worktree .worktrees/docs-deep-audit, docs/engineering-delivery/docs-deep-audit-20261130/audit_result.json (SHA256 198f4bcad46e8c81ca586b11e8b70d4612bef42b16755d80f55a9ec8eecd1c8b)",
+    "baseline_commit": "8cfc41c843a8d45cbbb44b97f311eca877236271",
+    "note": "目录名日期提取为目录名内 8 位数字（20261030 等），无日期目录单独列出"
+  },
+  "p0": {
+    "definition": "影响当前执行安全：含到期/过期声明或未定项却被当现状引用的文档；路线图回链与实际记录脱节的目录",
+    "docs": [
+      {
+        "path": "docs/05-检索测试集评测.md",
+        "trigger": [
+          "唯一含近期日期(2026-11-30)的顶层文档",
+          "qwen3.7-text-embedding-flash 免费额度声明至 2026-11-30 到期",
+          "含未定项词（召回失败、留作后续课题）",
+          "audit_status: needs_manual_recheck"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json",
+        "risk": "额度到期后被当现状引用会引发错误成本假设或重建索引误操作"
+      },
+      {
+        "path": "docs/14-可复现可靠性门禁.md",
+        "trigger": [
+          "门禁数字停在 2026-09-24 (229 passed)",
+          "距今两个月余",
+          "含未定项词",
+          "audit_status: needs_manual_recheck"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json",
+        "risk": "门禁数字被当当前代码状态引用；实际回归规模已增长（近期 CI 625+ passed）"
+      },
+      {
+        "path": "docs/12-外部holdout双人盲审执行.md",
+        "trigger": [
+          "holdout 显式 blocked (2026-09-18)",
+          "未定项未闭环",
+          "audit_status: needs_manual_recheck"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json",
+        "risk": "blocked 状态旧文档被误读为当前阻塞或误以为已完成"
+      },
+      {
+        "path": "docs/13-归因纠错与画像重放.md",
+        "trigger": [
+          "undated（无任何日期锚）",
+          "自称运行规则与灰度口径",
+          "含结论词与范围声明",
+          "audit_status: undated"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json",
+        "risk": "无时间锚的『运行规则』可能与当前代码不一致，被当现状执行依据"
+      }
+    ],
+    "dirs": [
+      {
+        "path": "docs/engineering-delivery/cisp-coverage-20261128",
+        "gap": [
+          "缺费用账本"
+        ],
+        "trigger": [
+          "EVALUATION_LOOP.md 顶部路线图回链该目录 continuation.json",
+          "audit README 状态: reporting_only（仅报告不判历史）",
+          "缺账本：该目录费用记录在 README 内文字而非独立账本文件"
+        ]
+      },
+      {
+        "path": "docs/engineering-delivery/cisp-focus-20261126",
+        "gap": [
+          "缺费用账本"
+        ],
+        "trigger": [
+          "EVALUATION_LOOP.md 顶部路线图回链该目录 continuation.json",
+          "audit README 状态: reporting_only（仅报告不判历史）",
+          "缺账本：该目录费用记录在 README 内文字而非独立账本文件"
+        ]
+      },
+      {
+        "path": "docs/engineering-delivery/cisp-lines-20261125",
+        "gap": [
+          "缺费用账本"
+        ],
+        "trigger": [
+          "EVALUATION_LOOP.md 顶部路线图回链该目录 continuation.json",
+          "audit README 状态: reporting_only（仅报告不判历史）",
+          "缺账本：该目录费用记录在 README 内文字而非独立账本文件"
+        ]
+      },
+      {
+        "path": "docs/engineering-delivery/cisp-excerpt-20261125",
+        "gap": [
+          "缺费用账本"
+        ],
+        "trigger": [
+          "EVALUATION_LOOP.md 顶部路线图回链该目录 continuation.json",
+          "audit README 状态: reporting_only（仅报告不判历史）",
+          "缺账本：该目录费用记录在 README 内文字而非独立账本文件"
+        ]
+      },
+      {
+        "path": "docs/engineering-delivery/cisp-followup-20261125",
+        "gap": [
+          "缺费用账本"
+        ],
+        "trigger": [
+          "EVALUATION_LOOP.md 顶部路线图回链该目录 continuation.json",
+          "audit README 状态: reporting_only（仅报告不判历史）",
+          "缺账本：该目录费用记录在 README 内文字而非独立账本文件"
+        ]
+      },
+      {
+        "path": "docs/engineering-delivery/cisp-closeout-20261119",
+        "gap": [
+          "缺费用账本"
+        ],
+        "trigger": [
+          "EVALUATION_LOOP.md 顶部路线图回链该目录 continuation.json",
+          "audit README 状态: reporting_only（仅报告不判历史）",
+          "缺账本：该目录费用记录在 README 内文字而非独立账本文件"
+        ]
+      },
+      {
+        "path": "docs/engineering-delivery/cisp-recall-20261116",
+        "gap": [],
+        "trigger": [
+          "EVALUATION_LOOP.md 顶部路线图回链该目录 continuation.json",
+          "audit README 状态: reporting_only（仅报告不判历史）"
+        ]
+      }
+    ],
+    "counts": {
+      "docs": 4,
+      "dirs": 7
+    }
+  },
+  "p1": {
+    "definition": "影响可信度：有 README+continuation 但缺独立费用账本的目录（近期优先）；其余 needs_manual_recheck 文档与 undated 含结论词文档",
+    "ledger_missing_recent": [
+      "cisp-closeout-20261119",
+      "cisp-coverage-20261128",
+      "cisp-excerpt-20261125",
+      "cisp-focus-20261126",
+      "cisp-followup-20261125",
+      "cisp-followup-holdout-20261111",
+      "cisp-independent-holdout-20261111",
+      "cisp-lines-20261125",
+      "cisp-pdf-visibility-audit-20261112",
+      "cisp-pdf-visibility-shapes-20261116",
+      "cisp-review-retrieval-20261116",
+      "cisp-source-conditions-20261112",
+      "cisp-source-grade-veto-20261112"
+    ],
+    "ledger_missing_older": [
+      "auth-limit-20261109",
+      "evaluation-20261106",
+      "evaluation-platform-v1",
+      "evaluation-platform-v2",
+      "evaluation-resume-20261106",
+      "evaluation-window2-20261107",
+      "evaluation-window3-20261107"
+    ],
+    "docs": [
+      {
+        "path": "docs/01-技术选型.md",
+        "trigger": [
+          "日期均为非近期，无法确证是否仍有效，宁可复核"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/08-诊断流程设计.md",
+        "trigger": [
+          "日期均为非近期，无法确证是否仍有效，宁可复核"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/09-知识点首批人工审校.md",
+        "trigger": [
+          "日期均为非近期，无法确证是否仍有效，宁可复核"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/11-知识点标签开发与外部验收.md",
+        "trigger": [
+          "日期均为非近期且含未定项词"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/61-冻结新题批评测与检索对照.md",
+        "trigger": [
+          "日期均为非近期且含未定项词"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/62-审阅校准与结构化来源集成.md",
+        "trigger": [
+          "日期均为非近期且含未定项词"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/63-隔离运行时验收与回退.md",
+        "trigger": [
+          "日期均为非近期且含未定项词"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/02-PRD.md",
+        "trigger": [
+          "undated 且含结论词（自称结论但无时间锚）",
+          "无任何 20xx-xx-xx 日期信号"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/03-架构设计.md",
+        "trigger": [
+          "undated 且含结论词（自称结论但无时间锚）",
+          "无任何 20xx-xx-xx 日期信号"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/04-切片评测.md",
+        "trigger": [
+          "undated 且含结论词（自称结论但无时间锚）",
+          "无任何 20xx-xx-xx 日期信号"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/07-模拟用户评测.md",
+        "trigger": [
+          "undated 且含结论词（自称结论但无时间锚）",
+          "无任何 20xx-xx-xx 日期信号"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      },
+      {
+        "path": "docs/10-用户画像准确度评测.md",
+        "trigger": [
+          "undated 且含结论词（自称结论但无时间锚）",
+          "无任何 20xx-xx-xx 日期信号"
+        ],
+        "evidence": "docs-deep-audit-20261130/audit_result.json"
+      }
+    ],
+    "counts": {
+      "dirs_recent_no_ledger": 13,
+      "dirs_older_no_ledger": 7,
+      "docs": 12
+    }
+  },
+  "p2": {
+    "definition": "历史归档类：早期实验目录补结构（双缺/单缺），不阻塞当前执行，仅恢复可追溯性",
+    "dirs_readme_cont_both_missing": [
+      "auth-profile-20261106",
+      "auth-profile-20261106-r2",
+      "auth-profile-20261106-r3",
+      "auth-profile-20261106-r5",
+      "bm25-function-words-20261104",
+      "business-load-20261107",
+      "business-load-profile-20261107",
+      "business-load-profile-r2-20261107",
+      "business-soak-20261107",
+      "judge-atomic-20261106-live",
+      "judge-atomic-context-20261106-live",
+      "judge-calibration-20261030-r1",
+      "judge-calibration-20261030-r2",
+      "judge-calibration-20261101-r3",
+      "judge-calibration-20261101-r4",
+      "judge-calibration-20261101-r5",
+      "judge-calibration-20261102-v10",
+      "judge-calibration-20261102-v10a-live",
+      "judge-calibration-20261102-v10b-live",
+      "judge-calibration-20261102-v11-live",
+      "judge-calibration-20261102-v12a-live",
+      "judge-calibration-20261102-v12b-live",
+      "judge-calibration-20261102-v6-live",
+      "judge-calibration-20261102-v7-live",
+      "judge-calibration-20261102-v8a-live",
+      "judge-calibration-20261102-v8b-live",
+      "judge-calibration-20261102-v9-live",
+      "judge-calibration-scope-20261102-r2-live",
+      "judge-calibration-scope-20261102-r3-live",
+      "judge-current-claims-20261106-live",
+      "judge-current-failures-20261106-live",
+      "judge-current-source-lines-20261106-live",
+      "judge-current-source-only-20261106-live",
+      "nist-answer-contract-20261106-live",
+      "nist-answer-contract-v2-20261106-live",
+      "nist-answer-quality-20261102-baseline-live",
+      "nist-answer-quality-20261102-candidate-live",
+      "nist-answer-quality-20261102-v3-live",
+      "nist-batch-20261030-offline",
+      "nist-decision-calibration-v2-20261107-live",
+      "nist-english-translation-20261106-live",
+      "nist-inline-parameters-20261106-live",
+      "nist-native-ownership-20261107-live",
+      "nist-native-ownership-noaid-20261107-live",
+      "nist-native-ownership-noaid-repeat-20261107-live",
+      "nist-native-ownership-repeat-20261107-live",
+      "nist-new-controls-20261104-live",
+      "nist-new-controls-20261104-offline",
+      "nist-new-controls-20261104-r2-offline",
+      "nist-public-http-binding-focused-20261106-live",
+      "nist-public-http-cards-boundaries-20261107-live",
+      "nist-public-http-cards-v3r2-20261107-live",
+      "nist-public-http-cards-v3r2-module-20261107-live",
+      "nist-public-http-citationfix-regression-20261104-live",
+      "nist-public-http-default-baseline-20261106-live",
+      "nist-public-http-default-repeat-20261106-live",
+      "nist-public-http-focused-output-20261106-live",
+      "nist-public-http-focused-regression-20261104-live",
+      "nist-public-http-full32-final-20261104-live",
+      "nist-public-http-full32-focused-20261104-live",
+      "nist-public-http-full32-focused-20261104-r2-live",
+      "nist-public-http-full32-functionwords-20261104-live",
+      "nist-public-http-full32-remainder-20261104-live",
+      "nist-public-http-functionwords-20261104-live",
+      "nist-public-http-inference-boundary-20261104-live",
+      "nist-public-http-layout-focused-20261106-live",
+      "nist-public-http-layout-terms-20261106-live",
+      "nist-public-http-minimal-answer-20261104-live",
+      "nist-public-http-plan-boundaries-20261107-live",
+      "nist-public-http-query-variants-20261104-live",
+      "nist-public-http-query-variants-20261104-r2-live",
+      "nist-public-http-question-groups-focus-v3-20261107-live",
+      "nist-public-http-question-groups-regression40-v3-20261107-live",
+      "nist-public-http-question-parts-missing-v2-20261107-live",
+      "nist-public-http-question-parts-regression32-20261107-live",
+      "nist-public-http-question-parts-regression40-v2-20261107-live",
+      "nist-public-http-question-parts-repeat-v1-20261107-live",
+      "nist-public-http-question-parts-v1-20261107-live",
+      "nist-public-http-route-fix-20261104-live",
+      "nist-public-http-route-fix-20261104-r2-live",
+      "nist-public-http-route-json-20261107-live",
+      "nist-public-http-scenarios-complete-20261107-live",
+      "nist-public-http-scenarios-r2-20261107-live",
+      "nist-public-http-scopefix-20261104-live",
+      "nist-public-http-scopefix-20261104-r2-live",
+      "nist-public-http-source-layout-20261106-live",
+      "nist-public-http-temperature-zero-20261106-live",
+      "nist-public-http-temporal-regression-20261104-live",
+      "nist-public-http-temporal-regression-20261104-r2-live",
+      "nist-reading-aid-20261106-live",
+      "nist-reading-evidence-20261106-live",
+      "nist-reading-focused-20261107-live",
+      "nist-reading-guidance-20261107-live",
+      "nist-unit-cards-actionguard-v2-20261107-live",
+      "nist-unit-cards-native-renderer-v3-20261107-replay",
+      "nist-unit-cards-native-renderer-v3r2-20261107-replay",
+      "nist-unit-cards-negatives-v1-20261107-live",
+      "nist-unit-cards-repeat-v1-20261107-live",
+      "nist-unit-cards-v1-20261107-live",
+      "nist-unit-evidence-first-v1-20261107-live"
+    ],
+    "dirs_cont_only": [
+      "integration-20261030",
+      "judge-calibration-20261102-protocol",
+      "judge-calibration-20261102-v12",
+      "judge-calibration-20261102-v6-preflight",
+      "judge-calibration-20261102-v8",
+      "judge-calibration-scope-20261102-live",
+      "judge-nist-adversarial-20261102-live",
+      "judge-scope-unambiguous-20261102-live",
+      "loadtest-20261102",
+      "memory-rate-window-20261104",
+      "nist-answer-quality-20261102",
+      "nist-batch-20261030-live",
+      "nist-large-pool-20261104-offline",
+      "nist-mixed-quality-20261104",
+      "nist-new-controls-20261104-r2-live",
+      "nist-public-http-20261104-live",
+      "nist-public-http-insufficient-20261104-live",
+      "nist-public-http-interleaved-20261104-live",
+      "nist-public-http-leading-20261104-live",
+      "nist-public-http-leading-20261104-r2-live",
+      "nist-public-http-natural-zh-20261104-live",
+      "nist-public-http-natural-zh-20261104-r2-live",
+      "nist-public-http-natural-zh-20261104-repeat-live",
+      "nist-public-http-paramfix-regression-20261104-live",
+      "nist-public-http-switch-20261104-live",
+      "nist-quality-20261104",
+      "nist-search-translation-20261104-live",
+      "retrieval-cache-corpus-20261104"
+    ],
+    "dirs_readme_only": [
+      "auth-profile-20261106-r4",
+      "auth-profile-20261106-r6",
+      "evaluation-platform-reference-20261109"
+    ],
+    "dirs_undated_names": [
+      "data-platform-v1",
+      "evaluation-platform-v1",
+      "evaluation-platform-v2"
+    ],
+    "docs_undated_pure": [
+      "docs/06-回答质量评测.md"
+    ],
+    "counts": {
+      "both_missing": 100,
+      "cont_only": 28,
+      "readme_only": 3,
+      "undated_dirs": 3
+    }
+  },
+  "exempt_rules": {
+    "pure_snapshot_dirs": "目录内仅有数据快照/原始输出文件、无实验结论的，可豁免补写 README，只补最小 continuation 标识归档状态",
+    "superseded_dirs": "同实验多轮目录（如 -r2/-r3 后缀）中已被后轮取代的中间轮，合并注明指向最终轮"
+  }
+}
