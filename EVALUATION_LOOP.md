@@ -4,6 +4,10 @@
 
 ## 总目标与本轮入口
 
+- **12月1日并行sprint完成：11分支验收合并，付费复测01-01与02-02首次真实通过**。docs状态索引（含修复）、65份逐份复核、深度审计、治理规划、记录校验器（含修复）、三组冻结清单、路线图行级审计、跨账本审计、账本Schema、本机CI形态回归基线（716通过/0失败）、交付目录盘点共11个分支经监督代理逐路独立验收PASS后合并；监督层另实测抓出两处实施测试盲区缺陷并闭环。付费复测批15次/0.0618元（硬顶24次/0.72元，unknown_calls=0）：CISP-01-01关系与02-02范围双审2/2通过；06-02输出协议违约被结构护栏fail-closed拦截，M-B1引用窗口缺口重现且两份AI审阅均漏检（审阅层盲区留证），两例维持OPEN待下一候选。组③封存题未派发。见[汇总裁决](docs/engineering-delivery/parallel-sprint-20261130/VERDICT.md)、[冻结与复测](docs/engineering-delivery/freeze-prep-20261130/README.md)及[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
+
+- **11月29日四个遗留项本机回放完成**。B1及原20题3个开放项采用核对后的引用窗口回放，双中台已更新。三组同候选清单尚未冻结，外发0；周额度余1%。见[回放报告](docs/engineering-delivery/cisp-coverage-20261128/FINAL_OPEN_CASE_REPLAYS.md)。
+
 - **11月29日完整A/B两组三轮实测完成**。29次/29回执，估算0.096786元。A1自主选中第3页，B2范围准确，12/12双审通过。B1说明仍有未落在引用窗口的内容，整体门槛未过。两个中台已更新，十领域10题已在本机独立命题并封存。见[实测与封存准备](docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_MULTITURN_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
 
 - **11月29日最终原20题实测完成，门槛未通过**。80次/80回执，估算0.256342元，模型双审19/20。01-01召回但漏选第3页，02-02找回并引用第5页、范围仍漏。两个中台已更新。完整A/B关系复核候选断网通过，最多29次、0.500000元，待批。见[实测与多轮准备](docs/engineering-delivery/cisp-coverage-20261128/FINAL_REACCEPTANCE_ORIGINAL20_RESULTS.md)和[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。

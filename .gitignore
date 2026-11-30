@@ -6,3 +6,5 @@ server.log
 .pytest_cache/
 .zcode/
 node_modules/
+.venv-win/
+docs/rag-complex-experiment/**/operator-private/

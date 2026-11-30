@@ -4,17 +4,20 @@
 
 ## 功能
 
-- **问答**：基于 10 大知识域课件/知识点总结的混合检索（DashScope flash 向量 + BM25 → RRF → 特征重排 → text-rerank 分数融合精排；embedding API 不可用时自动降级 BM25 兜底召回，远端向量与精排分数带磁盘缓存避免重复计费），流式回答并标注课件出处；支持多轮追问（指代消解）
+- **问答**：基于 10 大知识域课件/知识点总结的混合检索（DashScope flash 向量 + BM25 → RRF → 特征重排；外部 text-rerank 可选，当前默认关闭；embedding API 不可用时自动降级 BM25 兜底召回，远端向量与精排分数带磁盘缓存避免重复计费），流式回答并标注课件出处；支持多轮追问（指代消解）
 - **刷题**：当前本地构建产物含 1360 道结构化真题（700题PDF + CISP216 + 51CTO六套），随机练习 / 薄弱强化两种模式；真题不足时 AI 参照课件生成补充题
 - **入门诊断**：用户先选择自认为薄弱的知识域并填写少量目标/时间信息，系统用跨域校准题和可恢复的自适应诊断验证自评，再输出带证据来源的画像；可一键把结果带入 Tutor 对话做误区追问（`/diagnostic/*`）
 - **画像**：按 `thread_id` 隔离答题、提问、知识点 Beta 状态与 FSRS 复习卡；分别输出知识域和知识点的掌握度、置信度与证据不足标记，反哺“薄弱强化”出题
+- **账号与线程**：Web API 默认要求登录；服务端生成线程并检查所有权，Cookie 会话支持过期与注销，写操作检查同源 Origin 和会话绑定的 CSRF。旧线程不会自动认领。
 - **记忆**：短期上下文保存在 LangGraph `MemorySaver` + Redis/内存缓存；长期记忆把每轮对话 embedding 后写入 `data/memory_vectors.npz`，并通过元数据支持 `GET /api/history?thread_id=` / `GET /api/threads`
 - **可观测性**：请求级指标采集（路由/检索/首 token/总耗时 + Token 用量）落 SQL，`GET /api/metrics` 聚合分位数
-- **数据一致性自检**：`data/manifest.json` 版本清单，解析产物与课件向量索引条数/版本不符时启动即报错并给出修复指令
-- **存储层**（仿 Dify 架构）：SQLAlchemy 2.0 单一建模 + Alembic 迁移，`DATABASE_URL` 驱动——MySQL(utf8mb4) 主后端，连接失败自动降级 SQLite；题库/知识块/答题记录/指标入库，用户长期记忆使用独立向量文件
-- **Redis 缓存层**：问答缓存（首轮问题 TTL 1h）、检索结果缓存、画像统计缓存（答题即失效）、固定窗口限流；Redis 不可达自动降级进程内存
+- **数据一致性自检**：`data/manifest.json` 版本清单；迁移或资产未就绪时，readiness 与写接口返回 503，服务不自动修改 schema
+- **存储层**：SQLAlchemy 2.0 单一建模 + Alembic 迁移，`DATABASE_URL` 驱动，支持 MySQL(utf8mb4) 和 SQLite；显式数据库连接失败时停止写入，不切换目标库。题库/知识块/答题记录/指标入库，用户长期记忆使用独立向量文件
+- **Redis 缓存层**：公共检索结果缓存、线程画像统计缓存（答题即失效）及账号固定窗口限流。回答可能包含私人长期记忆，因此不共享答案缓存；Redis 不可达时仅提供单进程内存降级。
 
 ## 快速开始
+
+原始资料目录默认是项目内的 `data/raw/courses` 与 `data/raw/exams`，导入配置不会创建它们。解析你已有且有权使用的资料前，显式设置 `CISP_COURSE_DIR`、`CISP_EXAM_DIR` 为对应目录；没有原始资料时使用 `scripts/prepare_demo.py` 的合成演示，勿直接执行下方真实资料解析命令。已准备的知识库及数据库路径不受这次默认目录调整影响。
 
 ```bash
 pip install -r requirements.txt
@@ -28,11 +31,26 @@ python scripts/build_taxonomy.py --import-db  # 生成并导入可审校的知�
 # 2. 构建向量索引
 python data_ingest/build_index.py
 
-# 3. 启动 Web 面板
-python server.py        # → http://localhost:9528
+# 3. 在 DATABASE_URL / CISP_DB_PATH 指定的演示数据库上显式完成迁移
+alembic upgrade head
+
+# 4. 启动 Web 面板
+python server.py        # → http://127.0.0.1:9528
 ```
 
+浏览器先注册或登录，再选择或新建本人线程。`CISP_PUBLIC_ORIGIN` 默认是 `http://127.0.0.1:9528`；浏览器地址必须与它一致，不能混用 localhost、其他端口或任意 Host。受控 HTTPS 演示需显式设置该变量为实际同源地址，Cookie 自动使用 Secure；非 loopback HTTP 配置会被拒绝。普通 API 客户端也需要登录 Cookie、写请求 Origin 和 `X-CSRF-Token`。人工运行的 `tests/e2e_smoke.py`、`func_suite.py`、`stress_test.py` 必须显式设置 `CISP_TEST_BASE_URL`，这些脚本会真实创建测试账号/线程并写入目标服务，不能指向默认业务库。
+
+身份隔离的实现与验收范围见 [身份与会话隔离契约](docs/24-身份与会话隔离契约.md)。公开 health/readiness 只返回必要状态，登录后的 `/api/readiness` 提供迁移和资产详情。当前本地实现不等于已验证公网部署或多 worker 的共享限流。
+
 ## 测试与评测
+
+`tests/fixtures/questions_sample.json` 与 `kb_chunks_sample.json` 现为原创合成的解析产物结构样本（24 条题目、20 条知识块）；它们检查字段、来源和格式边界，不证明真实文档提取或 CISP 答案质量。来源与数据许可提案见 `tests/fixtures/parser_samples.provenance.json`；许可仍待发布确认，其他检索/画像开发 fixture 和独立人工评审保持各自边界。
+
+画像结构测试单独使用 `profile_schema_contract.synthetic.json` 的虚构、不可计分样本。真实画像评测 CLI 仍默认读取原校准数据；缺少默认案例时直接失败，不自动改用工程样本。真实校准 schema 与评分断言在有 taxonomy/tags 的集成测试中验证，公开无资产 CI 不代表它们已通过。
+
+排序器的 split 算法测试使用独立的 `ranker_split_contract.synthetic.json`，检查分区互斥、完整覆盖和领域分布，以及重叠/缺失/未知 ID 拒绝。真实 gold/split 检查保留在依赖课件切片的集成测试中；训练和评测 CLI 默认输入没有改为合成数据。
+
+RAG 的 `locked_test` 角色还要求四份已知历史题集可读且含可比较题目；缺少私人历史资料时拒绝隔离证明，不从工程样本补齐。Locked manifest 会复核同一数据集的人类声明、冻结标签及历史重叠，并绑定实际检查的字节摘要；这不能验证声明者的真实身份或语义近似泄漏。开发模式保留未知输入 `null`，不代表历史隔离已完成。详见 [RAG 评测契约](docs/22-RAG评测harness契约.md)。
 
 ```bash
 pytest tests/test_parsers.py tests/test_grader.py tests/test_memory.py -q  # 快速单测；CI 执行完整离线套件
@@ -55,25 +73,29 @@ python tests/eval_intents.py                   # 意图路由/拒答行为回归
 
 ## Docker 部署
 
+当前 Dockerfile 固定 Python 3.11.15 基础镜像摘要，安装带哈希的 Linux 云端依赖锁；构建上下文仅允许明确列出的代码文件。镜像不安装本地 embedding/reranker 模型依赖。实际镜像构建、启动和默认链路一致性仍待验证，不能把依赖解析成功当成容器验收。
+
 ```bash
-docker build -t cisp-qa .
+docker build --platform linux/amd64 -t cisp-qa .
 docker run -p 9528:9528 --env-file .env \
-  -v $(pwd)/data:/app/data -v cisp_hf:/app/.hf_cache cisp-qa
-# 首次启动会下载 embedding/精排模型到 .hf_cache 卷；国内构建时可加
-# --build-arg 或在 Dockerfile 中设置 HF_ENDPOINT=https://hf-mirror.com
+  -v /absolute/path/to/prepared-licensed-data:/app/data cisp-qa
+# 仅挂载显式准备、已迁移的许可数据；不要直接用未升级的默认业务库。
+# 默认 dense 使用 DashScope，需配置对应密钥与匹配的真实向量；精排默认关闭。
 ```
+
+无私有资料的合成演示准备、Windows 命令与验收边界见 [容器与合成演示交付](docs/28-容器与合成演示交付.md)。合成向量只用于资产协议检查，普通演示须显式关闭 dense；接真实模型前重建索引。
 
 
 ## 存储层切换
 
 `.env` 填 `MYSQL_PASSWORD`（或 `DATABASE_URL=mysql+pymysql://user:pwd@host/cisp_qa?charset=utf8mb4`）即用 MySQL；
-留空自动降级 SQLite，行为一致。建库导入：
+两者留空时使用 `CISP_DB_PATH` 指定的 SQLite。显式连接配置错误会报错，不回退本地库；MySQL 数据库需事先创建并授权。正式服务启动只检查迁移与资产，未就绪时探针及所有写接口返回 503，不自动建表或补列。初始化和迁移应显式执行：
 
 ```bash
 python scripts/import_to_db.py            # JSON 解析产物 → 数据库（幂等，按 id upsert）
 python scripts/import_to_db.py --reset    # 清空 questions/kb_chunks 后重导
 python scripts/import_to_db.py --legacy   # 迁移旧 SQLite 的历史答题/对话数据
-alembic upgrade head                      # 或用迁移管理 schema
+alembic upgrade head                      # 服务启动前必须完成正式 schema 迁移
 ```
 
 ## 配置（.env）
@@ -81,11 +103,11 @@ alembic upgrade head                      # 或用迁移管理 schema
 | 变量 | 说明 |
 |------|------|
 | `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` | DeepSeek 问答与路由 |
-| `EMBEDDING_BACKEND` | `dashscope`（默认，qwen3.7-text-embedding）/ `local`（Qwen3-Embedding-0.6B）/ `ark`（doubao-embedding-vision，需 Coding Plan 订阅有效） |
-| `DASHSCOPE_API_KEY` / `DASHSCOPE_EMBEDDING_BASE_URL` / `DASHSCOPE_EMBEDDING_MODEL` | 百炼 embedding（OpenAI 兼容接口，默认模型 `qwen3.7-text-embedding`，1024 维） |
+| `EMBEDDING_BACKEND` | `dashscope`（默认，qwen3.7-text-embedding-flash）/ `local`（Qwen3-Embedding-0.6B）/ `ark`（doubao-embedding-vision，需 Coding Plan 订阅有效） |
+| `DASHSCOPE_API_KEY` / `DASHSCOPE_EMBEDDING_BASE_URL` / `DASHSCOPE_EMBEDDING_MODEL` | 百炼 embedding（OpenAI 兼容接口，默认模型 `qwen3.7-text-embedding-flash`，1024 维） |
 | `ENABLE_DENSE_RETRIEVAL` / `DENSE_K` / `SPARSE_K` / `RRF_K` | dense 显式开关与候选池参数；关闭时直接走 BM25，不计为运行时降级 |
 | `ENABLE_LEARNED_RANKING` / `LEARNED_RANKER_PATH` / `LEARNED_RANKER_QUERY_TYPES` | 轻量学习排序实验开关；默认关闭，当前模型全开会误伤 acronym/definition，门控默认 `process` |
-| `ENABLE_RERANKING` / `RERANK_TOP_K` | 可选本地精排；默认关闭，当前 gold 评测显示会增加延迟且可能误伤 Top5 |
+| `ENABLE_RERANKING` / `RERANK_TOP_K` | 可选精排（后端由 `RERANK_BACKEND` 选择）；DashScope 精排额度不可用，按用户选择默认关闭；向量、BM25、RRF 与特征排序继续使用 |
 | `CHUNK_STRATEGY` | `structured`（默认：语义 Child 检索、完整 Parent 回答）/ `fixed`（定长+字符重叠）/ `legacy`（旧按页切片，仅用于 A/B/C 对比） |
 | `CISP_COURSE_DIR` / `CISP_EXAM_DIR` | 原始资料路径 |
 | `DATABASE_URL` | 显式数据库目标；支持 `mysql+pymysql://...` 和 `sqlite:///...`，设置后优先于 `CISP_DB_PATH` |
@@ -93,6 +115,7 @@ alembic upgrade head                      # 或用迁移管理 schema
 | `SHORT_MEMORY_TTL` / `LONG_MEMORY_TOP_K` | 短期上下文缓存 TTL、长期向量记忆召回条数 |
 | `ATTRIBUTION_*` | 题目归因三路阈值与 `ATTRIBUTION_CLASSIFIER_VERSION`；只能用开发集适配 |
 | `ENABLE_CALIBRATION` / `CALIBRATION_MIN_ATTEMPT_GAP` / `CALIBRATION_MAX_INSERTIONS` | probable 弱点可靠题校准的开关、最小间隔和线程上限；题源或预算耗尽且仍不一致时记为 inconclusive，不进入画像 |
+| `ENABLE_EVIDENCE_SUBAGENT` | 默认 false；复杂问答的有预算证据子代理实验。首轮合成样本未观察到覆盖增益，见 `docs/18-证据子代理实验.md` |
 
 ## 结构
 
@@ -107,6 +130,10 @@ docs/          选型/PRD/架构/诊断流程     tests/      自检与评测
 
 题目归因状态和用户掌握度是两个不同概念：`confirmed/probable/unverified` 表示“题目→知识点”的证据可信度；Beta 掌握度、Elo 和 FSRS 只表示用户在已确认知识点上的学习证据。三路归因结果（dense、字符 TF-IDF、题干/正确选项/解析精确证据）保存到 `question_attributions`，完整路由候选保存到审计事件；`GET /api/stats?thread_id=...` 和 `GET /api/attributions` 会返回状态、证据数、最近证据和原因。
 
-`probable` 错题只创建线程隔离的 pending calibration 假设，不修改长期 Beta/Elo/FSRS。校准题必须是另一个已确认归因的 active 题；至少两道独立题的结果一致后，假设才解决并把暂存证据纳入画像。没有可靠题、证据矛盾且题源耗尽，或展示预算耗尽时记为 `inconclusive`，不进入画像。同一校准题的重复提交保留原始审计记录，但只有首次证据可进入画像；状态转正、证据认领与知识状态更新在同一事务内完成，重复确认幂等。FSRS 复习卡是事务后的派生数据，更新失败会记录错误但不会伪装成整次画像提交失败。
+`probable` 错题只创建线程隔离的 pending calibration 假设，不修改长期 Beta/Elo/FSRS。校准题必须是另一个已确认归因的 active 题；至少两道独立题的结果一致后，假设才解决并把暂存证据纳入画像。没有可靠题、证据矛盾且题源耗尽，或展示预算耗尽时记为 `inconclusive`，不进入画像。普通作答入口将原始 attempt、对应知识状态、校准证据及 FSRS 卡一起提交，任一步失败则整笔回滚。同题重新练习可以保留新的原始记录，但不能被当作另一道独立校准题。
+
+`POST /quiz/answer` 必须携带本人 `thread_id` 和 `submission_id`（1–64 个 ASCII 字母、数字、下划线或连字符）。一次练习生成一个 ID，传输重试复用完整 payload；同 ID、同规范化选项返回持久化结果，同 ID 不同题目/选项返回 409，新一次练习生成新 ID。前端自动生成 UUID，失败后点击原选项重试；已提交结果的重放不依赖题库、缓存或检索。
+
+`POST /diagnostic/start` 同样需要 `start_id`（1–64 位安全 ASCII ID），相同 ID 和规范化启动参数重放原会话，参数冲突返回 409。诊断作答以 `(session_id, question_id)` 绑定选择、信心和理由，重试复用完整 payload；修改参数返回 409。前端启动与作答失败后保留原请求，出题失败可在同一会话点击重试。新完成的诊断报告持久化冻结，旧报告不回填。本人诊断列表恢复、SQL 续聊与 MySQL 不同业务入口的统一锁仍待完善，验证范围见 `docs/25-状态恢复与故障边界契约.md`。
 
 评测报告使用 `scripts/evaluate_attribution.py`。`rejection_rate`、`accepted_coverage` 的分母是全部待归因题；旧字段 `observed_misattribution_rate` 保持知识点优先口径以兼容历史报告。新报告同时给出 `observed_domain_misattribution_rate`、`candidate_domain_accuracy`、`joint_observed_misattribution_rate` 和 confirmed/probable 联合精度；空标签不计为已知金标，候选领域缺失按错处理。`calibration_resolution_rate` 是规定机会内解决假设的比例，不是答对率。以上都是可追溯开发/运行指标，不替代独立 holdout。外部 holdout 没有两名独立人工盲审者时保持 `blocked`，不参与普通 CI 或运行时功能。

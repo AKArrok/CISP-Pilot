@@ -25,6 +25,9 @@ def evidence(tmp_path, monkeypatch):
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / name, path)
         plan["runtime_sha256"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    # The test workspace is freshly constructed on this platform, not the historical Windows run.
+    plan["runtime_sha256"] = {name: hashlib.sha256((workspace / name).read_bytes()).hexdigest()
+                              for name in plan["runtime_sha256"]}
     (workspace / "data").mkdir()
     database = b"synthetic audit-only database bytes"
     (workspace / "data/cisp_qa.db").write_bytes(database)
@@ -54,3 +57,10 @@ def test_server_error_cannot_be_recorded_as_pass(evidence, marker):
     assert not result["passed"]
     assert not result["checks"]["server_no_error_markers"]
     assert all(value for key, value in result["checks"].items() if key != "server_no_error_markers")
+
+
+def test_runtime_source_tampering_still_fails(evidence):
+    source = auditor.ROOT / "server.py"
+    source.write_bytes(source.read_bytes()+b"\n# synthetic tampering\n")
+    result = auditor.audit(evidence)
+    assert not result["passed"] and not result["checks"]["runtime_code_unchanged"]

@@ -675,5 +675,7 @@
     "good_answers_total": 4,
     "human_gold": false
   },
-  "source_preparation_note": "Next restricted batch must freeze scripts/outgoing_scope.py plus node/runner source hashes; verify exact original approved question/context fingerprints; private retest not yet executed."
+  "source_preparation_note": "Next restricted batch must freeze scripts/outgoing_scope.py plus node/runner source hashes; verify exact original approved question/context fingerprints; private retest not yet executed.",
+  "final_documentation_commit": "63559f976915b1e551fa9a849626491242815fac",
+  "final_documentation_ci": "Pending exact latest head, code35dcefd CI42345899660 already success; check on explicit restore"
 }

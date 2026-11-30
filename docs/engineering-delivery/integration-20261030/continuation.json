@@ -1,15 +1,28 @@
 {
   "date": "2026-11-01",
   "steps": {
-    "5": "not accepted: v1 candidate6/8; v2 strict3/8 partial503; v3 strict5/8; v4 line-ID protocol6/8, still two semantic false positives. Do not auto-accept judge scores.",
+    "5": "not accepted: v4 standalone6/8; v5 critic ensemble5/8, including two semantic misses and one invalid null-source reference. Source-risk conflict and duplicate/unknown ID gates added; failures retained.",
     "6": "completed isolated manifest/vector-load/BM25/full HTTP graph+followup+SQL+ownership; external model transport mocked, dense disabled",
-    "7": "local checks passed: full snapshot747/3skip; later34 targeted; 11browser; release Docker/restart; SQLite restore; clean exported CI292/13skip. Final remote CI pending."
+    "7": "completed local bounded checks and remote CI41291222535 success on exact pushed head30bc190: lint, offline regression, synthetic answer gate, Linux image build, Docker smoke, Linux browser smoke. Not production/cloud acceptance."
   },
   "paid_attempts_this_phase": 37,
   "observed_responses": 36,
   "known_usage_estimate_usd": 0.0308049,
   "total_provider_cost_usd": null,
   "cost_unknown_reason": "one provider503 with no usage",
-  "next_action": "Verify final runtime push/remote CI; preserve all calibration failures. Further paid judge experiments need a new frozen scope and authorization; no further dispatch on consumed locks.",
-  "latest_report": "docs/62-审阅校准与结构化来源集成.md"
+  "next_action": "Check latest CI run 41296712382 for commit44a00c9. No paid calls authorized. Investigate semantic misses and nullable evidence protocol without changing frozen historical results.",
+  "latest_report": "docs/64-审阅分数与风险证据一致性.md",
+  "remote_ci": {
+    "head_sha": "30bc1905a551be556f8047cd43eab7655e7b407a",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/AKArrok/CISP-Pilot/actions/runs/41291222535"
+  },
+  "latest_calibration_run": "docs/engineering-delivery/judge-calibration-20261101-r5",
+  "latest_calibration_calls": 8,
+  "latest_known_usage_estimate_usd": 0.0073866,
+  "latest_commit": "44a00c9",
+  "latest_ci": "https://github.com/AKArrok/CISP-Pilot/actions/runs/41296712382",
+  "latest_ci_status": "success",
+  "latest_ci_head": "44a00c9d048721f828207a39aa689538de20714b"
 }

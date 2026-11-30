@@ -1,6 +1,6 @@
 {
-  "status": "in_progress",
-  "latest_runtime_commit": "eb266af pushed CI41852859916success; current router/BM25/evaluation-contract improvements awaiting nextcommit",
+  "status": "paused_by_user_quota_threshold",
+  "latest_runtime_commit": "35d2b47a275075defdda9a6852b69b9a20a353b0",
   "answer_quality": {
     "new_controls": "12 new plus AT2 regression, source-review13/13; AI development only",
     "http": "3 baseline, 3 topic-switch, 3 leading-question outputs source-reviewed accepted; different frozen scenarios, not pooled generalization",
@@ -19,12 +19,14 @@
     "unknown_current_charge": false
   },
   "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
-  "next": "Finish explicit public-evidence commit/push and check exactheadCI. Answerprompt candidates not promoted: original committed answerprompt/temp retained; currentdefault mixed4/4. Then continue claim-level parameter grounding or new independently authored evaluation within budget/quota; do not repeat spent dispatchlocks.",
-  "git": "check newest exact-head CI; do not reuse historical green result",
+  "next": "Resume only after user instruction: read next-parameter-binding.md and latest CI evidence; currentdefault answerprompt retained; do not repeat spent locks or promote failed candidates.",
+  "git": "Exacthead pushed and verified remote. Final quota checkpoint local only; preserve unrelated dirty changes.",
   "latest_runtime_ci": {
-    "run": 41837807559,
     "conclusion": "success",
-    "commit": "9d88a3e"
+    "head_sha": "35d2b47a275075defdda9a6852b69b9a20a353b0",
+    "html_url": "https://github.com/AKArrok/CISP-Pilot/actions/runs/41859222126",
+    "id": 41859222126,
+    "status": "completed"
   },
   "targeted_regression": "Current retrieval and evidence94passed, Ruffpassed. Earlier localfullsnapshot830passed4skipped; not relabelled latestfullsuite.",
   "mixed_pool": {
@@ -43,8 +45,8 @@
     "stop_when_remaining_percent_lte": 10,
     "check": "read Codex get_usage_limits before paid batches and at stage boundaries",
     "on_threshold": "save checkpoint then update goal paused; no automatic credit reset or resume",
-    "last_verified_primary_remaining_percent": 15,
-    "last_verified_weekly_remaining_percent": 79,
+    "last_verified_primary_remaining_percent": 10,
+    "last_verified_weekly_remaining_percent": 78,
     "observed_date": "2026-11-04"
   },
   "pending_batches": []
