@@ -86,6 +86,6 @@
 1. 新增负例 `test_report_output_refuses_to_overwrite_the_checked_record`：`--report` 指向被检 `README.md` 时必须退出非零且被检文件字节不变。Red 摘录：`1 failed, 7 passed in 0.89s`，失败点 `assert 0 != 0`（校验器退出 0 且已改写文件）。
 2. 最小修复：原护栏 `args.file != "README.md" and args.report.name == args.file` 在 `--file` 为默认值时短路失效；改为在写 report 前比对绝对路径 `args.report.resolve() == (args.delivery_dir / args.file).resolve()`，相同则 `parser.error` 退出非零，不写任何字节。未重构其他部分。
 3. Green 摘录：`8 passed in 0.89s`；`"C:/Users/ASUS/miniconda3/Scripts/ruff" check scripts/delivery_record_validator.py tests/test_delivery_record_validator.py`（ruff 0.16.0）→ `All checks passed!`。修复后三路实测：默认 `--file` 与显式 `--file FINAL.md` 的自覆盖均被拒绝且原文件 md5 不变；常规 `--report gap.json` 用法不受影响。
-4. 修复 commit：`Refuse report output that would overwrite the checked record`（见本节末尾提交哈希，提交后回填）。
+4. 修复 commit：`c0654c1`（`Refuse report output that would overwrite the checked record`，父提交 `73de0f5`）。
 
 本轮修复外部调用 0 次、费用 0，未触碰 `data/` 与任何禁改文件。
