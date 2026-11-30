@@ -1,0 +1,60 @@
+{
+  "group": "group3-holdout-candidates",
+  "description": "组③：十领域本机新封存题候选（continuation.json 的 next_holdout_local_author，状态 local_sealed_pending_common_candidate）。仅记录路径、SHA256、页码与 chunk 标识，不复制题面答案之外的标准答案或评分依据正文。",
+  "scope": "docs/engineering-delivery/cisp-coverage-20261128/continuation.json 的 next_holdout_local_author（10 领域 / 10 题 / 30 候选页，questions_sha256 = 822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b，outgoing_calls = 0）",
+  "baseline": {
+    "source_commit": "8cfc41c843a8d45cbbb44b97f311eca877236271",
+    "seal_receipt_sha256_actual": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc",
+    "questions_sha256_declared": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+    "questions_sha256_actual": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+    "private_rubric_sha256_declared": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65",
+    "private_rubric_sha256_actual": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65",
+    "source_inventory_sha256_declared": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5",
+    "source_inventory_sha256_actual": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5",
+    "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62"
+  },
+  "entries": [
+    {
+      "id": "SEALED-QUESTIONS-ALL-10",
+      "status": "frozen-ready",
+      "evidence_ref": "NEXT-SEALED-01 至 NEXT-SEALED-10，覆盖10个领域（业务连续性、信息安全保障、信息安全支撑技术、信息安全监管、信息安全管理、信息安全评估、安全工程与运营、物理与网络通信安全、计算环境安全、软件安全开发）；题目正文见 sealed-questions.json，本清单不复制题面",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json", "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"},
+        {"path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json", "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"}
+      ],
+      "notes": "本机 Llama 3 命题、Codex 逐题复核，1题做语法校正（保留模型原问）；封存回执状态 local_seal_ready_not_dispatched，production_egress=0。"
+    },
+    {
+      "id": "PRIVATE-RUBRIC",
+      "status": "frozen-ready",
+      "evidence_ref": "私有评分依据（private-rubric.json），标准答案与评分细则正文一律不复制进任何公开提交",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json", "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"}
+      ],
+      "notes": "与封存回执声明一致（6e24f6dc…）。按 AGENTS.md，标准答案不得进入索引，私有库不提交远端。"
+    },
+    {
+      "id": "SOURCE-CANDIDATE-PAGES-30",
+      "status": "frozen-ready",
+      "evidence_ref": "30 个经历史范围排除的候选页：每领域3页，示例 chunk 标识与页码——业务连续性_V4.2 p.50（chunk_c4faaf0cd2b2d0bb4b24）、信息安全保障_V4.2 p.35（chunk_c609a3bf952b407bfaac）、信息安全支撑技术_V4.2 p.27（chunk_187e58c1c45f1064a637）、网络安全监管_v4.2 p.55（chunk_eba25454b8e4769192ff）、信息安全管理_V4.2 p.45（chunk_a7536ee5a8666e8adb45）、信息安全评估_V4.2 p.8（chunk_60ff2efb816d1961da9c）、安全工程与运营_V4.2 p.5（chunk_79a72324fe6b07519e64）、物理与网络通信安全_V4.2 p.40（chunk_f1f91e79da4067b4ad29）、计算环境安全_v4.2 p.15（chunk_082af6af456872c286aa）、软件安全开发_V4.2 p.26（chunk_6df92be85c887564cf62）；完整 30 项含各 chunk 的 text_sha256，见 source-inventory 文件本身",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json", "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"}
+      ],
+      "notes": "inventory 内的 excluded_packets 键列出全部历史已用外发包路径，用于范围排除。"
+    },
+    {
+      "id": "HOLDOUT-EGRESS-PACKET",
+      "status": "blocked-missing",
+      "evidence_ref": "无",
+      "inputs": [],
+      "missing_reason": "十领域封存题尚无冻结的执行包（egress-plan/manifest/prompt 冻结件）：命题与封存已完成，但每题允许上下文、检索选项与外发逐字清单未生成，无法定位到任何已存在的 holdout 同候选冻结包。旧 final-acceptance/fresh-holdout-10（manifest SHA256 见原文）属 11-28 已曝光批次，按报告保留原成绩、不能复用为新封存验证。"
+    }
+  ],
+  "missing_for_full_freeze": [
+    "每题允许上下文与外发逐字清单（执行包）未生成",
+    "同候选验证批次预算未冻结，派发授权待用户批准",
+    "封存验收按 FINAL_REACCEPTANCE_MULTITURN_RESULTS 明确「未获外发授权」"
+  ],
+  "egress": 0,
+  "external_calls": 0
+}

@@ -1,0 +1,53 @@
+{
+  "group": "group2-multiturn-b1",
+  "description": "组②：完整多轮开放项 M-B1（B 组第一轮）的同候选冻结准备清单。仅记录路径、SHA256 与证据页标识，不复制私有正文。",
+  "scope": "docs/engineering-delivery/cisp-coverage-20261128/continuation.json 的 final_multiturn_relation 与 final_multiturn_live（local_open = M-B1）",
+  "baseline": {
+    "source_commit": "8cfc41c843a8d45cbbb44b97f311eca877236271",
+    "packet_base_commit": "8f001f8c2096030892e58a953d11e01fe4fa0f50",
+    "packet_manifest_sha256_declared": "488f396479c540f118af5c0c7eb55a377795f2fea37f778d74e914848fb9d081",
+    "packet_manifest_sha256_actual": "488f396479c540f118af5c0c7eb55a377795f2fea37f778d74e914848fb9d081",
+    "egress_list_sha256_declared": "cc6665ccb5caf4e1b662a1863997fe994c241a54e642214e93653d2e88034ae5",
+    "egress_list_sha256_actual": "cc6665ccb5caf4e1b662a1863997fe994c241a54e642214e93653d2e88034ae5",
+    "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62"
+  },
+  "review_standard": {
+    "review_system_source": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/prompts.json",
+    "review_system_sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a",
+    "acceptance_statement": "source conditions, literal citations and two isolated-context AI reviews; not human gold"
+  },
+  "entries": [
+    {
+      "id": "M-B1",
+      "status": "frozen-ready",
+      "evidence_ref": "《信息安全管理_V4.2》第9页（chunk 见同批 multiturn/egress-plan.json 的 target_chunk_id），核对后的引用窗口扩到第10行：覆盖背景建立、风险管理准备、信息系统调查与分析、信息安全分析各项（原实测引用止于第9行，紧邻的信息安全分析原文未选入）",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/cases.json", "sha256": "01aa63b90dd6890856373e2f4d083b053007497b417c632f7dfdebc9c2b1f5c9"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/egress-plan.json", "sha256": "362f7a790ca8c5e0a296aa9ae658d4ceb710e466c37d178ffca8cb3146b0de22"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/prompts.json", "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/seed-history.json", "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/chunks.json", "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/same-candidate-local-draft.json", "sha256": "8167930639dde32547834f16b7b69a707ebb3b111c3e1366fccf6e6f244c9c6e"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final_reacceptance_relation_executor.py", "sha256": "94141eeecbdcf9ad68f7743063e660740e78acf481535f96076305341a70d25b"}
+      ],
+      "notes": "11-29 实测 M-B1 双审通过，但说明提到「信息安全分析」及其要点时引用窗口未选入紧邻对应原文，记为引用范围缺口，整体门槛未过；11-29/30 本机回放把完整窗口扩到第10行并通过目标原文与出处检查（local-open-case-replays.json 内含私有回放正文，SHA256 f3f12c166149c163dcf1fc3acdf3b7649a724895e271faa9d73b804e8f9f8abc，不入清单）。同候选真实复测待批准。"
+    },
+    {
+      "id": "M-A1",
+      "status": "frozen-ready",
+      "evidence_ref": "《业务连续性_V4.2》第3页（联合条件，第6至9行）与第4页（定义）；A1 第二次关系核对已自主选中第3页并保留共同条件，双审通过",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/cases.json", "sha256": "01aa63b90dd6890856373e2f4d083b053007497b417c632f7dfdebc9c2b1f5c9"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/egress-plan.json", "sha256": "362f7a790ca8c5e0a296aa9ae658d4ceb710e466c37d178ffca8cb3146b0de22"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/multiturn/chunks.json", "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"}
+      ],
+      "notes": "非开放项，作为 B 组同候选参照输入一并列出；11-29 实测双审通过。"
+    }
+  ],
+  "missing_for_full_freeze": [
+    "M-B1 扩窗后的同候选精确外发清单与预算尚未冻结（same-candidate-local-draft.json 状态为 local_draft_not_frozen）",
+    "派发授权与费用上限待用户批准（人民币账本现余按 2026-11-30 核对为 8.2003200 元，另有一次意外外发预留）"
+  ],
+  "egress": 0,
+  "external_calls": 0
+}

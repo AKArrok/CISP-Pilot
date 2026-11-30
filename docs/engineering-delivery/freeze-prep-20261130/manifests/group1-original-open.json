@@ -1,0 +1,66 @@
+{
+  "group": "group1-original-open",
+  "description": "组①：原20题三个开放案例（CISP-01-01、CISP-02-02、CISP-06-02）的同候选冻结准备清单。仅记录路径、SHA256 与证据页标识，不复制私有正文。",
+  "scope": "docs/engineering-delivery/cisp-coverage-20261128/continuation.json 的 final_original_20 与 final_original_20_live（local_open = CISP-01-01 / CISP-02-02 / CISP-06-02）",
+  "baseline": {
+    "source_commit": "8cfc41c843a8d45cbbb44b97f311eca877236271",
+    "packet_base_commit": "8f001f8c2096030892e58a953d11e01fe4fa0f50",
+    "packet_manifest_sha256_declared": "dc001f60af7b8dac3f74f89eec261bab3be1d9c808af4f09ca6d91a6a2674bad",
+    "packet_manifest_sha256_actual": "dc001f60af7b8dac3f74f89eec261bab3be1d9c808af4f09ca6d91a6a2674bad",
+    "egress_list_sha256_declared": "49b80ec180e7480f97faa7e3770f0236fdf9c50b0479e70935983e53a2460f35",
+    "egress_list_sha256_actual": "49b80ec180e7480f97faa7e3770f0236fdf9c50b0479e70935983e53a2460f35",
+    "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62"
+  },
+  "review_standard": {
+    "review_system_source": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+    "review_system_sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a",
+    "acceptance_statement": "source conditions, literal citations and two isolated-context AI reviews; not human gold"
+  },
+  "entries": [
+    {
+      "id": "CISP-01-01",
+      "status": "frozen-ready",
+      "evidence_ref": "《业务连续性_V4.2》第3页（灾难情境与 BCM、DRP 共同条件，chunk_2ebb0f1bdb88bd41110f）与第4页（BC/BCM 定义，chunk_083a633479b062622c79，同批指定块）；上下文池共6段（V4.1/V4.2 p.3、p.7 与知识点总结 p.1）",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/cases.json", "sha256": "e5cec41b859b11cad9b88c861f141cc353a3484cf0dfe500847a0f42fbf954c0"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress-plan.json", "sha256": "ba693befa637954a685f2af7989d275cefb6e3f187b093745e31eb6665bedca4"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json", "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json", "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json", "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"}
+      ],
+      "notes": "11-29 实测：召回第3、4页但模型只选第4页，漏选第3页联合条件，两审失败；11-29/30 本机引用窗口回放已并入 A1 实际独立核对返回（见 local-open-case-replays.json，SHA256 f3f12c166149c163dcf1fc3acdf3b7649a724895e271faa9d73b804e8f9f8abc，私有回放正文不入清单）。同候选真实复测仍待用户批准。"
+    },
+    {
+      "id": "CISP-02-02",
+      "status": "frozen-ready",
+      "evidence_ref": "《信息安全保障_V4.2》第5页（chunk_c9e6dc933a5a746265e3，同批指定块，范围标题+直接正文）；上下文池共8段（含 V4.1 p.5 对应页）",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/cases.json", "sha256": "e5cec41b859b11cad9b88c861f141cc353a3484cf0dfe500847a0f42fbf954c0"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress-plan.json", "sha256": "ba693befa637954a685f2af7989d275cefb6e3f187b093745e31eb6665bedca4"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json", "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json", "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json", "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"}
+      ],
+      "notes": "11-29 单来源编号批（projection-open）3次真实调用已通过：只引 V4.2 第5页、程序补第5行范围标题、保留广义信息安全；本批 20 题实测也通过双审，但范围门槛（不带入邻近条目）仍开放，同候选复测待批准。"
+    },
+    {
+      "id": "CISP-06-02",
+      "status": "frozen-ready",
+      "evidence_ref": "同批指定块 chunk_73f95812b7cc85853880（《信息安全评估_V4.2》第5页，安全评估工作内容）；11-29 实际检索前6未命中该块（软件安全开发 p.58-70 等6段）；本机回放口径为「所问统一频次缺证」，不得补充流程",
+      "inputs": [
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/cases.json", "sha256": "e5cec41b859b11cad9b88c861f141cc353a3484cf0dfe500847a0f42fbf954c0"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress-plan.json", "sha256": "ba693befa637954a685f2af7989d275cefb6e3f187b093745e31eb6665bedca4"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json", "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json", "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"},
+        {"path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json", "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"}
+      ],
+      "notes": "缺证判断可核对；附带表述超出所引原文，本机记为不确定，须在同候选复测中复核。"
+    }
+  ],
+  "missing_for_full_freeze": [
+    "三题在「同一候选」上的精确外发清单与预算尚未冻结（same-candidate-local-draft.json 状态为 local_draft_not_frozen）",
+    "派发授权与费用上限待用户批准（人民币账本现余按 2026-11-30 核对为 8.2003200 元，另有一次意外外发预留）"
+  ],
+  "egress": 0,
+  "external_calls": 0
+}
