@@ -17,6 +17,7 @@ LOCAL_ASSETS = (
     ROOT / "data/question_attributions.json",
 )
 EXPECTED_ASSET_SKIPS = {
+    "tests/test_complex_rag_probe.py::test_case_freeze_resolves_every_requirement_in_real_corpus",
     "tests/test_docs_recheck_check.py::test_real_list_covers_all_65_docs",
     "tests/test_docs_recheck_check.py::test_missing_doc_fails",
     "tests/test_freeze_manifest_check.py::test_real_manifests_in_delivery_dir_are_valid",
