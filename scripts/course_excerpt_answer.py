@@ -1,8 +1,12 @@
 """Opt-in course answer renderer for source excerpts selected by a model."""
 
 import json
+import re
 
 from agents.sources import render_selected_citations, source_location
+
+# Shortest explanation fragment that counts as quoting an unselected course line.
+WINDOW_OVERLAP_CHARS = 6
 
 
 COURSE_EXCERPT_SYSTEM = """你是 CISP 课程原文选择器。按照问题选择能直接回答的连续完整原文行。
@@ -165,7 +169,9 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
             rows.append("课件给出了以下有条件的联系，适用范围以原文所列条件为准。")
         if "explanation" in part:
             explanation = part["explanation"]
-            if (not excerpts or not isinstance(explanation, str) or not explanation.strip() or len(explanation) > 360
+            if not excerpts:
+                raise ValueError("Model output violated the frozen protocol: empty ranges must omit the explanation")
+            if (not isinstance(explanation, str) or not explanation.strip() or len(explanation) > 360
                     or any(marker in explanation for marker in ("[资料", "【出处】", "\n", "\r"))):
                 raise ValueError("A bounded explanation needs original evidence and no citation markup")
             refs = "".join(f"[资料{source}]" for source in dict.fromkeys(item["source"] for item in excerpts))
@@ -191,6 +197,48 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
             rows.append("本次选段未能提供可核实的关系依据。")
     answer = "\n\n".join(rows)
     return render_selected_citations(answer, contexts) if has_excerpt else answer
+
+
+def explanation_window_violations(raw: str, contexts: list[dict]) -> list[dict]:
+    """Mechanical explanation-window consistency check; no model calls.
+
+    The 2026-12-01 freeze-prep retest showed M-B1's explanation asserting the
+    line-10 information-security analysis items while the selected window ended
+    at line 9, and both isolated-context AI reviews passed it. This check flags
+    any explanation fragment that quotes a course line outside the selected
+    ranges of its part, so review integration can veto passes mechanically.
+    """
+    value = json.loads(raw)
+    if not isinstance(value, dict) or not isinstance(value.get("parts"), list):
+        raise ValueError("Expected question parts")
+    originals = [context["text"].split("\n") for context in contexts]
+    violations = []
+    for part in value["parts"]:
+        if not isinstance(part, dict) or not isinstance(part.get("explanation"), str):
+            continue
+        explanation = re.sub(r"\s+", "", part["explanation"])
+        selected = set()
+        for item in part.get("ranges") or []:
+            for line in range(item["start"], item["end"] + 1):
+                selected.add((item["source"], line))
+        window = "".join(re.sub(r"\s+", "", originals[source - 1][line - 1])
+                         for source, line in sorted(selected)
+                         if 1 <= source <= len(originals) and 1 <= line <= len(originals[source - 1]))
+        for source, lines in enumerate(originals, 1):
+            for line, text in enumerate(lines, 1):
+                if (source, line) in selected:
+                    continue
+                content = re.sub(r"\s+", "", text)
+                if (len(content) >= WINDOW_OVERLAP_CHARS
+                        and any(fragment in content and fragment not in window
+                                for fragment in _explanation_fragments(explanation))):
+                    violations.append({"ask": part["ask"], "source": source, "line": line})
+    return violations
+
+
+def _explanation_fragments(explanation: str) -> list[str]:
+    return [explanation[start:start + WINDOW_OVERLAP_CHARS]
+            for start in range(len(explanation) - WINDOW_OVERLAP_CHARS + 1)]
 
 
 def build_course_review_message(

@@ -59,6 +59,34 @@ def course_question_review_outcome(review: dict) -> dict:
     return base
 
 
+def dual_course_review_status(reviews: list, window_violations=None) -> dict:
+    """Integrate dual AI reviews with the mechanical explanation-window check.
+
+    The 2026-12-01 freeze-prep retest showed both isolated-context AI reviews
+    passing an M-B1 answer whose explanation asserted content outside the
+    selected window. AI review conclusions can therefore not stand alone: a
+    mechanical window violation vetoes the case even when both reviews pass.
+    """
+    if not isinstance(reviews, list) or len(reviews) != 2:
+        return {"status": "error", "inconsistent": False, "reason": "expected_dual_reviews"}
+    audits = [course_question_review_outcome(review) if isinstance(review, dict) else None for review in reviews]
+    if any(audit is None for audit in audits):
+        return {"status": "error", "inconsistent": False, "reason": "invalid_review"}
+    verdicts = {review.get("verdict") for review in reviews if isinstance(review, dict)}
+    if window_violations:
+        return {"status": "failed", "inconsistent": verdicts == {"pass"},
+                "reason": "explanation_asserts_unselected_lines",
+                "window_violations": list(window_violations)}
+    statuses = [audit["status"] for audit in audits]
+    if "error" in statuses:
+        return {"status": "error", "inconsistent": False, "reason": "invalid_review"}
+    if "failed" in statuses:
+        return {"status": "failed", "inconsistent": False, "reason": "review_failed"}
+    if "unknown" in statuses:
+        return {"status": "unknown", "inconsistent": False, "reason": "review_unknown"}
+    return {"status": "passed", "inconsistent": False, "reason": "dual_review_passed"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("review", type=Path)

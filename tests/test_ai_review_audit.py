@@ -55,3 +55,38 @@ def test_course_question_coverage_and_scope_can_override_top_level_pass(scope, c
     assert result["status"] == status
     if status == "failed":
         assert result["inconsistent"] is True
+
+
+def test_dual_pass_reviews_cannot_survive_the_window_consistency_violation():
+    """Freeze-prep retest 2026-12-01 M-B1: both isolated-context AI reviews said
+    pass while the explanation asserted line 10 outside the selected window.
+    The mechanical window veto must fail the case and mark the reviews
+    inconsistent instead of letting two passes through."""
+    from scripts.audit_ai_review import dual_course_review_status
+
+    def review(reason):
+        return {"verdict": "pass", "issues": [], "scope_status": "pass", "scope_reason": reason,
+                "coverage_status": "pass", "coverage_reason": "逐项核对"}
+
+    reviews = [review("回答仅围绕背景建立阶段"), review("未引入其他阶段内容")]
+    violations = [{"ask": "风险管理的背景建立阶段要做哪些准备和分析？", "source": 1, "line": 10}]
+    result = dual_course_review_status(reviews, violations)
+    assert result["status"] == "failed"
+    assert result["inconsistent"] is True
+    assert result["reason"] == "explanation_asserts_unselected_lines"
+
+
+def test_dual_review_status_without_violations_keeps_the_reviewed_outcome():
+    from scripts.audit_ai_review import dual_course_review_status
+
+    def review(verdict):
+        return {"verdict": verdict, "issues": [], "scope_status": "pass", "scope_reason": "范围",
+                "coverage_status": "pass", "coverage_reason": "逐项"}
+
+    both_pass = [review("pass"), review("pass")]
+    assert dual_course_review_status(both_pass, [])["status"] == "passed"
+    assert dual_course_review_status(both_pass, None)["status"] == "passed"
+    split = [review("pass"), review("uncertain")]
+    assert dual_course_review_status(split, [])["status"] == "unknown"
+    single = [review("pass")]
+    assert dual_course_review_status(single, [])["status"] == "error"

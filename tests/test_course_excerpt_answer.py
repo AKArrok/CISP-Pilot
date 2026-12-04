@@ -1,12 +1,13 @@
 import asyncio
 import json
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from langchain_core.messages import AIMessage
 
 from scripts.course_excerpt_answer import (
     build_course_review_message,
+    explanation_window_violations,
     number_course_contexts,
     render_course_excerpts,
     render_course_lines,
@@ -159,3 +160,97 @@ def test_opt_in_renderer_works_through_graph_answer(monkeypatch):
     assert "1. 停机后检查设备。 [资料1]" in result["answer"]
     assert "【出处】[资料1]《合成课件》第1页" in result["answer"]
     assert invoke.await_args.args[1][0].content == COURSE_EXCERPT_SYSTEM
+
+
+def test_empty_ranges_with_explanation_names_the_output_protocol_violation():
+    """Freeze-prep retest 2026-12-01 CISP-06-02: empty ranges plus a non-empty
+    explanation must fail closed with a dedicated protocol error, not the generic
+    bounded-explanation message, so a retest can tell a model output violation
+    apart from a system error."""
+    question = "这份资料是否要求所有系统每周必须完成一次渗透测试？"
+    part = {"ask": question, "ranges": [],
+            "explanation": "所选资料仅说明渗透测试是一种评估方法，未规定每周频次，该时限缺证。"}
+    with pytest.raises(ValueError, match="empty ranges must omit the explanation"):
+        render_course_question_parts(json.dumps({"parts": [part]}, ensure_ascii=False), question, [],
+                                      allow_qualified=True, allow_explanation=True)
+
+
+def test_course_answer_node_stays_fail_closed_and_records_the_renderer_rejection(monkeypatch):
+    """The CISP-06-02 shape must keep failing closed through the course answer
+    node while leaving a structured trace outcome that identifies the model
+    output violation (empty ranges with a non-empty explanation)."""
+    from agents import course_evidence
+
+    question = "这份资料是否要求所有系统每周必须完成一次渗透测试？"
+    raw = json.dumps({"parts": [{"ask": question, "ranges": [],
+                                 "explanation": "所选资料仅说明渗透测试是一种评估方法，缺证。"}]},
+                     ensure_ascii=False)
+    row = {"source": "合成课件", "page": 1, "domain": "合成", "text": "渗透测试\n模拟攻击以评估安全性"}
+    invoke = AsyncMock(return_value=AIMessage(content=raw))
+    selector = MagicMock()
+    selector.with_config.return_value = object()
+    outcomes = []
+    monkeypatch.setattr(course_evidence, "llm_ainvoke_with_retry", invoke)
+    monkeypatch.setattr(course_evidence, "observe", lambda stage, outcome: outcomes.append((stage, outcome)))
+    with pytest.raises(ValueError, match="empty ranges must omit the explanation"):
+        asyncio.run(course_evidence.answer_from_course_evidence(
+            {"question": question, "contexts": [row], "messages": []}, selector, {}))
+    assert ("answer_renderer", "empty_ranges_with_explanation") in outcomes
+
+
+def test_line_system_prompt_states_the_empty_ranges_contract_up_front():
+    """The output protocol must make the contradiction hard to produce: the
+    no-explanation-without-ranges rule is stated before any explanation rule."""
+    from agents.course_evidence import LINE_SYSTEM
+
+    assert "空 ranges 的问项不得输出 explanation 字段" in LINE_SYSTEM
+    assert (LINE_SYSTEM.index("空 ranges 的问项不得输出 explanation 字段")
+            < LINE_SYSTEM.index("有证据才写 explanation"))
+
+
+MB1_CONTEXT_TEXT = """背景建立
+背景建立是信息安全风险管理的第一步骤，确定
+风险管理的对象和范围，确立实施风险管理的准
+备，进行相关信息的调查和分析
+风险管理准备：确定对象、组建团队、制定计划、获
+得支持
+信息系统调查：信息系统的业务目标、技术和管理上
+的特点
+信息系统分析：信息系统的体系结构、关键要素
+信息安全分析：分析安全要求、分析安全环境"""
+
+MB1_EXPLANATION = ("背景建立是信息安全风险管理的第一步骤，确定风险管理的对象和范围，确立实施风险管理的准备，"
+                   "进行相关信息的调查和分析；其准备为风险管理准备：确定对象、组建团队、制定计划、获得支持；"
+                   "分析包括信息系统调查（业务目标、技术和管理上的特点）、信息系统分析（体系结构、关键要素）"
+                   "和信息安全分析（安全要求、安全环境）。")
+
+MB1_QUESTION = "风险管理的背景建立阶段要做哪些准备和分析？"
+
+
+def mb1_selection(end):
+    return json.dumps({"parts": [{"ask": MB1_QUESTION, "ranges": [{"source": 1, "start": 1, "end": end}],
+                                  "explanation": MB1_EXPLANATION}]}, ensure_ascii=False)
+
+
+def test_window_check_flags_the_mb1_explanation_quoting_an_unselected_line():
+    """Freeze-prep retest 2026-12-01 M-B1: the model selected lines 1-9 while the
+    explanation asserted the line-10 information-security analysis items. The
+    mechanical check must catch exactly what both AI reviews missed."""
+    contexts = [{"source": "信息安全管理_V4.2", "page": 9, "text": MB1_CONTEXT_TEXT}]
+    violations = explanation_window_violations(mb1_selection(9), contexts)
+    assert violations
+    assert all(item["source"] == 1 and item["line"] == 10 for item in violations)
+    assert all(item["ask"] == MB1_QUESTION for item in violations)
+
+
+def test_window_check_passes_when_the_explanation_stays_inside_the_selected_lines():
+    """The corrected M-B1 replay (window extended to line 10) must stay clean."""
+    contexts = [{"source": "信息安全管理_V4.2", "page": 9, "text": MB1_CONTEXT_TEXT}]
+    assert explanation_window_violations(mb1_selection(10), contexts) == []
+
+
+def test_window_check_ignores_parts_without_an_explanation():
+    contexts = [{"source": "信息安全管理_V4.2", "page": 9, "text": MB1_CONTEXT_TEXT}]
+    selection = json.dumps({"parts": [{"ask": MB1_QUESTION, "ranges": [{"source": 1, "start": 1, "end": 9}]}]},
+                           ensure_ascii=False)
+    assert explanation_window_violations(selection, contexts) == []
