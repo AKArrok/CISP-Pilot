@@ -164,6 +164,8 @@ def test_resolve_default_root_prefers_main_workspace_from_worktree(tmp_path):
 def test_real_manifests_in_delivery_dir_are_valid():
     import pathlib
 
+    import pytest
+
     from scripts.freeze_manifest_check import resolve_default_root
 
     repo_root = pathlib.Path(__file__).resolve().parents[1]
