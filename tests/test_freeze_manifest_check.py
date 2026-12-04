@@ -173,7 +173,7 @@ def test_real_manifests_in_delivery_dir_are_valid():
     files = sorted(base.glob("*.json"))
     assert files, "应至少存在一份冻结清单"
     data_root = resolve_default_root(repo_root)
-    if not data_root.exists():
+    if not (data_root / "data" / "evaluation").exists():
         pytest.skip("real manifests reference untracked local data/ assets; clean checkout has none")
     for path in files:
         with open(path, encoding="utf-8") as fh:
