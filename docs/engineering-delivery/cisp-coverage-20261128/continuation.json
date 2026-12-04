@@ -1,5 +1,5 @@
 {
-  "status": "freeze_prep_retest_completed_two_open",
+  "status": "dispatch_20261205_completed_two_open_remain",
   "baseline": "acfa9072fe09a979b01a056018dea7fc5f3b82ee",
   "baseline_ci": 46052236566,
   "report": "README.md",
@@ -624,6 +624,60 @@
       "CISP-02-02": "dual_review_pass_single_source_scope",
       "CISP-06-02": "open_renderer_rejected_empty_ranges_with_explanation",
       "M-B1": "open_citation_window_gap_reproduced_reviews_missed"
+    },
+    "release_gate": "failed"
+  },
+  "dispatch_20261205_batch_a": {
+    "status": "live_completed_two_flagged_one_open",
+    "packets": [
+      "holdout-dispatch-10",
+      "holdout-dispatch-10-v2",
+      "holdout-dispatch-10-v3"
+    ],
+    "source_commit": "05232e1876e2622b37e80cebc1736350d128a7b1",
+    "dispatched": 39,
+    "receipts": 39,
+    "unknown_calls": 0,
+    "estimate_usd": "0.0170202",
+    "estimate_cny": "0.1135",
+    "cap_calls": 40,
+    "cap_cny": 0.3,
+    "platform_run_id": "943449142404a90cd7df72fa19af4ea0cf0939d14d396b6da50231cebccfa371",
+    "platform_snapshot_id": "89173b61d39cfd5e43e65dd5fbe652b43fb9e296aa8e1b79ae1185d99e812cf1",
+    "results": {
+      "NEXT-SEALED-01": "failed_mechanical_window_veto_title_line_quoted_in_prose_dual_reviews_pass_inconsistent",
+      "NEXT-SEALED-02": "open_protocol_rejection_empty_ranges_with_explanation_known_gap_target_page_rank8",
+      "NEXT-SEALED-03": "passed",
+      "NEXT-SEALED-04": "passed",
+      "NEXT-SEALED-05": "passed",
+      "NEXT-SEALED-06": "passed",
+      "NEXT-SEALED-07": "failed_mechanical_window_veto_law_title_line12_outside_selected_window_dual_reviews_pass_inconsistent",
+      "NEXT-SEALED-08": "passed",
+      "NEXT-SEALED-09": "passed",
+      "NEXT-SEALED-10": "passed"
+    },
+    "packet_v1_note": "v1 stopped after 1 call: BM25 rank swap (57-segment pool corpus vs frozen 1077-segment corpus) tripped egress_guard; v1 locked, v2 rebuilt with full frozen corpus",
+    "release_gate": "failed"
+  },
+  "dispatch_20261205_batch_b": {
+    "status": "live_completed_b1_passed_0602_open",
+    "packets": [
+      "retest-b-06-02",
+      "retest-b-b1"
+    ],
+    "source_commit": "05232e1876e2622b37e80cebc1736350d128a7b1",
+    "dispatched": 6,
+    "receipts": 6,
+    "unknown_calls": 0,
+    "estimate_usd": "0.0022605",
+    "estimate_cny": "0.0151",
+    "cap_calls": 13,
+    "cap_cny": 0.2,
+    "platform_run_id": "c43c80aa18fbe05d74f42c2f941d66f8099c82f0e0a448de5dc8a7ab83bb036a",
+    "platform_snapshot_id": "8cb7c6d87a34eaa031443b5486548dfd9e7291649228c7cc0cf9e212de98559d",
+    "results": {
+      "CISP-06-02": "open_protocol_rejection_recurred_empty_ranges_with_explanation_renderer_fail_closed_no_reviews",
+      "M-B1": "passed_window_1_to_10_selected_no_violations_dual_reviews_pass_integrated_passed"
     },
     "release_gate": "failed"
   }

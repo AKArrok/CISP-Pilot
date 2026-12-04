@@ -564,6 +564,56 @@ G1–G7 与六项专属全部通过。两项修复的核心有效性证据（真
 
 ---
 
+# 12-05 真实派发批 A/B（dispatch-20261205）
+
+**裁决：PASS（批后记录与两批执行验收通过；账目精确，2 项记录级小瑕疵如实列出）**
+
+worktree：`D:/Users/ASUS/Desktop/学习资料/代码/CISP/.worktrees/dispatch-20261205`，分支 `agent/dispatch-20261205`，commit `9e074cc`（完整 `9e074ccdb363ccfabbe7655f4c06cc7e49fb0175`，基于 `05232e1`），diff 仅 README（十二节完整）。worktree 干净。
+
+## 五项留位框架补录验收
+
+| # | 结果 | 证据（监督代理独立实测） |
+|---|---|---|
+| ① 回执对账 | 通过 | 五个运行目录逐条独立重算（0.30/1.20 USD/百万）：v1 1 次=0.0001107、v2 6 次=0.0022176、v3 32 次=0.0146919、06-02 2 次=0.0005913、b1 4 次=0.0016692——**与各 summary.json `known_cost_estimate_usd` 逐字一致**；批 A 39 次=0.0170202、批 B 6 次=0.0022605、总计 45 次=**0.0192807 USD** 与 README 逐字一致。账本 ledger-reconciliation.json 现为 **29 批 532 唯一回执**，五条新批次（holdout-10-real/v2/v3、batchb-06-02/b1）的 receipts/token/估算与隔离输出逐字一致；29 批全量独立复算总 USD 0.29124（=0.2719593 旧值+0.0192807 本轮）与账本 `peak_uncached_estimate_usd=0.2912400` 数值一致；`distinct_receipts=532` = 各批 receipts 之和；45 个 provider id 唯一、0 重复、**unknown_calls=0**（45/45 均有 id）。 |
+| ② 双上限 | 通过 | 两批合计 45 < 53 次冻结上限；0.0192807 USD（0.1286 元，为已舍入分批和 0.1135+0.0151）< 0.50 元。批 A 39 < 40（v1 1 + v2 6 + v3 32）、批 B 6 < 13（06-02 2 + b1 4）。预算护栏未触发：各 summary `stopped` 均为 False（v1/v2/06-02 为 status=stopped 但 `stopped=false` 字段表示非护栏停止——分别是 guard 拦截、协议拒绝、协议拒绝）；cost_unknown 全 False。 |
+| ③ 默认库 | 通过 | 五个运行目录 `default-db.json` 全部 before==after==`3d6d7866...e9d5b62`、unchanged=true；我批后独立复算主仓库一致。 |
+| ④ 质量结论抽查（重点） | 通过（五子项全过，证据如下） | 见下方专项。 |
+| ⑤ 中台写入 | 通过 | 两隔离库（均在 `data/evaluation/cisp-coverage-20261128/` 下）`PRAGMA integrity_check` 均 ok（只读 URI）；批 A run `943449142404a90c…bccfa371`（10 results）、snapshot `89173b61…99e812cf1`；批 B run `c43c80aa…3bb036a`（2 results）、snapshot `8cb7c6d8…de98559d`——与 README/continuation 声明一致。**M 整合入口接线核实**：`record_dispatch_holdout.py` 与 `record_dispatch_batchb.py` 均显式 `from scripts.audit_ai_review import dual_course_review_status` + `from scripts.course_excerpt_answer import explanation_window_violations` 并逐案例调用（第 58-73/61-68 行），中台 metrics 中 `dual_course_review_integrated` 与 `explanation_window_violations` 两个 evaluator_version 标注 `dual_course_review_status-v1+explanation_window_violations`——**M 修复的生产级接线属实**。continuation `dispatch_20261205_batch_a/b` 两节与账本/回执/结果逐字一致（39/0.0170202/0.1135、6/0.0022605/0.0151、run/snapshot id、逐题 results、release_gate=failed）。账本已记账 `known_estimates_plus_reservation_cny=1.9899850`、10 元口径余 8.0100150——与回执复算吻合（峰値 1.9416097=0.29124×6.6667 精确；1.9899850 含 8.9e-6 混合汇率残差，为 C 批已记录的既有口径问题延续，本轮无新增放大）。 |
+
+## ④ 质量结论抽查专项（本轮重点）
+
+**a. NEXT-SEALED-01/07 机械否决亲跑 — 通过（M 修复的生产级验证）**
+
+我从 v2/v3 真实回执提取原始输出与真实上下文，在 M 修复代码上亲跑：
+
+- **NEXT-01**：选窗 source 3 第 8-10 行，explanation 散文引「应急响应的概念」标题（第 1 行未选入）→ `explanation_window_violations` 检出 `[{'source':3,'line':1}]`；双审真实记录均 pass → `dual_course_review_status` 整合 **failed、inconsistent=True**。与 README/中台/continuation 三处一致。
+- **NEXT-07**：选窗 source 2 第 1-11 行，explanation 引《网络安全法》标题行 → 检出 `[{'source':1,'line':7},{'source':2,'line':12}]` 两处；实读原文第 12 行确为 `--《中华人民共和国网络安全法》`（窗外法条标题行）；双审 pass → 整合 **failed**。
+- **v3 其余八题（03-06、08-10）亲跑全部零违规 + 双审 pass → passed**，与 README 逐题表完全一致。
+
+这正是 12-01 M-B1 漏检场景的修复验证：**审阅层盲区在真实批中被程序级兜底两次拦截**。
+
+**b. M-B1 passed — 通过**：真实输出选窗 **1-10 行（end=10）**——12-01 的窗口缺口未复发；亲跑违规 0、双审 pass、整合 **passed**（`dual_review_passed`）。第 10 行入窗。
+
+**c. 06-02 协议拒绝 — 通过（含轨迹局限如实性核实）**：真实输出再次为空 ranges 带说明（与 12-01 同款），我在 05232e1 渲染器上亲验：`ValueError: Model output violated the frozen protocol: empty ranges must omit the explanation`（专用错误，fail-closed 正确）；results 事件流为 intent→contexts→error（HTTP 未完成、无审阅）。**轨迹事件 `empty_ranges_with_explanation` 确未持久化**（results 全文无该字符串）——**README 对此的归因如实且不美化**：明确写明「执行器内联 answer_node 直接调 render_course_question_parts，不经 render_selection_with_receipt 包装，故失败以 graph failed 呈现」，定性为「M 修复接线范围的已知边界」，并在下一步列为需另行授权的执行器接线项。护栏行为正确、局限记录诚实。
+
+**d. NEXT-SEALED-02 — 通过**：known_gaps 口径未放宽——真实批中目标页（V4.2 p.35）确实不在 k=6 窗（预检声明兑现），模型返回空 ranges 带说明被协议拒绝（无回答无审阅），README 如实记 OPEN、continuation 记 `open_protocol_rejection...known_gap_target_page_rank8`，未获回答如实、未做等效原文美化为通过。
+
+**e. v1 语料缺陷轮次 — 通过**：v1 目录完整留存（1 次调用、scope-violation-local.jsonl 记录 guard 拦截）。**独立核验排名互换证据**：v1 实际 contexts 与 N 冻结 preflight **集合相同但顺序不同**（位置 2/3 的 chunk_9ccf0985 与 chunk_d0dc4a5a 互换）——README「BM25 IDF 变化致 22/23 名互换」的复算声明属实；失败轮次保留、计入批次（39=1+6+32），未隐瞒未剔除。
+
+## 发现的问题（不影响 PASS，须如实记录）
+
+1. **README 费用表 token 列转写不一致（记录级瑕疵，账目本身精确）**：费用表逐行 token 数（v2 9,191/1,020、v3 37,490/1,401、06-02 1,338/306 等）与回执实算（6,108/321、40,577/2,099、1,595/94）**不符**，表尾合计 53,227/3,044 亦与实算 52,941/2,832 不符；但**每行 USD 与全部合计 USD（0.0192807）与回执逐字精确一致**——即 token 列是转写错误（疑似混入了 route/估算行或他批数字），金额与账本无错。属记录瑕疵，建议主会话令 C 修正 README token 列（账本与 summary 无需动）。
+2. **总计 CNY 0.1286 为分批舍入和**（0.1135+0.0151），未舍入总值为 0.1285（0.0192807×6.6667=0.12854）——1e-4 舍入差，上限核对（0.1286≪0.50）不受影响，与此前已记录的账本舍入口径问题同源。
+3. 账本混合汇率残差 8.9e-6 元延续（C 批已记录），本轮无新增放大——重申统一汇率建议。
+
+## 验收结论
+
+两批真实派发的批后验收五项全部通过：45 回执逐条对账精确（USD 独立重算逐字一致）、双上限未触、默认库五次前后一致、**质量抽查五子项全部以亲跑独立证实**（含 M 修复的两次生产级机械否决验证、M-B1 缺口未复发、06-02 fail-closed 与轨迹局限的诚实记录、NEXT-02 缺口兑现、v1 排名互换证据属实）、双中台完整且 M 整合入口真实接线。发现 1 项 README token 列转写不一致（金额无错）与既有舍入口径问题，已如实列出。
+
+**12-05 派发批 A/B：PASS（M 修复获得生产级验证；06-02、NEXT-02 维持 open，01/07 机械否决待下轮候选裁决）**
+
+---
+
 ---
 
 # L2 会话：ledger-schema（账本 Schema 规范化）
@@ -665,7 +715,8 @@ worktree：`D:/Users/ASUS/Desktop/学习资料/代码/CISP/.worktrees/governance
 | L2 | 账本 Schema 规范化（独立会话） | agent/ledger-schema-20261130 @ `82a5bd8` | **PASS** | 47 字段映射与 H 盘点零差集、9 角色一致；15 账本字节未变（用 H 记录哈希逐一重算 15/15 ok）；校验脚本重跑与提交结果逐键零差异；分工声明如实 |
 | L3 | 知识库治理规划（独立会话） | agent/governance-plan-20261130 @ `8ad2391` | **PASS** | 纯文档零代码；P0/P1/P2 数字全部从 I/F 盘点 JSON 独立复算吻合（20/13/100/28/3 + 文档 10/8 名单逐一一致）；无已执行虚假声明；引用文件全部存在；backlog 哈希一致 |
 | N | 组③封存题执行包 | agent/holdout-packet-20261205 @ `b91d360`（基于 65c71f2） | **PASS** | 10/10 frozen-ready CLI 复验；隐私三路扫描零命中（题面/rubric/57 段正文探针）；5 抽锚+10 目标 text_sha256 重算全对；四哈希与 group3 清单及封存回执逐字一致；NEXT-SEALED-02 缺口双处如实声明、检索参数与 original-20 同参未挑题；执行包就绪≠派发（40次/0.30元待批）；组③ blocked 缺口补齐 |
-| M | 开放案例修复（06-02/M-B1） | agent/open-fix-20261205 @ `54f6d99`（基于 65c71f2） | **PASS** | M-B1 审阅盲区程序级兜底落地：真实回执 end=9 检出 line=10、双审 pass 被整合否决 failed——**由我从原始回执独立重现**；06-02 协议错误专用化 + 轨迹事件，fail-closed 未放宽（实测收紧）；824/12/0 全量回归独立复跑一致；LINE_SYSTEM 最小改动 |
+| M | 开放案例修复（06-02/M-B1） | agent/open-fix-20261205 @ `54f6d99`（基于 65c71f2） | **PASS** | M-B1 审阅盲区程序级兜底落地：真实回执 end=9 检出 line=10、双审 pass 被整合否决 failed——**由我从原始回执独立重现**；06-02 协议错误专用化 + 轨迹事件，fail-closed 未放宽（实测收紧）；824/12/0 全量回归独立复跑一致；LINE_SYSTEM 最小改动；**已在 12-05 批 B 获生产级验证（M-B1 passed 未复发）** |
+| 派发批 A/B | 组③十题 + 06-02/M-B1 真实派发 | agent/dispatch-20261205 @ `9e074cc`（基于 05232e1） | **PASS（五项补录全过）** | 45 回执/0.0192807 USD 独立重算逐字一致、双上限未触（45<53、批 A 39<40、批 B 6<13）；**M 修复两次生产级机械否决验证**（NEXT-01 标题行、NEXT-07 法条行，双审均 pass 被 failed 否决）；M-B1 选窗 1-10 缺口未复发 passed；06-02 复发被 fail-closed 拒绝（轨迹事件未持久化的局限如实记录）；NEXT-02 known_gaps 兑现未放宽；v1 排名互换证据独立核实；双中台完整、M 整合入口真实接线；README token 列转写不一致（金额无错）已列问题清单 |
 
 ## 2. 全 sprint 边界遵守终核（2026-12-01 采集）
 
