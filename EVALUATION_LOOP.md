@@ -4,6 +4,8 @@
 
 ## 总目标与本轮入口
 
+- **12月5日两项收尾交付完成：组③执行包就绪与开放案例修复落地**。十领域封存题 HOLDOUT-EGRESS-PACKET 生成（10/10 frozen-ready，57段允许外发池仅锚哈希、隐私扫描零命中；NEXT-SEALED-02 目标页 BM25 第8不入 k=6 冻结窗，按不挑题不改参数显式声明 known_gaps）；06-02 输出协议修复（空 ranges+explanation 拆专用协议错误+轨迹事件，fail-closed 不变）与 M-B1 窗口一致性机械核对（越窗检出+双审整合否决，12-01 真实回执离线复验通过）均经监督代理独立复现。组③派发批上限建议 40 次/0.30 元待批；修复效果待重新冻结派发由真实批验证。47 份历史 docs/15-60 与 rag-probe 依赖链已入库，CI 绿。见[执行包](docs/engineering-delivery/holdout-packet-20261205/README.md)、[修复记录](docs/engineering-delivery/open-case-fix-20261205/README.md)及[汇总裁决](docs/engineering-delivery/parallel-sprint-20261130/VERDICT.md)。
+
 - **12月1日并行sprint完成：11分支验收合并，付费复测01-01与02-02首次真实通过**。docs状态索引（含修复）、65份逐份复核、深度审计、治理规划、记录校验器（含修复）、三组冻结清单、路线图行级审计、跨账本审计、账本Schema、本机CI形态回归基线（716通过/0失败）、交付目录盘点共11个分支经监督代理逐路独立验收PASS后合并；监督层另实测抓出两处实施测试盲区缺陷并闭环。付费复测批15次/0.0618元（硬顶24次/0.72元，unknown_calls=0）：CISP-01-01关系与02-02范围双审2/2通过；06-02输出协议违约被结构护栏fail-closed拦截，M-B1引用窗口缺口重现且两份AI审阅均漏检（审阅层盲区留证），两例维持OPEN待下一候选。组③封存题未派发。见[汇总裁决](docs/engineering-delivery/parallel-sprint-20261130/VERDICT.md)、[冻结与复测](docs/engineering-delivery/freeze-prep-20261130/README.md)及[续接](docs/engineering-delivery/cisp-coverage-20261128/continuation.json)。
 
 - **11月29日四个遗留项本机回放完成**。B1及原20题3个开放项采用核对后的引用窗口回放，双中台已更新。三组同候选清单尚未冻结，外发0；周额度余1%。见[回放报告](docs/engineering-delivery/cisp-coverage-20261128/FINAL_OPEN_CASE_REPLAYS.md)。

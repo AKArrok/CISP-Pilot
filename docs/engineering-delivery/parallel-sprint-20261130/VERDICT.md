@@ -477,6 +477,95 @@ G1–G7 与 J1–J5 全部通过。四态 18/3/44/0 经独立重跑复现；随�
 
 ---
 
+# 代理 N：组③封存题执行包（holdout-packet-20261205）
+
+**裁决：PASS**
+
+worktree：`D:/Users/ASUS/Desktop/学习资料/代码/CISP/.worktrees/holdout-packet`，分支 `agent/holdout-packet-20261205`，commit `b91d360`（完整 `b91d360b36a4abeece6a33d71af74abaa6dda709`，基于 `65c71f2`——主分支已推进至 ac91981，N 分支基于 65c71f2，diff 为纯新增文件，合并无冲突；`git merge-base --is-ancestor` 确认 65c71f2 为祖先）。
+
+## 通用条目 G1–G7
+
+| # | 结果 | 证据 |
+|---|---|---|
+| G1 | 通过 | `git log 65c71f2..HEAD` → 仅 `b91d360 Generate holdout egress packet for ten-domain sealed questions`；父提交 65c71f2。 |
+| G2 | 通过 | diff 恰为 6 个声明文件：`holdout-packet-20261205/`（README、egress-plan-boundary.json、manifest.json、questions-reference.json）+ `scripts/freeze_manifest_check.py`（+210/-1 扩展）+ `tests/test_holdout_packet_check.py`（新增）；`--stat`：6 files changed, 2084 insertions(+), 1 deletion(-)。 |
+| G3 | 通过 | 与禁改清单交集为空。注意基线口径变化：主仓库自 ac91981 后 `git status` 已无 `M` 文件（BASELINE 的 13 条用户未提交改动已全部被用户工作线提交吸收），验收以「无新增改动」为准。freeze_manifest_check 的 1 行删除仅为 docstring 标题更新，既有 check_manifest/CLI 逻辑零改动（diff 逐段核实：新增 `--holdout-packet` 分支提前返回，既有路径原样）。worktree 干净。 |
+| G4 | 通过 | README 记录 Red（`ImportError: cannot import name 'check_holdout_packet'`）与 Green（8 passed；连同既有 14 = 22 passed）、回归 92 passed、ruff 全过、2 次测试解析口径修正（docs/data 双根）均如实记录。 |
+| G5 | 通过 | 默认库 SHA256 `3d6d7866...e9d5b62` 前后一致（README 声明 + 我验收时复算一致）；data/ 全程只读。 |
+| G6 | 通过 | grep 网络/model 关键词仅命中 manifest 的 `"model": "deepseek-flash"` 字段声明（派发协议描述，非调用代码）；包 JSON `egress: 0`、`external_calls: 0`；测试 import 仅标准库。 |
+| G7 | 通过 | 主仓库当前 0 条 M（13 条已按用户工作线提交，非 N 所为——N 分支基于 65c71f2 且 diff 无主仓库文件）；`data/cisp_qa.db` 哈希复核一致。 |
+
+## 专属条目（按主会话要点）
+
+| # | 结果 | 证据 |
+|---|---|---|
+| ① 测试与回归重跑 + 扩展最小性 | 通过 | 亲自重跑：新 `test_holdout_packet_check.py` **8 passed**（主会话转述「22 passed」为合并口径：新 8 + 既有 `test_freeze_manifest_check.py` 14 = **22 passed**，我两个口径都实测吻合）；回归 6 文件 **92 passed, 1 warning**（与 README 逐字一致）；ruff 三文件 `All checks passed!`。**既有三份 freeze-prep manifest 回归实测仍绿**：group1 3 条、group2 2 条、group3 3+1 blocked（blocked 条目留在原 manifest 如实记录，未被 N 篡改）——扩展未破坏既有行为。 |
+| ② CLI 校验 | 通过 | 亲自运行 `freeze_manifest_check.py --holdout-packet docs/engineering-delivery/holdout-packet-20261205 --root <主仓库>` → `HOLDOUT-EGRESS-PACKET: 通过（frozen-ready 10 条 / 10）`，退出 0。 |
+| ③ 隐私抽查（重点） | 通过 | 三路独立验证：(a) 题面特征词 grep——十题各取特征短语（应急响应的概念/P2DR 模型/基于角色的访问/等级保护/CC 对安全功能/OSI 分层/软件危机等）在包内三 JSON 全部 **0 命中**；(b) rubric 字段——`expected`/`source_excerpt`/`original_author_question` 字段名与内容片段（组织为了应对突发/防护时间、有效防御/事前准备/数学法则）**0 命中**；(c) **57 段课件正文 15 字符探针全扫**——对全部 57 段允许外发段取正文前 15 字符（去空白）作为探针在包内三文件中匹配，**0 泄漏**。**锚哈希独立重算**：从 57 段池随机抽 5 段（seed 固定），text_sha256 与冻结语料 chunks.json 逐一重算**全部一致**；另对 10 题的 target_text_sha256 全量重算**10/10 一致，零漂移**。 |
+| ④ 四哈希一致性 | 通过 | questions `822e1a97...`、rubric `6e24f6dc...`、inventory `da2d29f9...`、receipt `6c6f2f36...` 从主仓库 data/ 亲自重算，与 N manifest、freeze-prep group3-holdout-candidates.json、封存回执 `local-seal-receipt.json`（questions_sha256/private_rubric_sha256/source_inventory_sha256 三字段）**逐字一致**；封存回执状态 `local_seal_ready_not_dispatched`、`production_egress=0` 原样。chunks/prompts/seed-history/egress_guard 四件与已派发 original-20 packet `frozen_sha256` 逐一重算一致（39d37c9e/7f6030ec/e3566b3a/59b251c9）。 |
+| ⑤ NEXT-SEALED-02 gap 声明 | 通过 | egress-plan 与 manifest **两处均有** known_gaps 显式记录（目标页《信息安全保障_V4.2》第35页 BM25 排第8 不入 k=6 前6、保持参数不变、按等效原文另判）。一致性核验：该案例 `target_in_frozen_k6=false` 且其 preflight 6 个 context_ids 确不含目标 chunk；其余 9 案例 `true` 且目标 chunk 在各自窗内——**0 矛盾**。检索参数：retrieval_protocol 为 k=6、dense/query_variants/vector_memory 全 false、sparse_title_search=true，10 案例 manifest 条目 `distinct retrieval_options = 1`（全部同参），与 original-20 逐字同参；辅助检索声明「十题均不触发」。preflight 池闭合：60 个 context_ids 全部落在 57 段池内（0 越池）。 |
+| ⑥ README 完整性 | 通过 | 十二节齐全（问题与目标/调优方向及假设/输入及哈希/基线/实际动作/命令与原始证据/结果/失败归因/局限/费用/下一步/停止原因，外加文件清单）。局限明确写有「**执行包就绪 ≠ 已派发**：零 DeepSeek、零派发，等待用户 go 与预算冻结」与「派发即曝光」；费用节明确「外部调用 0」+ 派发批建议 **40 次/0.30 元待批**（计划估算 0.1282 元、最坏 0.4052 元的封顶逻辑自洽）。 |
+| ⑦ 默认库与 worktree | 通过 | 见 G5/G7；两 worktree 验收后复检均干净。 |
+
+## 发现的问题（不影响 PASS）
+
+1. **主会话转述口径差**：「Green 22 passed」实为新 8 + 既有 14 的合并口径（README 原文准确表述了两个数字，主会话转述时合并），非测试计数造假——两个口径我均实测吻合。仅提醒后续转述精确化。
+2. `known_gaps` 的「等效原文另判」口径与旧封存批 8/10 一致——这是评审口径声明而非机械判定，真实批验收时需人工/程序双重确认，N 已在 known_gaps.protocol 中写明。
+3. 载荷组装（七件套子集包生成）属派发流程未在本轮执行——N 已在局限与下一步第 7 步明确，不算缺失。
+
+## 验收结论
+
+G1–G7 与七项专属全部通过。10/10 frozen-ready 经 CLI 复验；隐私三路独立扫描零命中；5 抽锚+10 目标哈希全量重算一致；四哈希跨三个声明源逐字一致；NEXT-SEALED-02 缺口如实双处声明且与 preflight 数据零矛盾；检索参数与 original-20 逐字同参未挑题。组③ HOLDOUT-EGRESS-PACKET 的 blocked 缺口就此补齐（原 manifest 的 blocked 记录保留不动，符合防美化）。
+
+**N：PASS**
+
+---
+
+# 代理 M：开放案例修复（06-02 输出协议 + M-B1 窗口一致性）
+
+**裁决：PASS**
+
+worktree：`D:/Users/ASUS/Desktop/学习资料/代码/CISP/.worktrees/open-fix`，分支 `agent/open-fix-20261205`，commit `54f6d99`（完整 `54f6d99eacee5fc3dbc2d383b2f5b0fdacc7da4e`，基于 `65c71f2`）。
+
+## 通用条目 G1–G7
+
+| # | 结果 | 证据 |
+|---|---|---|
+| G1 | 通过 | `git log 65c71f2..HEAD` → 仅 `54f6d99 Enforce empty-range explanation protocol and add window-consistency review check`；父提交 65c71f2。 |
+| G2 | 通过 | diff 恰为 6 个声明文件：`scripts/course_excerpt_answer.py`（+50）、`scripts/audit_ai_review.py`（+28）、`agents/course_evidence.py`（+30）、`tests/test_course_excerpt_answer.py`（+97）、`tests/test_ai_review_audit.py`（+35）、`docs/engineering-delivery/open-case-fix-20261205/README.md`（新增 153 行）；`--stat`：387 insertions, 6 deletions。 |
+| G3 | 通过 | 与禁改清单交集为空（主仓库当前 0 条 M）；worktree 干净。 |
+| G4 | 通过 | README 记录两轮 Red（06-02：3 failed——错误信息不匹配/观察缺失/prompt 约束缺失；M-B1：2 failed + 1 collection error——ImportError）与 Green、1 次测试夹具修正（object() 改 MagicMock，如实归因非实现缺陷）、基线既有 test_complex_rag_probe.py 缺脚本事实的如实记录与不顺手修复决策——全部如实。 |
+| G5 | 通过 | 默认库 SHA256 `3d6d7866...e9d5b62` 前后一致；data/ 只读（回执目录仅只读引用）。 |
+| G6 | 通过 | 改动文件 grep 零网络/model 调用；`explanation_window_violations` 明确 docstring「no model calls」；README 明确零 DeepSeek、零网络、零外发。 |
+| G7 | 通过 | 主仓库 0 条 M（原 13 条已由用户工作线提交）；库哈希复核一致；worktree 干净。 |
+
+## 专属条目（按主会话要点）
+
+| # | 结果 | 证据 |
+|---|---|---|
+| ① 测试与 ruff 重跑 | 通过 | 亲自重跑两测试文件：**53 passed**（基线 45 + 新 8，README 声明 +8/+2 的口径以新增函数计，实测全绿）；ruff 5 个改动文件 `All checks passed!`。**全量回归独立复跑**：`pytest tests/ -q --ignore=tests/test_complex_rag_probe.py` → **824 passed / 12 skipped / 0 failed, 1 warning in 191.45s**，与 README 逐字一致（基线 816+12 净增 8 无回归）。 |
+| ② 真实回执离线复验（核心证据，独立重现） | 通过 | **我从 2026-12-01 retest-b1 的 receipts.jsonl 原始回执中直接提取模型真实输出**（`{"parts":[{"ask":"风险管理的背景建立阶段要做哪些准备和分析？","ranges":[{"source":1,"start":1,"end":9}],"explanation":"…信息安全分析（安全要求、安全环境）。"}]}`），用真实 actual-contexts.jsonl 上下文在其 worktree 运行 `explanation_window_violations`：**失败形态（end=9）检出 `[{'source': 1, 'line': 10}]`**——与我此前人工数行验证（第 10 行）完全一致；**正确窗口（end=10 改写）返回 `[]` 零违规**；用真实双审原文（均 verdict=pass）+ 违规整合 `dual_course_review_status` → **status=failed、reason=explanation_asserts_unselected_lines、inconsistent=True**（审阅矛盾正确标记）；end=10 时 → passed（双审原结论保留）。**另对 02-02 真实回执复验零违规**（唯一来源 V4.2 p.5 8-10 行，无邻近误报）。修复有效性核心证据全部独立重现。 |
+| ③ fail-closed 未放宽 | 通过 | 负例实测：空 ranges + 非空 explanation → `ValueError: Model output violated the frozen protocol: empty ranges must omit the explanation`（专用错误，仍拒绝）；空 ranges 无 explanation → 正常渲染缺证文案（合法路径保留）。**额外发现并核实一个语义收紧**：2026-12-01 真实 01-01 首答（第二问项空 ranges + explanation「所选资料分别给出…缺证」——与 06-02 同型矛盾形态）在新协议下会被拒绝——即旧批中曾通过渲染的该形态现在 fail-closed，这正是修复意图（协议执行更严），且该案例当时由关系二次核对补答，无既得利益受损。无任何静默放行路径（render_selection_with_receipt 只加 observe 事件后 re-raise）。 |
+| ④ LINE_SYSTEM 最小改动 | 通过 | diff 逐行核实：仅重排/前移「空 ranges 的问项不得输出 explanation 字段」禁令至 explanation 规则之前 + 拆出「有证据才写 explanation…」句到段首，其余提示词文字零改动；配合 `render_selection_with_receipt` 包装（两处调用点）与 `_PROTOCOL_VIOLATION` 前缀识别——改动面与声明完全一致，无其他提示词改动。 |
+| ⑤ 全量回归口径 | 通过（注明） | 824/12 为排除 `test_complex_rag_probe.py` 的口径（基线 65c71f2 缺 `scripts/probe_complex_rag.py` 收集失败，M 如实记录未顺手修）。该缺口已由主会话在 ac91981 入库 probe 脚本解决——**合并后该排除不再必要**，已在裁决中注明。 |
+| ⑥ 默认库 + worktree | 通过 | 见 G5/G7。 |
+
+## 发现的问题（不影响 PASS）
+
+1. **README「基线」哈希列为 Windows CRLF 口径**：表中基线哈希（6a62d447/f0a69e90/762eaba0/c8859101/803f5302）是 worktree 磁盘文件（autocrlf=true 产生 CRLF）的 SHA256，而非 git blob（LF）的哈希（实算 67511ef1/3153a3f0/c9f65757/f49eb6ea/8b5ce50b）——我用 `git show | sed 's/$/\r/'` 完整复现了全部五个「基线」值，**修复后」哈希两种口径一致（磁盘即 CRLF）**。即：数字真实、口径为磁盘字节（与 G 基线轮的 data/ 哈希同思路），不是错误，但 README 未注明换行口径，跨环境复核者会得到不同值——建议后续记录注明「worktree 磁盘字节（CRLF）」。
+2. `explanation_window_violations` 为字符级比对（≥6 字符去空白），只能捕获直接引文型越窗，改写/概括型越窗不触发——M 已在局限第 2 条如实声明；阈值 6 仅三题真实上下文验证，未做大规模误报统计（M 已声明）。我实测 01-01 真实首答第二问项（空 ranges+explanation）会触发 14 处标记，但该形态在新协议下先被渲染器拒绝、到不了窗口检查——生产路径无影响，属检查函数对「协议违约但未被拦截」输入的防御性行为。
+3. `dual_course_review_status` 为库函数级实现，下一批记录脚本须显式切换调用——M 已在局限第 4 条声明为待办，未在本轮接线（诚实边界）。
+
+## 验收结论
+
+G1–G7 与六项专属全部通过。两项修复的核心有效性证据（真实回执 end=9 检出 line=10、双审 pass 被否决 failed、正确窗口零违规、02-02 零误报）**全部由我从 2026-12-01 原始回执独立重现**；fail-closed 语义未放宽且有语义收紧（01-01 旧形态现被拒，符合修复意图）；LINE_SYSTEM 改动最小；824/12/0 全量回归独立复跑一致；M-B1 审阅盲区的程序级兜底落地。
+
+**M：PASS**
+
+---
+
+---
+
 # L2 会话：ledger-schema（账本 Schema 规范化）
 
 **裁决：PASS**
@@ -575,6 +664,8 @@ worktree：`D:/Users/ASUS/Desktop/学习资料/代码/CISP/.worktrees/governance
 | K | 测试结构盘点 | agent/test-map-20261130（基点 `8cfc41c`，收窄提交中） | **待验收** | worktree 内已见未提交的 scripts/test_structure_map.py 与 tests/test_test_structure_map.py；等主会话发交付信息后验收 |
 | L2 | 账本 Schema 规范化（独立会话） | agent/ledger-schema-20261130 @ `82a5bd8` | **PASS** | 47 字段映射与 H 盘点零差集、9 角色一致；15 账本字节未变（用 H 记录哈希逐一重算 15/15 ok）；校验脚本重跑与提交结果逐键零差异；分工声明如实 |
 | L3 | 知识库治理规划（独立会话） | agent/governance-plan-20261130 @ `8ad2391` | **PASS** | 纯文档零代码；P0/P1/P2 数字全部从 I/F 盘点 JSON 独立复算吻合（20/13/100/28/3 + 文档 10/8 名单逐一一致）；无已执行虚假声明；引用文件全部存在；backlog 哈希一致 |
+| N | 组③封存题执行包 | agent/holdout-packet-20261205 @ `b91d360`（基于 65c71f2） | **PASS** | 10/10 frozen-ready CLI 复验；隐私三路扫描零命中（题面/rubric/57 段正文探针）；5 抽锚+10 目标 text_sha256 重算全对；四哈希与 group3 清单及封存回执逐字一致；NEXT-SEALED-02 缺口双处如实声明、检索参数与 original-20 同参未挑题；执行包就绪≠派发（40次/0.30元待批）；组③ blocked 缺口补齐 |
+| M | 开放案例修复（06-02/M-B1） | agent/open-fix-20261205 @ `54f6d99`（基于 65c71f2） | **PASS** | M-B1 审阅盲区程序级兜底落地：真实回执 end=9 检出 line=10、双审 pass 被整合否决 failed——**由我从原始回执独立重现**；06-02 协议错误专用化 + 轨迹事件，fail-closed 未放宽（实测收紧）；824/12/0 全量回归独立复跑一致；LINE_SYSTEM 最小改动 |
 
 ## 2. 全 sprint 边界遵守终核（2026-12-01 采集）
 
@@ -639,7 +730,7 @@ worktree：`D:/Users/ASUS/Desktop/学习资料/代码/CISP/.worktrees/governance
 | agent/ledger-schema-20261130（L2） | **可合并** | 47 字段映射零差集、15 账本未变已独立证实；README 为 Schema 文档式六节（要件齐备），若主会话要求严格十二节可补排，实质无损 |
 | agent/governance-plan-20261130（L3） | **可合并** | 纯规划文档，全部数字可回溯盘点 JSON；实施轮（R1-R4）需另行授权后才执行 |
 
-**合并顺序建议**：纯记录/只读审计类（I、E、H、F、G、J、L2、L3）可先行；A（含修复）、B（含修复）随行；C（冻结包+批次声明）在付费批派发前合并以便执行器引用 manifests；K 验收后定。合并后按 G 基线命令复跑全量回归对照，再由主会话统一更新 EVALUATION_LOOP.md 顶部路线图。
+**合并顺序建议**：纯记录/只读审计类（I、E、H、F、G、J、L2、L3）可先行；A（含修复）、B（含修复）随行；C（冻结包+批次声明）在付费批派发前合并以便执行器引用 manifests；**N、M（2026-12-05，基于 65c71f2，纯新增/最小扩展，与 ac91981 无冲突）建议随下一批合并——M 的窗口否决须在下一批记录脚本中显式接线后才对真实批生效，N 的执行包在组③派发前合并**；K 验收后定。合并后按 G 基线命令复跑全量回归对照（M 的 824/12 口径在 ac91981 合入后可解除 test_complex_rag_probe 排除），再由主会话统一更新 EVALUATION_LOOP.md 顶部路线图。
 
 ## 5. 待办追踪（监督代理 D 侧）
 
