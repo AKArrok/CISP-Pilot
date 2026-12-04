@@ -1,0 +1,211 @@
+{
+  "packet": "HOLDOUT-EGRESS-PACKET",
+  "questions": 10,
+  "domains": 10,
+  "questions_sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+  "description": "十题引用与哈希：题面正文留在私有 sealed-questions.json（questions_sha256 锚定），标准答案与评分依据正文留在私有 private-rubric.json（private_rubric_sha256 锚定），本文件只记录编号、领域、目标证据页标识、逐段 text_sha256 与行窗口元数据。",
+  "entries": [
+    {
+      "id": "NEXT-SEALED-01",
+      "domain": "业务连续性",
+      "thread_group": "NEXT-SEALED-01",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_d0dc4a5a5a282256f639",
+      "target_source": "业务连续性_V4.2",
+      "target_page": 23,
+      "target_text_sha256": "cf6aa3eac3e33ed544b670126b834312a231b4629b64a25de38df247d164b1cf",
+      "target_line_range": [
+        8,
+        10
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-02",
+      "domain": "信息安全保障",
+      "thread_group": "NEXT-SEALED-02",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_c609a3bf952b407bfaac",
+      "target_source": "信息安全保障_V4.2",
+      "target_page": 35,
+      "target_text_sha256": "56f69c196a594e1376b71ef188cdc7012a9a6cc6b7a78d3b2fd59d8d0e1a26cb",
+      "target_line_range": [
+        2,
+        11
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-03",
+      "domain": "信息安全支撑技术",
+      "thread_group": "NEXT-SEALED-03",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_42fba7406acb24276b54",
+      "target_source": "信息安全支撑技术_V4.2",
+      "target_page": 73,
+      "target_text_sha256": "8d27f102000292701b791d171e025c8bf14bc0a69bc83d63a57a4b421cdc1f26",
+      "target_line_range": [
+        9,
+        10
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-04",
+      "domain": "信息安全监管",
+      "thread_group": "NEXT-SEALED-04",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_eba25454b8e4769192ff",
+      "target_source": "网络安全监管_v4.2",
+      "target_page": 55,
+      "target_text_sha256": "40c2e5641b79a672970f21068e0e00b3a809893efbfc3883c7ae3c039e17440d",
+      "target_line_range": [
+        1,
+        10
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-05",
+      "domain": "信息安全管理",
+      "thread_group": "NEXT-SEALED-05",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_a7536ee5a8666e8adb45",
+      "target_source": "信息安全管理_V4.2",
+      "target_page": 45,
+      "target_text_sha256": "60a7e13eddac05335bf4e3e926ccacd39640512d31a809334c032570a5ca9f96",
+      "target_line_range": [
+        1,
+        5
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-06",
+      "domain": "信息安全评估",
+      "thread_group": "NEXT-SEALED-06",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_8c4f5cb427139495e1f1",
+      "target_source": "信息安全评估_V4.2",
+      "target_page": 14,
+      "target_text_sha256": "a65376bf6765862c635fdfd8b01acdec82e88259b7972fc298917dee05acbd05",
+      "target_line_range": [
+        6,
+        7
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-07",
+      "domain": "安全工程与运营",
+      "thread_group": "NEXT-SEALED-07",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_79a72324fe6b07519e64",
+      "target_source": "安全工程与运营_V4.2",
+      "target_page": 5,
+      "target_text_sha256": "edd2d929e2b8485e6e8026fa190cc66e4f042ed41f3bb861ff4ee096e4857006",
+      "target_line_range": [
+        1,
+        5
+      ],
+      "editorial_change": "grammar only",
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-08",
+      "domain": "物理与网络通信安全",
+      "thread_group": "NEXT-SEALED-08",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_8f485c31cd3b85aa8514",
+      "target_source": "物理与网络通信安全_V4.2",
+      "target_page": 15,
+      "target_text_sha256": "40e724275d4ad7c3691bd50b2dc16e414a0c893a2241998de34100a7e02e7c44",
+      "target_line_range": [
+        1,
+        6
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-09",
+      "domain": "计算环境安全",
+      "thread_group": "NEXT-SEALED-09",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_7731d86edba94dc41c25",
+      "target_source": "计算环境安全_v4.2",
+      "target_page": 10,
+      "target_text_sha256": "61ff7b1caf8b21ddb689da28f5d3326938ec62a2f45460230086b16a7b076a08",
+      "target_line_range": [
+        1,
+        4
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    },
+    {
+      "id": "NEXT-SEALED-10",
+      "domain": "软件安全开发",
+      "thread_group": "NEXT-SEALED-10",
+      "question_source": {
+        "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+        "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+        "key": "by id"
+      },
+      "target_chunk_id": "chunk_f967af8707c610e6328d",
+      "target_source": "软件安全开发_V4.2",
+      "target_page": 4,
+      "target_text_sha256": "978d8d9ca8e45d616f18895c5b0d0e860ade28c7025f957e1b6b47b3fd0b7ea7",
+      "target_line_range": [
+        6,
+        9
+      ],
+      "editorial_change": null,
+      "source_fit": "checked_against_local_course_chunk"
+    }
+  ],
+  "egress": 0,
+  "external_calls": 0
+}

@@ -1,0 +1,596 @@
+{
+  "group": "holdout-egress-packet-20261205",
+  "packet": "HOLDOUT-EGRESS-PACKET",
+  "description": "组③ HOLDOUT-EGRESS-PACKET 执行包：十领域本机封存题每题允许上下文、检索选项与外发逐字清单的引用与哈希。正文留在私有 data/，本包只含路径、SHA256、页码/chunk 标识、行窗口与编号。",
+  "scope": "docs/engineering-delivery/freeze-prep-20261130/manifests/group3-holdout-candidates.json 的 HOLDOUT-EGRESS-PACKET blocked 条目（10 领域 / 10 题 / 30 候选页）",
+  "baseline": {
+    "source_commit": "65c71f218a999fdd79c661ce60298e78b985c6ac",
+    "packet_base_commit": "8f001f8c2096030892e58a953d11e01fe4fa0f50",
+    "group3_manifest_path": "docs/engineering-delivery/freeze-prep-20261130/manifests/group3-holdout-candidates.json",
+    "questions_sha256_declared": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+    "questions_sha256_actual": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b",
+    "seal_receipt_sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc",
+    "private_rubric_sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65",
+    "source_inventory_sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5",
+    "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+    "chunks_sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4",
+    "prompts_sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a",
+    "seed_history_sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+    "egress_guard_sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+  },
+  "review_standard": {
+    "review_system_source": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+    "review_system_sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a",
+    "acceptance_statement": "source conditions, literal citations and two isolated-context AI reviews; not human gold"
+  },
+  "execution_protocol": {
+    "model": "deepseek-flash",
+    "thinking": "disabled",
+    "max_attempts_per_call": 1,
+    "retrieval_k": 6,
+    "dense": false,
+    "query_variants": false,
+    "vector_memory": false,
+    "citation_layout": "line-v1",
+    "max_output_tokens": 2048,
+    "single_input_byte_cap": 16000,
+    "sessions": "10 separate empty sessions"
+  },
+  "questions": 10,
+  "entries": [
+    {
+      "id": "NEXT-SEALED-01",
+      "status": "frozen-ready",
+      "domain": "业务连续性",
+      "evidence_ref": "目标证据页《业务连续性_V4.2》第23页（chunk_d0dc4a5a5a282256f639，text_sha256 cf6aa3eac3e3…，行窗口 8–10）；允许上下文 k=6 冻结段 6 项（chunk_57b78cf0c1a89e621dbd, chunk_9ccf09855407b946b127, chunk_d0dc4a5a5a282256f639, chunk_95dd7ab2aa15f9c0be01, chunk_26ba75789497e63fed44, chunk_36babdc5f3b66cf2b0b5）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-02",
+      "status": "frozen-ready",
+      "domain": "信息安全保障",
+      "evidence_ref": "目标证据页《信息安全保障_V4.2》第35页（chunk_c609a3bf952b407bfaac，text_sha256 56f69c196a59…，行窗口 2–11）；允许上下文 k=6 冻结段 6 项（chunk_02599200d6e3d2056642, chunk_5ae8ed9726ee45d662b8, chunk_8bb0488d5729c023a97f, chunk_60d27d67790f8faaba3e, chunk_243fe65ee6bedbf46176, chunk_e0a146d69a0ea3738ab3）；目标页不在 k=6 窗内（BM25 排名第 8，见 known_gaps）",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-03",
+      "status": "frozen-ready",
+      "domain": "信息安全支撑技术",
+      "evidence_ref": "目标证据页《信息安全支撑技术_V4.2》第73页（chunk_42fba7406acb24276b54，text_sha256 8d27f1020002…，行窗口 9–10）；允许上下文 k=6 冻结段 6 项（chunk_5a6677e365b697668b42, chunk_42fba7406acb24276b54, chunk_e0c18e9e0b4f48bfa6b5, chunk_a1b94ced8b968a3760aa, chunk_835707e19be826426d9f, chunk_b5173bc7c3c01972d412）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-04",
+      "status": "frozen-ready",
+      "domain": "信息安全监管",
+      "evidence_ref": "目标证据页《网络安全监管_v4.2》第55页（chunk_eba25454b8e4769192ff，text_sha256 40c2e5641b79…，行窗口 1–10）；允许上下文 k=6 冻结段 6 项（chunk_eba25454b8e4769192ff, chunk_a44733cfb756cc5ac2a9, chunk_226b71dd87ee587a2783, chunk_ac1ca968ec33ab1bc802, chunk_472e5932a6ed45dd6f25, chunk_faa1ac01d32a72fe1b30）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-05",
+      "status": "frozen-ready",
+      "domain": "信息安全管理",
+      "evidence_ref": "目标证据页《信息安全管理_V4.2》第45页（chunk_a7536ee5a8666e8adb45，text_sha256 60a7e13eddac…，行窗口 1–5）；允许上下文 k=6 冻结段 6 项（chunk_341b858b8d24abc5155e, chunk_a7536ee5a8666e8adb45, chunk_440e5e9fa7ac1d67b79c, chunk_80ecdd8b0c9060e07d08, chunk_12ab4aed2cead00af888, chunk_1a957b7d1ec9fd9e8ad9）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-06",
+      "status": "frozen-ready",
+      "domain": "信息安全评估",
+      "evidence_ref": "目标证据页《信息安全评估_V4.2》第14页（chunk_8c4f5cb427139495e1f1，text_sha256 a65376bf6765…，行窗口 6–7）；允许上下文 k=6 冻结段 6 项（chunk_8c4f5cb427139495e1f1, chunk_a60d96d0c5d95d5d2d18, chunk_7fbeb7a1a96555b9cc45, chunk_87ae924b89fc82d17794, chunk_92e3d87834f7aaebedd4, chunk_80ff78d814efd3920a85）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-07",
+      "status": "frozen-ready",
+      "domain": "安全工程与运营",
+      "evidence_ref": "目标证据页《安全工程与运营_V4.2》第5页（chunk_79a72324fe6b07519e64，text_sha256 edd2d929e2b8…，行窗口 1–5）；允许上下文 k=6 冻结段 6 项（chunk_35bc14bb805c019eb32c, chunk_79a72324fe6b07519e64, chunk_73605325cadbf39f06d5, chunk_02599200d6e3d2056642, chunk_5ae8ed9726ee45d662b8, chunk_08ecfe03a8c56990b603）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-08",
+      "status": "frozen-ready",
+      "domain": "物理与网络通信安全",
+      "evidence_ref": "目标证据页《物理与网络通信安全_V4.2》第15页（chunk_8f485c31cd3b85aa8514，text_sha256 40e724275d4a…，行窗口 1–6）；允许上下文 k=6 冻结段 6 项（chunk_aec6e04cbb7eed09d096, chunk_8f485c31cd3b85aa8514, chunk_c6f0e6dba1381cec8017, chunk_a0f16958fd9a9cb9df23, chunk_a1f15c406cfad3af713f, chunk_68ac390512a35b8956ff）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-09",
+      "status": "frozen-ready",
+      "domain": "计算环境安全",
+      "evidence_ref": "目标证据页《计算环境安全_v4.2》第10页（chunk_7731d86edba94dc41c25，text_sha256 61ff7b1caf8b…，行窗口 1–4）；允许上下文 k=6 冻结段 6 项（chunk_bd3b162d04cf619b3008, chunk_7731d86edba94dc41c25, chunk_d534fc6e0e094f18d574, chunk_c6b46a24be012d24e49d, chunk_f03f681943f60c1aec77, chunk_b5173bc7c3c01972d412）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    },
+    {
+      "id": "NEXT-SEALED-10",
+      "status": "frozen-ready",
+      "domain": "软件安全开发",
+      "evidence_ref": "目标证据页《软件安全开发_V4.2》第4页（chunk_f967af8707c610e6328d，text_sha256 978d8d9ca8e4…，行窗口 6–9）；允许上下文 k=6 冻结段 6 项（chunk_f967af8707c610e6328d, chunk_c3a2343cc93e00002f78, chunk_cbcc9a36d2ddaf935a96, chunk_e8b6fcb1a1a36750ce50, chunk_73b9d0299bb25065e8d7, chunk_684ae7618c0b69fc2cb5）；目标页在窗内",
+      "inputs": [
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/egress-plan-boundary.json",
+          "sha256": "c5c360e0d6ed816f66c4ed519362a22ed9936926a581a63bb815c4aeb395c412"
+        },
+        {
+          "path": "docs/engineering-delivery/holdout-packet-20261205/questions-reference.json",
+          "sha256": "967446df2c99495b901d192de381dd7b500650bd0f4c82aa1a2ba0080228657a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/sealed-questions.json",
+          "sha256": "822e1a977fb45399bf8e566889f98cc69f9e7eed2934756b392589e3fc09ee0b"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/private-rubric.json",
+          "sha256": "6e24f6dca16bd532897c303ee9b966f3ef94c0a3432cf90fc4e540e742baeb65"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-local/sealed/local-seal-receipt.json",
+          "sha256": "6c6f2f36885e3d0fbcff42cf10e5b40bf65dafac389763987c9494bbe8d524bc"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/next-final-author-source-inventory.json",
+          "sha256": "da2d29f91b01ea942c17d7a9946a9ed16e1b0b81dc132b8f0e5b7bdddde233f5"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+          "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/prompts.json",
+          "sha256": "7f6030ec9e7744afa5b57335e885acdb00dcf5ac01d59a55b20208fd981a548a"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/seed-history.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        {
+          "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/egress_guard.py",
+          "sha256": "59b251c97c04fb0a35f34da3677b6fbf24a65236c46a0f42d6217d3344c1373d"
+        }
+      ],
+      "retrieval_options": {
+        "k": 6,
+        "dense": false,
+        "query_variants": false,
+        "vector_memory": false
+      }
+    }
+  ],
+  "input_hash_consistency": "全部输入哈希与 group3-holdout-candidates.json 的三个 frozen-ready 条目逐字一致（questions 822e1a97…、rubric 6e24f6dc…、inventory da2d29f9…；封存回执 6c6f2f36… 与其 questions/rubric/inventory 声明一致）；chunks/prompts/seed-history/egress_guard 与已派发 original-20 packet frozen_sha256 一致，无差异需说明。",
+  "known_gaps": [
+    {
+      "id": "NEXT-SEALED-02",
+      "gap": "目标证据页《信息安全保障_V4.2》第35页（chunk_c609a3bf952b407bfaac）在冻结 k=6 稀疏检索前 6 未命中（本机 BM25 排名第 8）。",
+      "protocol": "保持冻结检索参数不变（k=6），如实记录；实际验收按「是否存在支持同一结论的等效原文」另判，与旧封存批 8/10 口径一致。"
+    }
+  ],
+  "missing_for_dispatch": [
+    "派发批预算上限未冻结（建议 40 次 / 0.30 元，见 README），待用户批准",
+    "真实派发等待用户明确 go；执行包就绪不等于已派发"
+  ],
+  "egress": 0,
+  "external_calls": 0
+}

@@ -1,0 +1,758 @@
+{
+  "packet": "HOLDOUT-EGRESS-PACKET",
+  "description": "组③十领域封存题执行包：每题允许上下文（引用窗口）与检索选项的外发边界声明。正文留在私有 data/，本包只含路径、SHA256、页码/chunk 标识与编号；每段允许外发的逐字材料以 text_sha256 锚定。",
+  "retrieval_protocol": {
+    "retrieval_k": 6,
+    "dense": false,
+    "query_variants": false,
+    "vector_memory": false,
+    "sparse_title_search": true,
+    "supplemental_pattern_retrieval": "none fires for the 10 sealed questions (alternative() returns None for each)",
+    "corpus_ref": {
+      "path": "data/evaluation/cisp-coverage-20261128/final-reacceptance/original-20/chunks.json",
+      "sha256": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4"
+    }
+  },
+  "allowed_context_pool": {
+    "chunk_02599200d6e3d2056642": {
+      "source": "安全工程与运营_V4.1",
+      "page": 15,
+      "domain": "安全工程与运营",
+      "text_sha256": "1c62772e4cb1f638b0ffa0ef7591a4588c172bf4083ebf1b50c70386e5b2bb0f",
+      "line_count": 8
+    },
+    "chunk_08ecfe03a8c56990b603": {
+      "source": "安全工程与运营_V4.2",
+      "page": 14,
+      "domain": "安全工程与运营",
+      "text_sha256": "047af4a2293c190dd256a3b90ca3ec6c4f5a4ca1395b69c10cb8543f69937f9a",
+      "line_count": 5
+    },
+    "chunk_12ab4aed2cead00af888": {
+      "source": "信息安全管理_V4.2",
+      "page": 50,
+      "domain": "信息安全管理",
+      "text_sha256": "0d15482778b4056007c14d31964dc1b2062b5158d3bf4c2d2a558f8f129a4228",
+      "line_count": 12
+    },
+    "chunk_1a957b7d1ec9fd9e8ad9": {
+      "source": "信息安全管理_V4.2",
+      "page": 37,
+      "domain": "信息安全管理",
+      "text_sha256": "1ad814447935e0bf327483053b40dc78973d489d62745dec5012afd03b7c640d",
+      "line_count": 10
+    },
+    "chunk_226b71dd87ee587a2783": {
+      "source": "信息安全监管_v4.1",
+      "page": 31,
+      "domain": "信息安全监管",
+      "text_sha256": "726b4ec1a72e1f826a5bc4d3346cdbf99c174a0ab1321f7341e2e0c479d93b28",
+      "line_count": 5
+    },
+    "chunk_243fe65ee6bedbf46176": {
+      "source": "软件安全开发_V4.2",
+      "page": 6,
+      "domain": "软件安全开发",
+      "text_sha256": "e52bd9f9b935932ee68965bc64e5d686d141590bf65bf556c6ed9305a28c4974",
+      "line_count": 10
+    },
+    "chunk_26ba75789497e63fed44": {
+      "source": "业务连续性_V4.2",
+      "page": 28,
+      "domain": "业务连续性",
+      "text_sha256": "15f864f46b821a0b6d71b1713273db0f3d9b2ab4093a61edcf801f14f2ae2485",
+      "line_count": 29
+    },
+    "chunk_341b858b8d24abc5155e": {
+      "source": "信息安全保障_V4.2",
+      "page": 50,
+      "domain": "信息安全保障",
+      "text_sha256": "d9d99fabb0413d399bbac44973a0856c57315725a9c58dd1def6b907bde48651",
+      "line_count": 14
+    },
+    "chunk_35bc14bb805c019eb32c": {
+      "source": "安全工程与运营_V4.1",
+      "page": 5,
+      "domain": "安全工程与运营",
+      "text_sha256": "96481cdf8283188a0c7ace2d3a51812c5753ae47183d82fa15b759fb0868eb2d",
+      "line_count": 7
+    },
+    "chunk_36babdc5f3b66cf2b0b5": {
+      "source": "业务连续性_V4.1",
+      "page": 29,
+      "domain": "业务连续性",
+      "text_sha256": "f08c045ce96c6004b0a72aa587e80f06e0591fb21511d6d7c61f3902eab56ad7",
+      "line_count": 4
+    },
+    "chunk_42fba7406acb24276b54": {
+      "source": "信息安全支撑技术_V4.2",
+      "page": 73,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "8d27f102000292701b791d171e025c8bf14bc0a69bc83d63a57a4b421cdc1f26",
+      "line_count": 17
+    },
+    "chunk_440e5e9fa7ac1d67b79c": {
+      "source": "信息安全管理_V4.2",
+      "page": 43,
+      "domain": "信息安全管理",
+      "text_sha256": "dc7629a3f5831befda257e14c354a352d7ef7fca9b16f4ef60e79e776e22b0c1",
+      "line_count": 4
+    },
+    "chunk_472e5932a6ed45dd6f25": {
+      "source": "网络安全监管_v4.2",
+      "page": 31,
+      "domain": "信息安全监管",
+      "text_sha256": "2b56cc227ba97b3273e5d29608347c04e449ddef4ccf57aaebce8525de6183be",
+      "line_count": 10
+    },
+    "chunk_57b78cf0c1a89e621dbd": {
+      "source": "业务连续性_V4.2",
+      "page": 29,
+      "domain": "业务连续性",
+      "text_sha256": "cf27a210d8a5bc7b5844a60e9d890c7797534fdaa2f3357a26d964769247a3da",
+      "line_count": 11
+    },
+    "chunk_5a6677e365b697668b42": {
+      "source": "信息安全支撑技术_V4.1",
+      "page": 69,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "d296886b0629537134b1c6c99b5030d64a072fd1f53ef002ce7fa6e2b4fd48e3",
+      "line_count": 7
+    },
+    "chunk_5ae8ed9726ee45d662b8": {
+      "source": "安全工程与运营_V4.2",
+      "page": 15,
+      "domain": "安全工程与运营",
+      "text_sha256": "1b70ce84aa57981b00dd202310ed86ba133e7bc9dcdeaa8f62e4c57ca35f6ebe",
+      "line_count": 9
+    },
+    "chunk_60d27d67790f8faaba3e": {
+      "source": "软件安全开发_V4.1",
+      "page": 5,
+      "domain": "软件安全开发",
+      "text_sha256": "f270afd4384cc5403aaa5af03081eb8ba78dbd6465e5855e3c8cbb18c1286a49",
+      "line_count": 7
+    },
+    "chunk_684ae7618c0b69fc2cb5": {
+      "source": "信息安全保障_V4.1",
+      "page": 58,
+      "domain": "信息安全保障",
+      "text_sha256": "949efb31441669494b46abc0b2e58b7ea0c8783b83aa99cbdba1f221ff789c29",
+      "line_count": 8
+    },
+    "chunk_68ac390512a35b8956ff": {
+      "source": "信息安全保障_V4.1",
+      "page": 60,
+      "domain": "信息安全保障",
+      "text_sha256": "b0af4aee1c922fdf040888f2f3094a936296b67ec9243caa9930c3722837fcdd",
+      "line_count": 2
+    },
+    "chunk_73605325cadbf39f06d5": {
+      "source": "安全工程与运营_V4.2",
+      "page": 3,
+      "domain": "安全工程与运营",
+      "text_sha256": "e7458562681cabf67ce0998f5b7bd3fefa522d67ece546a42fa05f9b63a82939",
+      "line_count": 7
+    },
+    "chunk_73b9d0299bb25065e8d7": {
+      "source": "CISP 4.2版本《信息安全评估》知识点总结",
+      "page": 1,
+      "domain": "信息安全评估",
+      "text_sha256": "3eb2fd011df76c1654d7c7e8bf994eb8ec08cd031af4733c365ad0f8c0ea977c",
+      "line_count": 48
+    },
+    "chunk_7731d86edba94dc41c25": {
+      "source": "计算环境安全_v4.2",
+      "page": 10,
+      "domain": "计算环境安全",
+      "text_sha256": "61ff7b1caf8b21ddb689da28f5d3326938ec62a2f45460230086b16a7b076a08",
+      "line_count": 10
+    },
+    "chunk_79a72324fe6b07519e64": {
+      "source": "安全工程与运营_V4.2",
+      "page": 5,
+      "domain": "安全工程与运营",
+      "text_sha256": "edd2d929e2b8485e6e8026fa190cc66e4f042ed41f3bb861ff4ee096e4857006",
+      "line_count": 12
+    },
+    "chunk_7fbeb7a1a96555b9cc45": {
+      "source": "信息安全评估_V4.1",
+      "page": 14,
+      "domain": "信息安全评估",
+      "text_sha256": "dbec3d00268415bb8dfdcafdf7017e453d6cb6ea87c3ccf83635ef8864ad6e57",
+      "line_count": 5
+    },
+    "chunk_80ecdd8b0c9060e07d08": {
+      "source": "信息安全评估_V4.2",
+      "page": 59,
+      "domain": "信息安全评估",
+      "text_sha256": "9f220730ccb4fa5542a3a1410a94991a9784dee867d30e1ffbdd682d02714990",
+      "line_count": 11
+    },
+    "chunk_80ff78d814efd3920a85": {
+      "source": "信息安全评估_V4.1",
+      "page": 16,
+      "domain": "信息安全评估",
+      "text_sha256": "fa22de09ca1eae9acf78e3d0122a7d7e5680c566c1144a897295b87ab36b3035",
+      "line_count": 7
+    },
+    "chunk_835707e19be826426d9f": {
+      "source": "信息安全支撑技术_V4.2",
+      "page": 60,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "d519c98d8df9f84925671a7ba0f1336af4b08a5261bd46bbdc677675d719904f",
+      "line_count": 25
+    },
+    "chunk_87ae924b89fc82d17794": {
+      "source": "业务连续性_V4.2",
+      "page": 64,
+      "domain": "业务连续性",
+      "text_sha256": "2e90f049fa16e4d20051d0765d76db3c634955a8da5dd27163da31d39fe72e5d",
+      "line_count": 9
+    },
+    "chunk_8bb0488d5729c023a97f": {
+      "source": "安全工程与运营_V4.2",
+      "page": 4,
+      "domain": "安全工程与运营",
+      "text_sha256": "10f332360c52054be9234bd419e4ad023e4cc1d5afafb78c78a518f9d23ce666",
+      "line_count": 10
+    },
+    "chunk_8c4f5cb427139495e1f1": {
+      "source": "信息安全评估_V4.2",
+      "page": 14,
+      "domain": "信息安全评估",
+      "text_sha256": "a65376bf6765862c635fdfd8b01acdec82e88259b7972fc298917dee05acbd05",
+      "line_count": 10
+    },
+    "chunk_8f485c31cd3b85aa8514": {
+      "source": "物理与网络通信安全_V4.2",
+      "page": 15,
+      "domain": "物理与网络通信安全",
+      "text_sha256": "40e724275d4ad7c3691bd50b2dc16e414a0c893a2241998de34100a7e02e7c44",
+      "line_count": 33
+    },
+    "chunk_92e3d87834f7aaebedd4": {
+      "source": "信息安全评估_V4.2",
+      "page": 20,
+      "domain": "信息安全评估",
+      "text_sha256": "6fc6fa76e7d7d954df9811beccf862b459efd294560b96b57cfec77ab2bcd44f",
+      "line_count": 10
+    },
+    "chunk_95dd7ab2aa15f9c0be01": {
+      "source": "业务连续性_V4.2",
+      "page": 27,
+      "domain": "业务连续性",
+      "text_sha256": "654b9c06dac8d8a30444f6a4ea1b06af0a8dcb870ca17b863c647c2f2e6579b0",
+      "line_count": 12
+    },
+    "chunk_9ccf09855407b946b127": {
+      "source": "业务连续性_V4.2",
+      "page": 22,
+      "domain": "业务连续性",
+      "text_sha256": "6ff7f76750202fb39535cb5ecbab54deba66d2e13bce871452fc5b8ac3aedc25",
+      "line_count": 7
+    },
+    "chunk_a0f16958fd9a9cb9df23": {
+      "source": "物理与网络通信安全_V4.2",
+      "page": 14,
+      "domain": "物理与网络通信安全",
+      "text_sha256": "2556b0db5339aba37c2af3ea884fc4422d18180264aa4a906585632c47da65cd",
+      "line_count": 20
+    },
+    "chunk_a1b94ced8b968a3760aa": {
+      "source": "信息安全支撑技术_V4.2",
+      "page": 72,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "c7704949624b559468ae87841ba5f893459a0b3f76258578b175b469a839ba77",
+      "line_count": 6
+    },
+    "chunk_a1f15c406cfad3af713f": {
+      "source": "信息安全保障_V4.2",
+      "page": 59,
+      "domain": "信息安全保障",
+      "text_sha256": "7eba5e3c7354906c65a563202e5234e801005f0a218da8b605cc5329c536ff3c",
+      "line_count": 12
+    },
+    "chunk_a44733cfb756cc5ac2a9": {
+      "source": "网络安全监管_v4.2",
+      "page": 48,
+      "domain": "信息安全监管",
+      "text_sha256": "95535bc845edbcc212ec3e78c00e4e591d06cacdfe3c66a80037469ef46492e7",
+      "line_count": 98
+    },
+    "chunk_a60d96d0c5d95d5d2d18": {
+      "source": "软件安全开发_V4.1",
+      "page": 36,
+      "domain": "软件安全开发",
+      "text_sha256": "bac7bfbc2b707d9d892dcf5c5984376f9f923ead58ad09fe9f36e1419e744170",
+      "line_count": 9
+    },
+    "chunk_a7536ee5a8666e8adb45": {
+      "source": "信息安全管理_V4.2",
+      "page": 45,
+      "domain": "信息安全管理",
+      "text_sha256": "60a7e13eddac05335bf4e3e926ccacd39640512d31a809334c032570a5ca9f96",
+      "line_count": 13
+    },
+    "chunk_ac1ca968ec33ab1bc802": {
+      "source": "网络安全监管_v4.2",
+      "page": 50,
+      "domain": "信息安全监管",
+      "text_sha256": "54f0610cd24abc0fdad7f10aa83e76d03a492df25f2a381eea92cab0138de732",
+      "line_count": 13
+    },
+    "chunk_aec6e04cbb7eed09d096": {
+      "source": "物理与网络通信安全_V4.1",
+      "page": 16,
+      "domain": "物理与网络通信安全",
+      "text_sha256": "b8cd0dcf35e29014b22166d9bd44e0f5c51fafa5a606a5d8066ad3da95098b4b",
+      "line_count": 7
+    },
+    "chunk_b5173bc7c3c01972d412": {
+      "source": "信息安全支撑技术_V4.2",
+      "page": 56,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "fba1dcafe99f8f925cf6218e7ebbf92a3a1f3001a5f1d5240c8a1987a16ac61b",
+      "line_count": 9
+    },
+    "chunk_bd3b162d04cf619b3008": {
+      "source": "计算环境安全_v4.1",
+      "page": 8,
+      "domain": "计算环境安全",
+      "text_sha256": "e225be79cbe59232f780a7e8348d68e41e8d071b6119a3f042e2bc346c854495",
+      "line_count": 9
+    },
+    "chunk_c3a2343cc93e00002f78": {
+      "source": "安全工程与运营_V4.2",
+      "page": 50,
+      "domain": "安全工程与运营",
+      "text_sha256": "15771b66db5db3c8cd8ac410a8dc79b2642b96b6ef05bc4dc8be39bfb73bbe5c",
+      "line_count": 12
+    },
+    "chunk_c6b46a24be012d24e49d": {
+      "source": "信息安全支撑技术_V4.1",
+      "page": 55,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "2f71465a75b23345be6228933208703e3f2f6d0ee683726590ac24cf499994a1",
+      "line_count": 7
+    },
+    "chunk_c6f0e6dba1381cec8017": {
+      "source": "物理与网络通信安全_V4.2",
+      "page": 13,
+      "domain": "物理与网络通信安全",
+      "text_sha256": "df7c881b91008575c0b1dc19758f34a051accc8e1c4bf06256cb16a081fffd67",
+      "line_count": 10
+    },
+    "chunk_cbcc9a36d2ddaf935a96": {
+      "source": "软件安全开发_V4.2",
+      "page": 62,
+      "domain": "软件安全开发",
+      "text_sha256": "8350de2ac18625c7028ab993394cc276d2c2f4ef7d9cbe1b4623e1114ef5eff3",
+      "line_count": 10
+    },
+    "chunk_d0dc4a5a5a282256f639": {
+      "source": "业务连续性_V4.2",
+      "page": 23,
+      "domain": "业务连续性",
+      "text_sha256": "cf6aa3eac3e33ed544b670126b834312a231b4629b64a25de38df247d164b1cf",
+      "line_count": 12
+    },
+    "chunk_d534fc6e0e094f18d574": {
+      "source": "信息安全支撑技术_V4.1",
+      "page": 53,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "afe42eca2d7adce7fb0f9bdb98ee128ee11c925d2305381ff129c24c42327d84",
+      "line_count": 4
+    },
+    "chunk_e0a146d69a0ea3738ab3": {
+      "source": "信息安全支撑技术_V4.2",
+      "page": 61,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "3c4b7b348737ab3f04d29a0e21caca4086d0e75162b375d8488d662240396542",
+      "line_count": 16
+    },
+    "chunk_e0c18e9e0b4f48bfa6b5": {
+      "source": "信息安全支撑技术_V4.1",
+      "page": 68,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "ac64a11252e945881918760909ec35f9dc83a80eb381fbf8fdbc25f976c99c94",
+      "line_count": 8
+    },
+    "chunk_e8b6fcb1a1a36750ce50": {
+      "source": "软件安全开发_V4.2",
+      "page": 3,
+      "domain": "软件安全开发",
+      "text_sha256": "3dcfbd40a897c36e5e34f65539f51d2000523c95e5b7554e99cee7d4587c9502",
+      "line_count": 11
+    },
+    "chunk_eba25454b8e4769192ff": {
+      "source": "网络安全监管_v4.2",
+      "page": 55,
+      "domain": "信息安全监管",
+      "text_sha256": "40c2e5641b79a672970f21068e0e00b3a809893efbfc3883c7ae3c039e17440d",
+      "line_count": 38
+    },
+    "chunk_f03f681943f60c1aec77": {
+      "source": "信息安全支撑技术_V4.2",
+      "page": 59,
+      "domain": "信息安全支撑技术",
+      "text_sha256": "57851c97af3d921dd88c55d1f04142725ffa0d5d219b3f6cb715e2b055e9242d",
+      "line_count": 22
+    },
+    "chunk_f967af8707c610e6328d": {
+      "source": "软件安全开发_V4.2",
+      "page": 4,
+      "domain": "软件安全开发",
+      "text_sha256": "978d8d9ca8e45d616f18895c5b0d0e860ade28c7025f957e1b6b47b3fd0b7ea7",
+      "line_count": 12
+    },
+    "chunk_faa1ac01d32a72fe1b30": {
+      "source": "网络安全监管_v4.2",
+      "page": 6,
+      "domain": "信息安全监管",
+      "text_sha256": "e8d25b9da20a81f7419338bafddcbeec7c1a569e81a893310a75eba47e866156",
+      "line_count": 13
+    }
+  },
+  "cases": [
+    {
+      "id": "NEXT-SEALED-01",
+      "domain": "业务连续性",
+      "thread_group": "NEXT-SEALED-01",
+      "target_chunk_id": "chunk_d0dc4a5a5a282256f639",
+      "target_source": "业务连续性_V4.2",
+      "target_page": 23,
+      "target_text_sha256": "cf6aa3eac3e33ed544b670126b834312a231b4629b64a25de38df247d164b1cf",
+      "target_line_range_private_rubric": [
+        8,
+        10
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_57b78cf0c1a89e621dbd",
+            "chunk_9ccf09855407b946b127",
+            "chunk_d0dc4a5a5a282256f639",
+            "chunk_95dd7ab2aa15f9c0be01",
+            "chunk_26ba75789497e63fed44",
+            "chunk_36babdc5f3b66cf2b0b5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-02",
+      "domain": "信息安全保障",
+      "thread_group": "NEXT-SEALED-02",
+      "target_chunk_id": "chunk_c609a3bf952b407bfaac",
+      "target_source": "信息安全保障_V4.2",
+      "target_page": 35,
+      "target_text_sha256": "56f69c196a594e1376b71ef188cdc7012a9a6cc6b7a78d3b2fd59d8d0e1a26cb",
+      "target_line_range_private_rubric": [
+        2,
+        11
+      ],
+      "target_in_frozen_k6": false,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_02599200d6e3d2056642",
+            "chunk_5ae8ed9726ee45d662b8",
+            "chunk_8bb0488d5729c023a97f",
+            "chunk_60d27d67790f8faaba3e",
+            "chunk_243fe65ee6bedbf46176",
+            "chunk_e0a146d69a0ea3738ab3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-03",
+      "domain": "信息安全支撑技术",
+      "thread_group": "NEXT-SEALED-03",
+      "target_chunk_id": "chunk_42fba7406acb24276b54",
+      "target_source": "信息安全支撑技术_V4.2",
+      "target_page": 73,
+      "target_text_sha256": "8d27f102000292701b791d171e025c8bf14bc0a69bc83d63a57a4b421cdc1f26",
+      "target_line_range_private_rubric": [
+        9,
+        10
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_5a6677e365b697668b42",
+            "chunk_42fba7406acb24276b54",
+            "chunk_e0c18e9e0b4f48bfa6b5",
+            "chunk_a1b94ced8b968a3760aa",
+            "chunk_835707e19be826426d9f",
+            "chunk_b5173bc7c3c01972d412"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-04",
+      "domain": "信息安全监管",
+      "thread_group": "NEXT-SEALED-04",
+      "target_chunk_id": "chunk_eba25454b8e4769192ff",
+      "target_source": "网络安全监管_v4.2",
+      "target_page": 55,
+      "target_text_sha256": "40c2e5641b79a672970f21068e0e00b3a809893efbfc3883c7ae3c039e17440d",
+      "target_line_range_private_rubric": [
+        1,
+        10
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_eba25454b8e4769192ff",
+            "chunk_a44733cfb756cc5ac2a9",
+            "chunk_226b71dd87ee587a2783",
+            "chunk_ac1ca968ec33ab1bc802",
+            "chunk_472e5932a6ed45dd6f25",
+            "chunk_faa1ac01d32a72fe1b30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-05",
+      "domain": "信息安全管理",
+      "thread_group": "NEXT-SEALED-05",
+      "target_chunk_id": "chunk_a7536ee5a8666e8adb45",
+      "target_source": "信息安全管理_V4.2",
+      "target_page": 45,
+      "target_text_sha256": "60a7e13eddac05335bf4e3e926ccacd39640512d31a809334c032570a5ca9f96",
+      "target_line_range_private_rubric": [
+        1,
+        5
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_341b858b8d24abc5155e",
+            "chunk_a7536ee5a8666e8adb45",
+            "chunk_440e5e9fa7ac1d67b79c",
+            "chunk_80ecdd8b0c9060e07d08",
+            "chunk_12ab4aed2cead00af888",
+            "chunk_1a957b7d1ec9fd9e8ad9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-06",
+      "domain": "信息安全评估",
+      "thread_group": "NEXT-SEALED-06",
+      "target_chunk_id": "chunk_8c4f5cb427139495e1f1",
+      "target_source": "信息安全评估_V4.2",
+      "target_page": 14,
+      "target_text_sha256": "a65376bf6765862c635fdfd8b01acdec82e88259b7972fc298917dee05acbd05",
+      "target_line_range_private_rubric": [
+        6,
+        7
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_8c4f5cb427139495e1f1",
+            "chunk_a60d96d0c5d95d5d2d18",
+            "chunk_7fbeb7a1a96555b9cc45",
+            "chunk_87ae924b89fc82d17794",
+            "chunk_92e3d87834f7aaebedd4",
+            "chunk_80ff78d814efd3920a85"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-07",
+      "domain": "安全工程与运营",
+      "thread_group": "NEXT-SEALED-07",
+      "target_chunk_id": "chunk_79a72324fe6b07519e64",
+      "target_source": "安全工程与运营_V4.2",
+      "target_page": 5,
+      "target_text_sha256": "edd2d929e2b8485e6e8026fa190cc66e4f042ed41f3bb861ff4ee096e4857006",
+      "target_line_range_private_rubric": [
+        1,
+        5
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_35bc14bb805c019eb32c",
+            "chunk_79a72324fe6b07519e64",
+            "chunk_73605325cadbf39f06d5",
+            "chunk_02599200d6e3d2056642",
+            "chunk_5ae8ed9726ee45d662b8",
+            "chunk_08ecfe03a8c56990b603"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-08",
+      "domain": "物理与网络通信安全",
+      "thread_group": "NEXT-SEALED-08",
+      "target_chunk_id": "chunk_8f485c31cd3b85aa8514",
+      "target_source": "物理与网络通信安全_V4.2",
+      "target_page": 15,
+      "target_text_sha256": "40e724275d4ad7c3691bd50b2dc16e414a0c893a2241998de34100a7e02e7c44",
+      "target_line_range_private_rubric": [
+        1,
+        6
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_aec6e04cbb7eed09d096",
+            "chunk_8f485c31cd3b85aa8514",
+            "chunk_c6f0e6dba1381cec8017",
+            "chunk_a0f16958fd9a9cb9df23",
+            "chunk_a1f15c406cfad3af713f",
+            "chunk_68ac390512a35b8956ff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-09",
+      "domain": "计算环境安全",
+      "thread_group": "NEXT-SEALED-09",
+      "target_chunk_id": "chunk_7731d86edba94dc41c25",
+      "target_source": "计算环境安全_v4.2",
+      "target_page": 10,
+      "target_text_sha256": "61ff7b1caf8b21ddb689da28f5d3326938ec62a2f45460230086b16a7b076a08",
+      "target_line_range_private_rubric": [
+        1,
+        4
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_bd3b162d04cf619b3008",
+            "chunk_7731d86edba94dc41c25",
+            "chunk_d534fc6e0e094f18d574",
+            "chunk_c6b46a24be012d24e49d",
+            "chunk_f03f681943f60c1aec77",
+            "chunk_b5173bc7c3c01972d412"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NEXT-SEALED-10",
+      "domain": "软件安全开发",
+      "thread_group": "NEXT-SEALED-10",
+      "target_chunk_id": "chunk_f967af8707c610e6328d",
+      "target_source": "软件安全开发_V4.2",
+      "target_page": 4,
+      "target_text_sha256": "978d8d9ca8e45d616f18895c5b0d0e860ade28c7025f957e1b6b47b3fd0b7ea7",
+      "target_line_range_private_rubric": [
+        6,
+        9
+      ],
+      "target_in_frozen_k6": true,
+      "preflight": [
+        {
+          "query_ref": "sealed-questions.json 该题题面（正文不复制，见 questions_sha256）",
+          "retrieval": {
+            "k": 6,
+            "dense": false,
+            "query_variants": false,
+            "vector_memory": false
+          },
+          "context_ids": [
+            "chunk_f967af8707c610e6328d",
+            "chunk_c3a2343cc93e00002f78",
+            "chunk_cbcc9a36d2ddaf935a96",
+            "chunk_e8b6fcb1a1a36750ce50",
+            "chunk_73b9d0299bb25065e8d7",
+            "chunk_684ae7618c0b69fc2cb5"
+          ]
+        }
+      ]
+    }
+  ],
+  "known_gaps": [
+    {
+      "id": "NEXT-SEALED-02",
+      "gap": "目标证据页《信息安全保障_V4.2》第35页（chunk_c609a3bf952b407bfaac）在冻结 k=6 稀疏检索前 6 未命中（本机 BM25 排名第 8）。",
+      "protocol": "保持冻结检索参数不变（k=6），如实记录；实际验收按「是否存在支持同一结论的等效原文」另判，与旧封存批 8/10 口径一致。"
+    }
+  ],
+  "egress": 0,
+  "external_calls": 0
+}
