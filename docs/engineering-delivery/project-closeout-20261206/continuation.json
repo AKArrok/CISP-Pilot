@@ -1,0 +1,38 @@
+{
+  "_governance_backfill_note": "本文件为 2026-12-06 治理补齐（doc-governance-r1），非当时原始续接记录。内容依据本目录既有证据文件（README.md，SHA256 62d6cff15940b7fc23861b996b447af2566c101fde3678dd92dde439370f8397）与 Git 历史实际提取，未重新验证；无法从现有文件确定的事实一律标 unknown。与 README.md 冲突时以 README.md 为准。",
+  "backfilled_by": "doc-governance-r1-20261206",
+  "date": "2026-12-06",
+  "status": "project_closeout_completed_release_gate_failed_as_recorded",
+  "objective": "项目收官：批C终局复测、O运行时修复与K测试结构盘点验收、账本总账、已知边界与遗留项清单",
+  "guide": "docs/engineering-delivery/project-closeout-20261206/README.md",
+  "batch_c_retest": {
+    "calls": 14,
+    "cap_calls": 20,
+    "cost_cny": 0.0353,
+    "cap_cny": 0.30,
+    "next_01_07": "缺口未复发，passed（依据 README）",
+    "case_06_02": "第3次复发但轨迹事件首次持久化（O修复生产验证）",
+    "next_02": "空串变体两次正确拒绝"
+  },
+  "ledger_summary": {
+    "batches": 33,
+    "receipts": 546,
+    "recorded_cny": 2.0252652,
+    "remaining_cny_10yuan_frame": 7.97
+  },
+  "release_gate_final": {
+    "status": "failed",
+    "open_cases": ["06-02", "NEXT-02"],
+    "open_reason": "候选侧生成级约束留下一循环（依据 README）"
+  },
+  "verdicts": "O运行时修复与K测试结构盘点均验收PASS，VERDICT共19项全PASS（依据 README）",
+  "new_model_calls_in_backfill": 0,
+  "cost_basis": "本目录为收官记录轮，费用数字（14次/0.0353元、账本33批546回执/已记账2.0252652元/余7.97元）转述自 README.md 的总账小节；逐批明细以账本 ledger-reconciliation.json 及各批次记录为准。本补齐轮（2026-12-06）零调用零费用。",
+  "unknown_fields": {
+    "default_db_sha256": "unknown（README 未记载，治理补齐未读取 data/）",
+    "closeout_commit": "60bf9a1 为当前 worktree 基点（'Complete closeout record with all required sections'），但收官记录自身的精确提交哈希未在现有证据中独立记载",
+    "code_ci_run": "unknown（README 未在本目录内给出 CI 链接）"
+  },
+  "next": "收官边界：06-02/NEXT-02 维持 open，候选侧生成级约束属下一循环（若项目重启）。完整已知边界清单与总账见本目录 README.md；本目录为收官时点记录，当前执行不应以其为可续跑实验入口。",
+  "not_a_resumable_experiment": true
+}
