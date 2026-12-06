@@ -5,16 +5,15 @@ import re
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from agents.sources import citation_is_verifiable
-from agents.tracing import observe
 from agents.usage import add_receipts, receipt
 from llms import llm_ainvoke_with_retry
-from scripts.course_excerpt_answer import number_course_contexts, render_course_question_parts
+from scripts.course_excerpt_answer import (
+    COURSE_SELECTION_EMPTY_RANGES_BAN, number_course_contexts, render_course_question_parts,
+)
 from scripts.course_relation_check import (
     COURSE_RELATION_CHECK_SYSTEM, build_course_relation_check_message,
     course_relation_questions, render_course_answer_with_relation_check,
 )
-
-_PROTOCOL_VIOLATION = "Model output violated the frozen protocol:"
 
 
 def render_selection_with_receipt(render, *args, **kwargs):
@@ -23,21 +22,19 @@ def render_selection_with_receipt(render, *args, **kwargs):
     The CISP-06-02 freeze-prep retest showed a model returning empty ranges with
     a non-empty explanation. The renderer must keep rejecting that output, and
     the persisted trace must identify it as a model output violation so a retest
-    can tell it apart from a system error.
+    can tell it apart from a system error. Since closeout-runtime-fix-20261206
+    the renderer itself observes the violation at every call site (see
+    _protocol_violation in scripts/course_excerpt_answer), which also covers
+    dispatch executors that call the renderer inline; this wrapper preserves the
+    historical call shape and stays a safety net without duplicating the event.
     """
-    try:
-        return render(*args, **kwargs)
-    except ValueError as error:
-        if str(error).startswith(_PROTOCOL_VIOLATION):
-            observe("answer_renderer", "empty_ranges_with_explanation")
-        raise
+    return render(*args, **kwargs)
 
 
 LINE_SYSTEM = """你是 CISP 课程资料回答助手。只输出 JSON 对象：
 {"parts":[{"ask":"本轮问题中对应要求的原始连续文字","ranges":[{"source":1,"start":2,"end":4}],"explanation":"依据所选原文的说明"}]}。
 按顺序覆盖本轮每个独立要求，分别回答定义和关系。ask 逐字来自原问，互不重叠。source 为资料编号，start/end 为连续原文行号。程序回填完整原文及出处。
-空 ranges 的问项不得输出 explanation 字段：没有直接依据时该项只写 "ask" 和空 "ranges"，缺证由程序说明，不将缺证推成允许、禁止或其他结论。
-有证据才写 explanation，不超过360字、不换行、不手写引用标记。关系受到条件或主体限制时，可加 "qualification":"conditional"，解释中保留所有限制。
+""" + COURSE_SELECTION_EMPTY_RANGES_BAN + """有证据才写 explanation，不超过360字、不换行、不手写引用标记。关系受到条件或主体限制时，可加 "qualification":"conditional"，解释中保留所有限制。
 直接回答资料有依据的部分，逐项指出哪一层判断缺证。有明确反证时解释具体不符。
 每句说明都须由实际选择的行支持。举出并列事项时逐一核对完整续行。若该项的适用范围依赖标题，把标题和正文共同选入并在说明中保留限定。
 仅选回答本问所需的原文。不同版本表述等价时选完整的一版，条件、主体、效果、可能性及规范强度与原文一致。不同版本实质冲突时注明冲突及各自来源。

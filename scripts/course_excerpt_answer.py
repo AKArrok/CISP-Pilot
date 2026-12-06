@@ -4,9 +4,37 @@ import json
 import re
 
 from agents.sources import render_selected_citations, source_location
+from agents.tracing import observe
 
 # Shortest explanation fragment that counts as quoting an unselected course line.
 WINDOW_OVERLAP_CHARS = 6
+
+# Field-level ban for the course selection prompt: the 2026-12-05 dispatch showed
+# both CISP-06-02 and NEXT-SEALED-02 returning empty ranges with a non-empty
+# explanation under a draft prompt that only said "省略 explanation" in passing.
+# The application LINE_SYSTEM carries this ban; the next frozen packet must ship
+# it verbatim, so it lives here as one importable contract constant.
+COURSE_SELECTION_EMPTY_RANGES_BAN = (
+    "空 ranges 的问项不得输出 explanation 字段：没有直接依据时该项只写 \"ask\" 和空 \"ranges\"，"
+    "缺证由程序说明，不将缺证推成允许、禁止或其他结论。\n"
+)
+
+_PROTOCOL_VIOLATION = "Model output violated the frozen protocol:"
+
+
+def _protocol_violation(reason: str) -> ValueError:
+    """Build the protocol error and leave a trace outcome for every call site.
+
+    Fail-closed semantics never change: the renderer still raises. The observe
+    call makes the rejection identifiable in the persisted trace for every call
+    site — including dispatch executors that call the renderer inline without
+    the application's render_selection_with_receipt wrapper (2026-12-05 batch B
+    CISP-06-02: rejection correct, trace outcome missing).
+    """
+    error = ValueError(f"{_PROTOCOL_VIOLATION} {reason}")
+    observe("answer_renderer", "empty_ranges_with_explanation")
+    return error
+
 
 
 COURSE_EXCERPT_SYSTEM = """你是 CISP 课程原文选择器。按照问题选择能直接回答的连续完整原文行。
@@ -170,7 +198,7 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
         if "explanation" in part:
             explanation = part["explanation"]
             if not excerpts:
-                raise ValueError("Model output violated the frozen protocol: empty ranges must omit the explanation")
+                raise _protocol_violation("empty ranges must omit the explanation")
             if (not isinstance(explanation, str) or not explanation.strip() or len(explanation) > 360
                     or any(marker in explanation for marker in ("[资料", "【出处】", "\n", "\r"))):
                 raise ValueError("A bounded explanation needs original evidence and no citation markup")
