@@ -1,0 +1,50 @@
+{
+  "_comment": "Synthetic, structurally equivalent forms of the three real 2026-12-06 dispatch-c protocol violations (open-cases-final-4-v3 CISP-06-02; open-cases-final-4-v4 and -v5 NEXT-SEALED-02). Private course and question text is replaced with synthetic equivalents; the key set and key order, the empty ranges list, and the explanation emptiness of each real receipt are preserved. Not for reuse as model input.",
+  "cases": [
+    {
+      "case_id": "CISP-06-02",
+      "receipt": "open-cases-final-4-v3-real",
+      "explanation_state": "non_empty_gap_statement",
+      "question": "这份资料是否要求所有系统每周必须完成一次合成检查？",
+      "selection": {
+        "parts": [
+          {
+            "ask": "这份资料是否要求所有系统每周必须完成一次合成检查？",
+            "ranges": [],
+            "explanation": "所选资料仅说明合成检查的定义、目的、优缺点及与其他方法的组合安排，未规定\"所有系统每周必须完成一次合成检查\"的时限或频率要求，故该具体规定缺证。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "NEXT-SEALED-02",
+      "receipt": "open-cases-final-4-v4-real",
+      "explanation_state": "empty_string_key_kept",
+      "question": "按规程，合成系统是否安全取决于什么？",
+      "selection": {
+        "parts": [
+          {
+            "ask": "按规程，合成系统是否安全取决于什么？",
+            "ranges": [],
+            "explanation": ""
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "NEXT-SEALED-02",
+      "receipt": "open-cases-final-4-v5-real",
+      "explanation_state": "empty_string_key_kept",
+      "question": "按规程，合成系统是否安全取决于什么？",
+      "selection": {
+        "parts": [
+          {
+            "ask": "按规程，合成系统是否安全取决于什么？",
+            "ranges": [],
+            "explanation": ""
+          }
+        ]
+      }
+    }
+  ]
+}

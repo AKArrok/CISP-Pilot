@@ -1,0 +1,43 @@
+{
+  "_governance_backfill_note": "本文件为 2026-12-06 治理补齐（doc-governance-r1），非当时原始续接记录。内容依据本目录既有证据文件（README.md、sources.json）与 Git 历史实际提取，未重新验证；无法从现有文件确定的事实一律标 unknown。与 README.md 冲突时以 README.md 为准。",
+  "backfilled_by": "doc-governance-r1-20261206",
+  "date": "2026-11-09",
+  "status": "investigation_completed_no_code_change_superseded_by_v2",
+  "baseline_commit": "8bef41d",
+  "objective": "对 4 个 GitHub 项目（promptfoo、langfuse、phoenix、ragas）固定提交的只读调研，对照 CISP 测评中台 V1 缺口，产出四个可验收的交付切片建议",
+  "guide": "docs/engineering-delivery/evaluation-platform-reference-20261109/README.md",
+  "evidence_files": {
+    "sources.json": "4 仓库固定提交、18 份源码/设计文件及 4 份主许可证的位置与 Git blob SHA 登记表"
+  },
+  "referenced_repos": {
+    "promptfoo": "6c06c8f14d1e6d4b7439634354da5b4d77fc26c7",
+    "langfuse": "44993fc5156dafddf7ffcc145c57b7011fa05dab",
+    "phoenix": "464a60fd3c24aaed780cea3f2e0e437d3c8ba037",
+    "ragas_vibrantlabsai": "298b68274234c060deacab3cf5fb52aa3a20e885"
+  },
+  "result_summary": "调研与当前代码对照完成，四个改进方向（实验执行、数据集版本与重复运行、比较界面、评分维度与审阅队列）已形成带验收要求的第一版；调研判定 V1 为历史评测证据审阅台，不称完整平台能力",
+  "four_delivery_slices_proposed": [
+    "数据集/版本、逐题逐次结果、独立分项评分",
+    "两版回答/来源/指标并排比较与 trace 详情",
+    "离线评测/审计器接入真实任务状态与逐题进度",
+    "最小审阅队列、rubric 版本和分歧状态"
+  ],
+  "first_version_v1_ci": {
+    "commit": "a5a07f2",
+    "ci_run": 42578062434,
+    "conclusion": "success",
+    "scope": "V1 交付提交，上轮已核实"
+  },
+  "new_model_calls": 0,
+  "new_cost_usd": 0,
+  "cost_basis": "调研轮零模型调用、未安装或执行第三方仓库；依据 README.md 自述。本补齐轮（2026-12-06）亦零调用零费用。",
+  "unknown_fields": {
+    "quota_snapshot": "unknown（README 无额度记录）",
+    "exact_push_commit_of_this_doc": "unknown（文档提交需单独核对 CI，README 自述）"
+  },
+  "superseded_by": "docs/engineering-delivery/evaluation-platform-v2/README.md",
+  "superseded_status": "用户后续已授权实施四项改进，V2 已交付并验收（evaluation-platform-v2/README.md 及 continuation.json）",
+  "default_database_unchanged": true,
+  "next": "本调研结论已由 evaluation-platform-v2 交付实现并验收，续接入口见 V2 的 README 与 continuation.json；本目录保留为调研时点记录，不作为升级后现状清单引用。",
+  "license_notes": "promptfoo MIT；langfuse 目录区分 MIT 与 EE；phoenix ELv2；ragas Apache-2.0；见 sources.json。未复制第三方实现代码。"
+}
