@@ -1,5 +1,5 @@
 {
-  "status": "dispatch_20261205_completed_two_open_remain",
+  "status": "dispatch_20261206_batch_c_completed_two_passed_two_open",
   "baseline": "acfa9072fe09a979b01a056018dea7fc5f3b82ee",
   "baseline_ci": 46052236566,
   "report": "README.md",
@@ -679,6 +679,37 @@
       "CISP-06-02": "open_protocol_rejection_recurred_empty_ranges_with_explanation_renderer_fail_closed_no_reviews",
       "M-B1": "passed_window_1_to_10_selected_no_violations_dual_reviews_pass_integrated_passed"
     },
+    "release_gate": "failed"
+  },
+  "dispatch_20261206_batch_c": {
+    "status": "live_completed_two_passed_two_open",
+    "packets": [
+      "open-cases-final-4",
+      "-v2",
+      "-v3",
+      "-v4",
+      "-v5",
+      "-v6"
+    ],
+    "source_commit": "53e568fc90cae5d2170fdc22ad07803f23e14d60",
+    "runtime": "O fix live (closeout-runtime-fix-20261206): field-level empty-ranges ban wired from COURSE_SELECTION_EMPTY_RANGES_BAN; renderer observes empty_ranges_with_explanation at every call site",
+    "dispatched": 14,
+    "receipts": 14,
+    "unknown_calls": 0,
+    "estimate_usd": "0.0052920",
+    "estimate_cny": "0.0353",
+    "cap_calls": 20,
+    "cap_cny": 0.3,
+    "platform_run_id": "182ea52e110738c4e58459c5bb5bba7d5944b624e65b5297b07cc32403d7fe08",
+    "platform_snapshot_id": "f38e9d692051c1a8dd72dcb25270dbd6b667d983a65919669eebc653e0d21263",
+    "exposure_note": "NEXT-SEALED items already exposed in batch A; reused only for open-case fix-verification retest, not independent sealed acceptance",
+    "results": {
+      "CISP-06-02": "open_protocol_rejection_3rd_recurrence_despite_ban_in_prompt_trace_event_observed",
+      "NEXT-SEALED-01": "passed_title_line_now_selected_no_violations",
+      "NEXT-SEALED-02": "open_protocol_rejection_empty_string_explanation_variant_twice_trace_event_observed_both",
+      "NEXT-SEALED-07": "passed_substantive_claims_within_window_no_violations"
+    },
+    "observability_verdict": "O fix verified live: empty_ranges_with_explanation trace events persisted on all three protocol rejections (executor path)",
     "release_gate": "failed"
   }
 }
