@@ -4,6 +4,8 @@
 
 ## 总目标与本轮入口
 
+- **12月6日项目收官完成**。批C终局复测：NEXT-01/07缺口未复发passed；06-02第3次复发但轨迹事件首次持久化（O修复生产验证）；NEXT-02空串变体两次正确拒绝。14次/0.0353元（上限20/0.30），账本33批546回执、已记账2.0252652元、余7.97元。O运行时修复（轨迹接线+禁令双源消除，根因=M禁令从未进真实prompt，五个12-05包全量验证坐实）与K测试结构盘点（合并后刷新174文件/892测试项、31零覆盖模块）均验收PASS（VERDICT共19项全PASS）；批C记录脚本rows0取行bug由D发现、双向核实后修复，错标库归档审计。release_gate终态failed如实：06-02/NEXT-02维持open（候选侧生成级约束留下一循环），完整已知边界清单与总账见[项目收官记录](docs/engineering-delivery/project-closeout-20261206/README.md)。
+
 - **12月5日两批真实派发完成，账本已记账，验收全过**。批A组③十题：7题通过、NEXT-01/07 双审全pass却被新机械核对否决（12-01审阅盲区修复的生产级验证）、NEXT-02按known_gaps如实OPEN；批B M-B1缺口未复发（选窗1-10完整）判定passed，06-02空ranges复发被专用协议错误正确拒绝（执行器不持久化轨迹事件属已知接线边界）。45次/0.0192807美元=0.1286元（上限53次/0.50元，unknown_calls=0），已记账1.9899850元，10元口径余8.0100150元；监督代理逐条重算回执费用并亲跑机械否决复现，五项补录全过。release_gate仍failed：06-02/NEXT-02开放（候选侧仍产空ranges带说明）、01边缘待裁决、执行器轨迹接线待另行授权；组③封存集已曝光不可重用。见[派发记录](docs/engineering-delivery/dispatch-20261205/README.md)与[汇总裁决](docs/engineering-delivery/parallel-sprint-20261130/VERDICT.md)。
 
 - **12月5日两项收尾交付完成：组③执行包就绪与开放案例修复落地**。十领域封存题 HOLDOUT-EGRESS-PACKET 生成（10/10 frozen-ready，57段允许外发池仅锚哈希、隐私扫描零命中；NEXT-SEALED-02 目标页 BM25 第8不入 k=6 冻结窗，按不挑题不改参数显式声明 known_gaps）；06-02 输出协议修复（空 ranges+explanation 拆专用协议错误+轨迹事件，fail-closed 不变）与 M-B1 窗口一致性机械核对（越窗检出+双审整合否决，12-01 真实回执离线复验通过）均经监督代理独立复现。组③派发批上限建议 40 次/0.30 元待批；修复效果待重新冻结派发由真实批验证。47 份历史 docs/15-60 与 rag-probe 依赖链已入库，CI 绿。见[执行包](docs/engineering-delivery/holdout-packet-20261205/README.md)、[修复记录](docs/engineering-delivery/open-case-fix-20261205/README.md)及[汇总裁决](docs/engineering-delivery/parallel-sprint-20261130/VERDICT.md)。
