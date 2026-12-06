@@ -1,19 +1,19 @@
 {
-  "root": ".",
-  "files_scanned": 116,
-  "total_tests": 520,
+  "root": "D:\\Users\\ASUS\\Desktop\\学习资料\\代码\\CISP",
+  "files_scanned": 174,
+  "total_tests": 892,
   "domains": {
-    "evaluation": 37,
-    "retrieval": 34,
-    "infra": 18,
-    "auth": 10,
-    "answer": 16,
-    "unclassified": 1
+    "evaluation": 50,
+    "retrieval": 46,
+    "infra": 37,
+    "auth": 18,
+    "answer": 21,
+    "unclassified": 2
   },
   "files": [
     {
       "path": "tests/browser_attribution_review_qa.py",
-      "size_bytes": 4515,
+      "size_bytes": 4424,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -25,7 +25,7 @@
     },
     {
       "path": "tests/compare_chunking.py",
-      "size_bytes": 8787,
+      "size_bytes": 8567,
       "functions": 9,
       "classes": 1,
       "test_functions": 0,
@@ -44,7 +44,7 @@
     },
     {
       "path": "tests/conv_demo.py",
-      "size_bytes": 1279,
+      "size_bytes": 1245,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -58,7 +58,7 @@
     },
     {
       "path": "tests/conv_followup.py",
-      "size_bytes": 672,
+      "size_bytes": 647,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -72,7 +72,7 @@
     },
     {
       "path": "tests/docker_runtime_smoke.py",
-      "size_bytes": 12434,
+      "size_bytes": 12202,
       "functions": 7,
       "classes": 0,
       "test_functions": 0,
@@ -86,7 +86,7 @@
     },
     {
       "path": "tests/e2e_smoke.py",
-      "size_bytes": 2218,
+      "size_bytes": 2154,
       "functions": 5,
       "classes": 0,
       "test_functions": 0,
@@ -98,7 +98,7 @@
     },
     {
       "path": "tests/eval_answer_quality.py",
-      "size_bytes": 8671,
+      "size_bytes": 8486,
       "functions": 5,
       "classes": 1,
       "test_functions": 0,
@@ -113,7 +113,7 @@
     },
     {
       "path": "tests/eval_intents.py",
-      "size_bytes": 2184,
+      "size_bytes": 2129,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -127,7 +127,7 @@
     },
     {
       "path": "tests/eval_multiturn.py",
-      "size_bytes": 4120,
+      "size_bytes": 4032,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -141,7 +141,7 @@
     },
     {
       "path": "tests/eval_profile_accuracy.py",
-      "size_bytes": 8877,
+      "size_bytes": 8673,
       "functions": 5,
       "classes": 0,
       "test_functions": 0,
@@ -156,7 +156,7 @@
     },
     {
       "path": "tests/eval_profile_dev.py",
-      "size_bytes": 10252,
+      "size_bytes": 10014,
       "functions": 4,
       "classes": 0,
       "test_functions": 0,
@@ -173,7 +173,7 @@
     },
     {
       "path": "tests/eval_profile_external_holdout.py",
-      "size_bytes": 12436,
+      "size_bytes": 12166,
       "functions": 7,
       "classes": 0,
       "test_functions": 0,
@@ -189,7 +189,7 @@
     },
     {
       "path": "tests/eval_profile_holdout.py",
-      "size_bytes": 5020,
+      "size_bytes": 4897,
       "functions": 2,
       "classes": 0,
       "test_functions": 0,
@@ -203,7 +203,7 @@
     },
     {
       "path": "tests/eval_query_robustness.py",
-      "size_bytes": 6839,
+      "size_bytes": 6680,
       "functions": 3,
       "classes": 0,
       "test_functions": 0,
@@ -219,7 +219,7 @@
     },
     {
       "path": "tests/eval_retrieval.py",
-      "size_bytes": 2797,
+      "size_bytes": 2739,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -233,7 +233,7 @@
     },
     {
       "path": "tests/eval_retrieval_gold.py",
-      "size_bytes": 9806,
+      "size_bytes": 9567,
       "functions": 11,
       "classes": 0,
       "test_functions": 0,
@@ -249,7 +249,7 @@
     },
     {
       "path": "tests/eval_table_ab.py",
-      "size_bytes": 7530,
+      "size_bytes": 7348,
       "functions": 5,
       "classes": 1,
       "test_functions": 0,
@@ -269,7 +269,7 @@
     },
     {
       "path": "tests/func_suite.py",
-      "size_bytes": 5059,
+      "size_bytes": 5053,
       "functions": 6,
       "classes": 0,
       "test_functions": 0,
@@ -283,7 +283,7 @@
     },
     {
       "path": "tests/http_auth_helpers.py",
-      "size_bytes": 2460,
+      "size_bytes": 2393,
       "functions": 3,
       "classes": 1,
       "test_functions": 0,
@@ -302,7 +302,7 @@
     },
     {
       "path": "tests/linux_browser_smoke.py",
-      "size_bytes": 5104,
+      "size_bytes": 5003,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -314,7 +314,7 @@
     },
     {
       "path": "tests/linux_runtime_smoke.py",
-      "size_bytes": 9586,
+      "size_bytes": 9400,
       "functions": 5,
       "classes": 0,
       "test_functions": 0,
@@ -326,7 +326,7 @@
     },
     {
       "path": "tests/live_http_auth.py",
-      "size_bytes": 3055,
+      "size_bytes": 2979,
       "functions": 7,
       "classes": 1,
       "test_functions": 0,
@@ -337,8 +337,39 @@
       "local_imports": []
     },
     {
+      "path": "tests/local_chat_recovery_server.py",
+      "size_bytes": 948,
+      "functions": 2,
+      "classes": 0,
+      "test_functions": 0,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 0,
+      "domain": "answer",
+      "local_imports": [
+        "agents",
+        "agents.graph",
+        "agents.memory",
+        "data_ingest",
+        "data_ingest.manifest",
+        "server"
+      ]
+    },
+    {
+      "path": "tests/local_demo_provider.py",
+      "size_bytes": 5853,
+      "functions": 7,
+      "classes": 1,
+      "test_functions": 0,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 0,
+      "domain": "retrieval",
+      "local_imports": []
+    },
+    {
       "path": "tests/local_load_server.py",
-      "size_bytes": 1169,
+      "size_bytes": 1136,
       "functions": 2,
       "classes": 0,
       "test_functions": 0,
@@ -356,8 +387,29 @@
       ]
     },
     {
+      "path": "tests/local_trace_recovery_server.py",
+      "size_bytes": 1082,
+      "functions": 3,
+      "classes": 0,
+      "test_functions": 0,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 0,
+      "domain": "infra",
+      "local_imports": [
+        "agents",
+        "agents.graph",
+        "agents.memory",
+        "data_ingest",
+        "data_ingest.manifest",
+        "server",
+        "storage",
+        "storage.cache"
+      ]
+    },
+    {
       "path": "tests/run_browser_e2e.py",
-      "size_bytes": 4562,
+      "size_bytes": 4443,
       "functions": 2,
       "classes": 0,
       "test_functions": 0,
@@ -369,7 +421,7 @@
     },
     {
       "path": "tests/run_ci_suite.py",
-      "size_bytes": 2966,
+      "size_bytes": 3489,
       "functions": 3,
       "classes": 1,
       "test_functions": 0,
@@ -381,7 +433,7 @@
     },
     {
       "path": "tests/run_evaluation_browser.py",
-      "size_bytes": 6898,
+      "size_bytes": 6780,
       "functions": 1,
       "classes": 0,
       "test_functions": 0,
@@ -393,7 +445,7 @@
     },
     {
       "path": "tests/run_isolated_suite.py",
-      "size_bytes": 2453,
+      "size_bytes": 2366,
       "functions": 3,
       "classes": 0,
       "test_functions": 0,
@@ -405,7 +457,7 @@
     },
     {
       "path": "tests/simulate_students.py",
-      "size_bytes": 9149,
+      "size_bytes": 9117,
       "functions": 4,
       "classes": 0,
       "test_functions": 0,
@@ -426,7 +478,7 @@
     },
     {
       "path": "tests/stress_test.py",
-      "size_bytes": 3209,
+      "size_bytes": 3121,
       "functions": 5,
       "classes": 0,
       "test_functions": 0,
@@ -438,13 +490,13 @@
     },
     {
       "path": "tests/test_ai_review_audit.py",
-      "size_bytes": 2974,
-      "functions": 6,
+      "size_bytes": 4838,
+      "functions": 8,
       "classes": 0,
-      "test_functions": 6,
+      "test_functions": 8,
       "test_classes": 0,
       "class_based_tests": 0,
-      "total_tests": 6,
+      "total_tests": 8,
       "domain": "evaluation",
       "local_imports": [
         "scripts.audit_ai_review"
@@ -452,7 +504,7 @@
     },
     {
       "path": "tests/test_alembic_fresh_sqlite.py",
-      "size_bytes": 5416,
+      "size_bytes": 5259,
       "functions": 4,
       "classes": 0,
       "test_functions": 3,
@@ -466,8 +518,25 @@
       ]
     },
     {
+      "path": "tests/test_answer_abstention_trace.py",
+      "size_bytes": 1368,
+      "functions": 2,
+      "classes": 0,
+      "test_functions": 2,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 2,
+      "domain": "infra",
+      "local_imports": [
+        "agents",
+        "agents.graph",
+        "agents.tracing",
+        "config"
+      ]
+    },
+    {
       "path": "tests/test_answer_card_contract.py",
-      "size_bytes": 8258,
+      "size_bytes": 8121,
       "functions": 11,
       "classes": 0,
       "test_functions": 10,
@@ -482,8 +551,31 @@
       ]
     },
     {
+      "path": "tests/test_answer_evidence_policy.py",
+      "size_bytes": 3656,
+      "functions": 3,
+      "classes": 0,
+      "test_functions": 3,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 3,
+      "domain": "answer",
+      "local_imports": [
+        "agents",
+        "agents.graph",
+        "agents.memory",
+        "agents.metrics",
+        "scripts.audit_context_selector_offline",
+        "scripts.replay_complex_context_selection",
+        "server",
+        "storage",
+        "storage.cache",
+        "storage.models"
+      ]
+    },
+    {
       "path": "tests/test_answer_output_contract.py",
-      "size_bytes": 11851,
+      "size_bytes": 11650,
       "functions": 10,
       "classes": 0,
       "test_functions": 10,
@@ -499,8 +591,43 @@
       ]
     },
     {
+      "path": "tests/test_answer_submission_migration.py",
+      "size_bytes": 3597,
+      "functions": 5,
+      "classes": 0,
+      "test_functions": 4,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 4,
+      "domain": "infra",
+      "local_imports": [
+        "storage",
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
+      "path": "tests/test_answer_transaction.py",
+      "size_bytes": 14235,
+      "functions": 19,
+      "classes": 0,
+      "test_functions": 16,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 16,
+      "domain": "answer",
+      "local_imports": [
+        "quiz",
+        "storage",
+        "storage.db",
+        "storage.models",
+        "storage.repos",
+        "storage.submissions"
+      ]
+    },
+    {
       "path": "tests/test_answer_unit_contract.py",
-      "size_bytes": 6135,
+      "size_bytes": 6024,
       "functions": 10,
       "classes": 0,
       "test_functions": 9,
@@ -517,7 +644,7 @@
     },
     {
       "path": "tests/test_answer_workflow.py",
-      "size_bytes": 2140,
+      "size_bytes": 2094,
       "functions": 3,
       "classes": 0,
       "test_functions": 3,
@@ -531,7 +658,7 @@
     },
     {
       "path": "tests/test_atomic_judge_audit.py",
-      "size_bytes": 6378,
+      "size_bytes": 6244,
       "functions": 10,
       "classes": 0,
       "test_functions": 7,
@@ -565,7 +692,7 @@
     },
     {
       "path": "tests/test_attribution_eval.py",
-      "size_bytes": 12890,
+      "size_bytes": 12565,
       "functions": 12,
       "classes": 0,
       "test_functions": 11,
@@ -579,7 +706,7 @@
     },
     {
       "path": "tests/test_auth_limit_boundaries.py",
-      "size_bytes": 2316,
+      "size_bytes": 2265,
       "functions": 2,
       "classes": 0,
       "test_functions": 2,
@@ -597,13 +724,13 @@
     },
     {
       "path": "tests/test_auth_profile_audit.py",
-      "size_bytes": 2596,
-      "functions": 3,
+      "size_bytes": 3092,
+      "functions": 4,
       "classes": 0,
-      "test_functions": 2,
+      "test_functions": 3,
       "test_classes": 0,
       "class_based_tests": 0,
-      "total_tests": 2,
+      "total_tests": 3,
       "domain": "auth",
       "local_imports": [
         "scripts",
@@ -611,8 +738,26 @@
       ]
     },
     {
+      "path": "tests/test_auth_service.py",
+      "size_bytes": 3913,
+      "functions": 5,
+      "classes": 0,
+      "test_functions": 4,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 4,
+      "domain": "auth",
+      "local_imports": [
+        "storage",
+        "storage.auth",
+        "storage.db",
+        "storage.models",
+        "storage.repos"
+      ]
+    },
+    {
       "path": "tests/test_bm25_numerals.py",
-      "size_bytes": 3197,
+      "size_bytes": 3131,
       "functions": 9,
       "classes": 3,
       "test_functions": 0,
@@ -626,7 +771,7 @@
     },
     {
       "path": "tests/test_bm25_question_words.py",
-      "size_bytes": 777,
+      "size_bytes": 762,
       "functions": 1,
       "classes": 0,
       "test_functions": 1,
@@ -639,8 +784,46 @@
       ]
     },
     {
+      "path": "tests/test_budget_integration.py",
+      "size_bytes": 13441,
+      "functions": 13,
+      "classes": 0,
+      "test_functions": 13,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 13,
+      "domain": "infra",
+      "local_imports": [
+        "agents",
+        "agents.budget",
+        "agents.evidence",
+        "agents.graph",
+        "agents.memory",
+        "agents.tracing",
+        "config",
+        "llms",
+        "storage",
+        "storage.conversations",
+        "storage.db"
+      ]
+    },
+    {
+      "path": "tests/test_budget_ledger_cross_audit.py",
+      "size_bytes": 8948,
+      "functions": 11,
+      "classes": 0,
+      "test_functions": 8,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 8,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.budget_ledger_cross_audit"
+      ]
+    },
+    {
       "path": "tests/test_calibration_profile.py",
-      "size_bytes": 19656,
+      "size_bytes": 19117,
       "functions": 13,
       "classes": 0,
       "test_functions": 12,
@@ -658,7 +841,7 @@
     },
     {
       "path": "tests/test_card_http_audit.py",
-      "size_bytes": 5361,
+      "size_bytes": 5269,
       "functions": 4,
       "classes": 0,
       "test_functions": 2,
@@ -674,8 +857,23 @@
       ]
     },
     {
+      "path": "tests/test_chat_service_restart.py",
+      "size_bytes": 4011,
+      "functions": 1,
+      "classes": 0,
+      "test_functions": 1,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 1,
+      "domain": "answer",
+      "local_imports": [
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
       "path": "tests/test_chat_sql_recovery.py",
-      "size_bytes": 5386,
+      "size_bytes": 5269,
       "functions": 6,
       "classes": 0,
       "test_functions": 4,
@@ -695,7 +893,7 @@
     },
     {
       "path": "tests/test_chunking.py",
-      "size_bytes": 3803,
+      "size_bytes": 3719,
       "functions": 7,
       "classes": 0,
       "test_functions": 6,
@@ -709,7 +907,7 @@
     },
     {
       "path": "tests/test_citation_identity.py",
-      "size_bytes": 2533,
+      "size_bytes": 2480,
       "functions": 4,
       "classes": 0,
       "test_functions": 4,
@@ -725,7 +923,7 @@
     },
     {
       "path": "tests/test_citation_layout.py",
-      "size_bytes": 7329,
+      "size_bytes": 7176,
       "functions": 6,
       "classes": 0,
       "test_functions": 5,
@@ -742,8 +940,23 @@
       ]
     },
     {
+      "path": "tests/test_complex_rag_probe.py",
+      "size_bytes": 3176,
+      "functions": 9,
+      "classes": 0,
+      "test_functions": 7,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 7,
+      "domain": "retrieval",
+      "local_imports": [
+        "config",
+        "scripts.probe_complex_rag"
+      ]
+    },
+    {
       "path": "tests/test_config_dense.py",
-      "size_bytes": 977,
+      "size_bytes": 954,
       "functions": 2,
       "classes": 0,
       "test_functions": 2,
@@ -756,8 +969,20 @@
       ]
     },
     {
+      "path": "tests/test_config_source_paths.py",
+      "size_bytes": 1528,
+      "functions": 1,
+      "classes": 0,
+      "test_functions": 1,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 1,
+      "domain": "infra",
+      "local_imports": []
+    },
+    {
       "path": "tests/test_conservative_attribution.py",
-      "size_bytes": 7019,
+      "size_bytes": 6844,
       "functions": 9,
       "classes": 0,
       "test_functions": 8,
@@ -770,24 +995,43 @@
       ]
     },
     {
-      "path": "tests/test_course_excerpt_answer.py",
-      "size_bytes": 9133,
-      "functions": 13,
+      "path": "tests/test_context_selection_replay.py",
+      "size_bytes": 3494,
+      "functions": 7,
       "classes": 0,
-      "test_functions": 12,
+      "test_functions": 6,
       "test_classes": 0,
       "class_based_tests": 0,
-      "total_tests": 12,
+      "total_tests": 6,
+      "domain": "retrieval",
+      "local_imports": [
+        "scripts",
+        "scripts.replay_complex_context_selection"
+      ]
+    },
+    {
+      "path": "tests/test_course_excerpt_answer.py",
+      "size_bytes": 18651,
+      "functions": 23,
+      "classes": 0,
+      "test_functions": 21,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 21,
       "domain": "answer",
       "local_imports": [
         "agents",
+        "agents.course_evidence",
         "agents.graph",
-        "scripts.course_excerpt_answer"
+        "agents.tracing",
+        "scripts",
+        "scripts.course_excerpt_answer",
+        "scripts.course_relation_check"
       ]
     },
     {
       "path": "tests/test_course_relation_check.py",
-      "size_bytes": 5758,
+      "size_bytes": 5664,
       "functions": 7,
       "classes": 0,
       "test_functions": 6,
@@ -801,7 +1045,7 @@
     },
     {
       "path": "tests/test_data_catalog.py",
-      "size_bytes": 13765,
+      "size_bytes": 13500,
       "functions": 16,
       "classes": 0,
       "test_functions": 11,
@@ -821,8 +1065,64 @@
       ]
     },
     {
+      "path": "tests/test_db_readiness_audit.py",
+      "size_bytes": 3968,
+      "functions": 7,
+      "classes": 0,
+      "test_functions": 5,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 5,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts",
+        "scripts.audit_db_readiness"
+      ]
+    },
+    {
+      "path": "tests/test_deepseek_structured_method.py",
+      "size_bytes": 2851,
+      "functions": 3,
+      "classes": 1,
+      "test_functions": 3,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 3,
+      "domain": "auth",
+      "local_imports": [
+        "agents.budget",
+        "llms"
+      ]
+    },
+    {
+      "path": "tests/test_delivery_inventory.py",
+      "size_bytes": 6328,
+      "functions": 10,
+      "classes": 0,
+      "test_functions": 7,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 7,
+      "domain": "auth",
+      "local_imports": [
+        "scripts.delivery_inventory"
+      ]
+    },
+    {
+      "path": "tests/test_delivery_record_validator.py",
+      "size_bytes": 4619,
+      "functions": 10,
+      "classes": 0,
+      "test_functions": 8,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 8,
+      "domain": "retrieval",
+      "local_imports": []
+    },
+    {
       "path": "tests/test_dense_taxonomy.py",
-      "size_bytes": 6904,
+      "size_bytes": 6728,
       "functions": 10,
       "classes": 3,
       "test_functions": 7,
@@ -836,7 +1136,7 @@
     },
     {
       "path": "tests/test_diagnosis.py",
-      "size_bytes": 10650,
+      "size_bytes": 10393,
       "functions": 11,
       "classes": 0,
       "test_functions": 10,
@@ -855,8 +1155,99 @@
       ]
     },
     {
+      "path": "tests/test_diagnostic_receipt_migration.py",
+      "size_bytes": 3816,
+      "functions": 6,
+      "classes": 0,
+      "test_functions": 4,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 4,
+      "domain": "infra",
+      "local_imports": [
+        "storage",
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
+      "path": "tests/test_diagnostic_transaction.py",
+      "size_bytes": 16339,
+      "functions": 23,
+      "classes": 0,
+      "test_functions": 18,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 18,
+      "domain": "retrieval",
+      "local_imports": [
+        "quiz",
+        "quiz.diagnosis",
+        "storage",
+        "storage.db",
+        "storage.models",
+        "storage.repos",
+        "storage.submissions"
+      ]
+    },
+    {
+      "path": "tests/test_docker_runtime_smoke.py",
+      "size_bytes": 4234,
+      "functions": 6,
+      "classes": 0,
+      "test_functions": 4,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 4,
+      "domain": "infra",
+      "local_imports": []
+    },
+    {
+      "path": "tests/test_docs_deep_audit.py",
+      "size_bytes": 10205,
+      "functions": 15,
+      "classes": 0,
+      "test_functions": 12,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 12,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts",
+        "scripts.docs_deep_audit"
+      ]
+    },
+    {
+      "path": "tests/test_docs_recheck_check.py",
+      "size_bytes": 7614,
+      "functions": 15,
+      "classes": 0,
+      "test_functions": 13,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 13,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.docs_recheck_check"
+      ]
+    },
+    {
+      "path": "tests/test_docs_status_index.py",
+      "size_bytes": 13566,
+      "functions": 21,
+      "classes": 0,
+      "test_functions": 17,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 17,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.docs_status_index"
+      ]
+    },
+    {
       "path": "tests/test_embedding_cache.py",
-      "size_bytes": 3768,
+      "size_bytes": 3661,
       "functions": 7,
       "classes": 1,
       "test_functions": 5,
@@ -867,6 +1258,20 @@
       "local_imports": [
         "config",
         "llms"
+      ]
+    },
+    {
+      "path": "tests/test_eval_flash_small.py",
+      "size_bytes": 1666,
+      "functions": 2,
+      "classes": 0,
+      "test_functions": 2,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 2,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.eval_flash_small"
       ]
     },
     {
@@ -890,7 +1295,7 @@
     },
     {
       "path": "tests/test_evaluation_workspace.py",
-      "size_bytes": 16972,
+      "size_bytes": 16630,
       "functions": 20,
       "classes": 0,
       "test_functions": 16,
@@ -936,7 +1341,7 @@
     },
     {
       "path": "tests/test_experimental_card_node.py",
-      "size_bytes": 9616,
+      "size_bytes": 9439,
       "functions": 9,
       "classes": 0,
       "test_functions": 8,
@@ -961,7 +1366,7 @@
     },
     {
       "path": "tests/test_external_holdout_workflow.py",
-      "size_bytes": 7506,
+      "size_bytes": 7330,
       "functions": 6,
       "classes": 0,
       "test_functions": 3,
@@ -975,8 +1380,50 @@
       ]
     },
     {
+      "path": "tests/test_external_qa_preflight.py",
+      "size_bytes": 1613,
+      "functions": 3,
+      "classes": 0,
+      "test_functions": 3,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 3,
+      "domain": "infra",
+      "local_imports": [
+        "scripts.external_qa_preflight"
+      ]
+    },
+    {
+      "path": "tests/test_flash_answer_audit.py",
+      "size_bytes": 1067,
+      "functions": 3,
+      "classes": 0,
+      "test_functions": 3,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 3,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.audit_flash_answers"
+      ]
+    },
+    {
+      "path": "tests/test_freeze_manifest_check.py",
+      "size_bytes": 6206,
+      "functions": 17,
+      "classes": 0,
+      "test_functions": 14,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 14,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.freeze_manifest_check"
+      ]
+    },
+    {
       "path": "tests/test_generator_quality.py",
-      "size_bytes": 7450,
+      "size_bytes": 7283,
       "functions": 15,
       "classes": 3,
       "test_functions": 9,
@@ -990,7 +1437,7 @@
     },
     {
       "path": "tests/test_grader.py",
-      "size_bytes": 2666,
+      "size_bytes": 2578,
       "functions": 6,
       "classes": 1,
       "test_functions": 4,
@@ -1003,8 +1450,55 @@
       ]
     },
     {
+      "path": "tests/test_holdout_packet_check.py",
+      "size_bytes": 9754,
+      "functions": 10,
+      "classes": 0,
+      "test_functions": 8,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 8,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.freeze_manifest_check"
+      ]
+    },
+    {
+      "path": "tests/test_http_diagnostic_restore.py",
+      "size_bytes": 4293,
+      "functions": 3,
+      "classes": 0,
+      "test_functions": 3,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 3,
+      "domain": "auth",
+      "local_imports": [
+        "storage",
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
+      "path": "tests/test_http_diagnostic_transaction.py",
+      "size_bytes": 4609,
+      "functions": 5,
+      "classes": 0,
+      "test_functions": 2,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 2,
+      "domain": "auth",
+      "local_imports": [
+        "server",
+        "storage",
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
       "path": "tests/test_http_identity.py",
-      "size_bytes": 11303,
+      "size_bytes": 11295,
       "functions": 10,
       "classes": 0,
       "test_functions": 8,
@@ -1030,7 +1524,7 @@
     },
     {
       "path": "tests/test_http_quality_summary.py",
-      "size_bytes": 3262,
+      "size_bytes": 3187,
       "functions": 6,
       "classes": 0,
       "test_functions": 5,
@@ -1043,8 +1537,43 @@
       ]
     },
     {
+      "path": "tests/test_http_submission.py",
+      "size_bytes": 5172,
+      "functions": 6,
+      "classes": 0,
+      "test_functions": 3,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 3,
+      "domain": "retrieval",
+      "local_imports": [
+        "config",
+        "server",
+        "storage",
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
+      "path": "tests/test_identity_storage.py",
+      "size_bytes": 7377,
+      "functions": 9,
+      "classes": 0,
+      "test_functions": 6,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 6,
+      "domain": "auth",
+      "local_imports": [
+        "storage",
+        "storage.db",
+        "storage.models",
+        "storage.repos"
+      ]
+    },
+    {
       "path": "tests/test_inline_oscal_parameters.py",
-      "size_bytes": 2344,
+      "size_bytes": 2297,
       "functions": 5,
       "classes": 0,
       "test_functions": 5,
@@ -1073,7 +1602,7 @@
     },
     {
       "path": "tests/test_judge_ensemble.py",
-      "size_bytes": 1213,
+      "size_bytes": 1186,
       "functions": 1,
       "classes": 0,
       "test_functions": 1,
@@ -1088,7 +1617,7 @@
     },
     {
       "path": "tests/test_learning_ranker.py",
-      "size_bytes": 4496,
+      "size_bytes": 4388,
       "functions": 5,
       "classes": 0,
       "test_functions": 5,
@@ -1102,8 +1631,65 @@
       ]
     },
     {
+      "path": "tests/test_ledger_schema_check.py",
+      "size_bytes": 4871,
+      "functions": 10,
+      "classes": 0,
+      "test_functions": 10,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 10,
+      "domain": "unclassified",
+      "local_imports": [
+        "scripts",
+        "scripts.ledger_schema_check"
+      ]
+    },
+    {
+      "path": "tests/test_linux_browser_smoke.py",
+      "size_bytes": 1472,
+      "functions": 1,
+      "classes": 0,
+      "test_functions": 1,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 1,
+      "domain": "infra",
+      "local_imports": []
+    },
+    {
+      "path": "tests/test_llm_nonretryable.py",
+      "size_bytes": 3306,
+      "functions": 5,
+      "classes": 0,
+      "test_functions": 4,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 4,
+      "domain": "auth",
+      "local_imports": [
+        "agents.budget",
+        "llms"
+      ]
+    },
+    {
+      "path": "tests/test_llm_token_limit.py",
+      "size_bytes": 972,
+      "functions": 2,
+      "classes": 0,
+      "test_functions": 2,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 2,
+      "domain": "auth",
+      "local_imports": [
+        "config",
+        "llms"
+      ]
+    },
+    {
       "path": "tests/test_load_fixture.py",
-      "size_bytes": 672,
+      "size_bytes": 656,
       "functions": 1,
       "classes": 0,
       "test_functions": 1,
@@ -1115,7 +1701,7 @@
     },
     {
       "path": "tests/test_memory.py",
-      "size_bytes": 3895,
+      "size_bytes": 3799,
       "functions": 8,
       "classes": 0,
       "test_functions": 6,
@@ -1133,7 +1719,7 @@
     },
     {
       "path": "tests/test_memory_rate_limit_expiry.py",
-      "size_bytes": 979,
+      "size_bytes": 956,
       "functions": 2,
       "classes": 0,
       "test_functions": 2,
@@ -1147,8 +1733,29 @@
       ]
     },
     {
+      "path": "tests/test_model_trace.py",
+      "size_bytes": 8052,
+      "functions": 10,
+      "classes": 0,
+      "test_functions": 8,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 8,
+      "domain": "infra",
+      "local_imports": [
+        "agents",
+        "agents.evidence",
+        "agents.graph",
+        "agents.tracing",
+        "config",
+        "llms",
+        "retrieval",
+        "retrieval.reranker"
+      ]
+    },
+    {
       "path": "tests/test_nist_answer_audit.py",
-      "size_bytes": 3157,
+      "size_bytes": 3093,
       "functions": 3,
       "classes": 0,
       "test_functions": 3,
@@ -1162,7 +1769,7 @@
     },
     {
       "path": "tests/test_nist_batch.py",
-      "size_bytes": 10008,
+      "size_bytes": 9817,
       "functions": 13,
       "classes": 0,
       "test_functions": 13,
@@ -1177,7 +1784,7 @@
     },
     {
       "path": "tests/test_nist_source_units.py",
-      "size_bytes": 1679,
+      "size_bytes": 1644,
       "functions": 4,
       "classes": 0,
       "test_functions": 3,
@@ -1191,7 +1798,7 @@
     },
     {
       "path": "tests/test_nist_translation_assets.py",
-      "size_bytes": 2314,
+      "size_bytes": 2267,
       "functions": 3,
       "classes": 0,
       "test_functions": 2,
@@ -1203,7 +1810,7 @@
     },
     {
       "path": "tests/test_nist_translation_budget.py",
-      "size_bytes": 5051,
+      "size_bytes": 4947,
       "functions": 6,
       "classes": 0,
       "test_functions": 3,
@@ -1218,7 +1825,7 @@
     },
     {
       "path": "tests/test_outgoing_scope.py",
-      "size_bytes": 4601,
+      "size_bytes": 4505,
       "functions": 8,
       "classes": 0,
       "test_functions": 7,
@@ -1234,7 +1841,7 @@
     },
     {
       "path": "tests/test_parsers.py",
-      "size_bytes": 5654,
+      "size_bytes": 5572,
       "functions": 12,
       "classes": 1,
       "test_functions": 3,
@@ -1249,7 +1856,7 @@
     },
     {
       "path": "tests/test_pdf_visibility_audit.py",
-      "size_bytes": 1738,
+      "size_bytes": 1731,
       "functions": 5,
       "classes": 0,
       "test_functions": 5,
@@ -1262,8 +1869,24 @@
       ]
     },
     {
+      "path": "tests/test_prepare_demo.py",
+      "size_bytes": 4428,
+      "functions": 6,
+      "classes": 0,
+      "test_functions": 6,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 6,
+      "domain": "retrieval",
+      "local_imports": [
+        "scripts",
+        "scripts.prepare_demo",
+        "storage.db"
+      ]
+    },
+    {
       "path": "tests/test_profile_accuracy_eval.py",
-      "size_bytes": 5262,
+      "size_bytes": 5143,
       "functions": 6,
       "classes": 0,
       "test_functions": 6,
@@ -1278,7 +1901,7 @@
     },
     {
       "path": "tests/test_profile_holdout_eval.py",
-      "size_bytes": 1670,
+      "size_bytes": 1623,
       "functions": 2,
       "classes": 0,
       "test_functions": 2,
@@ -1307,7 +1930,7 @@
     },
     {
       "path": "tests/test_public_http_audit.py",
-      "size_bytes": 5522,
+      "size_bytes": 5430,
       "functions": 2,
       "classes": 0,
       "test_functions": 2,
@@ -1321,7 +1944,7 @@
     },
     {
       "path": "tests/test_public_http_receipts.py",
-      "size_bytes": 3171,
+      "size_bytes": 3106,
       "functions": 5,
       "classes": 0,
       "test_functions": 4,
@@ -1335,7 +1958,7 @@
     },
     {
       "path": "tests/test_quality_http_execution.py",
-      "size_bytes": 9195,
+      "size_bytes": 9001,
       "functions": 8,
       "classes": 0,
       "test_functions": 8,
@@ -1358,7 +1981,7 @@
     },
     {
       "path": "tests/test_query_rewrite.py",
-      "size_bytes": 1512,
+      "size_bytes": 1469,
       "functions": 5,
       "classes": 0,
       "test_functions": 5,
@@ -1373,7 +1996,7 @@
     },
     {
       "path": "tests/test_question_card_contract.py",
-      "size_bytes": 7748,
+      "size_bytes": 7606,
       "functions": 8,
       "classes": 0,
       "test_functions": 7,
@@ -1389,7 +2012,7 @@
     },
     {
       "path": "tests/test_question_groups_contract.py",
-      "size_bytes": 4676,
+      "size_bytes": 4589,
       "functions": 7,
       "classes": 0,
       "test_functions": 6,
@@ -1404,7 +2027,7 @@
     },
     {
       "path": "tests/test_question_parser_integrity.py",
-      "size_bytes": 4903,
+      "size_bytes": 4782,
       "functions": 8,
       "classes": 0,
       "test_functions": 8,
@@ -1414,6 +2037,84 @@
       "domain": "retrieval",
       "local_imports": [
         "data_ingest.parse_questions"
+      ]
+    },
+    {
+      "path": "tests/test_quiz_storage_failure.py",
+      "size_bytes": 3520,
+      "functions": 7,
+      "classes": 0,
+      "test_functions": 6,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 6,
+      "domain": "infra",
+      "local_imports": [
+        "quiz",
+        "quiz.calibration",
+        "quiz.grader",
+        "quiz.selector",
+        "storage.models"
+      ]
+    },
+    {
+      "path": "tests/test_rag_answer_comparison.py",
+      "size_bytes": 8194,
+      "functions": 8,
+      "classes": 0,
+      "test_functions": 6,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 6,
+      "domain": "answer",
+      "local_imports": [
+        "scripts",
+        "scripts.rag_answer_review",
+        "scripts.run_rag_answer_comparison"
+      ]
+    },
+    {
+      "path": "tests/test_rag_answer_review.py",
+      "size_bytes": 3078,
+      "functions": 5,
+      "classes": 0,
+      "test_functions": 3,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 3,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts",
+        "scripts.rag_answer_review"
+      ]
+    },
+    {
+      "path": "tests/test_rag_development.py",
+      "size_bytes": 3990,
+      "functions": 9,
+      "classes": 0,
+      "test_functions": 7,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 7,
+      "domain": "retrieval",
+      "local_imports": [
+        "scripts.evaluate_rag_development"
+      ]
+    },
+    {
+      "path": "tests/test_rag_harness_history.py",
+      "size_bytes": 10595,
+      "functions": 16,
+      "classes": 0,
+      "test_functions": 12,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 12,
+      "domain": "retrieval",
+      "local_imports": [
+        "scripts",
+        "scripts.rag_harness_contract"
       ]
     },
     {
@@ -1432,7 +2133,7 @@
     },
     {
       "path": "tests/test_readiness.py",
-      "size_bytes": 4266,
+      "size_bytes": 4149,
       "functions": 6,
       "classes": 0,
       "test_functions": 5,
@@ -1451,7 +2152,7 @@
     },
     {
       "path": "tests/test_relevance_gate.py",
-      "size_bytes": 1605,
+      "size_bytes": 1566,
       "functions": 7,
       "classes": 1,
       "test_functions": 0,
@@ -1465,8 +2166,62 @@
       ]
     },
     {
+      "path": "tests/test_request_budget.py",
+      "size_bytes": 6720,
+      "functions": 14,
+      "classes": 1,
+      "test_functions": 12,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 12,
+      "domain": "infra",
+      "local_imports": [
+        "agents.budget"
+      ]
+    },
+    {
+      "path": "tests/test_request_trace_http.py",
+      "size_bytes": 8280,
+      "functions": 8,
+      "classes": 0,
+      "test_functions": 8,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 8,
+      "domain": "infra",
+      "local_imports": [
+        "agents",
+        "agents.graph",
+        "agents.memory",
+        "agents.tracing",
+        "server",
+        "storage",
+        "storage.db",
+        "storage.models",
+        "storage.request_traces"
+      ]
+    },
+    {
+      "path": "tests/test_request_trace_migration.py",
+      "size_bytes": 9797,
+      "functions": 12,
+      "classes": 0,
+      "test_functions": 8,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 8,
+      "domain": "infra",
+      "local_imports": [
+        "storage",
+        "storage.db",
+        "storage.models",
+        "storage.repos",
+        "storage.request_traces"
+      ]
+    },
+    {
       "path": "tests/test_rerank_cache.py",
-      "size_bytes": 3033,
+      "size_bytes": 2952,
       "functions": 5,
       "classes": 0,
       "test_functions": 4,
@@ -1481,7 +2236,7 @@
     },
     {
       "path": "tests/test_reranker_backend.py",
-      "size_bytes": 6721,
+      "size_bytes": 6526,
       "functions": 9,
       "classes": 0,
       "test_functions": 9,
@@ -1500,7 +2255,7 @@
     },
     {
       "path": "tests/test_retrieval_corpus_cache.py",
-      "size_bytes": 2261,
+      "size_bytes": 2208,
       "functions": 4,
       "classes": 0,
       "test_functions": 2,
@@ -1532,8 +2287,28 @@
       ]
     },
     {
+      "path": "tests/test_retrieval_trace.py",
+      "size_bytes": 8904,
+      "functions": 11,
+      "classes": 0,
+      "test_functions": 9,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 9,
+      "domain": "retrieval",
+      "local_imports": [
+        "agents.tracing",
+        "config",
+        "llms",
+        "retrieval.hybrid",
+        "retrieval.reranker",
+        "storage",
+        "storage.cache"
+      ]
+    },
+    {
       "path": "tests/test_review.py",
-      "size_bytes": 3804,
+      "size_bytes": 3704,
       "functions": 7,
       "classes": 0,
       "test_functions": 6,
@@ -1549,8 +2324,22 @@
       ]
     },
     {
+      "path": "tests/test_roadmap_consistency_audit.py",
+      "size_bytes": 10988,
+      "functions": 11,
+      "classes": 0,
+      "test_functions": 9,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 9,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.roadmap_consistency_audit"
+      ]
+    },
+    {
       "path": "tests/test_route_json_contract.py",
-      "size_bytes": 2846,
+      "size_bytes": 2792,
       "functions": 1,
       "classes": 0,
       "test_functions": 1,
@@ -1568,7 +2357,7 @@
     },
     {
       "path": "tests/test_runtime_deepseek_policy.py",
-      "size_bytes": 2014,
+      "size_bytes": 1969,
       "functions": 3,
       "classes": 0,
       "test_functions": 3,
@@ -1585,7 +2374,7 @@
     },
     {
       "path": "tests/test_server_lifespan.py",
-      "size_bytes": 3632,
+      "size_bytes": 3535,
       "functions": 4,
       "classes": 0,
       "test_functions": 4,
@@ -1599,8 +2388,43 @@
       ]
     },
     {
+      "path": "tests/test_service_receipts.py",
+      "size_bytes": 10687,
+      "functions": 15,
+      "classes": 2,
+      "test_functions": 9,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 9,
+      "domain": "retrieval",
+      "local_imports": [
+        "agents.budget",
+        "agents.tracing",
+        "config",
+        "llms"
+      ]
+    },
+    {
+      "path": "tests/test_service_trace_http.py",
+      "size_bytes": 3734,
+      "functions": 2,
+      "classes": 0,
+      "test_functions": 2,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 2,
+      "domain": "infra",
+      "local_imports": [
+        "agents",
+        "agents.graph",
+        "agents.tracing",
+        "config",
+        "llms"
+      ]
+    },
+    {
       "path": "tests/test_signals.py",
-      "size_bytes": 5300,
+      "size_bytes": 5164,
       "functions": 9,
       "classes": 1,
       "test_functions": 6,
@@ -1621,7 +2445,7 @@
     },
     {
       "path": "tests/test_source_locator_budget.py",
-      "size_bytes": 1910,
+      "size_bytes": 1869,
       "functions": 3,
       "classes": 0,
       "test_functions": 2,
@@ -1635,7 +2459,7 @@
     },
     {
       "path": "tests/test_source_locator_http.py",
-      "size_bytes": 1701,
+      "size_bytes": 1671,
       "functions": 1,
       "classes": 0,
       "test_functions": 1,
@@ -1650,7 +2474,7 @@
     },
     {
       "path": "tests/test_source_locators.py",
-      "size_bytes": 2767,
+      "size_bytes": 2713,
       "functions": 4,
       "classes": 0,
       "test_functions": 4,
@@ -1666,8 +2490,22 @@
       ]
     },
     {
+      "path": "tests/test_source_review_gate.py",
+      "size_bytes": 3107,
+      "functions": 8,
+      "classes": 0,
+      "test_functions": 6,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 6,
+      "domain": "evaluation",
+      "local_imports": [
+        "scripts.review_source_results"
+      ]
+    },
+    {
       "path": "tests/test_startup_cache_probe.py",
-      "size_bytes": 1255,
+      "size_bytes": 1227,
       "functions": 2,
       "classes": 0,
       "test_functions": 2,
@@ -1682,7 +2520,7 @@
     },
     {
       "path": "tests/test_stats.py",
-      "size_bytes": 3425,
+      "size_bytes": 3329,
       "functions": 8,
       "classes": 0,
       "test_functions": 7,
@@ -1696,7 +2534,7 @@
     },
     {
       "path": "tests/test_storage_database_url.py",
-      "size_bytes": 7084,
+      "size_bytes": 6879,
       "functions": 11,
       "classes": 1,
       "test_functions": 5,
@@ -1711,7 +2549,7 @@
     },
     {
       "path": "tests/test_structured_source_graph_http.py",
-      "size_bytes": 4578,
+      "size_bytes": 4498,
       "functions": 1,
       "classes": 0,
       "test_functions": 1,
@@ -1730,8 +2568,23 @@
       ]
     },
     {
+      "path": "tests/test_supplemental_nist.py",
+      "size_bytes": 3022,
+      "functions": 4,
+      "classes": 0,
+      "test_functions": 4,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 4,
+      "domain": "evaluation",
+      "local_imports": [
+        "retrieval.bm25",
+        "scripts.eval_supplemental_nist"
+      ]
+    },
+    {
       "path": "tests/test_table_chunking.py",
-      "size_bytes": 8201,
+      "size_bytes": 8016,
       "functions": 15,
       "classes": 5,
       "test_functions": 0,
@@ -1747,7 +2600,7 @@
     },
     {
       "path": "tests/test_taxonomy.py",
-      "size_bytes": 7390,
+      "size_bytes": 7228,
       "functions": 10,
       "classes": 0,
       "test_functions": 10,
@@ -1763,7 +2616,7 @@
     },
     {
       "path": "tests/test_test_structure_map.py",
-      "size_bytes": 11197,
+      "size_bytes": 11535,
       "functions": 28,
       "classes": 5,
       "test_functions": 0,
@@ -1777,8 +2630,30 @@
       ]
     },
     {
+      "path": "tests/test_thread_transaction_locking.py",
+      "size_bytes": 13439,
+      "functions": 10,
+      "classes": 0,
+      "test_functions": 7,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 7,
+      "domain": "retrieval",
+      "local_imports": [
+        "quiz",
+        "quiz.calibration",
+        "quiz.review",
+        "quiz.store",
+        "storage",
+        "storage.db",
+        "storage.models",
+        "storage.repos",
+        "storage.submissions"
+      ]
+    },
+    {
       "path": "tests/test_title_recall.py",
-      "size_bytes": 1539,
+      "size_bytes": 1509,
       "functions": 4,
       "classes": 0,
       "test_functions": 4,
@@ -1791,8 +2666,81 @@
       ]
     },
     {
+      "path": "tests/test_trace_process_recovery.py",
+      "size_bytes": 5608,
+      "functions": 1,
+      "classes": 0,
+      "test_functions": 1,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 1,
+      "domain": "infra",
+      "local_imports": [
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
+      "path": "tests/test_trace_recovery.py",
+      "size_bytes": 4683,
+      "functions": 6,
+      "classes": 0,
+      "test_functions": 6,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 6,
+      "domain": "infra",
+      "local_imports": [
+        "server",
+        "storage",
+        "storage.db",
+        "storage.models",
+        "storage.request_traces"
+      ]
+    },
+    {
+      "path": "tests/test_usage_receipts.py",
+      "size_bytes": 4803,
+      "functions": 7,
+      "classes": 0,
+      "test_functions": 7,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 7,
+      "domain": "infra",
+      "local_imports": [
+        "agents",
+        "agents.evidence",
+        "agents.graph",
+        "agents.metrics",
+        "agents.usage",
+        "storage",
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
+      "path": "tests/test_write_readiness_gate.py",
+      "size_bytes": 9964,
+      "functions": 10,
+      "classes": 0,
+      "test_functions": 7,
+      "test_classes": 0,
+      "class_based_tests": 0,
+      "total_tests": 7,
+      "domain": "infra",
+      "local_imports": [
+        "config",
+        "server",
+        "storage",
+        "storage.auth",
+        "storage.db",
+        "storage.models"
+      ]
+    },
+    {
       "path": "tests/train_learning_ranker.py",
-      "size_bytes": 11796,
+      "size_bytes": 11509,
       "functions": 10,
       "classes": 1,
       "test_functions": 0,
@@ -1813,7 +2761,7 @@
     },
     {
       "path": "tests/tune_rerank_fusion.py",
-      "size_bytes": 7286,
+      "size_bytes": 7103,
       "functions": 9,
       "classes": 0,
       "test_functions": 0,
@@ -1830,7 +2778,7 @@
     },
     {
       "path": "tests/tune_retrieval_gold.py",
-      "size_bytes": 5159,
+      "size_bytes": 5010,
       "functions": 5,
       "classes": 1,
       "test_functions": 0,
@@ -1857,7 +2805,10 @@
       "tests/eval_retrieval_gold.py",
       "tests/eval_table_ab.py",
       "tests/http_auth_helpers.py",
+      "tests/test_answer_abstention_trace.py",
       "tests/test_auth_limit_boundaries.py",
+      "tests/test_budget_integration.py",
+      "tests/test_complex_rag_probe.py",
       "tests/test_config_dense.py",
       "tests/test_data_catalog.py",
       "tests/test_embedding_cache.py",
@@ -1866,7 +2817,10 @@
       "tests/test_evidence_subagent.py",
       "tests/test_experimental_card_node.py",
       "tests/test_http_identity.py",
+      "tests/test_http_submission.py",
+      "tests/test_llm_token_limit.py",
       "tests/test_memory.py",
+      "tests/test_model_trace.py",
       "tests/test_parsers.py",
       "tests/test_quality_http_execution.py",
       "tests/test_query_rewrite.py",
@@ -1874,9 +2828,13 @@
       "tests/test_reranker_backend.py",
       "tests/test_retrieval_corpus_cache.py",
       "tests/test_retrieval_gold.py",
+      "tests/test_retrieval_trace.py",
       "tests/test_runtime_deepseek_policy.py",
+      "tests/test_service_receipts.py",
+      "tests/test_service_trace_http.py",
       "tests/test_structured_source_graph_http.py",
       "tests/test_table_chunking.py",
+      "tests/test_write_readiness_gate.py",
       "tests/train_learning_ranker.py",
       "tests/tune_rerank_fusion.py",
       "tests/tune_retrieval_gold.py"
@@ -1888,13 +2846,21 @@
       "tests/eval_profile_external_holdout.py",
       "tests/eval_query_robustness.py",
       "tests/eval_table_ab.py",
+      "tests/test_budget_integration.py",
+      "tests/test_deepseek_structured_method.py",
       "tests/test_embedding_cache.py",
       "tests/test_evidence_subagent.py",
+      "tests/test_llm_nonretryable.py",
+      "tests/test_llm_token_limit.py",
+      "tests/test_model_trace.py",
       "tests/test_quality_http_execution.py",
       "tests/test_rerank_cache.py",
       "tests/test_reranker_backend.py",
+      "tests/test_retrieval_trace.py",
       "tests/test_route_json_contract.py",
       "tests/test_runtime_deepseek_policy.py",
+      "tests/test_service_receipts.py",
+      "tests/test_service_trace_http.py",
       "tests/train_learning_ranker.py",
       "tests/tune_rerank_fusion.py",
       "tests/tune_retrieval_gold.py"
@@ -1905,6 +2871,7 @@
       "tests/test_bm25_numerals.py",
       "tests/test_bm25_question_words.py",
       "tests/test_retrieval_corpus_cache.py",
+      "tests/test_supplemental_nist.py",
       "tests/test_title_recall.py",
       "tests/train_learning_ranker.py",
       "tests/tune_retrieval_gold.py"
@@ -1918,6 +2885,7 @@
       "tests/test_evidence_subagent.py",
       "tests/test_reranker_backend.py",
       "tests/test_retrieval_corpus_cache.py",
+      "tests/test_retrieval_trace.py",
       "tests/test_startup_cache_probe.py",
       "tests/test_structured_source_graph_http.py",
       "tests/train_learning_ranker.py",
@@ -1926,7 +2894,9 @@
     ],
     "retrieval.reranker": [
       "tests/compare_chunking.py",
+      "tests/test_model_trace.py",
       "tests/test_reranker_backend.py",
+      "tests/test_retrieval_trace.py",
       "tests/tune_rerank_fusion.py"
     ],
     "retrieval.vector_store": [
@@ -1941,7 +2911,12 @@
       "tests/eval_answer_quality.py",
       "tests/eval_intents.py",
       "tests/eval_multiturn.py",
+      "tests/local_chat_recovery_server.py",
       "tests/local_load_server.py",
+      "tests/local_trace_recovery_server.py",
+      "tests/test_answer_abstention_trace.py",
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_budget_integration.py",
       "tests/test_chat_sql_recovery.py",
       "tests/test_citation_identity.py",
       "tests/test_citation_layout.py",
@@ -1949,15 +2924,20 @@
       "tests/test_evidence_subagent.py",
       "tests/test_experimental_card_node.py",
       "tests/test_http_identity.py",
+      "tests/test_model_trace.py",
       "tests/test_quality_http_execution.py",
       "tests/test_relevance_gate.py",
+      "tests/test_request_trace_http.py",
       "tests/test_route_json_contract.py",
+      "tests/test_service_trace_http.py",
       "tests/test_source_locator_http.py",
       "tests/test_source_locators.py",
-      "tests/test_structured_source_graph_http.py"
+      "tests/test_structured_source_graph_http.py",
+      "tests/test_usage_receipts.py"
     ],
     "scripts.prepare_demo": [
       "tests/docker_runtime_smoke.py",
+      "tests/test_prepare_demo.py",
       "tests/test_quality_http_execution.py"
     ],
     "quiz.stats": [
@@ -2006,77 +2986,147 @@
     ],
     "storage": [
       "tests/http_auth_helpers.py",
+      "tests/local_trace_recovery_server.py",
       "tests/simulate_students.py",
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_answer_submission_migration.py",
+      "tests/test_answer_transaction.py",
       "tests/test_attribution_correction.py",
       "tests/test_auth_limit_boundaries.py",
+      "tests/test_auth_service.py",
+      "tests/test_budget_integration.py",
       "tests/test_calibration_profile.py",
       "tests/test_chat_sql_recovery.py",
       "tests/test_data_catalog.py",
       "tests/test_diagnosis.py",
+      "tests/test_diagnostic_receipt_migration.py",
+      "tests/test_diagnostic_transaction.py",
       "tests/test_evaluation_platform.py",
       "tests/test_evaluation_workspace.py",
       "tests/test_evidence_subagent.py",
       "tests/test_experimental_card_node.py",
+      "tests/test_http_diagnostic_restore.py",
+      "tests/test_http_diagnostic_transaction.py",
       "tests/test_http_identity.py",
+      "tests/test_http_submission.py",
+      "tests/test_identity_storage.py",
       "tests/test_memory.py",
       "tests/test_memory_rate_limit_expiry.py",
       "tests/test_quality_http_execution.py",
       "tests/test_readiness.py",
+      "tests/test_request_trace_http.py",
+      "tests/test_request_trace_migration.py",
       "tests/test_reranker_backend.py",
       "tests/test_retrieval_corpus_cache.py",
+      "tests/test_retrieval_trace.py",
       "tests/test_review.py",
       "tests/test_signals.py",
-      "tests/test_storage_database_url.py"
+      "tests/test_storage_database_url.py",
+      "tests/test_thread_transaction_locking.py",
+      "tests/test_trace_recovery.py",
+      "tests/test_usage_receipts.py",
+      "tests/test_write_readiness_gate.py"
     ],
     "storage.auth": [
       "tests/http_auth_helpers.py",
       "tests/test_auth_limit_boundaries.py",
-      "tests/test_http_identity.py"
+      "tests/test_auth_service.py",
+      "tests/test_http_identity.py",
+      "tests/test_write_readiness_gate.py"
     ],
     "storage.db": [
       "tests/http_auth_helpers.py",
       "tests/simulate_students.py",
       "tests/test_alembic_fresh_sqlite.py",
+      "tests/test_answer_submission_migration.py",
+      "tests/test_answer_transaction.py",
       "tests/test_attribution_correction.py",
+      "tests/test_auth_service.py",
+      "tests/test_budget_integration.py",
       "tests/test_calibration_profile.py",
+      "tests/test_chat_service_restart.py",
       "tests/test_chat_sql_recovery.py",
       "tests/test_diagnosis.py",
+      "tests/test_diagnostic_receipt_migration.py",
+      "tests/test_diagnostic_transaction.py",
+      "tests/test_http_diagnostic_restore.py",
+      "tests/test_http_diagnostic_transaction.py",
       "tests/test_http_identity.py",
+      "tests/test_http_submission.py",
+      "tests/test_identity_storage.py",
+      "tests/test_prepare_demo.py",
       "tests/test_readiness.py",
+      "tests/test_request_trace_http.py",
+      "tests/test_request_trace_migration.py",
       "tests/test_review.py",
       "tests/test_signals.py",
-      "tests/test_storage_database_url.py"
+      "tests/test_storage_database_url.py",
+      "tests/test_thread_transaction_locking.py",
+      "tests/test_trace_process_recovery.py",
+      "tests/test_trace_recovery.py",
+      "tests/test_usage_receipts.py",
+      "tests/test_write_readiness_gate.py"
     ],
     "storage.models": [
       "tests/http_auth_helpers.py",
       "tests/simulate_students.py",
       "tests/test_alembic_fresh_sqlite.py",
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_answer_submission_migration.py",
+      "tests/test_answer_transaction.py",
       "tests/test_attribution_correction.py",
+      "tests/test_auth_service.py",
       "tests/test_calibration_profile.py",
+      "tests/test_chat_service_restart.py",
       "tests/test_data_catalog.py",
       "tests/test_diagnosis.py",
+      "tests/test_diagnostic_receipt_migration.py",
+      "tests/test_diagnostic_transaction.py",
       "tests/test_evaluation_platform.py",
       "tests/test_evaluation_workspace.py",
       "tests/test_evidence_subagent.py",
       "tests/test_experimental_card_node.py",
+      "tests/test_http_diagnostic_restore.py",
+      "tests/test_http_diagnostic_transaction.py",
       "tests/test_http_identity.py",
+      "tests/test_http_submission.py",
+      "tests/test_identity_storage.py",
       "tests/test_memory.py",
       "tests/test_profile_isolation_api.py",
+      "tests/test_quiz_storage_failure.py",
       "tests/test_readiness.py",
+      "tests/test_request_trace_http.py",
+      "tests/test_request_trace_migration.py",
       "tests/test_review.py",
       "tests/test_server_lifespan.py",
-      "tests/test_signals.py"
+      "tests/test_signals.py",
+      "tests/test_thread_transaction_locking.py",
+      "tests/test_trace_process_recovery.py",
+      "tests/test_trace_recovery.py",
+      "tests/test_usage_receipts.py",
+      "tests/test_write_readiness_gate.py"
     ],
     "storage.repos": [
       "tests/http_auth_helpers.py",
+      "tests/test_answer_transaction.py",
       "tests/test_attribution_correction.py",
+      "tests/test_auth_service.py",
       "tests/test_calibration_profile.py",
       "tests/test_diagnosis.py",
+      "tests/test_diagnostic_transaction.py",
       "tests/test_http_identity.py",
-      "tests/test_signals.py"
+      "tests/test_identity_storage.py",
+      "tests/test_request_trace_migration.py",
+      "tests/test_signals.py",
+      "tests/test_thread_transaction_locking.py"
     ],
     "agents": [
+      "tests/local_chat_recovery_server.py",
       "tests/local_load_server.py",
+      "tests/local_trace_recovery_server.py",
+      "tests/test_answer_abstention_trace.py",
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_budget_integration.py",
       "tests/test_chat_sql_recovery.py",
       "tests/test_citation_identity.py",
       "tests/test_citation_layout.py",
@@ -2084,69 +3134,123 @@
       "tests/test_evidence_subagent.py",
       "tests/test_experimental_card_node.py",
       "tests/test_http_identity.py",
+      "tests/test_model_trace.py",
       "tests/test_quality_http_execution.py",
       "tests/test_relevance_gate.py",
+      "tests/test_request_trace_http.py",
       "tests/test_route_json_contract.py",
+      "tests/test_service_trace_http.py",
       "tests/test_source_locator_http.py",
       "tests/test_source_locators.py",
-      "tests/test_structured_source_graph_http.py"
+      "tests/test_structured_source_graph_http.py",
+      "tests/test_usage_receipts.py"
     ],
     "agents.memory": [
+      "tests/local_chat_recovery_server.py",
       "tests/local_load_server.py",
+      "tests/local_trace_recovery_server.py",
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_budget_integration.py",
       "tests/test_chat_sql_recovery.py",
       "tests/test_citation_layout.py",
       "tests/test_evidence_subagent.py",
       "tests/test_experimental_card_node.py",
       "tests/test_http_identity.py",
       "tests/test_memory.py",
+      "tests/test_request_trace_http.py",
       "tests/test_structured_source_graph_http.py"
     ],
     "data_ingest": [
+      "tests/local_chat_recovery_server.py",
       "tests/local_load_server.py",
+      "tests/local_trace_recovery_server.py",
       "tests/test_structured_source_graph_http.py"
     ],
     "data_ingest.manifest": [
+      "tests/local_chat_recovery_server.py",
       "tests/local_load_server.py",
+      "tests/local_trace_recovery_server.py",
       "tests/test_structured_source_graph_http.py"
     ],
     "server": [
+      "tests/local_chat_recovery_server.py",
       "tests/local_load_server.py",
+      "tests/local_trace_recovery_server.py",
+      "tests/test_answer_evidence_policy.py",
       "tests/test_attribution_correction.py",
       "tests/test_data_catalog.py",
       "tests/test_evaluation_platform.py",
       "tests/test_evaluation_workspace.py",
       "tests/test_evidence_subagent.py",
       "tests/test_experimental_card_node.py",
+      "tests/test_http_diagnostic_transaction.py",
       "tests/test_http_identity.py",
+      "tests/test_http_submission.py",
       "tests/test_profile_isolation_api.py",
       "tests/test_readiness.py",
+      "tests/test_request_trace_http.py",
       "tests/test_server_lifespan.py",
-      "tests/test_startup_cache_probe.py"
+      "tests/test_startup_cache_probe.py",
+      "tests/test_trace_recovery.py",
+      "tests/test_write_readiness_gate.py"
+    ],
+    "storage.cache": [
+      "tests/local_trace_recovery_server.py",
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_auth_limit_boundaries.py",
+      "tests/test_chat_sql_recovery.py",
+      "tests/test_evidence_subagent.py",
+      "tests/test_experimental_card_node.py",
+      "tests/test_http_identity.py",
+      "tests/test_memory.py",
+      "tests/test_memory_rate_limit_expiry.py",
+      "tests/test_quality_http_execution.py",
+      "tests/test_reranker_backend.py",
+      "tests/test_retrieval_corpus_cache.py",
+      "tests/test_retrieval_trace.py"
     ],
     "quiz": [
       "tests/simulate_students.py",
+      "tests/test_answer_transaction.py",
       "tests/test_attribution_correction.py",
       "tests/test_calibration_profile.py",
       "tests/test_diagnosis.py",
+      "tests/test_diagnostic_transaction.py",
       "tests/test_profile_isolation_api.py",
-      "tests/test_signals.py"
+      "tests/test_quiz_storage_failure.py",
+      "tests/test_signals.py",
+      "tests/test_thread_transaction_locking.py"
     ],
     "quiz.review": [
       "tests/simulate_students.py",
-      "tests/test_review.py"
+      "tests/test_review.py",
+      "tests/test_thread_transaction_locking.py"
     ],
     "quiz.selector": [
       "tests/simulate_students.py",
+      "tests/test_quiz_storage_failure.py",
       "tests/test_signals.py"
     ],
     "quiz.store": [
       "tests/simulate_students.py",
       "tests/test_attribution_correction.py",
       "tests/test_profile_isolation_api.py",
-      "tests/test_signals.py"
+      "tests/test_signals.py",
+      "tests/test_thread_transaction_locking.py"
     ],
     "scripts.audit_ai_review": [
       "tests/test_ai_review_audit.py"
+    ],
+    "agents.tracing": [
+      "tests/test_answer_abstention_trace.py",
+      "tests/test_budget_integration.py",
+      "tests/test_course_excerpt_answer.py",
+      "tests/test_model_trace.py",
+      "tests/test_request_trace_http.py",
+      "tests/test_retrieval_trace.py",
+      "tests/test_route_json_contract.py",
+      "tests/test_service_receipts.py",
+      "tests/test_service_trace_http.py"
     ],
     "scripts.answer_unit_contract": [
       "tests/test_answer_card_contract.py",
@@ -2169,16 +3273,38 @@
       "tests/test_answer_unit_contract.py",
       "tests/test_inline_oscal_parameters.py"
     ],
+    "agents.metrics": [
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_evidence_subagent.py",
+      "tests/test_http_identity.py",
+      "tests/test_usage_receipts.py"
+    ],
+    "scripts.audit_context_selector_offline": [
+      "tests/test_answer_evidence_policy.py"
+    ],
+    "scripts.replay_complex_context_selection": [
+      "tests/test_answer_evidence_policy.py",
+      "tests/test_context_selection_replay.py"
+    ],
     "scripts": [
       "tests/test_answer_output_contract.py",
       "tests/test_auth_profile_audit.py",
+      "tests/test_context_selection_replay.py",
+      "tests/test_course_excerpt_answer.py",
+      "tests/test_db_readiness_audit.py",
+      "tests/test_docs_deep_audit.py",
       "tests/test_judge_ensemble.py",
+      "tests/test_ledger_schema_check.py",
       "tests/test_nist_batch.py",
       "tests/test_nist_translation_budget.py",
       "tests/test_outgoing_scope.py",
+      "tests/test_prepare_demo.py",
       "tests/test_quality_http_execution.py",
       "tests/test_question_card_contract.py",
       "tests/test_question_groups_contract.py",
+      "tests/test_rag_answer_comparison.py",
+      "tests/test_rag_answer_review.py",
+      "tests/test_rag_harness_history.py",
       "tests/test_test_structure_map.py"
     ],
     "scripts.answer_output_contract": [
@@ -2189,6 +3315,11 @@
       "tests/test_answer_unit_contract.py",
       "tests/test_nist_batch.py"
     ],
+    "storage.submissions": [
+      "tests/test_answer_transaction.py",
+      "tests/test_diagnostic_transaction.py",
+      "tests/test_thread_transaction_locking.py"
+    ],
     "scripts.eval_answer_workflow": [
       "tests/test_answer_workflow.py"
     ],
@@ -2198,24 +3329,35 @@
     "data_ingest.attribution_eval": [
       "tests/test_attribution_eval.py"
     ],
-    "storage.cache": [
-      "tests/test_auth_limit_boundaries.py",
-      "tests/test_chat_sql_recovery.py",
-      "tests/test_evidence_subagent.py",
-      "tests/test_experimental_card_node.py",
-      "tests/test_http_identity.py",
-      "tests/test_memory.py",
-      "tests/test_memory_rate_limit_expiry.py",
-      "tests/test_quality_http_execution.py",
-      "tests/test_reranker_backend.py",
-      "tests/test_retrieval_corpus_cache.py"
-    ],
     "storage.http_auth": [
       "tests/test_auth_limit_boundaries.py",
       "tests/test_http_identity.py"
     ],
     "scripts.audit_auth_limit_profile": [
       "tests/test_auth_profile_audit.py"
+    ],
+    "agents.budget": [
+      "tests/test_budget_integration.py",
+      "tests/test_deepseek_structured_method.py",
+      "tests/test_llm_nonretryable.py",
+      "tests/test_request_budget.py",
+      "tests/test_route_json_contract.py",
+      "tests/test_runtime_deepseek_policy.py",
+      "tests/test_service_receipts.py"
+    ],
+    "agents.evidence": [
+      "tests/test_budget_integration.py",
+      "tests/test_evidence_subagent.py",
+      "tests/test_model_trace.py",
+      "tests/test_runtime_deepseek_policy.py",
+      "tests/test_usage_receipts.py"
+    ],
+    "storage.conversations": [
+      "tests/test_budget_integration.py",
+      "tests/test_chat_sql_recovery.py"
+    ],
+    "scripts.budget_ledger_cross_audit": [
+      "tests/test_budget_ledger_cross_audit.py"
     ],
     "agents.sources": [
       "tests/test_card_http_audit.py",
@@ -2229,20 +3371,24 @@
       "tests/test_citation_layout.py",
       "tests/test_public_http_audit.py"
     ],
-    "storage.conversations": [
-      "tests/test_chat_sql_recovery.py"
-    ],
     "data_ingest.chunking": [
       "tests/test_chunking.py",
       "tests/test_table_chunking.py"
     ],
+    "scripts.probe_complex_rag": [
+      "tests/test_complex_rag_probe.py"
+    ],
     "data_ingest.attribution": [
       "tests/test_conservative_attribution.py"
+    ],
+    "agents.course_evidence": [
+      "tests/test_course_excerpt_answer.py"
     ],
     "scripts.course_excerpt_answer": [
       "tests/test_course_excerpt_answer.py"
     ],
     "scripts.course_relation_check": [
+      "tests/test_course_excerpt_answer.py",
       "tests/test_course_relation_check.py"
     ],
     "scripts.package_data_catalog": [
@@ -2260,8 +3406,27 @@
       "tests/test_data_catalog.py",
       "tests/test_evaluation_workspace.py"
     ],
+    "scripts.audit_db_readiness": [
+      "tests/test_db_readiness_audit.py"
+    ],
+    "scripts.delivery_inventory": [
+      "tests/test_delivery_inventory.py"
+    ],
     "quiz.diagnosis": [
-      "tests/test_diagnosis.py"
+      "tests/test_diagnosis.py",
+      "tests/test_diagnostic_transaction.py"
+    ],
+    "scripts.docs_deep_audit": [
+      "tests/test_docs_deep_audit.py"
+    ],
+    "scripts.docs_recheck_check": [
+      "tests/test_docs_recheck_check.py"
+    ],
+    "scripts.docs_status_index": [
+      "tests/test_docs_status_index.py"
+    ],
+    "scripts.eval_flash_small": [
+      "tests/test_eval_flash_small.py"
     ],
     "scripts.package_evaluation": [
       "tests/test_evaluation_platform.py"
@@ -2271,14 +3436,6 @@
     ],
     "storage.evaluation_reviews": [
       "tests/test_evaluation_workspace.py"
-    ],
-    "agents.evidence": [
-      "tests/test_evidence_subagent.py",
-      "tests/test_runtime_deepseek_policy.py"
-    ],
-    "agents.metrics": [
-      "tests/test_evidence_subagent.py",
-      "tests/test_http_identity.py"
     ],
     "agents.state": [
       "tests/test_experimental_card_node.py"
@@ -2292,8 +3449,20 @@
     "scripts.create_external_blind_review_packets": [
       "tests/test_external_holdout_workflow.py"
     ],
+    "scripts.external_qa_preflight": [
+      "tests/test_external_qa_preflight.py"
+    ],
+    "scripts.audit_flash_answers": [
+      "tests/test_flash_answer_audit.py",
+      "tests/test_source_locators.py"
+    ],
+    "scripts.freeze_manifest_check": [
+      "tests/test_freeze_manifest_check.py",
+      "tests/test_holdout_packet_check.py"
+    ],
     "quiz.grader": [
-      "tests/test_grader.py"
+      "tests/test_grader.py",
+      "tests/test_quiz_storage_failure.py"
     ],
     "scripts.summarize_http_quality": [
       "tests/test_http_quality_summary.py"
@@ -2310,6 +3479,12 @@
     "retrieval.learning_ranker": [
       "tests/test_learning_ranker.py",
       "tests/train_learning_ranker.py"
+    ],
+    "scripts.ledger_schema_check": [
+      "tests/test_ledger_schema_check.py"
+    ],
+    "retrieval": [
+      "tests/test_model_trace.py"
     ],
     "scripts.audit_nist_answers": [
       "tests/test_nist_answer_audit.py"
@@ -2334,27 +3509,46 @@
     "data_ingest.parse_questions": [
       "tests/test_question_parser_integrity.py"
     ],
+    "quiz.calibration": [
+      "tests/test_quiz_storage_failure.py",
+      "tests/test_thread_transaction_locking.py"
+    ],
+    "scripts.rag_answer_review": [
+      "tests/test_rag_answer_comparison.py",
+      "tests/test_rag_answer_review.py"
+    ],
+    "scripts.run_rag_answer_comparison": [
+      "tests/test_rag_answer_comparison.py"
+    ],
+    "scripts.evaluate_rag_development": [
+      "tests/test_rag_development.py",
+      "tests/test_retrieval_gold.py"
+    ],
+    "scripts.rag_harness_contract": [
+      "tests/test_rag_harness_history.py"
+    ],
     "alembic.config": [
       "tests/test_readiness.py"
     ],
     "alembic.script": [
       "tests/test_readiness.py"
     ],
-    "scripts.evaluate_rag_development": [
-      "tests/test_retrieval_gold.py"
+    "storage.request_traces": [
+      "tests/test_request_trace_http.py",
+      "tests/test_request_trace_migration.py",
+      "tests/test_trace_recovery.py"
     ],
-    "agents.budget": [
-      "tests/test_route_json_contract.py",
-      "tests/test_runtime_deepseek_policy.py"
-    ],
-    "agents.tracing": [
-      "tests/test_route_json_contract.py"
+    "scripts.roadmap_consistency_audit": [
+      "tests/test_roadmap_consistency_audit.py"
     ],
     "scripts.eval_source_locator_loop": [
       "tests/test_source_locator_budget.py"
     ],
-    "scripts.audit_flash_answers": [
-      "tests/test_source_locators.py"
+    "scripts.review_source_results": [
+      "tests/test_source_review_gate.py"
+    ],
+    "scripts.eval_supplemental_nist": [
+      "tests/test_supplemental_nist.py"
     ],
     "data_ingest.tables": [
       "tests/test_table_chunking.py"
@@ -2367,6 +3561,9 @@
     ],
     "scripts.test_structure_map": [
       "tests/test_test_structure_map.py"
+    ],
+    "agents.usage": [
+      "tests/test_usage_receipts.py"
     ]
   }
 }
