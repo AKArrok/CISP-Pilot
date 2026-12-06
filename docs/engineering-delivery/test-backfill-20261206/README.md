@@ -33,7 +33,7 @@
 2. TDD 逐模块写直接测试（先跑、按真实行为修断言与 fixture、保留失败轮次证据见下节）：
    - `tests/test_submissions_store.py`：`answer_transaction`/`thread_transaction` 提交与回滚、`lock_thread` 同事务重入幂等、SQLite `BEGIN IMMEDIATE` 前置守卫、真实 SQLite 写锁互斥（跨线程竞争者 BEGIN IMMEDIATE 被拒）、调用方 session 复用不越权 commit。
    - `tests/test_calibration_flow.py`：`next_question` 禁用开关、最低 id 可靠题调度、不可靠题/域过滤、未答题重出不重复计 presentation、无题源时 inconclusive 收束、attempt-gap 门控、`record_answer` 未知题、两条一致证据确认、不一致证据永不确认。
-   - `tests/test_usage_receipts.py`：`token_count` 拒绝 bool/负数/浮点/字符串、`receipt`/`service_receipt` 缺失与非法计数保持 None（unknown 而非 0）、dict/属性双形态、`add_receipts` 按键求和且未知键不静默补零、`check_output_budget` 超限 cancel / 未超限/未知计数/无预算三场景不 cancel。
+   - `tests/test_usage_accounting.py`：`token_count` 拒绝 bool/负数/浮点/字符串、`receipt`/`service_receipt` 缺失与非法计数保持 None（unknown 而非 0）、dict/属性双形态、`add_receipts` 按键求和且未知键不静默补零、`check_output_budget` 超限 cancel / 未超限/未知计数/无预算三场景不 cancel。
    - `tests/test_request_traces_store.py`：create 往返保真、非规范 UUID/未知线程/非法状态/非对象 trace/超字节上限/NaN 全部显式拒绝、update 替换与不存在返回 False、get 按 Thread.owner_user_id 隔离、`recovery_state` 全部分支（terminal/窗口内/无效 deadline 五变体/超窗/时钟倒挂）。
    - `tests/test_diagnostics_list.py`：线程隔离、新到旧排序、responses 计数、分页 has_more/next_offset、边界无 more、未知线程空返回、零进度会话。
    - `tests/test_parse_courses_ingest.py`：`domain_from_filename` 命中与回退、legacy 切片分长文保序、<10 字符页丢弃、恰好 10 字符保留、`parse_all` legacy/fixed 的顺序 id/parent_id、structured 回退路由、空文档集。
@@ -55,13 +55,13 @@ test_parse_courses_ingest:   9 passed in 1.49s
 失败轮次（如实保留）：
 - 首轮 `test_submissions_store.py`：7 errors —— Thread.created_at 是 DateTime 列，fixture 误传 float；改用 datetime 后通过。跨线程用例曾用 `sqlite:///{engine.url}` 拼接错误路径（unable to open database file），改传 `engine.url` 原值修复。
 - `test_calibration_flow.py` 中间轮：3 failed —— 根因是测试搭建方式与真实作答流不一致：(a) 证据回执需先落原始 LearnerAttempt（照 quiz.store.record_attempt 惯例补 `_answer` helper），否则确认流程拒绝；(b) `CALIBRATION_MIN_ATTEMPT_GAP` 计 `since=last_presented_at` 之后的作答，触发题作答须发生在 presentation 之前（helper 补 `with_trigger_attempt=True` 播种顺序），证据作答与 presentation 需毫秒级时序（helper 补 `time.sleep(0.01)`），补齐后通过。gap 用例断言同步改为「先确认门控确实拦住（gap=99 时新可靠题仍不调度），再放松验证放行」。
-- `test_usage_receipts.py` 中间轮：5 failed —— 两处测试自身笔误：`add_receipts` 实际按 key 独立求和（未知键不毒化另一键），断言按想象行为写；`check_output_budget` 读 `budget.current_budget` 是 ContextVar，monkeypatch 属性错误，改 `current_budget.set/reset`。均属测试错误，非产品缺陷，修正断言方式（未改任何断言为迁就绿灯——探针证实产品行为后按真实契约写）。
+- `test_usage_accounting.py` 中间轮：5 failed —— 两处测试自身笔误：`add_receipts` 实际按 key 独立求和（未知键不毒化另一键），断言按想象行为写；`check_output_budget` 读 `budget.current_budget` 是 ContextVar，monkeypatch 属性错误，改 `current_budget.set/reset`。均属测试错误，非产品缺陷，修正断言方式（未改任何断言为迁就绿灯——探针证实产品行为后按真实契约写）。
 - `test_diagnostics_list.py` 首轮：6 failed —— DiagnosticSession.id 是 String(36) 主键非自增，fixture 补显式 id 后通过。
 - 无 xfail 用例：本轮测试未发现需要 xfail 的产品疑似缺陷（见失败归因）。
 
 ruff：
 ```
-ruff check tests/test_submissions_store.py tests/test_calibration_flow.py tests/test_usage_receipts.py \
+ruff check tests/test_submissions_store.py tests/test_calibration_flow.py tests/test_usage_accounting.py \
   tests/test_request_traces_store.py tests/test_diagnostics_list.py tests/test_parse_courses_ingest.py
 All checks passed!
 ```
@@ -72,7 +72,7 @@ python -I scripts/test_structure_map.py --root . --json docs/engineering-deliver
 files scanned: 133 / total test items: 701
 storage.submissions     -> tests/test_submissions_store.py (1 protecting test)
 quiz.calibration        -> tests/test_calibration_flow.py
-agents.usage            -> tests/test_usage_receipts.py
+agents.usage            -> tests/test_usage_accounting.py
 storage.request_traces  -> tests/test_request_traces_store.py
 storage.diagnostics     -> tests/test_diagnostics_list.py
 data_ingest.parse_courses -> tests/test_parse_courses_ingest.py
@@ -88,7 +88,7 @@ data/ 完整性：默认库 SHA256 前缀 `3d6d7866…`（与收官记录一致�
 |---|---|---|---|---|
 | storage.submissions | tests/test_submissions_store.py | 7 | 7 | 是 |
 | quiz.calibration | tests/test_calibration_flow.py | 9 | 9 | 是 |
-| agents.usage | tests/test_usage_receipts.py | 11 | 11 | 是 |
+| agents.usage | tests/test_usage_accounting.py | 11 | 11 | 是 |
 | storage.request_traces | tests/test_request_traces_store.py | 21 | 21 | 是 |
 | storage.diagnostics | tests/test_diagnostics_list.py | 7 | 7 | 是 |
 | data_ingest.parse_courses | tests/test_parse_courses_ingest.py | 9 | 9 | 是 |
