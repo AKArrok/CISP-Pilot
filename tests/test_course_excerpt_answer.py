@@ -180,6 +180,7 @@ def test_course_answer_node_stays_fail_closed_and_records_the_renderer_rejection
     node while leaving a structured trace outcome that identifies the model
     output violation (empty ranges with a non-empty explanation)."""
     from agents import course_evidence
+    from scripts import course_excerpt_answer
 
     question = "这份资料是否要求所有系统每周必须完成一次渗透测试？"
     raw = json.dumps({"parts": [{"ask": question, "ranges": [],
@@ -191,7 +192,7 @@ def test_course_answer_node_stays_fail_closed_and_records_the_renderer_rejection
     selector.with_config.return_value = object()
     outcomes = []
     monkeypatch.setattr(course_evidence, "llm_ainvoke_with_retry", invoke)
-    monkeypatch.setattr(course_evidence, "observe", lambda stage, outcome: outcomes.append((stage, outcome)))
+    monkeypatch.setattr(course_excerpt_answer, "observe", lambda stage, outcome: outcomes.append((stage, outcome)))
     with pytest.raises(ValueError, match="empty ranges must omit the explanation"):
         asyncio.run(course_evidence.answer_from_course_evidence(
             {"question": question, "contexts": [row], "messages": []}, selector, {}))
@@ -205,6 +206,24 @@ def test_line_system_prompt_states_the_empty_ranges_contract_up_front():
 
     assert "空 ranges 的问项不得输出 explanation 字段" in LINE_SYSTEM
     assert (LINE_SYSTEM.index("空 ranges 的问项不得输出 explanation 字段")
+            < LINE_SYSTEM.index("有证据才写 explanation"))
+
+
+def test_course_selection_prompt_carries_the_field_level_empty_ranges_ban():
+    """Dispatch 2026-12-05 CISP-06-02 / NEXT-SEALED-02: both frozen packets shipped
+    the same-candidate draft line_system, which only carries the soft phrasing
+    （无直接原文则空 ranges 且省略 explanation）and both real model outputs came
+    back as empty ranges plus a non-empty explanation. The field-level ban must be
+    exposed as a single contract constant that the next dispatch freeze carries
+    verbatim, instead of living only in the application's LINE_SYSTEM."""
+    from scripts.course_excerpt_answer import COURSE_SELECTION_EMPTY_RANGES_BAN
+
+    ban = "空 ranges 的问项不得输出 explanation 字段"
+    assert ban in COURSE_SELECTION_EMPTY_RANGES_BAN
+    from agents.course_evidence import LINE_SYSTEM
+
+    assert COURSE_SELECTION_EMPTY_RANGES_BAN.rstrip() in LINE_SYSTEM
+    assert (LINE_SYSTEM.index(COURSE_SELECTION_EMPTY_RANGES_BAN.rstrip())
             < LINE_SYSTEM.index("有证据才写 explanation"))
 
 
@@ -254,3 +273,49 @@ def test_window_check_ignores_parts_without_an_explanation():
     selection = json.dumps({"parts": [{"ask": MB1_QUESTION, "ranges": [{"source": 1, "start": 1, "end": 9}]}]},
                            ensure_ascii=False)
     assert explanation_window_violations(selection, contexts) == []
+
+
+def test_renderer_protocol_rejection_is_observable_without_the_app_wrapper():
+    """Dispatch 2026-12-05 batch B CISP-06-02: the frozen relation executor calls
+    render_course_question_parts inline (no render_selection_with_receipt), so the
+    protocol rejection was fail-closed but the empty_ranges_with_explanation trace
+    outcome never persisted (results showed only graph failed). The renderer itself
+    must observe the violation so every dispatch path leaves the trace outcome."""
+    from agents.tracing import RequestTrace, current_trace
+
+    question = "这份资料是否要求所有系统每周必须完成一次渗透测试？"
+    part = {"ask": question, "ranges": [],
+            "explanation": "所选资料仅说明渗透测试是一种评估方法，未规定每周频次。"}
+    trace = RequestTrace("executor-inline-fixture")
+    token = current_trace.set(trace)
+    try:
+        with pytest.raises(ValueError, match="empty ranges must omit the explanation"):
+            render_course_question_parts(json.dumps({"parts": [part]}, ensure_ascii=False), question, [],
+                                          allow_qualified=True, allow_explanation=True)
+    finally:
+        current_trace.reset(token)
+    outcomes = {(event["stage"], event["outcome"]) for event in trace.events}
+    assert ("answer_renderer", "empty_ranges_with_explanation") in outcomes
+
+
+def test_renderer_rejects_the_relation_check_replay_shape_with_a_trace_outcome():
+    """The relation-check baseline render (dispatch executor passes the first-pass
+    selection through render_course_answer_with_relation_check for relation
+    questions) must also leave the trace outcome when the model output violates
+    the empty-ranges protocol."""
+    from agents.tracing import RequestTrace, current_trace
+    from scripts.course_relation_check import render_course_answer_with_relation_check
+
+    question = "业务连续性与业务连续性管理分别是什么？两者有什么关系？"
+    part = {"ask": "两者有什么关系", "ranges": [],
+            "explanation": "并列定义不足以推出两者关系，该项缺证。"}
+    trace = RequestTrace("relation-replay-fixture")
+    token = current_trace.set(trace)
+    try:
+        with pytest.raises(ValueError, match="empty ranges must omit the explanation"):
+            render_course_answer_with_relation_check(
+                json.dumps({"parts": [part]}, ensure_ascii=False), None, question, [])
+    finally:
+        current_trace.reset(token)
+    outcomes = {(event["stage"], event["outcome"]) for event in trace.events}
+    assert ("answer_renderer", "empty_ranges_with_explanation") in outcomes
