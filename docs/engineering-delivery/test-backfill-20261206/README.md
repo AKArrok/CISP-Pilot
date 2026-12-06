@@ -45,7 +45,7 @@
 ```
 test_submissions_store:      7 passed in 3.64s
 test_calibration_flow:       9 passed in 6.07s
-test_usage_receipts:        11 passed in 0.05s
+test_usage_accounting:        11 passed in 0.05s
 test_request_traces_store:  21 passed in 4.88s
 test_diagnostics_list:       7 passed in 3.03s
 test_parse_courses_ingest:   9 passed in 1.49s
