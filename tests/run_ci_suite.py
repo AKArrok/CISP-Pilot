@@ -37,6 +37,7 @@ EXPECTED_ASSET_SKIPS = {
     "tests/test_retrieval_gold.py::test_gold_has_balanced_domain_coverage_and_resolvable_evidence",
     "tests/test_retrieval_gold.py::test_holdout_has_no_question_overlap_and_resolvable_evidence",
     "tests/test_table_chunking.py::TestRealPdfExtraction::test_known_table_page_extracts_with_caption",
+    "tests/test_update_ledger_reconciliation.py::test_real_ledger_forward_correction_is_8_9e_minus_6",
 }
 
 
