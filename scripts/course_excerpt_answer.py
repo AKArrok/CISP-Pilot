@@ -14,9 +14,18 @@ WINDOW_OVERLAP_CHARS = 6
 # explanation under a draft prompt that only said "省略 explanation" in passing.
 # The application LINE_SYSTEM carries this ban; the next frozen packet must ship
 # it verbatim, so it lives here as one importable contract constant.
+# 2026-12-06 dispatch-c wording precision (gen-fix-20261206): CISP-06-02 recurred
+# a third time with this ban verbatim in the shipped prompt, and NEXT-SEALED-02
+# answered both times with explanation kept as an empty-string field — the model
+# read the ban as content-level omission. The ban now names the exact compliant
+# JSON shape so the only defensible reading is dropping the key. The frozen
+# acceptance rule itself (empty ranges must omit the explanation to be legal,
+# enforced fail-closed in render_course_question_parts) is unchanged.
 COURSE_SELECTION_EMPTY_RANGES_BAN = (
     "空 ranges 的问项不得输出 explanation 字段：没有直接依据时该项只写 \"ask\" 和空 \"ranges\"，"
-    "缺证由程序说明，不将缺证推成允许、禁止或其他结论。\n"
+    "缺证由程序说明，不将缺证推成允许、禁止或其他结论。"
+    "该项输出必须形如 {\"ask\": \"…\", \"ranges\": []}——不得包含 explanation 键，"
+    "也不得保留取值为空串的 explanation 键。\n"
 )
 
 _PROTOCOL_VIOLATION = "Model output violated the frozen protocol:"
