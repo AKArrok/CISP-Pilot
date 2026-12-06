@@ -84,7 +84,8 @@
 
 ## 双中台与回执位置
 
-- 批 C：隔离库 `…/dispatch-c-20261206/data/evaluation/cisp-coverage-20261128/platform-dispatch-c-20261206.sqlite3`，run `182ea52e…403d7fe08`（4 案例 4 attempts，逐案例 metrics 含协议门/轨迹可观测性/整合判定/窗口违规），snapshot `f38e9d69…0d21263`；回执 `final-reacceptance/batchc-platform-receipt.json`。记录脚本 `record_dispatch_batchc.py` 接线 M 整合入口。
+- 批 C：隔离库 `…/dispatch-c-20261206/data/evaluation/cisp-coverage-20261128/platform-dispatch-c-20261206.sqlite3`，run `3fa73e74…f14c9`（4 案例 4 attempts，逐案例 metrics 含协议门/轨迹可观测性/整合判定/窗口违规），snapshot `f38e9d69…0d21263`；回执 `final-reacceptance/batchc-platform-receipt.json`。记录脚本 `record_dispatch_batchc.py` 接线 M 整合入口。
+- **验收后修正（2026-12-06）**：监督验收发现记录脚本 `load_run` 固定取 `rows[0]`，v4 的 results.json 含两案例（NEXT-01 在前），NEXT-02 的可观测性检查误读 NEXT-01 轨迹、中台错标 `failed [False, True]`。原始数据经验收方与修复方双向核实为两次均持久化（v4 rows[1] 与 v5 均 True）。最小修复：`load_run` 增加 `case_id` 选行（两处调用点传入），修复逻辑经数据前验（旧行为 v4 NEXT-01=False 复现 bug、新选行 True 证实修复），错标库归档为 `platform-dispatch-c-20261206-buggy-rows0.audit.sqlite3` 审计证据，重录后两案例 `empty_ranges_trace_observability` 均 passed，integrity ok，新 run_id `3fa73e74…f14c9`。本修正仅涉中台记录层，回执、费用、四案例判定与账目均未变。
 - 原始运行：worktree `.cisp-closeout-runtime/open-cases-final-4-v{3,4,5,6}-real`（回执、审阅、轨迹——含三次 `empty_ranges_with_explanation` 事件、检索捕获、default-db 核对）。
 - 账本：主工作区 `final-closeout-20261130/ledger-reconciliation.json`（33 批、546 唯一回执）；continuation 新节 `dispatch_20261206_batch_c`。
 
