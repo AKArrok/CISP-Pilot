@@ -1,4 +1,8 @@
-# CISP-QA — CISP 备考问答机器人
+# CISP Pilot · 可信问答与自适应学习
+
+[3 分 10 秒演示](docs/engineering-delivery/resume-baseline-20261213/CISP-Pilot.mp4) · [公开复现步骤与架构图](docs/CISP-Pilot-工程导读.md) · [实验记录](docs/engineering-delivery/resume-baseline-20261213/README.md)
+
+**用户把薄弱域选错了，系统能发现吗？** 在每人最多 12 题、两个自评域均选错的波动作答模拟中，新策略识别出 21.9% 的真实设定弱域，原策略为 0%。代价是平均多问 2.14 题，非弱域误报率增加 2.4 个百分点。自评准确时召回下降 2.75 个百分点。以上为第七轮新增种子组的模拟结果，实际学习效果待验证。
 
 基于本地课程资料的 RAG 问答 + 真题刷题 + 薄弱点画像，采用基于 LangGraph 的多阶段 RAG 流水线，详见 `docs/`。
 

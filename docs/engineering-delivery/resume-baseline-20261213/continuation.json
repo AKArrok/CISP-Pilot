@@ -1,1 +1,12 @@
-{"date":"2026-12-13","stage":1,"status":"partial","base":"1f4f4a7","stop_remaining_percent":30,"guide":"README.md","paid_calls":0,"blocked":["ledger-reconciliation.json","06-02","NEXT-02"],"offline":["replay-v3.json","diagnosis-v7.json"],"next":"isolated runtime and public demo"}
+{
+  "date": "2026-12-13",
+  "status": "partial",
+  "base": "1f4f4a7",
+  "diagnostic_revision": "8f0be5e",
+  "stop_remaining_percent": 30,
+  "guide": "README.md",
+  "paid_calls": 0,
+  "blocked": ["batch C missing 14 raw receipts", "fresh frozen batch and approval for 06-02 and NEXT-02"],
+  "offline": ["ledger-audit.json", "replay-v3.json", "diagnosis-v7.json", "receipt-benchmark.json", "CISP-Pilot.mp4"],
+  "next": "Check remaining backup availability, adjudicate three term losses, extend teaching and SSE evaluation. Do not reuse past authorization."
+}

@@ -1,0 +1,102 @@
+# CISP Pilot · 自评和实际作答冲突时怎么办？
+
+[3 分 10 秒演示视频](engineering-delivery/resume-baseline-20261213/CISP-Pilot.mp4) · [全部实验与失败轮次](engineering-delivery/resume-baseline-20261213/README.md) · [诊断实现](../quiz/diagnosis.py)
+
+## 在干净检出上跑一遍
+
+Linux、Python 3.11.15，使用独立虚拟环境。在仓库根目录执行。公开演示不需要课程文件、私有题库或付费密钥。
+
+```bash
+python -m venv /tmp/cisp-demo-env
+source /tmp/cisp-demo-env/bin/activate
+python -m pip install --require-hashes -r requirements-build.lock.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-ci.lock.txt
+export PYTHON_DOTENV_DISABLED=1
+python -B -m tests.eval_diagnostic_policy --version 7
+python -B -m tests.demo_replay "$(mktemp -d)/run"
+```
+
+最后一条命令复制应用白名单并生成合成库，验证 4 并发、重启、原回执重放与跨账号拒绝后关闭服务。指标保存在新目录的 run/metrics.json。交互演示可进入该次输出的 run/app，用以下命令启动。只使用合成练习与诊断，问答依赖单独配置。
+
+```bash
+PYTHON_DOTENV_DISABLED=1 DATABASE_URL='' MYSQL_PASSWORD='' CISP_DB_PATH="$PWD/data/cisp_qa.db" \
+REDIS_URL=redis://127.0.0.1:1 ENABLE_DENSE_RETRIEVAL=false CISP_PUBLIC_ORIGIN=http://127.0.0.1:9528 \
+python -m uvicorn server:app --host 127.0.0.1 --port 9528
+```
+
+打开 http://127.0.0.1:9528，注册本地测试账号，创建会话，选择「刷题 → 入门诊断」，勾选两个知识域。前四题至少三题正确时观察第 5 题，随后故意答错一题观察复核。合成库每域仅两题，用完会触发回退。视频取自合成浏览器操作截图，配有无声图文讲解。
+
+## 三条源码路径
+
+```mermaid
+flowchart LR
+  U[浏览器] --> HTTP[FastAPI 与会话所有权]
+  HTTP --> QA[LangGraph 问答]
+  QA --> R[向量与 BM25 融合]
+  R --> P[父文档去重与特征重排]
+  P --> E[证据及输出约束]
+  E --> A[带引用回答或拒答]
+  HTTP --> D[入门诊断]
+  D --> S[事务与提交回执]
+  S --> B[掌握度与证据量]
+  B --> D
+  B --> T[练习或导师追问]
+```
+
+### 诊断为什么要复核自评？
+
+[选域与停止](../quiz/diagnosis.py) · [七轮对照](../tests/eval_diagnostic_policy.py)
+
+```mermaid
+flowchart TD
+  A[双域 12 题] --> B[两个焦点域交替各测两次]
+  B --> C{至少三题正确?}
+  C -->|否| D[原焦点域策略及周期控制题]
+  C -->|是| E[探索未选域]
+  E --> F{首次答错?}
+  F -->|是| G[同域复核 平局时再测]
+  F -->|否| H[计算剩余题量]
+  G --> H
+  H -->|控制题不足六道| E
+  H -->|可成对复核| I[回到首轮较弱域]
+  H -->|仅剩一题| J[验证首轮全对域]
+```
+
+图中每次作答后均先检查停止条件和题目可用性。其他题量或自评域数量继续使用原策略。固定知识域顺序存在顺序偏差，每域供题量与用户真实误区会影响表现。
+
+```mermaid
+flowchart LR
+  X[提交答案] --> Y{已有相同提交?}
+  Y -->|是| R[返回原回执]
+  Y -->|否| W[事务内记录作答]
+  W --> M[按域汇总答对数和尝试数]
+  M --> Q{至少两次?}
+  Q -->|否| L[证据不足]
+  Q -->|是| P[平滑掌握度低于 0.6 时判弱]
+```
+
+域级平滑估计为（答对数 + 1）/（作答数 + 2）。一次答错时估计为 1/3，证据仍不足。再答对一次时为 2/4，符合当前判弱条件。该规则与长期复习卡分别维护。
+
+[第七轮模拟结果](engineering-delivery/resume-baseline-20261213/diagnosis-v7.json)中，种子 5200–6199 每个场景共 1,000 名模拟学生，每人十域中两弱。波动作答且自评两域全错时，弱域召回从 0 到 21.9%，平均多问 2.142 题，误报从 4.4375% 增至 6.8375%。自评准确时，召回从 75.8% 降至 73.05%。面试重点是这个取舍，不能据此声称提高考试通过率。
+
+### 为什么首条相关结果靠前，证据却变少？
+
+[融合](../retrieval/hybrid.py) · [排序和折叠](../retrieval/rank_features.py) · [分组证据](engineering-delivery/resume-baseline-20261213/replay-v3.json)
+
+历史 100 题的缓存回放中，融合、重排、版本折叠三组 Hit@5 都是 98%。重排把 MRR@10 从 0.89767 提高到 0.94444。加入同标题版本折叠后，父文档 Recall@5 从 97.5% 降至 87%。少掉的 21 条来源中，20 条仍有单页包含所有必要术语。术语共现无法证明语义等价，需逐条裁决。仅在有授权本机资产时运行 `python -B -m tests.eval_cached_retrieval`，只读缓存，不生成向量。
+
+### 如何证明重复提交没有重复更新？
+
+[事务入口](../storage/submissions.py) · [实验脚本](../tests/demo_replay.py) · [逐请求延迟](engineering-delivery/resume-baseline-20261213/receipt-benchmark.json)
+
+先验证 HTTP 回执内容一致，再查 SQLite 实际作答数。8f0be5e 的 Windows 单进程合成运行中，88 次提交得到同一回执，作答记录只有一条，另一个账号两次均收到 404。重启前后各 40 次预热后重放的 P95 为 30.29 和 36.975 毫秒。该结果不覆盖跨主机部署或模型生成延迟。
+
+## 简历与面试使用边界
+
+可据个人实际职责选用以下项目描述。提交历史、模拟实验与个人独立贡献应分开说明。
+
+- 参与 CISP 智能学习系统开发，围绕自评偏差设计跨域复核实验，按误报、召回及题量对比七轮诊断策略。
+- 通过混合检索消融与来源级追踪，定位前五命中率保持 98% 时不同版本页面折叠造成的召回损失。
+- 在合成 SQLite 环境验证并发提交、重启回放与账号隔离，检查 HTTP 回执和实际落库次数。
+
+尚未通过全部发布门禁。当前报告不提供生产容量、独立人工评测或真实学习收益证明。

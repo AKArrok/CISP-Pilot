@@ -42,3 +42,19 @@
 [七轮](diagnosis-v7.json) 36 组（同一组种子配对，不能当作 36 份独立验证）最差召回变化 −3pp、最大误报增幅 3.2pp、全错组最小召回增益 20.05pp。新种子 5200–6199 波动且选错两域时召回 0→21.9%，误报 4.4375%→6.8375%，题数 9.469→11.611；自评准确时召回 75.8%→73.05%。只在默认 12 题、两焦点各测两题且首四题至少三对时触发。缺题回退，未更改停止及判弱。未部署。合成题库每域供题充足，未模拟真实知识迁移，门限仅用于开发筛选。python -m tests.eval_diagnostic_policy --version 7，接入前后输出 SHA256 均为 09723ad38f3f1d6598dd385f621aa2b515197bcc8c2ad85aeb47c7459ce3e09f，版本 1–6 可同样复跑。测试用例含题量边界及控制题耗尽。
 
 [折叠核查](replay-v3.json) gold 18 条丢失来源中 16 条仍有单页匹配全部词、2 条没有；历史 holdout 对应 20 和 1。两组均无规范化原文相同的替代页，词匹配不能说明结论等价。未修改历史标签及线上折叠。ruff 初查 B905 已补 strict=True。27 项聚焦测试通过。[79dbf87 CI](https://github.com/AKArrok/CISP-Pilot/actions/runs/49095850295) 成功。
+
+## 阶段四 · 本机回执并发与重启
+
+8f0be5e，限定单进程 Uvicorn、合成 SQLite、无 Redis、无模型。预设两个进程周期（初启、重启），每轮同一账号、同一请求 ID，首组 4 并发，随后 4 并发共 40 次重放；成功须所有回执一致、跨账号访问 404、库中只有一次作答。首组与后续分报 P50/P95 和吞吐，不把回执耗时当作模型 TTFT。
+
+[运行结果](receipt-benchmark.json) 通过。python -B -m tests.demo_replay <全新临时目录>，初启、重启预热后各 40 次 P95 为 30.29、36.975 ms，88 次回执相同，数据库一次作答，跨账号两次 404。默认库复核哈希未变。此测试没有流式生成，尚缺 SSE 断连、超时、缓存及模型质量费用联测。
+
+## 账本路径更正及旧包复查
+
+前文查找位置不完整。主账本实际位于 data/evaluation/cisp-coverage-20261128/final-closeout-20261130，续接项在 docs/engineering-delivery/cisp-coverage-20261128/continuation.json。python -B scripts/audit_receipt_sources.py 逐项核对唯一响应 ID、输入输出 token 和估算费用。[脱敏结果](ledger-audit.json) 含 22 批原文件哈希、7 批按历史脚本 JSON 键排序及 LF 规范化后匹配，532 个唯一 ID 合计 0.2912400 USD。其余 14 条对应批 C v3–v6 共 0.0052920 USD，仅有汇总。旧清理记录包含移除临时工作树命令，现未发现原文件。历史未知请求另有 0.0483840 元预留，既有汇率尾差不回写。不从汇总补造逐笔记录。
+
+12 月 5 日 final-reacceptance 下 retest-b-06-02 和 holdout-dispatch-10-v2 各自 manifest 中 7 项文件 SHA256 全部匹配；两个目标问题和对应历史 results 一致，各 6 段捕获。清单 SHA256 依次为 fbaac9dc6b94d077b47b4406c86f81fd9ee7aff13821df6ca455544fc645adf6、11ee017f458f62751361cafc582ca6a40b293e4cce5f6092f312acba70e6bdd8。pytest tests/test_course_excerpt_answer.py -k "empty_ranges or field_level or empty_range" 3 过、33 未选。新真实复测未执行，门禁维持失败，费用新增 0。
+
+## 阶段五 · 演示
+
+[8f0be5e CI](https://github.com/AKArrok/CISP-Pilot/actions/runs/49096673516) 通过。Windows 首次 Chrome 启动受沙箱限制，获准后使用临时浏览器与合成库跑通 12 题和随机练习。合成每域仅两题，会触发题量不足回退。[190 秒无声演示](CISP-Pilot.mp4) 使用真实页面截图和实验汇总，已检查 19 个画面及容器时长。[导读与复现](../../CISP-Pilot-工程导读.md)。尚无真实用户、个人贡献或生产容量证明。
