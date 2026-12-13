@@ -2,6 +2,8 @@
 import hashlib
 import json
 import math
+import re
+from collections import Counter
 from pathlib import Path
 from statistics import mean
 from time import perf_counter
@@ -40,6 +42,19 @@ def parents(items, chunks):
     return list(result.values())
 
 
+def loss_kind(before, after, evidence, relevant):
+    def normalize(text):
+        return re.sub(r"\s+", "", text).lower()
+
+    originals = {normalize(c["text"]) for c in before if c.get("parent_id", c["id"]) in relevant}
+    texts = {normalize(c["text"]) for c in after}
+    if originals & texts:
+        return "same_normalized_text"
+    if any(all(normalize(t) in text for t in evidence["must_contain"]) for text in texts):
+        return "terms_only"
+    return "terms_missing"
+
+
 def main():
     hashes = {}
 
@@ -69,6 +84,7 @@ def main():
     for group in ("gold", "holdout"):
         cases = read(f"tests/fixtures/retrieval_{group}.json")
         validate_gold(cases, chunks)
+        losses = Counter()
         rows = {key: [] for key in ("bm25", "dense", "rrf", "rerank", "features")}
         for case in cases:
             q = case["question"]
@@ -90,7 +106,13 @@ def main():
                 if mode in ("rerank", "features"):
                     ranked = rerank_with_features(q, ranked)
                 if mode == "features":
+                    before = ranked[:5]
                     ranked = fold_near_duplicate_pages(ranked)
+                    previous = {c.get("parent_id", c["id"]) for c in before}
+                    kept = {c.get("parent_id", c["id"]) for c in ranked[:5]}
+                    for label, unit in zip(case["evidence"], units, strict=True):
+                        if previous & unit and not kept & unit:
+                            losses[loss_kind(before, ranked[:5], label, unit)] += 1
                 ms = (perf_counter() - start) * 1000
                 ids = [c.get("parent_id", c["id"]) for c in ranked]
                 covered = all(unit.intersection(ids[:5]) for unit in units)
@@ -98,7 +120,7 @@ def main():
         n = len(rows["bm25"])
         if not n:
             raise ValueError("No cached queries")
-        summary = {"total": len(cases), "paired": n}
+        summary = {"total": len(cases), "paired": n, "lost_labels5": dict(losses)}
         for mode, scores in rows.items():
             summary[mode] = {k: round(mean(row[k] for row in scores), 5)
                              for k in scores[0] if k != "ms"}

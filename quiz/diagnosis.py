@@ -230,6 +230,36 @@ def _select_question(candidates: list[dict], session: dict, *, sql_session=None)
 
 def _choose_domain(session: dict, bank: QuestionBank) -> str | None:
     selected = session["selected_domains"]
+    responses = session["responses"]
+    first = responses[:4]
+    if (session.get("max_questions") == 12 and len(selected) == 2
+            and [r["domain"] for r in first] == selected * 2
+            and sum(r["correct"] for r in first) >= 3):
+        domain = _probe_domain(selected, responses)
+        used = set(session["question_ids"])
+        if domain and any(q["id"] not in used for q in _candidate_pool(bank, domain)):
+            return domain
+    return _focus_domain(session, bank)
+
+
+def _probe_domain(selected: list[str], responses: list[dict]) -> str | None:
+    """自评与前四题冲突时扩大探索，控制域答错后复核，平局再测一次。"""
+    controls = [d for d in DOMAINS if d not in selected]
+    by_domain = _responses_by_domain(responses)
+    for d in controls:
+        rows = by_domain.get(d, [])
+        if len(rows) in (1, 2) and sum(r["correct"] for r in rows) == len(rows) - 1:
+            return d
+    count = sum(len(by_domain.get(d, [])) for d in controls)
+    if count < 6:
+        return next((d for d in controls if d not in by_domain), None)
+    # 六道控制题后可成对复核较弱域；跨过六题只剩一次机会，验证首轮全对域。
+    choose = min if count == 6 else max
+    return choose(selected, key=lambda d: sum(r["correct"] for r in responses[:4] if r["domain"] == d))
+
+
+def _focus_domain(session: dict, bank: QuestionBank) -> str | None:
+    selected = session["selected_domains"]
     by_domain = _responses_by_domain(session["responses"])
     tested_ids = set(session["question_ids"])
     all_domains = [d for d in DOMAINS if _candidate_pool(bank, d)]
