@@ -32,3 +32,11 @@
 [检索提交 7ab1b7d](https://github.com/AKArrok/CISP-Pilot/actions/runs/49275033539) 已核对远端 SHA 和 CI 成功。新题功能首次测试因缺少 followup 失败。补齐服务端、页面按钮及普通答题衔接。pytest tests/test_diagnosis.py tests/test_diagnostic_policy.py 共 14 过；test_http_identity.py 的 cross_account、missing_session 各 1 过，分别覆盖 404、401。Ruff 及 node --check 通过。保留原诊断报告结构，仅按报告已有的 domains 选择，未对历史库迁移。
 
 两次无头 Chrome 实测均输出 PASS diagnostic to fresh practice 12。第二次追加 Cache-Control no-store、无提前返回答案与解析、成功提交后重新请求不再返回同一题。合成库由 scripts/prepare_demo.py 创建，tests/browser_followup_e2e.cjs 接入 tests/linux_browser_smoke.py。缺题、未完成、跨域回退和报告快照通过本机测试。复核题属于普通练习，最多证明本线程未作答，不能断言同一知识点迁移或学会。默认库复核 SHA256 未变。下一步为模拟保持率与新批次冻结。
+
+## 到期卡与普通练习的冲突
+
+基线 a626559。_pick_due_card 调用 available，在同域仍有新题时会排除任何曾经答对的到期题。先构造到期卡与未答题并存的用例，要求 weak 选择到期卡、普通练习继续排除已答对题，坏题和重复题不可复习。只改到期卡过滤。随后在共同曝光记录上对比命中率，不宣称真实学习收益。
+
+新增用例首次返回 None，确认到期卡被普通练习过滤。首次修复新增 bank.eligible 方法，旧校准题库接口不支持，31 过 1 败。改为对原有 all(domain) 使用共享有效性过滤；普通练习保留答对去重。pytest tests/test_review.py tests/test_calibration_profile.py tests/test_attribution_correction.py 原输入重跑 32 过、1 警告，Ruff 通过。默认库哈希未变。
+
+[候选资格对照](due-coverage.json) 只比较过滤层，构造 100 道同域有效合成题均假定到期，mock attempted_ids 返回前 n 题，n 取 0、25、50、75、99、100。比较 QuestionBank.available 与 _eligible(bank.all(domain)) 的数量。旧逻辑在 99 道答对时仅剩 1 道候选，100 道答对时又回退到 100 道。新过滤均保留全部有效题。实际先取最早到期 20 卡的限制不变，这不是复习正确率或记忆保持率。

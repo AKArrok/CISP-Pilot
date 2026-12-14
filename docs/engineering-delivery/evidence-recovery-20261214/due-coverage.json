@@ -1,0 +1,38 @@
+[
+  {
+    "due": 100,
+    "previously_correct": 0,
+    "old_eligible": 100,
+    "new_eligible": 100
+  },
+  {
+    "due": 100,
+    "previously_correct": 25,
+    "old_eligible": 75,
+    "new_eligible": 100
+  },
+  {
+    "due": 100,
+    "previously_correct": 50,
+    "old_eligible": 50,
+    "new_eligible": 100
+  },
+  {
+    "due": 100,
+    "previously_correct": 75,
+    "old_eligible": 25,
+    "new_eligible": 100
+  },
+  {
+    "due": 100,
+    "previously_correct": 99,
+    "old_eligible": 1,
+    "new_eligible": 100
+  },
+  {
+    "due": 100,
+    "previously_correct": 100,
+    "old_eligible": 100,
+    "new_eligible": 100
+  }
+]

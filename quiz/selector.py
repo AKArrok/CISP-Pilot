@@ -45,12 +45,7 @@ class QuestionBank:
     ) -> list[dict]:
         """可出题目：有效（题干/选项/答案齐全）、非重复题；默认排除已答对的题。"""
         done_correct = store.attempted_ids(thread_id, correct_only=True)
-        pool = [
-            q for q in self._questions
-            if q["answer"] and not q.get("needs_review") and not q.get("dup_of")
-        ]
-        if domain:
-            pool = [q for q in pool if q["domain"] == domain]
+        pool = _eligible(self.all(domain))
         fresh = [q for q in pool if q["id"] not in done_correct]
         return fresh or pool  # 全部做过时允许复做
 
@@ -62,6 +57,11 @@ class QuestionBank:
         if not domain:
             return list(self._questions)
         return [q for q in self._questions if q.get("domain") == domain]
+
+
+def _eligible(questions: list[dict]) -> list[dict]:
+    return [q for q in questions
+            if q.get("answer") and not q.get("needs_review") and not q.get("dup_of")]
 
 
 def domain_weights(
@@ -99,7 +99,7 @@ def domain_weights(
 def _pick_due_card(
     bank: QuestionBank, domain: str | None, thread_id: str,
 ) -> dict | None:
-    """FSRS 到期复习卡优先：最久未复习的到期题先练。无到期卡返回 None。"""
+    """在最早到期的 20 张卡中抽取有效题，曾经答对不影响到期复习。"""
     if not config.ENABLE_FSRS_REVIEW:
         return None
     try:
@@ -114,7 +114,7 @@ def _pick_due_card(
         return None
     if not due_ids:
         return None
-    by_id = {q["id"]: q for q in bank.available(domain, thread_id=thread_id)}
+    by_id = {q["id"]: q for q in _eligible(bank.all(domain))}
     candidates = [by_id[qid] for qid in due_ids if qid in by_id]
     return random.choice(candidates) if candidates else None
 

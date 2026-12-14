@@ -22,6 +22,27 @@ def tmp_db(tmp_path):
     engine.dispose()
 
 
+def test_due_correct_card_is_not_hidden_by_unseen_question(tmp_db, monkeypatch):
+    import config
+    from quiz import review, selector
+
+    monkeypatch.setattr(config, "ENABLE_FSRS_REVIEW", True)
+    bank = selector.QuestionBank.__new__(selector.QuestionBank)
+    valid = {"answer": "A", "domain": "demo"}
+    bank._questions = [
+        dict(valid, id="fresh"), dict(valid, id="due"),
+        dict(valid, id="blocked", needs_review=True), dict(valid, id="copy", dup_of="due"),
+    ]
+    monkeypatch.setattr(selector.store, "attempted_ids", lambda *a, **kw: {"due"})
+    for qid in ("blocked", "copy"):
+        review.update_card(THREAD, qid, "demo", correct=True, now=time.time() - 30 * 86400)
+    assert selector._pick_due_card(bank, "demo", THREAD) is None
+    review.update_card(THREAD, "due", "demo", correct=True, now=time.time() - 30 * 86400)
+    assert [q["id"] for q in bank.available("demo", thread_id=THREAD)] == ["fresh"]
+    assert selector._pick_due_card(bank, "demo", THREAD)["id"] == "due"
+    assert selector._pick_due_card(bank, "demo", "other") is None
+
+
 def test_wrong_answer_creates_due_card(tmp_db):
     """答错建卡：Again 后短时间内到期，lapses 记 1。"""
     import quiz.review as review
