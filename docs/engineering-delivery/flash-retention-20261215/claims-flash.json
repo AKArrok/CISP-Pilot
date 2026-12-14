@@ -1,0 +1,683 @@
+{
+  "fingerprint": "87283a9d47c11f7f51a355d5c677db8a3469fe81995ae8d87bcc38a5bc5df559",
+  "ledger": [
+    {
+      "case": "item-01",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 95,
+      "cny": "0.00111000555",
+      "seconds": 1.094
+    },
+    {
+      "case": "item-01",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 92,
+      "cny": "0.00108600543",
+      "seconds": 1.047
+    },
+    {
+      "case": "item-02",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 15,
+      "cny": "0.00047000235",
+      "seconds": 0.563
+    },
+    {
+      "case": "item-02",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 15,
+      "cny": "0.00047000235",
+      "seconds": 0.531
+    },
+    {
+      "case": "item-03",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 15,
+      "cny": "0.00047000235",
+      "seconds": 0.609
+    },
+    {
+      "case": "item-03",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 15,
+      "cny": "0.00047000235",
+      "seconds": 0.516
+    },
+    {
+      "case": "item-04",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 77,
+      "cny": "0.00096600483",
+      "seconds": 0.703
+    },
+    {
+      "case": "item-04",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 175,
+      "output": 54,
+      "cny": "0.00078200391",
+      "seconds": 0.672
+    },
+    {
+      "case": "item-05",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 54,
+      "cny": "0.00077200386",
+      "seconds": 0.672
+    },
+    {
+      "case": "item-05",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 58,
+      "cny": "0.00080400402",
+      "seconds": 0.656
+    },
+    {
+      "case": "item-06",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 171,
+      "output": 15,
+      "cny": "0.00046200231",
+      "seconds": 0.719
+    },
+    {
+      "case": "item-06",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 171,
+      "output": 15,
+      "cny": "0.00046200231",
+      "seconds": 0.39
+    },
+    {
+      "case": "item-07",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 177,
+      "output": 15,
+      "cny": "0.00047400237",
+      "seconds": 0.516
+    },
+    {
+      "case": "item-07",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 177,
+      "output": 15,
+      "cny": "0.00047400237",
+      "seconds": 0.687
+    },
+    {
+      "case": "item-08",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 178,
+      "output": 88,
+      "cny": "0.0010600053",
+      "seconds": 0.938
+    },
+    {
+      "case": "item-08",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 178,
+      "output": 118,
+      "cny": "0.0013000065",
+      "seconds": 0.906
+    },
+    {
+      "case": "item-09",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 246,
+      "output": 15,
+      "cny": "0.00061200306",
+      "seconds": 0.469
+    },
+    {
+      "case": "item-09",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 246,
+      "output": 15,
+      "cny": "0.00061200306",
+      "seconds": 0.484
+    },
+    {
+      "case": "item-10",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 247,
+      "output": 149,
+      "cny": "0.00168600843",
+      "seconds": 0.938
+    },
+    {
+      "case": "item-10",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 247,
+      "output": 142,
+      "cny": "0.00163000815",
+      "seconds": 0.984
+    },
+    {
+      "case": "item-11",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 253,
+      "output": 15,
+      "cny": "0.00062600313",
+      "seconds": 0.594
+    },
+    {
+      "case": "item-11",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 253,
+      "output": 15,
+      "cny": "0.00062600313",
+      "seconds": 0.422
+    },
+    {
+      "case": "item-12",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 249,
+      "output": 105,
+      "cny": "0.00133800669",
+      "seconds": 0.781
+    },
+    {
+      "case": "item-12",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 249,
+      "output": 128,
+      "cny": "0.00152200761",
+      "seconds": 0.859
+    },
+    {
+      "case": "item-13",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 231,
+      "output": 40,
+      "cny": "0.00078200391",
+      "seconds": 0.625
+    },
+    {
+      "case": "item-13",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 231,
+      "output": 39,
+      "cny": "0.00077400387",
+      "seconds": 0.516
+    },
+    {
+      "case": "item-14",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 230,
+      "output": 111,
+      "cny": "0.00134800674",
+      "seconds": 0.688
+    },
+    {
+      "case": "item-14",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 230,
+      "output": 119,
+      "cny": "0.00141200706",
+      "seconds": 0.906
+    },
+    {
+      "case": "item-15",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 232,
+      "output": 15,
+      "cny": "0.00058400292",
+      "seconds": 0.406
+    },
+    {
+      "case": "item-15",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 232,
+      "output": 15,
+      "cny": "0.00058400292",
+      "seconds": 0.375
+    },
+    {
+      "case": "item-16",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 232,
+      "output": 113,
+      "cny": "0.00136800684",
+      "seconds": 0.891
+    },
+    {
+      "case": "item-16",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 232,
+      "output": 93,
+      "cny": "0.00120800604",
+      "seconds": 0.547
+    },
+    {
+      "case": "item-17",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 248,
+      "output": 15,
+      "cny": "0.00061600308",
+      "seconds": 0.484
+    },
+    {
+      "case": "item-17",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 248,
+      "output": 15,
+      "cny": "0.00061600308",
+      "seconds": 0.812
+    },
+    {
+      "case": "item-18",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 240,
+      "output": 93,
+      "cny": "0.00122400612",
+      "seconds": 0.672
+    },
+    {
+      "case": "item-18",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 240,
+      "output": 84,
+      "cny": "0.00115200576",
+      "seconds": 1.016
+    },
+    {
+      "case": "item-19",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 239,
+      "output": 15,
+      "cny": "0.00059800299",
+      "seconds": 0.406
+    },
+    {
+      "case": "item-19",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 239,
+      "output": 15,
+      "cny": "0.00059800299",
+      "seconds": 0.531
+    },
+    {
+      "case": "item-20",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 239,
+      "output": 108,
+      "cny": "0.00134200671",
+      "seconds": 0.797
+    },
+    {
+      "case": "item-20",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 239,
+      "output": 108,
+      "cny": "0.00134200671",
+      "seconds": 0.844
+    },
+    {
+      "case": "item-21",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 230,
+      "output": 15,
+      "cny": "0.0005800029",
+      "seconds": 0.422
+    },
+    {
+      "case": "item-21",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 230,
+      "output": 15,
+      "cny": "0.0005800029",
+      "seconds": 0.516
+    },
+    {
+      "case": "item-22",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 230,
+      "output": 63,
+      "cny": "0.00096400482",
+      "seconds": 0.609
+    },
+    {
+      "case": "item-22",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 230,
+      "output": 61,
+      "cny": "0.00094800474",
+      "seconds": 0.687
+    },
+    {
+      "case": "item-23",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 220,
+      "output": 15,
+      "cny": "0.0005600028",
+      "seconds": 0.485
+    },
+    {
+      "case": "item-23",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 220,
+      "output": 15,
+      "cny": "0.0005600028",
+      "seconds": 0.406
+    },
+    {
+      "case": "item-24",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 222,
+      "output": 82,
+      "cny": "0.0011000055",
+      "seconds": 0.672
+    },
+    {
+      "case": "item-24",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 222,
+      "output": 85,
+      "cny": "0.00112400562",
+      "seconds": 0.656
+    },
+    {
+      "case": "item-25",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 62,
+      "cny": "0.00096600483",
+      "seconds": 0.578
+    },
+    {
+      "case": "item-25",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 58,
+      "cny": "0.00093400467",
+      "seconds": 0.782
+    },
+    {
+      "case": "item-26",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 15,
+      "cny": "0.00059000295",
+      "seconds": 0.531
+    },
+    {
+      "case": "item-26",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 15,
+      "cny": "0.00059000295",
+      "seconds": 0.39
+    },
+    {
+      "case": "item-27",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 15,
+      "cny": "0.00059000295",
+      "seconds": 0.407
+    },
+    {
+      "case": "item-27",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 15,
+      "cny": "0.00059000295",
+      "seconds": 0.937
+    },
+    {
+      "case": "item-28",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 54,
+      "cny": "0.00090200451",
+      "seconds": 0.485
+    },
+    {
+      "case": "item-28",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 235,
+      "output": 61,
+      "cny": "0.00095800479",
+      "seconds": 0.671
+    }
+  ],
+  "results": {
+    "item-01": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-02": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-03": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-04": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-05": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-06": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-07": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-08": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-09": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-10": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-11": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-12": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-13": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-14": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-15": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-16": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-17": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-18": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-19": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-20": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-21": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-22": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-23": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-24": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-25": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-26": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-27": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-28": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-29": {
+      "reviews": []
+    }
+  },
+  "cny": "0.04836824184"
+}

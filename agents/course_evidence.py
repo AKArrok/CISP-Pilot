@@ -75,11 +75,13 @@ async def answer_from_course_evidence(state, llm, previous_usage):
         payload = build_course_relation_check_message(question, ranges, contexts, previous)
         checked = await llm_ainvoke_with_retry(selector, [SystemMessage(content=RELATION_SYSTEM), HumanMessage(content=payload)])
         answer = render_selection_with_receipt(
-            render_course_answer_with_relation_check, selection, str(checked.content), question, contexts)
+            render_course_answer_with_relation_check, selection, str(checked.content), question, contexts,
+            guard_window=True)
         usage = add_receipts(usage, receipt(checked))
     else:
         answer = render_selection_with_receipt(
-            render_course_question_parts, selection, question, contexts, allow_qualified=True, allow_explanation=True)
+            render_course_question_parts, selection, question, contexts, allow_qualified=True,
+            allow_explanation=True, guard_window=True)
     if "[资料" in answer and not citation_is_verifiable(answer, contexts):
         raise ValueError("Rendered course citation does not match the retrieved source")
     return {"messages": [response.model_copy(update={"content": answer})], "answer": answer, "usage": usage}

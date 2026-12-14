@@ -15,14 +15,16 @@ def audit(root):
     raw = (base / "final-closeout-20261130/ledger-reconciliation.json").read_bytes()
     ledger = json.loads(raw)
     logs = list(base.glob("*-run/receipts.jsonl"))
-    for suffix in ("", "-identifier", "-remaining"):
+    for suffix in ("", "-identifier", "-remaining", "-guard", "-calibration", "-claims-v2", "-tail"):
         followup = root / f"data/evaluation/flash-20261215{suffix}"
         if not (followup / "ledger-reconciliation.json").exists():
             continue
         logs.append(followup / "receipts.jsonl")
         updated = (followup / "ledger-reconciliation.json").read_bytes()
         current = json.loads(updated)
+        prior = ledger.get("unconfirmed_requests", [])
         if (current["parent_sha256"] != digest(raw)
+                or current.get("unconfirmed_requests", [])[:len(prior)] != prior
                 or current["batches"][:-1] != ledger["batches"]
                 or current["unexpected_route"] != ledger["unexpected_route"]):
             raise ValueError("Closeout history mismatch")
@@ -71,7 +73,10 @@ def audit(root):
     count = sum(b["receipts"] for b in batches.values())
     if total != Decimal(ledger["peak_uncached_estimate_usd"]) or count != ledger["distinct_receipts"]:
         raise ValueError("Ledger rollup mismatch")
-    return dict(ledger_sha256=digest(raw), ledger_batches=len(batches), ledger_receipts=count,
+    pending = ledger.get("unconfirmed_requests", [])
+    return dict(unconfirmed_requests=len(pending),
+                reserved_usd=str(sum(Decimal(r["reservation_usd"]) for r in pending)),
+                ledger_sha256=digest(raw), ledger_batches=len(batches), ledger_receipts=count,
                 verified_by_method=dict(methods), verified_unique_ids=len(ids), verified_usd=str(cost),
                 pending_batches=len(batches) - len(verified), pending_receipts=count - len(ids),
                 pending_usd=str(total - cost), historic_unknown=ledger["unknown_after_incident"],

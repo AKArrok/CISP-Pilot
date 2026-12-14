@@ -43,11 +43,12 @@ def build_course_relation_check_message(
 
 def render_course_answer_with_relation_check(
     selection: str, check: str | None, question: str, contexts: list[dict],
-    *, evidence: dict | None = None,
+    *, evidence: dict | None = None, guard_window: bool = False,
 ) -> str:
     """Replace relationship parts with separately checked line ranges and their limits."""
     asks = course_relation_questions(question)
-    baseline = render_course_question_parts(selection, question, contexts, allow_qualified=True, allow_explanation=True)
+    baseline = render_course_question_parts(selection, question, contexts, allow_qualified=True,
+                                            allow_explanation=True, guard_window=guard_window and not asks)
     if not asks:
         if check is not None or evidence is not None:
             raise ValueError("Unexpected relationship check")
@@ -108,4 +109,4 @@ def render_course_answer_with_relation_check(
             combined.append((start, part))
     ordered = [part for _, part in sorted(combined, key=lambda item: item[0])]
     return render_course_question_parts(json.dumps({"parts": ordered}), question, contexts,
-                                        allow_qualified=True, allow_explanation=True)
+                                        allow_qualified=True, allow_explanation=True, guard_window=guard_window)

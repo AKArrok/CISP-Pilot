@@ -1,0 +1,392 @@
+{
+  "fingerprint": "b90dccde172de30cbbac03ffb5ce37a6819bd5f7d87cda1e2564e0db3aa57c65",
+  "ledger": [
+    {
+      "case": "cal-01",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 186,
+      "output": 15,
+      "cny": "0.00049200246",
+      "seconds": 0.407
+    },
+    {
+      "case": "cal-01",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 186,
+      "output": 15,
+      "cny": "0.00049200246",
+      "seconds": 0.406
+    },
+    {
+      "case": "cal-02",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 187,
+      "output": 99,
+      "cny": "0.00116600583",
+      "seconds": 0.766
+    },
+    {
+      "case": "cal-02",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 187,
+      "output": 107,
+      "cny": "0.00123000615",
+      "seconds": 1.406
+    },
+    {
+      "case": "cal-03",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 193,
+      "output": 15,
+      "cny": "0.00050600253",
+      "seconds": 0.515
+    },
+    {
+      "case": "cal-03",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 193,
+      "output": 15,
+      "cny": "0.00050600253",
+      "seconds": 0.407
+    },
+    {
+      "case": "cal-04",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 189,
+      "output": 150,
+      "cny": "0.00157800789",
+      "seconds": 1.156
+    },
+    {
+      "case": "cal-04",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 189,
+      "output": 130,
+      "cny": "0.00141800709",
+      "seconds": 0.875
+    },
+    {
+      "case": "cal-05",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 171,
+      "output": 32,
+      "cny": "0.00059800299",
+      "seconds": 0.469
+    },
+    {
+      "case": "cal-05",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 171,
+      "output": 39,
+      "cny": "0.00065400327",
+      "seconds": 0.531
+    },
+    {
+      "case": "cal-06",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 101,
+      "cny": "0.00114800574",
+      "seconds": 0.75
+    },
+    {
+      "case": "cal-06",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 78,
+      "cny": "0.00096400482",
+      "seconds": 1.016
+    },
+    {
+      "case": "cal-07",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 172,
+      "output": 15,
+      "cny": "0.00046400232",
+      "seconds": 0.625
+    },
+    {
+      "case": "cal-07",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 172,
+      "output": 15,
+      "cny": "0.00046400232",
+      "seconds": 0.469
+    },
+    {
+      "case": "cal-08",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 172,
+      "output": 58,
+      "cny": "0.00080800404",
+      "seconds": 0.562
+    },
+    {
+      "case": "cal-08",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 172,
+      "output": 88,
+      "cny": "0.00104800524",
+      "seconds": 0.813
+    },
+    {
+      "case": "cal-09",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 188,
+      "output": 15,
+      "cny": "0.00049600248",
+      "seconds": 0.297
+    },
+    {
+      "case": "cal-09",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 188,
+      "output": 15,
+      "cny": "0.00049600248",
+      "seconds": 0.453
+    },
+    {
+      "case": "cal-10",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 180,
+      "output": 100,
+      "cny": "0.0011600058",
+      "seconds": 0.891
+    },
+    {
+      "case": "cal-10",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 180,
+      "output": 94,
+      "cny": "0.00111200556",
+      "seconds": 0.843
+    },
+    {
+      "case": "cal-11",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 179,
+      "output": 15,
+      "cny": "0.00047800239",
+      "seconds": 0.453
+    },
+    {
+      "case": "cal-11",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 179,
+      "output": 15,
+      "cny": "0.00047800239",
+      "seconds": 0.829
+    },
+    {
+      "case": "cal-12",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 179,
+      "output": 73,
+      "cny": "0.00094200471",
+      "seconds": 0.656
+    },
+    {
+      "case": "cal-12",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 179,
+      "output": 73,
+      "cny": "0.00094200471",
+      "seconds": 0.547
+    },
+    {
+      "case": "cal-13",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 15,
+      "cny": "0.0004600023",
+      "seconds": 0.64
+    },
+    {
+      "case": "cal-13",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 15,
+      "cny": "0.0004600023",
+      "seconds": 0.985
+    },
+    {
+      "case": "cal-14",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 15,
+      "cny": "0.0004600023",
+      "seconds": 0.422
+    },
+    {
+      "case": "cal-14",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 170,
+      "output": 15,
+      "cny": "0.0004600023",
+      "seconds": 0.39
+    },
+    {
+      "case": "cal-15",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 160,
+      "output": 15,
+      "cny": "0.0004400022",
+      "seconds": 0.406
+    },
+    {
+      "case": "cal-15",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 160,
+      "output": 15,
+      "cny": "0.0004400022",
+      "seconds": 0.641
+    },
+    {
+      "case": "cal-16",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 162,
+      "output": 44,
+      "cny": "0.00067600338",
+      "seconds": 0.578
+    },
+    {
+      "case": "cal-16",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 162,
+      "output": 72,
+      "cny": "0.0009000045",
+      "seconds": 0.562
+    }
+  ],
+  "results": {
+    "cal-01": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-02": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "cal-03": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-04": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "cal-05": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-06": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "cal-07": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-08": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "cal-09": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-10": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "cal-11": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-12": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "cal-13": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-14": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-15": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "cal-16": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    }
+  },
+  "cny": "0.02393611968"
+}

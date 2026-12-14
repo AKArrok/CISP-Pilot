@@ -3,12 +3,16 @@
   "base": "fa8e979a2481f475180ed61ad363430a68610357",
   "pause_remaining_percent": 30,
   "budget_cny": 5,
-  "spent_estimate_cny": "0.08055640278",
+  "spent_estimate_cny": "0.21750108750",
   "previous_six_cny": "0.01459207296",
-  "audit": "audit-remaining.json",
-  "verified": 568,
-  "known": 582,
+  "audit": "audit-tail.json",
+  "verified": 688,
+  "known": 702,
   "legacy_unknown": 1,
-  "release_gate": "open failures: 04/06/07 outside selected lines",
-  "next": "Test excerpt fallback without suppressing raw flags. Retain original labels. No automatic dispatch."
+  "release_gate": "Not passed. 3/10 raw selections need fallback. Calibration item 21 incomplete.",
+  "next": "Keep original rating rule. No retries. Verify claim and exposure boundaries before resume narrative.",
+  "new_reservation_cny": "0.05038425192",
+  "unknown_http": 522,
+  "verified_commit": "187fac60927cc63ffb41439d9b5ca97fa9debd8b",
+  "ci": 49346372284
 }

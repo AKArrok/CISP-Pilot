@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "n": 24,
+    "positives": 12,
+    "false_accept": [
+      14
+    ],
+    "false_reject": [],
+    "disagreements": [],
+    "invalid": [],
+    "uncertain": [],
+    "incomplete": [],
+    "passed": false
+  },
+  "candidate": {
+    "n": 24,
+    "positives": 12,
+    "false_accept": [],
+    "false_reject": [],
+    "disagreements": [],
+    "invalid": [],
+    "uncertain": [],
+    "incomplete": [
+      21
+    ],
+    "passed": false
+  },
+  "candidate_course_double_pass": 10
+}

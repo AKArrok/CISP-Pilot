@@ -45,3 +45,35 @@
 python -B -m tests.eval_review_retention --expanded --start 0 和 --start 200。[原分层](distribution-0.json) 与 [新种子](distribution-200.json)。单日去重相对 FSRS 未在四组均达到阈值。均匀轮换相对随机在新种子四组 30 天提升 3.13–5.98 个百分点，均值差下界均正。该模拟假定反馈可强化记忆，未验证真实学生，暂不改变应用策略。
 
 五个模块 test_title_identifier、test_review_retention、test_receipt_sources、test_course_excerpt_answer、test_empty_ranges_generation_fix 隔离 pytest 共 53 通过。venv 内无 ruff，PATH 的 ruff check 通过。默认库哈希复核相同。
+
+## 解释越界降级冻结 · 187fac60927cc63ffb41439d9b5ca97fa9debd8b
+
+不再生成。复用第二、三批的 10 个原始 JSON，按问项在渲染时应用相同 6 字检查。违规项只留所选原文、出处及限定语并记录事件。要求 7 个无标记结果逐字不变，3 个标记结果仅撤说明，引用及原文不变。空范围违约仍拒绝。仅将变化后的 3 个结果送同提示双审，每题 2 次上限 ¥0.31。失败、原始标记与降级后质量分开报告，若审查失败则不宣称解决。
+
+前置 4 测因无 guard_window 失败。新增逐项检查，沿用旧匹配阈值，预先过滤已在所选窗口的重复片段。60 测通过。[逐题回放](guard.json) 7 个未改，3 个仅撤说明。默认库哈希不变。平台余 50%，新预算余 ¥4.9194436，历史含预留 ¥2.1204226。冻结 data/evaluation/flash-20261215-guard/batch.py 77f82513b462dfd241e723eaf62e73ccbe2d29e7de2763d54dcd1bdce3b2a42f，仅评审不重新选段。
+
+[复审](guard-flash.json)六次 HTTP 200，均 pass 且未报缺口，¥0.01300006500。累计新预算估算 ¥0.09355646778。[逐笔审计](audit-guard.json)历史含预留 ¥2.1334227。启用应用解释检查，关系问题在独立复核后检查合并结果。验证标准：使用私有原件和公开指纹，离线替换模型网络层回放选段，逐次核对请求、收据、评审输入和当前应用输出，缺失或不符报错。原 7/10 不改。
+
+python -B -m tests.eval_course_replay：四批 42 次一致，包括旧窗口两次报告缺口，回放只替换模型调用，未测试路由、网络、真实关系问题。Ruff 报 B023 后显式绑定批次变量。
+
+## 评审校准冻结
+
+tests/fixtures/answer_judge_calibration.synthetic.json，SHA256 18d316109807ab725868a9595f498845a46b25936795412c6b1a7fcff2a23cb1，既有合成开发集全部 16 例，标签 2 预期通过，0/1 不应通过。双 pass 接受，单独报告不一致、无效、错误接受和错误拒绝。完全一致且无错才算本小集通过。原通用提示，匿名编号和标签不送出，非人工金标。平台余 47%，历史含预留 ¥2.1334227，新增余额 ¥4.90644。data/evaluation/flash-20261215-calibration/batch.py b90dccde172de30cbbac03ffb5ce37a6819bd5f7d87cda1e2564e0db3aa57c65。每次最多 4000 输入、2048 输出，32 次上限 ¥0.79。
+
+[原规则](calibration-flash.json) 15/16，8 个应通过均通过，8 个不应通过中 1 个误放。第 14 例 frequency_bad 把正确顺序与无依据的历年频率放在一起，两次均 pass 且无缺口；无不一致或无效。¥0.02393611968，[审计](audit-calibration.json)。
+
+## 额外断言对照冻结
+
+仅在系统提示中增加拆分所有可验证主张及区分明确助记与客观断言。保持旧 16 例与分母、温度、双审设置。另制 4 对合成同题对照（额外统计、适用范围、历史沿革、教学类比），基线和候选均评，禁止传类别或标签。选择规则为 24 例无误放、无误拒、双审一致且均有效方能推荐；不做无限提示迭代。另用候选审查原包修复后 10 题，报告退化。
+
+新合成 fixture course_extra_claims.synthetic.json SHA256 1329909d5822d49b735e75b10bc31d35f27e3fac55962770156b3918109ded1d。1–8 基线新增对照，9–24 候选旧例，25–32 候选新增对照，33–42 候选应用回放（02、01、03–10）。data/evaluation/flash-20261215-claims/batch.py b8a0a7b68c2da4c4aca9e81d0cf76ff040309e5add0b779b5520cfc58317301e。每项两次，物理上限 84 次、输入 17000、输出 2048，共 ¥4.24 以内，余额 ¥4.8825。默认库哈希未变。仅评审，不再生成。
+
+首版按字典顺序拆值，第一项构造证据时 TypeError。锁及空账已保留，0 请求 0 费用。改用字段名，42 项结构检查通过，原 selection.json 按字节复制。data/evaluation/flash-20261215-claims-v2/batch.py 87283a9d47c11f7f51a355d5c677db8a3469fe81995ae8d87bcc38a5bc5df559，上限不变，平台余 44%。
+
+[部分结果](claims-flash.json) 前 56 次 200，费用估算 ¥0.04836824184，第 57 次即 item-29 首评 HTTP 522，计费未知单列预留 $0.0075576，约 ¥0.050385。不重试，跳过该项二审。保留空 reviews，不能按全量通过。历史含预留 ¥2.2561113，新授权剩余约 ¥4.7837，平台余 42%。[审计](audit-claims.json)。只取冻结原输入第 30–42 项，13 项均未发过，原候选提示不变，上限 26 次 ¥1.32。data/evaluation/flash-20261215-tail/batch.py cbc330241d16135742acbd63591336dc2d8bed54f2745e2613af2dd12ce3a691。
+
+[尾批](tail-flash.json) 26 次 200，¥0.05164025820。[计分](judge.json) 可在公开检出用 python -B -m tests.eval_course_judge 重算。基线 23/24，误放第 14 例。候选 23 项完成且全部与标签一致，第 21 例（派发编号 29，历史沿革正例）未完成。候选对应用 10 题均双 pass。两套规则均未达全量门槛。新增规则见 tests/eval_course_judge.py 的 CLAIM_CHECK，仅研究用途。核查了原题、扩充对照、候选顺序和实际系统提示。原规则与候选同模型且题目已曝光，不估计生产准确率。
+
+[账本](audit-tail.json) 40 批 702 个已知回执，688 可逐笔复核。历史缺 14 条原件，历史一次未知和本轮 522 各自单列。12 月 15 日累计 156 条收到回执、1 次未知；新增 ¥5 下 150 条回执估 ¥0.21750108750，另预留 ¥0.05038425192，余额约 ¥4.73211。先前 6 条 ¥0.01459207296。项目历史含两笔预留 ¥2.3077515。无自动重试。默认库哈希复核不变。
+
+[187fac6 CI](https://github.com/AKArrok/CISP-Pilot/actions/runs/49346372284) 成功。隔离 pytest tests/test_course_window_guard.py tests/test_course_relation_check.py tests/test_course_excerpt_answer.py tests/test_empty_ranges_generation_fix.py tests/test_course_judge.py tests/test_update_ledger_reconciliation.py tests/test_ledger_cny_unify.py tests/test_receipt_sources.py tests/test_citation_layout.py tests/test_title_identifier.py tests/test_review_retention.py 首轮 96 通过、1 跳过，Starlette 兼容警告。真实账测试路径原多退一级，改为仓库根后 test_update_ledger_reconciliation 的 7 项全过。ruff check 通过。

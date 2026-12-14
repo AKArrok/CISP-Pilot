@@ -168,7 +168,7 @@ def _course_line_excerpts(ranges: list, contexts: list[dict]) -> list[dict]:
 
 
 def render_course_question_parts(raw: str, question: str, contexts: list[dict], *, allow_qualified: bool = False,
-                                 allow_explanation: bool = False) -> str:
+                                 allow_explanation: bool = False, guard_window: bool = False) -> str:
     """Render exact question anchors and exact source lines, or a gap per part."""
     value = json.loads(raw)
     if (not isinstance(value, dict) or set(value) != {"parts"}
@@ -204,15 +204,20 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
         excerpts = _course_line_excerpts(part["ranges"], contexts)
         if qualified:
             rows.append("课件给出了以下有条件的联系，适用范围以原文所列条件为准。")
-        if "explanation" in part:
+        show_explanation = "explanation" in part
+        if show_explanation:
             explanation = part["explanation"]
             if not excerpts:
                 raise _protocol_violation("empty ranges must omit the explanation")
             if (not isinstance(explanation, str) or not explanation.strip() or len(explanation) > 360
                     or any(marker in explanation for marker in ("[资料", "【出处】", "\n", "\r"))):
                 raise ValueError("A bounded explanation needs original evidence and no citation markup")
-            refs = "".join(f"[资料{source}]" for source in dict.fromkeys(item["source"] for item in excerpts))
-            rows.append(f"{explanation.strip()} {refs}")
+            if guard_window and _window_violations([part], contexts):
+                observe("answer_renderer", "outside_window_excerpt_only")
+                show_explanation = False
+            else:
+                refs = "".join(f"[资料{source}]" for source in dict.fromkeys(item["source"] for item in excerpts))
+                rows.append(f"{explanation.strip()} {refs}")
         if not excerpts and not relation_gap:
             rows.append("现有课程资料对这一项缺少直接依据。")
         previous_quotes = set(emitted) if allow_explanation else set()
@@ -225,7 +230,7 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
             emitted.add((source, quote))
             has_excerpt = True
             rows.append(f"{quote} [资料{source}]")
-        if excerpts and all((item["source"], item["quote"]) in previous_quotes for item in excerpts) and "explanation" not in part:
+        if excerpts and not show_explanation and all((item["source"], item["quote"]) in previous_quotes for item in excerpts):
             refs = "".join(f"[资料{source}]" for source in dict.fromkeys(item["source"] for item in excerpts))
             rows.append(f"相关原文见前面的引文。{refs}")
         if relation_gap == "missing":
@@ -248,9 +253,13 @@ def explanation_window_violations(raw: str, contexts: list[dict]) -> list[dict]:
     value = json.loads(raw)
     if not isinstance(value, dict) or not isinstance(value.get("parts"), list):
         raise ValueError("Expected question parts")
+    return _window_violations(value["parts"], contexts)
+
+
+def _window_violations(parts: list[dict], contexts: list[dict]) -> list[dict]:
     originals = [context["text"].split("\n") for context in contexts]
     violations = []
-    for part in value["parts"]:
+    for part in parts:
         if not isinstance(part, dict) or not isinstance(part.get("explanation"), str):
             continue
         explanation = re.sub(r"\s+", "", part["explanation"])
@@ -261,14 +270,14 @@ def explanation_window_violations(raw: str, contexts: list[dict]) -> list[dict]:
         window = "".join(re.sub(r"\s+", "", originals[source - 1][line - 1])
                          for source, line in sorted(selected)
                          if 1 <= source <= len(originals) and 1 <= line <= len(originals[source - 1]))
+        unmatched = {fragment for fragment in _explanation_fragments(explanation) if fragment not in window}
         for source, lines in enumerate(originals, 1):
             for line, text in enumerate(lines, 1):
                 if (source, line) in selected:
                     continue
                 content = re.sub(r"\s+", "", text)
                 if (len(content) >= WINDOW_OVERLAP_CHARS
-                        and any(fragment in content and fragment not in window
-                                for fragment in _explanation_fragments(explanation))):
+                        and any(fragment in content for fragment in unmatched)):
                     violations.append({"ask": part["ask"], "source": source, "line": line})
     return violations
 

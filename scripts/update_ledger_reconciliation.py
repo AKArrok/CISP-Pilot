@@ -48,6 +48,12 @@ def recompute_cny_fields(ledger: dict) -> dict:
         reservation_usd = Decimal(incident["conservative_reservation_usd"])
         components.append(reservation_usd)
 
+    for pending in ledger.get("unconfirmed_requests", []):
+        amount = Decimal(pending["reservation_usd"])
+        if not amount.is_finite() or amount <= 0:
+            raise ValueError("Invalid pending reservation")
+        components.append(amount)
+
     peak_usd = sum_usd(batch["peak_uncached_estimate_usd"] for batch in batches)
     peak_cny = usd_to_cny(peak_usd)
     total_cny = total_usd_to_cny(components)

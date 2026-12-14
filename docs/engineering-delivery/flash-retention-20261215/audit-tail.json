@@ -1,0 +1,18 @@
+{
+  "unconfirmed_requests": 1,
+  "reserved_usd": "0.0075576",
+  "ledger_sha256": "68c65647a9b7d91ee080121c455cc54cc3b1f121c07e7092a0f8fc76486443b8",
+  "ledger_batches": 40,
+  "ledger_receipts": 702,
+  "verified_by_method": {
+    "raw": 29,
+    "sorted_json": 7
+  },
+  "verified_unique_ids": 688,
+  "verified_usd": "0.3260538",
+  "pending_batches": 4,
+  "pending_receipts": 14,
+  "pending_usd": "0.0052920",
+  "historic_unknown": 1,
+  "historic_reservation_cny": "0.0483840"
+}

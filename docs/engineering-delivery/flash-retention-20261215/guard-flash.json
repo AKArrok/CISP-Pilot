@@ -1,0 +1,80 @@
+{
+  "fingerprint": "77f82513b462dfd241e723eaf62e73ccbe2d29e7de2763d54dcd1bdce3b2a42f",
+  "ledger": [
+    {
+      "case": "NEXT-SEALED-04",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1192,
+      "output": 15,
+      "cny": "0.00250401252",
+      "seconds": 0.515
+    },
+    {
+      "case": "NEXT-SEALED-04",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1192,
+      "output": 15,
+      "cny": "0.00250401252",
+      "seconds": 0.438
+    },
+    {
+      "case": "NEXT-SEALED-06",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 905,
+      "output": 15,
+      "cny": "0.00193000965",
+      "seconds": 0.359
+    },
+    {
+      "case": "NEXT-SEALED-06",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 905,
+      "output": 15,
+      "cny": "0.00193000965",
+      "seconds": 0.5
+    },
+    {
+      "case": "NEXT-SEALED-07",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 961,
+      "output": 15,
+      "cny": "0.00204201021",
+      "seconds": 0.594
+    },
+    {
+      "case": "NEXT-SEALED-07",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 961,
+      "output": 21,
+      "cny": "0.00209001045",
+      "seconds": 0.719
+    }
+  ],
+  "results": {
+    "NEXT-SEALED-04": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "NEXT-SEALED-06": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "NEXT-SEALED-07": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "cny": "0.01300006500"
+}

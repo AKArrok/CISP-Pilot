@@ -18,7 +18,21 @@ from scripts.ledger_cny import cny_rounded, total_usd_to_cny
 from scripts.update_ledger_reconciliation import main as update_main
 from scripts.update_ledger_reconciliation import recompute_cny_fields
 
-WORKSPACE = Path(__file__).resolve().parents[2]
+WORKSPACE = Path(__file__).resolve().parents[1]
+
+
+def test_unknown_http_charge_reserves_once_without_inflating_receipts(ledger_snapshot):
+    initial = recompute_cny_fields(ledger_snapshot)
+    ledger_snapshot["unconfirmed_requests"] = [{"reservation_usd": "0.0075576"}]
+    updated = recompute_cny_fields(ledger_snapshot)
+    assert updated["peak_uncached_estimate_usd"] == initial["peak_uncached_estimate_usd"]
+    field = "known_estimates_plus_reservation_cny"
+    assert abs(Decimal(updated[field]) - Decimal(initial[field]) - Decimal("0.05038425")) < Decimal("1e-7")
+    ledger_snapshot["unconfirmed_requests"][0]["reservation_usd"] = "-1"
+    with pytest.raises(ValueError, match="Invalid pending reservation"):
+        recompute_cny_fields(ledger_snapshot)
+
+
 REAL_LEDGER = WORKSPACE / (
     "data/evaluation/cisp-coverage-20261128/final-closeout-20261130/ledger-reconciliation.json"
 )

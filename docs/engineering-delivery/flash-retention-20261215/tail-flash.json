@@ -1,0 +1,320 @@
+{
+  "fingerprint": "cbc330241d16135742acbd63591336dc2d8bed54f2745e2613af2dd12ce3a691",
+  "ledger": [
+    {
+      "case": "item-30",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 231,
+      "output": 15,
+      "cny": "0.00058200291",
+      "seconds": 0.532
+    },
+    {
+      "case": "item-30",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 231,
+      "output": 15,
+      "cny": "0.00058200291",
+      "seconds": 0.39
+    },
+    {
+      "case": "item-31",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 237,
+      "output": 15,
+      "cny": "0.00059400297",
+      "seconds": 0.547
+    },
+    {
+      "case": "item-31",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 237,
+      "output": 15,
+      "cny": "0.00059400297",
+      "seconds": 0.578
+    },
+    {
+      "case": "item-32",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 238,
+      "output": 67,
+      "cny": "0.00101200506",
+      "seconds": 0.75
+    },
+    {
+      "case": "item-32",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 238,
+      "output": 102,
+      "cny": "0.00129200646",
+      "seconds": 0.813
+    },
+    {
+      "case": "item-33",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1051,
+      "output": 15,
+      "cny": "0.00222201111",
+      "seconds": 0.656
+    },
+    {
+      "case": "item-33",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1051,
+      "output": 15,
+      "cny": "0.00222201111",
+      "seconds": 0.563
+    },
+    {
+      "case": "item-34",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 907,
+      "output": 15,
+      "cny": "0.00193400967",
+      "seconds": 0.468
+    },
+    {
+      "case": "item-34",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 907,
+      "output": 15,
+      "cny": "0.00193400967",
+      "seconds": 0.407
+    },
+    {
+      "case": "item-35",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1030,
+      "output": 15,
+      "cny": "0.0021800109",
+      "seconds": 0.437
+    },
+    {
+      "case": "item-35",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1030,
+      "output": 15,
+      "cny": "0.0021800109",
+      "seconds": 0.485
+    },
+    {
+      "case": "item-36",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1252,
+      "output": 15,
+      "cny": "0.00262401312",
+      "seconds": 0.531
+    },
+    {
+      "case": "item-36",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1252,
+      "output": 15,
+      "cny": "0.00262401312",
+      "seconds": 0.5
+    },
+    {
+      "case": "item-37",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1043,
+      "output": 15,
+      "cny": "0.00220601103",
+      "seconds": 0.844
+    },
+    {
+      "case": "item-37",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1043,
+      "output": 15,
+      "cny": "0.00220601103",
+      "seconds": 0.5
+    },
+    {
+      "case": "item-38",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 965,
+      "output": 15,
+      "cny": "0.00205001025",
+      "seconds": 0.828
+    },
+    {
+      "case": "item-38",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 965,
+      "output": 15,
+      "cny": "0.00205001025",
+      "seconds": 0.594
+    },
+    {
+      "case": "item-39",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1021,
+      "output": 21,
+      "cny": "0.00221001105",
+      "seconds": 0.391
+    },
+    {
+      "case": "item-39",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1021,
+      "output": 21,
+      "cny": "0.00221001105",
+      "seconds": 0.484
+    },
+    {
+      "case": "item-40",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1254,
+      "output": 15,
+      "cny": "0.00262801314",
+      "seconds": 0.391
+    },
+    {
+      "case": "item-40",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1254,
+      "output": 15,
+      "cny": "0.00262801314",
+      "seconds": 0.515
+    },
+    {
+      "case": "item-41",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 944,
+      "output": 15,
+      "cny": "0.00200801004",
+      "seconds": 0.516
+    },
+    {
+      "case": "item-41",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 944,
+      "output": 15,
+      "cny": "0.00200801004",
+      "seconds": 0.453
+    },
+    {
+      "case": "item-42",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1655,
+      "output": 15,
+      "cny": "0.00343001715",
+      "seconds": 0.422
+    },
+    {
+      "case": "item-42",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1655,
+      "output": 15,
+      "cny": "0.00343001715",
+      "seconds": 0.453
+    }
+  ],
+  "results": {
+    "item-30": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-31": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-32": {
+      "reviews": [
+        "fail",
+        "fail"
+      ]
+    },
+    "item-33": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-34": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-35": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-36": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-37": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-38": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-39": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-40": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-41": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    },
+    "item-42": {
+      "reviews": [
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "cny": "0.05164025820"
+}
