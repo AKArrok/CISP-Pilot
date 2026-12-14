@@ -77,3 +77,9 @@ tests/fixtures/answer_judge_calibration.synthetic.json，SHA256 18d316109807ab72
 [账本](audit-tail.json) 40 批 702 个已知回执，688 可逐笔复核。历史缺 14 条原件，历史一次未知和本轮 522 各自单列。12 月 15 日累计 156 条收到回执、1 次未知；新增 ¥5 下 150 条回执估 ¥0.21750108750，另预留 ¥0.05038425192，余额约 ¥4.73211。先前 6 条 ¥0.01459207296。项目历史含两笔预留 ¥2.3077515。无自动重试。默认库哈希复核不变。
 
 [187fac6 CI](https://github.com/AKArrok/CISP-Pilot/actions/runs/49346372284) 成功。隔离 pytest tests/test_course_window_guard.py tests/test_course_relation_check.py tests/test_course_excerpt_answer.py tests/test_empty_ranges_generation_fix.py tests/test_course_judge.py tests/test_update_ledger_reconciliation.py tests/test_ledger_cny_unify.py tests/test_receipt_sources.py tests/test_citation_layout.py tests/test_title_identifier.py tests/test_review_retention.py 首轮 96 通过、1 跳过，Starlette 兼容警告。真实账测试路径原多退一级，改为仓库根后 test_update_ledger_reconciliation 的 7 项全过。ruff check 通过。
+
+## 公开演示 · 5eaae94300f83fd5e205080fba8f96e8d287bb5d
+
+目标：只用合成材料和固定 JSON，展示引用标号正确但解释引用未选行的情况。要求未开启检查时可复现，开启后撤下越界说明、保留原文及来源，正确解释不动，检测到的行号可核，禁用付费调用。README 和工程导读区分历史缓存、已曝光课程窗口与合成校准。
+
+5eaae94 的 11 个模块重跑 97 通过、无跳过、1 个 Starlette 兼容警告。新增 python -B -m tests.demo_course_guard 样例，原引文身份匹配，检测未选第 2 行，移除错误解释并保留原文；对照说明仍展示。测试模块 test_course_window_guard 5 通过，Ruff 与默认库哈希校验通过。公开示例不需要私有课件。

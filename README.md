@@ -1,5 +1,7 @@
 # CISP Pilot · 可信问答与自适应学习
 
+**引用指向了正确的课件，解释就可信吗？** 在 10 道已用于调试的课程题上，模型生成的答案都引用了目标页，同模型两次评审也都通过。但其中 3 题的解释出现了所选行以外的文字。系统现在按问项撤下这类说明，保留原文和出处。安装项目依赖后运行 `python -B -m tests.demo_course_guard`，可在本地用合成材料复现这一问题，无需密钥。[检查原理与局限](docs/CISP-Pilot-工程导读.md#引用为什么还要查到行) · [原始失败和复测](docs/engineering-delivery/flash-retention-20261215/README.md)
+
 [3 分 10 秒演示](docs/engineering-delivery/resume-baseline-20261213/CISP-Pilot.mp4) · [公开复现步骤与架构图](docs/CISP-Pilot-工程导读.md) · [实验记录](docs/engineering-delivery/resume-baseline-20261213/README.md)
 
 **用户把薄弱域选错了，系统能发现吗？** 在每人最多 12 题、两个自评域均选错的波动作答模拟中，新策略识别出 21.9% 的真实设定弱域，原策略为 0%。代价是平均多问 2.14 题，非弱域误报率增加 2.4 个百分点。自评准确时召回下降 2.75 个百分点。以上为第七轮新增种子组的模拟结果，实际学习效果待验证。

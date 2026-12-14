@@ -5,6 +5,16 @@ import pytest
 
 from scripts.course_excerpt_answer import render_course_question_parts
 from scripts.course_relation_check import render_course_answer_with_relation_check
+from tests.demo_course_guard import demo
+
+
+def test_demo_distinguishes_citation_identity_from_line_support():
+    result = demo()
+    assert result["citation_matches"] and result["outside_lines"] == [2]
+    assert "十时" in result["before"] and "十时" not in result["after"]
+    assert "蓝组每天九时提交日报。 [资料1]" in result["after"]
+    assert "《合成交接手册》第3页" in result["after"]
+    assert "根据交接手册" in result["control"]
 
 
 CONTEXTS = [{"text": "监测记录设备状态。\n巡查降低遗漏概率。", "source": "合成", "page": 1}]

@@ -2,6 +2,8 @@
 
 ## 2026-12-15 · 引用完整性和复习对照
 
+**第五阶段** · [工程导读](docs/CISP-Pilot-工程导读.md#引用为什么还要查到行) 新增引用核对案例。运行 `python -B -m tests.demo_course_guard` 复现越界说明和保留原文的处理过程，无需模型。个人贡献与独立人工评测待确认。
+
 **后续** · [应用回放](docs/engineering-delivery/flash-retention-20261215/guard.json) 保留 7 个原答案，3 个撤下越界说明，保留带出处的原文。10 个最终答案均通过同模型双审。原始 7/10 不变。[评审校准](docs/engineering-delivery/flash-retention-20261215/judge.json) 基线 23/24，候选完成 23 项，余 1 项 HTTP 522 未重试，未达验收。[账本](docs/engineering-delivery/flash-retention-20261215/audit-tail.json) 688/702 逐笔可核，新增预算估算及预留 ¥0.26789。未通过独立验收。
 
 [本轮记录](docs/engineering-delivery/flash-retention-20261215/README.md) · [续接](docs/engineering-delivery/flash-retention-20261215/continuation.json) · [逐批审计](docs/engineering-delivery/flash-retention-20261215/audit-remaining.json)。保留 30% 暂停线。第一阶段两道旧题协议重放通过，账本仍缺历史 14 条原件。第二阶段修复标题排序挤掉精确术语，曝光包目标命中 9→10/10，真实选段引用目标 10/10，解释窗口合规 7/10，尚未通过。第三阶段完成四组等题量保持率模拟，FSRS 修复未证实一致收益。下接逐项解释约束。
