@@ -474,6 +474,35 @@ def _should_stop(session: dict) -> bool:
                for d in session["selected_domains"])
 
 
+def followup(session_id: str) -> dict:
+    """从报告指向的知识域选新题，沿用普通答题流程，不修改诊断快照。"""
+    from quiz.store import attempted_ids
+
+    session = _session(session_id)
+    if session["status"] != "completed":
+        raise ValueError("请先完成本次诊断")
+    rows = report(session_id)["domains"]
+    excluded = attempted_ids(session["thread_id"]) | set(session["question_ids"])
+    bank = QuestionBank.get()
+    checked = set()
+    for field, reason in (
+        ("high_confidence_errors", "高信心错题，换题检查是否仍有误区"),
+        ("weak", "本轮表现薄弱，换题巩固"),
+        ("low_confidence_correct", "答对但信心不足，换题复核"),
+        ("insufficient", "样本不足，补充答题证据"),
+    ):
+        for row in rows:
+            domain = row["domain"]
+            if not row.get(field) or domain in checked:
+                continue
+            checked.add(domain)
+            fresh = (q for q in _candidate_pool(bank, domain) if q["id"] not in excluded)
+            question = min(fresh, key=lambda q: q["id"], default=None)
+            if question:
+                return {"reason": reason, "question": _public_question(session, question)["question"]}
+    return {"reason": "本次报告暂无可供复核的同域新题。", "question": None}
+
+
 def report(session_id: str, *, sql_session=None) -> dict:
     session = _session(session_id, sql_session=sql_session)
     if session.get("report_json") is not None:

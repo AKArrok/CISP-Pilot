@@ -90,6 +90,7 @@ def test_cross_account_and_legacy_thread_requests_are_denied_without_side_effect
         ("POST", "next", None),
         ("POST", "answer", {"question_id": "q", "choice": "A"}),
         ("GET", "report", None),
+        ("GET", "followup", None),
     ):
         response = clients[1].request(method, f"/diagnostic/alice-diagnostic/{path}", json=payload)
         assert response.status_code == 404
@@ -107,6 +108,7 @@ def test_missing_session_is_denied_on_every_protected_route(accounts):
             "/api/auth/me", "/api/threads", "/api/metrics", "/api/attributions",
             "/api/knowledge-points", "/api/domains", "/api/document?source=x&page=1",
             "/api/readiness", "/diagnostic/alice-diagnostic/report",
+            "/diagnostic/alice-diagnostic/followup",
         )
     ] + [
         ("POST", "/api/threads", None), ("POST", "/api/auth/logout", None),

@@ -10,5 +10,7 @@
     "14 missing raw receipts",
     "new frozen batch and permission"
   ],
-  "next": "teaching decisions and real SSE disconnect"
+  "retrieval_commit": "7ab1b7d0b9e26ab691943f370126c37e583a6b0b",
+  "local_checks": ["followup browser twice", "SSE close and deadline", "account isolation"],
+  "next": "retention simulation and fresh two-case freeze; no paid authorization"
 }

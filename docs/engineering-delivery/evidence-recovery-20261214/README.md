@@ -18,3 +18,17 @@
 |历史留出 100|.87 → .90|76 → 82|.94810 → .94958|.87453 → .89451|3.743 → 5.763|
 
 两组 Hit@5 保持 100% 和 98%。逐题无新增召回下降，分别 8、6 题改善；各有一题首相关位置后移。三项缺词归零，仍有 8、15 条指定来源被折叠，术语匹配不证明答案正确。更长和新词是启发式，不能保证所有差异都保留；未经独立人工验收。pytest -p no:cacheprovider -q tests/test_retrieval_corpus_cache.py tests/test_cached_retrieval.py tests/test_rank_features.py tests/test_retrieval_gold.py 共 28 过，Ruff 通过。默认库哈希不变。
+
+## 真实 HTTP 断流验证计划
+
+基线 7ab1b7d。此前仅验证迭代器关闭。冻结场景为本机临时 Uvicorn 端口、httpx HTTP/1.1、隔离 SQLite、真实 LangGraph、模拟路由与挂起的回答节点。收到 intent 后由客户端关闭流，要求 5 秒内挂起节点清理、请求记录 cancelled 且未声称 SQL 已提交、历史为空，随后同线程可完成新请求。对照超时路径，禁止网络模型。
+
+首次和诊断重跑均在测试客户端 cookie 容器不兼容处失败，转成字典后通过。增加服务端 2 秒超时用例，同本机 TCP 中断、SQL 恢复共 7 过、1 条 Starlette 弃用警告。命令 pytest tests/test_sse_disconnect.py tests/test_chat_sql_recovery.py，未测真实供应商连接或多实例。
+
+## 诊断后新题验证
+
+现有报告能发起对话，无法直接用未答题复核。目标是选择有证据的知识域，先高信心错题，再薄弱，再低信心答对，再样本不足，域内按固定顺序挑本会话未答且不在本次诊断的可用题。无模型调用，不从其他用户获取记录。要求校验诊断归属、未完成拒绝、空池提示、答案不提前暴露、普通提交后不再重复、报告不被改写，并验证浏览器操作。
+
+[检索提交 7ab1b7d](https://github.com/AKArrok/CISP-Pilot/actions/runs/49275033539) 已核对远端 SHA 和 CI 成功。新题功能首次测试因缺少 followup 失败。补齐服务端、页面按钮及普通答题衔接。pytest tests/test_diagnosis.py tests/test_diagnostic_policy.py 共 14 过；test_http_identity.py 的 cross_account、missing_session 各 1 过，分别覆盖 404、401。Ruff 及 node --check 通过。保留原诊断报告结构，仅按报告已有的 domains 选择，未对历史库迁移。
+
+两次无头 Chrome 实测均输出 PASS diagnostic to fresh practice 12。第二次追加 Cache-Control no-store、无提前返回答案与解析、成功提交后重新请求不再返回同一题。合成库由 scripts/prepare_demo.py 创建，tests/browser_followup_e2e.cjs 接入 tests/linux_browser_smoke.py。缺题、未完成、跨域回退和报告快照通过本机测试。复核题属于普通练习，最多证明本线程未作答，不能断言同一知识点迁移或学会。默认库复核 SHA256 未变。下一步为模拟保持率与新批次冻结。

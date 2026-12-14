@@ -40,6 +40,33 @@ def diagnostic_db(tmp_path, monkeypatch):
     engine.dispose()
 
 
+def test_followup_uses_fresh_questions_and_preserves_report(diagnostic_db, monkeypatch):
+    from quiz import diagnosis, store
+
+    domains = ["信息安全保障", "信息安全监管"]
+    session = diagnosis.start_session("followup", domains, max_questions=6)
+    sid = session["session_id"]
+    with pytest.raises(ValueError):
+        diagnosis.followup(sid)
+    seen = set()
+    for i in range(6):
+        question = diagnosis.next_question(sid)["question"]
+        seen.add(question["id"])
+        diagnosis.answer(sid, question["id"], "A", confidence=2 if i == 1 else 1)
+    frozen = diagnosis.report(sid)
+    first = diagnosis.followup(sid)
+    assert first["question"]["domain"] == domains[1]
+    assert first["question"]["id"] not in seen
+    assert not {"answer", "analysis"} & first["question"].keys()
+    assert "高信心" in first["reason"]
+    attempted = {first["question"]["id"]}
+    monkeypatch.setattr(store, "attempted_ids", lambda _: attempted)
+    assert diagnosis.followup(sid)["question"]["id"] not in attempted
+    attempted.update(q["id"] for q in diagnosis.QuestionBank.get().all())
+    assert diagnosis.followup(sid)["question"] is None
+    assert diagnosis.report(sid) == frozen
+
+
 def test_diagnostic_covers_focus_domains_and_control(diagnostic_db):
     from quiz.diagnosis import answer, next_question, start_session
 

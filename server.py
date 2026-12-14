@@ -435,6 +435,16 @@ def diagnostic_answer(session_id: str, req: DiagnosticAnswerRequest,
         raise HTTPException(status_code=422, detail=str(e)) from e
 
 
+@app.get("/diagnostic/{session_id}/followup")
+def diagnostic_followup(session_id: str, user: dict = USER_DEPENDENCY):
+    require_diagnostic(session_id, user)
+    from quiz.diagnosis import followup
+    try:
+        return followup(session_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
 @app.get("/diagnostic/{session_id}/report")
 def diagnostic_report(session_id: str, user: dict = USER_DEPENDENCY):
     require_diagnostic(session_id, user)

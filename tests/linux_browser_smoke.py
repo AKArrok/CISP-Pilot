@@ -22,6 +22,7 @@ CHECKS = (
     "browser_chat_restore_e2e.cjs",
     "browser_trace_e2e.cjs",
     "browser_structured_sources_e2e.cjs",
+    "browser_followup_e2e.cjs",
 )
 
 
@@ -87,7 +88,7 @@ def main() -> int:
                     raise RuntimeError("Browser check failed; inspect retained per-check log")
         summary.update(ok=True, source_data_copied=False, synthetic_demo=True,
                        docker_image_verified=False, full_nine_group_gate=False,
-                       scope="server startup readiness and browser auth real HTTP; browser readiness/submission/chat frontend protocol mocks")
+                       scope="server startup readiness, browser auth and diagnostic followup real HTTP; browser readiness/submission/chat frontend protocol mocks")
         return 0
     except Exception as exc:
         summary["error_type"] = type(exc).__name__

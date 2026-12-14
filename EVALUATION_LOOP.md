@@ -2,6 +2,8 @@
 
 ## 2026-12-14 · 跨版本页面证据保留
 
+**跟进** · [7ab1b7d CI](https://github.com/AKArrok/CISP-Pilot/actions/runs/49275033539) 通过。诊断报告已增加同域未答新题复核，真实本机 HTTP 验证断流与超时后可重新提问，[验证记录](docs/engineering-delivery/evidence-recovery-20261214/README.md)。复核题不更新原诊断快照，尚未验证学习保持率。
+
 [当前记录](docs/engineering-delivery/evidence-recovery-20261214/README.md) · [续接](docs/engineering-delivery/evidence-recovery-20261214/continuation.json) · [逐题对照汇总](docs/engineering-delivery/evidence-recovery-20261214/paired.json)。同输入复测 176 题，三处术语缺失消除，历史 100 题全标注覆盖 76→82，严格召回 87%→90%，P95 增加约 2 ms。保留两例首相关后移。仅离线检索验证，真实门禁仍失败。下接教学决策和 SSE 断流验证。沿用 30% 暂停线。
 
 ## 2026-12-13 起 · 可信问答与自适应学习

@@ -84,7 +84,7 @@ function resetBusinessState() {
   $("quiz-question").classList.add("hidden");
   $("q-feedback").classList.add("hidden");
   $("knowledge-point-profile").classList.add("hidden");
-  $("diagnostic-chat").classList.add("hidden");
+  showReportActions(false);
   $("attribution-observability").removeAttribute("data-state");
   $("quiz-mode").value = "random";
   $("quiz-domain").replaceChildren(new Option("全部", ""));
@@ -740,7 +740,7 @@ async function openDiagnosticListItem() {
   lastDiagnosticReport = null;
   $("quiz-question").classList.add("hidden");
   $("q-feedback").classList.add("hidden");
-  $("diagnostic-chat").classList.add("hidden");
+  showReportActions(false);
   $("diagnostic-open").disabled = true;
   if (item.status !== "completed") {
     await nextDiagnosticQuestion();
@@ -807,7 +807,7 @@ function setDiagnosticMode(enabled) {
   diagnosticMode = enabled;
   $("diagnostic-form").classList.toggle("hidden", !enabled);
   $("quiz-next").classList.toggle("hidden", enabled);
-  $("diagnostic-chat").classList.toggle("hidden", !enabled || !lastDiagnosticReport);
+  showReportActions(enabled && lastDiagnosticReport);
   if (!enabled) diagnosticSessionId = null;
   if (changed && enabled) void loadDiagnosticList();
 }
@@ -852,7 +852,7 @@ async function startDiagnostic() {
     lastDiagnosticReport = null;
     $("quiz-question").classList.add("hidden");
     $("q-feedback").classList.add("hidden");
-    $("diagnostic-chat").classList.add("hidden");
+    showReportActions(false);
     diagnosticStart = {
       body: serialized,
       payload: { ...body, start_id: crypto.randomUUID() },
@@ -963,8 +963,43 @@ function renderDiagnosticReport(report) {
       `<td class="${d.weak || d.high_confidence_errors ? "weak" : ""}">${status}</td>`;
     tbody.appendChild(tr);
   }
-  $("diagnostic-chat").classList.remove("hidden");
+  showReportActions(true);
   diagnosticSessionId = null;
+}
+
+function showReportActions(visible) {
+  $("diagnostic-chat").classList.toggle("hidden", !visible);
+  $("diagnostic-followup").classList.toggle("hidden", !visible);
+  $("followup-note").textContent = "";
+}
+
+async function openFollowup() {
+  const report = lastDiagnosticReport;
+  if (!report || !diagnosticMode) return;
+  const button = $("diagnostic-followup");
+  button.disabled = true;
+  try {
+    const response = await apiFetch(`/diagnostic/${encodeURIComponent(report.session_id)}/followup`);
+    const payload = await response.json();
+    if (report !== lastDiagnosticReport) return;
+    if (!response.ok) throw new Error(payload.detail || response.statusText);
+    if (!payload.question) {
+      $("followup-note").textContent = payload.reason;
+      return;
+    }
+    $("quiz-mode").value = "weak";
+    setDiagnosticMode(false);
+    $("quiz-domain").value = payload.question.domain;
+    $("quiz-question").classList.remove("hidden");
+    renderQuestion(payload);
+    $("q-calibration").textContent = "复核练习 · " + payload.reason;
+    $("q-calibration").classList.remove("hidden");
+    $("quiz-question").scrollIntoView({block: "nearest"});
+  } catch (e) {
+    if (report === lastDiagnosticReport) $("followup-note").textContent = "复核题加载失败：" + e.message;
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function openDiagnosticChat() {
@@ -1624,7 +1659,7 @@ $("diagnostic-list").onchange = () => {
   lastDiagnosticReport = null;
   $("quiz-question").classList.add("hidden");
   $("q-feedback").classList.add("hidden");
-  $("diagnostic-chat").classList.add("hidden");
+  showReportActions(false);
   updateDiagnosticListAction();
 };
 $("diagnostic-open").onclick = openDiagnosticListItem;
@@ -1636,6 +1671,7 @@ for (const id of ["diagnostic-domains", "diagnostic-goal", "diagnostic-minutes",
   $(id).addEventListener("change", updateDiagnosticStartLabel);
 }
 $("diagnostic-chat").onclick = openDiagnosticChat;
+$("diagnostic-followup").onclick = openFollowup;
 $("quiz-next").onclick = nextQuestion;
 $("q-deep-dive").onclick = deepDive;
 $("q-similar").onclick = similarQuestion;
