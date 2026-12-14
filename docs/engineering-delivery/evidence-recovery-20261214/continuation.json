@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "status": "partial",
+  "base": "efb15adb36da39d01d76c2b2b0af355520973a91",
+  "guide": "README.md",
+  "stop_remaining_percent": 30,
+  "paid_calls": 0,
+  "evidence": "paired.json",
+  "blocked": [
+    "14 missing raw receipts",
+    "new frozen batch and permission"
+  ],
+  "next": "teaching decisions and real SSE disconnect"
+}

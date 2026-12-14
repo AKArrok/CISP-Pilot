@@ -85,7 +85,8 @@ def main():
         cases = read(f"tests/fixtures/retrieval_{group}.json")
         validate_gold(cases, chunks)
         losses = Counter()
-        rows = {key: [] for key in ("bm25", "dense", "rrf", "rerank", "features")}
+        rows = {key: [] for key in ("bm25", "dense", "rrf", "rerank", "legacy_fold", "features")}
+        changes = Counter()
         for case in cases:
             q = case["question"]
             if q in questions:
@@ -103,24 +104,32 @@ def main():
                 s = sparse.search(q, 20) if mode != "dense" else []
                 pool = _rrf_fuse(d, s, 20) if d and s else d or s
                 ranked = parents(pool, by_id)
-                if mode in ("rerank", "features"):
+                if mode in ("rerank", "legacy_fold", "features"):
                     ranked = rerank_with_features(q, ranked)
+                if mode == "legacy_fold":
+                    ranked = fold_near_duplicate_pages(ranked)
                 if mode == "features":
                     before = ranked[:5]
-                    ranked = fold_near_duplicate_pages(ranked)
+                    ranked = fold_near_duplicate_pages(ranked, preserve_expansions=True)
+                ms = (perf_counter() - start) * 1000
+                if mode == "features":
                     previous = {c.get("parent_id", c["id"]) for c in before}
                     kept = {c.get("parent_id", c["id"]) for c in ranked[:5]}
                     for label, unit in zip(case["evidence"], units, strict=True):
                         if previous & unit and not kept & unit:
                             losses[loss_kind(before, ranked[:5], label, unit)] += 1
-                ms = (perf_counter() - start) * 1000
                 ids = [c.get("parent_id", c["id"]) for c in ranked]
                 covered = all(unit.intersection(ids[:5]) for unit in units)
                 scores.append(dict(metrics(ids, relevant), all_labels5=int(covered), ms=ms))
+            for field in ("hit5", "recall5", "all_labels5", "mrr10"):
+                delta = rows["features"][-1][field] - rows["legacy_fold"][-1][field]
+                change = "better" if delta > 0 else "worse" if delta < 0 else "same"
+                changes[f"{field}_{change}"] += 1
         n = len(rows["bm25"])
         if not n:
             raise ValueError("No cached queries")
-        summary = {"total": len(cases), "paired": n, "lost_labels5": dict(losses)}
+        summary = {"total": len(cases), "paired": n, "lost_labels5": dict(losses),
+                   "vs_legacy_fold": dict(changes)}
         for mode, scores in rows.items():
             summary[mode] = {k: round(mean(row[k] for row in scores), 5)
                              for k in scores[0] if k != "ms"}

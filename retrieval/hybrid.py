@@ -114,8 +114,8 @@ class HybridRetriever:
             f"learned{config.ENABLE_LEARNED_RANKING}:{config.LEARNED_RANKER_QUERY_TYPES}:{config.LEARNED_RANKER_PATH}|"
             f"rerank{config.ENABLE_RERANKING}:{config.RERANK_BACKEND}:{config.RERANK_TOP_K}"
         )
-        # v2 excludes question logic words from BM25; do not reuse pre-change ranks.
-        cache_key = f"ret:v2:{hashlib.md5(cache_payload.encode()).hexdigest()}"
+        # v3 keeps expanded versions that previously disappeared during folding.
+        cache_key = f"ret:v3:{hashlib.md5(cache_payload.encode()).hexdigest()}"
         from storage import cache
         cached = cache.get_json(cache_key)
         if cached is not None:
@@ -150,7 +150,7 @@ class HybridRetriever:
         if config.ENABLE_FEATURE_RERANKING:
             from retrieval.rank_features import fold_near_duplicate_pages, rerank_with_features
             full = fold_near_duplicate_pages(
-                rerank_with_features(retrieval_query, full, context_pages))
+                rerank_with_features(retrieval_query, full, context_pages), preserve_expansions=True)
 
         if config.ENABLE_LEARNED_RANKING:
             from retrieval.learning_ranker import (

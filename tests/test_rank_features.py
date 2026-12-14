@@ -158,6 +158,18 @@ def test_feature_rerank_boosts_specific_level_detail():
     assert ranked[0]["id"] == "answer"
 
 
+def test_retrieval_preserves_expanded_version_without_promoting_it():
+    first = {"id": "old", "source": "notes_v4.1", "title": "签收规则",
+             "domain": "demo", "text": "签收后登记日期。" * 12}
+    second = {**first, "id": "new", "source": "notes_v4.2"}
+    for extra in ("", "   ", "签收后登记日期。"):
+        duplicate = {**second, "text": first["text"] + extra}
+        assert fold_near_duplicate_pages([first, duplicate], preserve_expansions=True) == [first]
+    expanded = {**second, "text": first["text"] + "节假日须在次日补录。"}
+    assert fold_near_duplicate_pages([first, expanded], preserve_expansions=True) == [first, expanded]
+    assert fold_near_duplicate_pages([expanded, first], preserve_expansions=True) == [expanded]
+
+
 def test_fold_near_duplicate_pages_only_cross_version_same_title():
     chunks = [
         {"id": "v42", "domain": "信息安全监管", "source": "网络安全监管_v4.2", "title": "网络安全等级保护政策"},

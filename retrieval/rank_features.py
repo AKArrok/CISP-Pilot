@@ -205,12 +205,12 @@ def _multi_entity_text_bonus(query_acronyms: set[str], text: str) -> float:
     return min(0.004 * hits, 0.012)
 
 
-def fold_near_duplicate_pages(candidates: list[dict]) -> list[dict]:
+def fold_near_duplicate_pages(candidates: list[dict], *, preserve_expansions: bool = False) -> list[dict]:
     """折叠跨 V4.1/V4.2 的同标题近重复页，避免同一知识点挤占 TopK。
 
     每组保留排名最高者，唯一例外：kept 是 <80 字的框架残页（只有标题
-    没有要素）时，让位给同组中内容更完整的版本——完整页之间不做长短
-    取舍，互为等价答案，换页会把 gold 标注的那一版挤出结果。
+    没有要素）时，让位给同组中内容更完整的版本。检索可保留正文更长且
+    有新增词的完整版本，避免同标题下的补充条件被折叠，原排序优先级不变。
     """
     folded: list[dict] = []
     kept: dict[tuple[str, str], tuple[int, str]] = {}
@@ -227,6 +227,13 @@ def fold_near_duplicate_pages(candidates: list[dict]) -> list[dict]:
                 folded.append(chunk)  # 同源同题块不去重（一页可切出多个同题块）
                 continue
             kept_chunk = folded[kept_index]
+            if preserve_expansions:
+                earlier = kept_chunk.get("text", "")
+                later = chunk.get("text", "")
+                if (len(earlier) >= 80 and len(_compact(later)) > len(_compact(earlier))
+                        and set(tokenize(later)) - set(tokenize(earlier))):
+                    folded.append(chunk)
+                    continue
             if (len(kept_chunk.get("text", "")) < 80
                     and len(chunk.get("text", "")) > len(kept_chunk.get("text", ""))):
                 folded[kept_index] = chunk

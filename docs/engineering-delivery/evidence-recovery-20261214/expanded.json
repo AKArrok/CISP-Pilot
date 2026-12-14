@@ -1,0 +1,107 @@
+{
+  "sha256": {
+    "data/kb_chunks.json": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4",
+    "data/vectors.npz.meta.json": "def82bd483c6b20e69f3de36888b87c16e84772f4bbd7595de0ab776f4081253",
+    "data/manifest.json": "99577e3bd9af7da5f2d8fe977fbea4298a58dbd4ccb9600a736f2a2f48417b7f",
+    "data/embedding_cache.json": "983f053b2b6c7926895e251800db7cfd29bb5a07d0b3c07136062f3d36f9ddd4",
+    "data/vectors.npz": "2d4d0f580aa489da2a204cd51b7f3ad647cb9e712858fdfff66929a5037f49dc",
+    "tests/fixtures/retrieval_gold.json": "67391b09f705ebd12a2077b6e70be1ee129483a191389ecc2802459f17ed5cb6",
+    "tests/fixtures/retrieval_holdout.json": "a2b3b0a6e5abca393b75fe3cf7e848f91cbc6007e176208cca7cae8cb8b0a6d8"
+  },
+  "model": "dashscope:qwen3.7-text-embedding-flash:1024",
+  "chunks": 1077,
+  "gold": {
+    "total": 80,
+    "paired": 76,
+    "lost_labels5": {
+      "terms_only": 8
+    },
+    "bm25": {
+      "hit5": 0.96053,
+      "recall5": 0.92105,
+      "mrr10": 0.82807,
+      "ndcg10": 0.84427,
+      "all_labels5": 0.88158,
+      "p95_ms": 3.344
+    },
+    "dense": {
+      "hit5": 0.92105,
+      "recall5": 0.9057,
+      "mrr10": 0.83816,
+      "ndcg10": 0.8621,
+      "all_labels5": 0.88158,
+      "p95_ms": 0.379
+    },
+    "rrf": {
+      "hit5": 0.96053,
+      "recall5": 0.94518,
+      "mrr10": 0.87127,
+      "ndcg10": 0.88473,
+      "all_labels5": 0.92105,
+      "p95_ms": 3.52
+    },
+    "rerank": {
+      "hit5": 0.98684,
+      "recall5": 0.97149,
+      "mrr10": 0.93257,
+      "ndcg10": 0.93633,
+      "all_labels5": 0.94737,
+      "p95_ms": 3.666
+    },
+    "features": {
+      "hit5": 1,
+      "recall5": 0.93421,
+      "mrr10": 0.93575,
+      "ndcg10": 0.90246,
+      "all_labels5": 0.85526,
+      "p95_ms": 6.705
+    }
+  },
+  "holdout": {
+    "total": 100,
+    "paired": 100,
+    "lost_labels5": {
+      "terms_only": 15
+    },
+    "bm25": {
+      "hit5": 0.97,
+      "recall5": 0.945,
+      "mrr10": 0.85967,
+      "ndcg10": 0.88147,
+      "all_labels5": 0.92,
+      "p95_ms": 3.395
+    },
+    "dense": {
+      "hit5": 0.98,
+      "recall5": 0.98,
+      "mrr10": 0.91167,
+      "ndcg10": 0.92782,
+      "all_labels5": 0.98,
+      "p95_ms": 0.535
+    },
+    "rrf": {
+      "hit5": 0.98,
+      "recall5": 0.975,
+      "mrr10": 0.89767,
+      "ndcg10": 0.91404,
+      "all_labels5": 0.97,
+      "p95_ms": 3.471
+    },
+    "rerank": {
+      "hit5": 0.98,
+      "recall5": 0.975,
+      "mrr10": 0.94444,
+      "ndcg10": 0.94676,
+      "all_labels5": 0.97,
+      "p95_ms": 3.891
+    },
+    "features": {
+      "hit5": 0.98,
+      "recall5": 0.9,
+      "mrr10": 0.94958,
+      "ndcg10": 0.89451,
+      "all_labels5": 0.82,
+      "p95_ms": 5.914
+    }
+  }
+}
