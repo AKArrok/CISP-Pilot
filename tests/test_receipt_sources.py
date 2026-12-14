@@ -5,6 +5,30 @@ import pytest
 from scripts.audit_receipt_sources import audit, digest
 
 
+def test_followup_preserves_legacy_batches(tmp_path):
+    base = tmp_path / "data/evaluation"
+    legacy = base / "cisp-coverage-20261128/final-closeout-20261130"
+    followup = base / "flash-20261215"
+    legacy.mkdir(parents=True)
+    followup.mkdir()
+    prior = dict(batches=[], unexpected_route={"conservative_reservation_cny": "0.01"})
+    raw = json.dumps(prior).encode()
+    (legacy / "ledger-reconciliation.json").write_bytes(raw)
+    response = dict(id="synthetic", usage=dict(prompt_tokens=1, completion_tokens=1))
+    log = json.dumps(dict(response=response)).encode()
+    (followup / "receipts.jsonl").write_bytes(log)
+    batch = dict(raw_sha256=digest(log), receipts=1, peak_uncached_estimate_usd="0.0000015", **response["usage"])
+    updated = dict(prior, parent_sha256=digest(raw), distinct_receipts=1, unknown_after_incident=1,
+                   peak_uncached_estimate_usd="0.0000015", batches=[batch])
+    target = followup / "ledger-reconciliation.json"
+    target.write_text(json.dumps(updated))
+    assert audit(tmp_path)["verified_unique_ids"] == 1
+    updated["parent_sha256"] = "different"
+    target.write_text(json.dumps(updated))
+    with pytest.raises(ValueError, match="history mismatch"):
+        audit(tmp_path)
+
+
 def test_raw_and_sorted_json_and_duplicate_id(tmp_path):
     root = tmp_path / "data/evaluation/cisp-coverage-20261128"
     folder = root / "final-closeout-20261130"

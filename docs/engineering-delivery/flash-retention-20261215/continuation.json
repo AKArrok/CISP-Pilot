@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-15",
+  "base": "fa8e979a2481f475180ed61ad363430a68610357",
+  "pause_remaining_percent": 30,
+  "budget_cny": 5,
+  "spent_estimate_cny": "0.08055640278",
+  "previous_six_cny": "0.01459207296",
+  "audit": "audit-remaining.json",
+  "verified": 568,
+  "known": 582,
+  "legacy_unknown": 1,
+  "release_gate": "open failures: 04/06/07 outside selected lines",
+  "next": "Test excerpt fallback without suppressing raw flags. Retain original labels. No automatic dispatch."
+}

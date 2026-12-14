@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-15 · 引用完整性和复习对照
+
+[本轮记录](docs/engineering-delivery/flash-retention-20261215/README.md) · [续接](docs/engineering-delivery/flash-retention-20261215/continuation.json) · [逐批审计](docs/engineering-delivery/flash-retention-20261215/audit-remaining.json)。保留 30% 暂停线。第一阶段两道旧题协议重放通过，账本仍缺历史 14 条原件。第二阶段修复标题排序挤掉精确术语，曝光包目标命中 9→10/10，真实选段引用目标 10/10，解释窗口合规 7/10，尚未通过。第三阶段完成四组等题量保持率模拟，FSRS 修复未证实一致收益。下接逐项解释约束。
+
 ## 2026-12-14 · 跨版本页面证据保留
 
 **复习修复** · FSRS 到期卡不再被普通练习的答对过滤排除。[候选资格对照](docs/engineering-delivery/evidence-recovery-20261214/due-coverage.json)及 32 项相关回归通过。尚需等题量的遗忘模型对照及真实用户验证。未经新批次批准不外发。

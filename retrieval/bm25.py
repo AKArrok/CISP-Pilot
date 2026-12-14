@@ -86,6 +86,21 @@ class _BM25Core:
         return scores
 
 
+def _preserve_identifiers(query: str, base: list[dict], ranked: list[dict]) -> list[dict]:
+    """通用标题词不应挤掉正文前六中精确匹配的字母数字术语。"""
+    terms = {word for word in tokenize(query)
+             if re.fullmatch(r"[a-z0-9]+", word) and not word.isalpha() and not word.isdigit()}
+    if not terms:
+        return ranked
+    result = ranked.copy()
+    for pos, item in enumerate(base[:6]):
+        if terms.intersection(tokenize(item["text"])):
+            index = next(i for i, row in enumerate(result) if row["id"] == item["id"])
+            if index > pos:
+                result.insert(pos, result.pop(index))
+    return result
+
+
 class BM25Index:
     """词级 BM25 + 错别字兜底通道。
 
@@ -126,7 +141,7 @@ class BM25Index:
             if item["id"] in items:
                 scores[item["id"]] = scores.get(item["id"], 0) + 0.25 / (60 + rank)
         ranked = sorted(scores, key=lambda identifier: -scores[identifier])
-        return [items[identifier] for identifier in ranked[:top_k]]
+        return _preserve_identifiers(query, base, [items[i] for i in ranked])[:top_k]
 
     def _is_degraded(self, q_tokens: list[str]) -> bool:
         """查询含语料外词（≥2 字）视为词法通道退化——错别字的特征信号。"""

@@ -1,0 +1,19 @@
+{
+  "ledger_sha256": "9bc9e8099c8f21903e61780dd3fbb41617408da6f500c209f3f75b94353c0b59",
+  "ledger_batches": 34,
+  "ledger_receipts": 552,
+  "verified_by_method": {
+    "raw": 23,
+    "sorted_json": 7
+  },
+  "verified_unique_ids": 538,
+  "verified_usd": "0.2934288",
+  "pending_batches": 4,
+  "pending_receipts": 14,
+  "pending_usd": "0.0052920",
+  "historic_unknown": 1,
+  "historic_reservation_cny": "0.0483840",
+  "known_estimates_plus_reservation_cny": "2.0398662",
+  "ten_cny_minus_estimates_and_reservation": "7.9601338",
+  "parent_sha256": "6c5d77578520abe3725b07e66f2728a006fe63dc4d0f89cb925f089c2380dac0"
+}

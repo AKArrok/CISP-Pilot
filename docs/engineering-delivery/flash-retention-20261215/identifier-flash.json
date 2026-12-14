@@ -1,0 +1,43 @@
+{
+  "fingerprint": "46f6296d04b39ea538a909cb092d2fd8e564bb47814a6e0e8509e57cd0664388",
+  "ledger": [
+    {
+      "case": "NEXT-SEALED-02",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1150,
+      "output": 114,
+      "cny": "0.00321201606",
+      "seconds": 0.687
+    },
+    {
+      "case": "NEXT-SEALED-02",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 991,
+      "output": 15,
+      "cny": "0.00210201051",
+      "seconds": 0.391
+    },
+    {
+      "case": "NEXT-SEALED-02",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 991,
+      "output": 15,
+      "cny": "0.00210201051",
+      "seconds": 0.422
+    }
+  ],
+  "results": {
+    "NEXT-SEALED-02": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 0
+    }
+  },
+  "cny": "0.00741603708"
+}

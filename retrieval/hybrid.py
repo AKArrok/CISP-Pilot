@@ -114,8 +114,8 @@ class HybridRetriever:
             f"learned{config.ENABLE_LEARNED_RANKING}:{config.LEARNED_RANKER_QUERY_TYPES}:{config.LEARNED_RANKER_PATH}|"
             f"rerank{config.ENABLE_RERANKING}:{config.RERANK_BACKEND}:{config.RERANK_TOP_K}"
         )
-        # v3 keeps expanded versions that previously disappeared during folding.
-        cache_key = f"ret:v3:{hashlib.md5(cache_payload.encode()).hexdigest()}"
+        # v4 protects exact mixed letter/digit terms in title-assisted ranking.
+        cache_key = f"ret:v4:{hashlib.md5(cache_payload.encode()).hexdigest()}"
         from storage import cache
         cached = cache.get_json(cache_key)
         if cached is not None:

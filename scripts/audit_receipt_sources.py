@@ -1,4 +1,4 @@
-"""Read-only audit of the Dec 6 closeout. Never print response bodies or identifiers."""
+"""Read-only audit of the closeout and its frozen follow-up. No response bodies or IDs."""
 from collections import Counter
 from decimal import Decimal
 import hashlib
@@ -14,10 +14,22 @@ def audit(root):
     base = root / "data/evaluation/cisp-coverage-20261128"
     raw = (base / "final-closeout-20261130/ledger-reconciliation.json").read_bytes()
     ledger = json.loads(raw)
+    logs = list(base.glob("*-run/receipts.jsonl"))
+    for suffix in ("", "-identifier", "-remaining"):
+        followup = root / f"data/evaluation/flash-20261215{suffix}"
+        if not (followup / "ledger-reconciliation.json").exists():
+            continue
+        logs.append(followup / "receipts.jsonl")
+        updated = (followup / "ledger-reconciliation.json").read_bytes()
+        current = json.loads(updated)
+        if (current["parent_sha256"] != digest(raw)
+                or current["batches"][:-1] != ledger["batches"]
+                or current["unexpected_route"] != ledger["unexpected_route"]):
+            raise ValueError("Closeout history mismatch")
+        raw, ledger = updated, current
     batches = {b["raw_sha256"]: b for b in ledger["batches"]}
     if len(batches) != len(ledger["batches"]):
         raise ValueError("Duplicate batch hash")
-    logs = list(base.glob("*-run/receipts.jsonl"))
     for source in (root, root / ".worktrees/dispatch-c-20261206"):
         logs.extend((source / ".cisp-closeout-runtime-20261119").glob("*/receipts.jsonl"))
     methods = Counter()

@@ -1,0 +1,169 @@
+{
+  "fsrs_version": "6.3.2",
+  "seeds": [
+    0,
+    199
+  ],
+  "groups": {
+    "exponential_2": {
+      "random": {
+        "attempts": 168,
+        "coverage": 0.98775,
+        "max_repeats": 9.19,
+        "day_7": 0.572522,
+        "day_30": 0.333857
+      },
+      "wrong_first": {
+        "attempts": 168,
+        "coverage": 0.9525,
+        "max_repeats": 9.795,
+        "day_7": 0.501052,
+        "day_30": 0.305633
+      },
+      "legacy_fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 9.665,
+        "day_7": 0.584749,
+        "day_30": 0.334083
+      },
+      "fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 9.455,
+        "day_7": 0.583727,
+        "day_30": 0.333569
+      },
+      "paired_day_7": [
+        -0.001022,
+        -0.002922,
+        0.000877
+      ],
+      "paired_day_30": [
+        -0.000514,
+        -0.00126,
+        0.000233
+      ]
+    },
+    "exponential_6": {
+      "random": {
+        "attempts": 168,
+        "coverage": 0.98775,
+        "max_repeats": 9.19,
+        "day_7": 0.680041,
+        "day_30": 0.422513
+      },
+      "wrong_first": {
+        "attempts": 168,
+        "coverage": 0.966625,
+        "max_repeats": 9.68,
+        "day_7": 0.645963,
+        "day_30": 0.402508
+      },
+      "legacy_fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 12.015,
+        "day_7": 0.675753,
+        "day_30": 0.418208
+      },
+      "fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 11.94,
+        "day_7": 0.673101,
+        "day_30": 0.416708
+      },
+      "paired_day_7": [
+        -0.002652,
+        -0.004762,
+        -0.000542
+      ],
+      "paired_day_30": [
+        -0.0015,
+        -0.00281,
+        -0.000189
+      ]
+    },
+    "power_2": {
+      "random": {
+        "attempts": 168,
+        "coverage": 0.98775,
+        "max_repeats": 9.19,
+        "day_7": 0.58769,
+        "day_30": 0.413321
+      },
+      "wrong_first": {
+        "attempts": 168,
+        "coverage": 0.9555,
+        "max_repeats": 9.75,
+        "day_7": 0.537083,
+        "day_30": 0.386151
+      },
+      "legacy_fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 10.37,
+        "day_7": 0.588712,
+        "day_30": 0.413244
+      },
+      "fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 10.21,
+        "day_7": 0.589025,
+        "day_30": 0.413688
+      },
+      "paired_day_7": [
+        0.000314,
+        -0.00103,
+        0.001658
+      ],
+      "paired_day_30": [
+        0.000444,
+        -0.000216,
+        0.001104
+      ]
+    },
+    "power_6": {
+      "random": {
+        "attempts": 168,
+        "coverage": 0.98775,
+        "max_repeats": 9.19,
+        "day_7": 0.669104,
+        "day_30": 0.479497
+      },
+      "wrong_first": {
+        "attempts": 168,
+        "coverage": 0.96625,
+        "max_repeats": 9.735,
+        "day_7": 0.643098,
+        "day_30": 0.464698
+      },
+      "legacy_fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 12.245,
+        "day_7": 0.662434,
+        "day_30": 0.47608
+      },
+      "fsrs": {
+        "attempts": 168,
+        "coverage": 1.0,
+        "max_repeats": 12.235,
+        "day_7": 0.661685,
+        "day_30": 0.475756
+      },
+      "paired_day_7": [
+        -0.000749,
+        -0.002135,
+        0.000636
+      ],
+      "paired_day_30": [
+        -0.000325,
+        -0.001088,
+        0.000439
+      ]
+    }
+  }
+}

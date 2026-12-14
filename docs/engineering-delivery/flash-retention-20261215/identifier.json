@@ -1,0 +1,48 @@
+{
+  "sha256": {
+    "chunks.json": "39d37c9e6b0519134d4dab3b01c63476e189e9fed3ec32eead59f5b98fa2e5e4",
+    "egress-plan.json": "5826794c2c0a42c1413ce3232846bc1f0117299f0b826583c29c08cf18627a4c",
+    "retrieval_gold.json": "67391b09f705ebd12a2077b6e70be1ee129483a191389ecc2802459f17ed5cb6",
+    "retrieval_holdout.json": "a2b3b0a6e5abca393b75fe3cf7e848f91cbc6007e176208cca7cae8cb8b0a6d8"
+  },
+  "previously_exposed": {
+    "n": 10,
+    "changed": 1,
+    "hits": [
+      9,
+      10
+    ],
+    "mean": [
+      0.9,
+      1.0
+    ],
+    "worse": 0,
+    "exact_baseline_windows": 10
+  },
+  "gold": {
+    "n": 80,
+    "changed": 0,
+    "hits": [
+      68,
+      68
+    ],
+    "mean": [
+      0.7875,
+      0.7875
+    ],
+    "worse": 0
+  },
+  "holdout": {
+    "n": 100,
+    "changed": 2,
+    "hits": [
+      95,
+      95
+    ],
+    "mean": [
+      0.9375,
+      0.9375
+    ],
+    "worse": 0
+  }
+}

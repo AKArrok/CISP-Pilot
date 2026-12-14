@@ -1,0 +1,323 @@
+{
+  "fingerprint": "66ea7cc7bfd0c683144bd55ff8e1ae3c7c1f606361de1ddc175bfecb2eace367",
+  "ledger": [
+    {
+      "case": "NEXT-SEALED-01",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1225,
+      "output": 63,
+      "cny": "0.00295401477",
+      "seconds": 0.563
+    },
+    {
+      "case": "NEXT-SEALED-01",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 847,
+      "output": 15,
+      "cny": "0.00181400907",
+      "seconds": 0.375
+    },
+    {
+      "case": "NEXT-SEALED-01",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 847,
+      "output": 15,
+      "cny": "0.00181400907",
+      "seconds": 0.39
+    },
+    {
+      "case": "NEXT-SEALED-03",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1210,
+      "output": 125,
+      "cny": "0.0034200171",
+      "seconds": 0.735
+    },
+    {
+      "case": "NEXT-SEALED-03",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 970,
+      "output": 15,
+      "cny": "0.0020600103",
+      "seconds": 0.36
+    },
+    {
+      "case": "NEXT-SEALED-03",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 970,
+      "output": 15,
+      "cny": "0.0020600103",
+      "seconds": 0.453
+    },
+    {
+      "case": "NEXT-SEALED-04",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1898,
+      "output": 75,
+      "cny": "0.00439602198",
+      "seconds": 0.734
+    },
+    {
+      "case": "NEXT-SEALED-04",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1228,
+      "output": 15,
+      "cny": "0.00257601288",
+      "seconds": 0.375
+    },
+    {
+      "case": "NEXT-SEALED-04",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1228,
+      "output": 15,
+      "cny": "0.00257601288",
+      "seconds": 0.453
+    },
+    {
+      "case": "NEXT-SEALED-05",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1302,
+      "output": 77,
+      "cny": "0.0032200161",
+      "seconds": 0.75
+    },
+    {
+      "case": "NEXT-SEALED-05",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 983,
+      "output": 15,
+      "cny": "0.00208601043",
+      "seconds": 0.578
+    },
+    {
+      "case": "NEXT-SEALED-05",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 983,
+      "output": 15,
+      "cny": "0.00208601043",
+      "seconds": 0.406
+    },
+    {
+      "case": "NEXT-SEALED-06",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1175,
+      "output": 107,
+      "cny": "0.00320601603",
+      "seconds": 0.781
+    },
+    {
+      "case": "NEXT-SEALED-06",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 963,
+      "output": 15,
+      "cny": "0.00204601023",
+      "seconds": 0.438
+    },
+    {
+      "case": "NEXT-SEALED-06",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 963,
+      "output": 15,
+      "cny": "0.00204601023",
+      "seconds": 0.453
+    },
+    {
+      "case": "NEXT-SEALED-07",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1153,
+      "output": 147,
+      "cny": "0.00348201741",
+      "seconds": 0.844
+    },
+    {
+      "case": "NEXT-SEALED-07",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1065,
+      "output": 21,
+      "cny": "0.00229801149",
+      "seconds": 0.5
+    },
+    {
+      "case": "NEXT-SEALED-07",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1065,
+      "output": 21,
+      "cny": "0.00229801149",
+      "seconds": 0.312
+    },
+    {
+      "case": "NEXT-SEALED-08",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1518,
+      "output": 86,
+      "cny": "0.00372401862",
+      "seconds": 0.641
+    },
+    {
+      "case": "NEXT-SEALED-08",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1194,
+      "output": 15,
+      "cny": "0.00250801254",
+      "seconds": 0.547
+    },
+    {
+      "case": "NEXT-SEALED-08",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1194,
+      "output": 15,
+      "cny": "0.00250801254",
+      "seconds": 0.421
+    },
+    {
+      "case": "NEXT-SEALED-09",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 1153,
+      "output": 83,
+      "cny": "0.00297001485",
+      "seconds": 0.672
+    },
+    {
+      "case": "NEXT-SEALED-09",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 884,
+      "output": 15,
+      "cny": "0.00188800944",
+      "seconds": 0.547
+    },
+    {
+      "case": "NEXT-SEALED-09",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 884,
+      "output": 15,
+      "cny": "0.00188800944",
+      "seconds": 0.328
+    },
+    {
+      "case": "NEXT-SEALED-10",
+      "stage": "select",
+      "model": "deepseek-flash",
+      "input": 2002,
+      "output": 74,
+      "cny": "0.00459602298",
+      "seconds": 0.656
+    },
+    {
+      "case": "NEXT-SEALED-10",
+      "stage": "review1",
+      "model": "deepseek-flash",
+      "input": 1595,
+      "output": 15,
+      "cny": "0.00331001655",
+      "seconds": 0.359
+    },
+    {
+      "case": "NEXT-SEALED-10",
+      "stage": "review2",
+      "model": "deepseek-flash",
+      "input": 1595,
+      "output": 15,
+      "cny": "0.00331001655",
+      "seconds": 0.406
+    }
+  ],
+  "results": {
+    "NEXT-SEALED-01": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 0
+    },
+    "NEXT-SEALED-03": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 0
+    },
+    "NEXT-SEALED-04": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 3
+    },
+    "NEXT-SEALED-05": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 0
+    },
+    "NEXT-SEALED-06": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 1
+    },
+    "NEXT-SEALED-07": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 4
+    },
+    "NEXT-SEALED-08": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 0
+    },
+    "NEXT-SEALED-09": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 0
+    },
+    "NEXT-SEALED-10": {
+      "rendered": true,
+      "reviews": [
+        "pass",
+        "pass"
+      ],
+      "window_issues": 0
+    }
+  },
+  "cny": "0.07314036570"
+}
