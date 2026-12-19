@@ -107,6 +107,32 @@ def test_next_is_idempotent_before_answer(diagnostic_db):
     assert first["question"]["id"] == second["question"]["id"]
 
 
+@pytest.mark.parametrize("enabled,limit", [(False, 12), (True, 12), (True, 6)])
+def test_probe_order_is_frozen_and_not_supplied_by_client(diagnostic_db, monkeypatch, enabled, limit):
+    from quiz import diagnosis
+
+    domains = ["信息安全保障", "信息安全监管"]
+    monkeypatch.setattr(diagnosis.config, "DIAGNOSTIC_SHUFFLE_CONTROLS", enabled)
+    args = ("probe-test", domains, {"_probe_order": "session-v1", "goal": "review"}, limit)
+    start = diagnosis.start_session(*args, start_id="same")
+    sid = start["session_id"]
+    assert "_probe_order" not in start["self_report"]
+    monkeypatch.setattr(diagnosis.config, "DIAGNOSTIC_SHUFFLE_CONTROLS", not enabled)
+    assert diagnosis.start_session(*args, start_id="same") == start
+    assert diagnosis._session(sid)["shuffle_controls"] is (enabled and limit == 12)
+    monkeypatch.setattr(diagnosis, "grade", lambda q, c, **kw: {
+        "correct": True, "answer": q["answer"], "analysis": "test",
+    })
+    for domain in domains * 2:
+        q = diagnosis.next_question(sid)["question"]
+        assert q["domain"] == domain
+        diagnosis.answer(sid, q["id"], "B")
+    fifth = diagnosis.next_question(sid)
+    assert fifth["question"]["domain"] == "业务连续性"
+    assert diagnosis.next_question(sid) == fifth
+    assert "_probe_order" not in diagnosis._session(sid)["self_report"]
+
+
 def test_answer_persists_knowledge_point_state(diagnostic_db):
     from quiz.diagnosis import answer, next_question, report, start_session
     from storage import db, repos

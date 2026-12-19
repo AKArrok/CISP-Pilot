@@ -2,6 +2,12 @@
 
 [3 分 10 秒演示视频](engineering-delivery/resume-baseline-20261213/CISP-Pilot.mp4) · [全部实验与失败轮次](engineering-delivery/resume-baseline-20261213/README.md) · [诊断实现](../quiz/diagnosis.py)
 
+## 同样十二题，谁没被问到？
+
+打开[交互诊断实验](engineering-delivery/diagnostic-coverage-20261220/diagnostic.html)，选复核、稳定、自评错两域，点击「信息安全管理」。这个域是 802 名模拟学生的真实弱项，固定顺序下没有一人得到两次检验，会话换序后有 326 人。再看整体召回率，35.74% 和 35.81% 的差异不足以证明识别能力提高。最后回到首轮，说明为什么第一批样本尚不能排除召回下降 3 个百分点的风险。
+
+实现见 [quiz/diagnosis.py](../quiz/diagnosis.py)。复核序列在会话内保持稳定，客户端不能提交策略。自评错误率、触发跨域探测的条件和题库供给共同限制了诊断效果。[原始曲线和判断标准](engineering-delivery/diagnostic-coverage-20261220/README.md)可离线复算。
+
 ## 在干净检出上跑一遍
 
 Linux、Python 3.11.15，使用独立虚拟环境。在仓库根目录执行。公开演示不需要课程文件、私有题库或付费密钥。

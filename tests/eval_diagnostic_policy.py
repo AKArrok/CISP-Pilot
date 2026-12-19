@@ -82,10 +82,13 @@ def select(policy, session, bank, stats, rng):
     return max(order, key=score)
 
 
-def replay(policy, selected, outcomes, seed, bank):
+def replay(policy, selected, outcomes, seed, bank, *, session_id=None):
     rng = random.Random(seed + 100000)
     session = {"responses": [], "question_ids": [], "selected_domains": selected,
                "max_questions": DEFAULT_MAX_QUESTIONS}
+    if session_id is not None:
+        session["id"] = session_id
+        session["shuffle_controls"] = True
     stats = {d: _domain_stats([], d) for d in DOMAINS}
     for _ in range(DEFAULT_MAX_QUESTIONS):
         d = select(policy, session, bank, stats, rng)

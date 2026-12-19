@@ -6,12 +6,14 @@
 """
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 import logging
 import re
 import time
 import uuid
 
+import config
 from domains import DOMAINS
 from quiz.grader import grade, validate_choice
 from quiz.selector import QuestionBank
@@ -41,6 +43,8 @@ def _session(session_id: str, *, sql_session=None) -> dict:
         raise KeyError(f"诊断会话不存在: {session_id}")
     row["selected_domains"] = _loads(row["selected_domains"], [])
     row["self_report"] = _loads(row["self_report"], {})
+    # Server-only snapshot. Do not expose the policy as a learner statement.
+    row["shuffle_controls"] = row["self_report"].pop("_probe_order", None) == "session-v1"
     row["question_ids"] = _loads(row["question_ids"], [])
     row["responses"] = _loads(row["responses"], [])
     return row
@@ -104,12 +108,16 @@ def start_session(thread_id: str, selected_domains: list[str],
             return _replay(receipt, payload)
         session_id = str(uuid.uuid4())
         now = time.time()
+        stored = clean_report.copy()
+        if config.DIAGNOSTIC_SHUFFLE_CONTROLS and max_questions == 12 and len(domains) == 2:
+            stored["_probe_order"] = "session-v1"
         repos.create_diagnostic_session(
-            session_id, thread_id, _json(domains), _json(clean_report), max_questions, now,
+            session_id, thread_id, _json(domains), _json(stored), max_questions, now,
             session=sql_session,
         )
         repos.record_diagnostic_event(session_id, "started", _json({
             "selected_domains": domains, "self_report": clean_report,
+            "probe_order": stored.get("_probe_order", "fixed"),
         }), now, session=sql_session)
         result = {
             "session_id": session_id,
@@ -235,16 +243,20 @@ def _choose_domain(session: dict, bank: QuestionBank) -> str | None:
     if (session.get("max_questions") == 12 and len(selected) == 2
             and [r["domain"] for r in first] == selected * 2
             and sum(r["correct"] for r in first) >= 3):
-        domain = _probe_domain(selected, responses)
+        session_id = session["id"] if session.get("shuffle_controls") else None
+        domain = _probe_domain(selected, responses, session_id=session_id)
         used = set(session["question_ids"])
         if domain and any(q["id"] not in used for q in _candidate_pool(bank, domain)):
             return domain
     return _focus_domain(session, bank)
 
 
-def _probe_domain(selected: list[str], responses: list[dict]) -> str | None:
+def _probe_domain(selected: list[str], responses: list[dict], *, session_id: str | None = None) -> str | None:
     """自评与前四题冲突时扩大探索，控制域答错后复核，平局再测一次。"""
     controls = [d for d in DOMAINS if d not in selected]
+    if session_id:
+        # A stable permutation per diagnostic, independent of answers and retries.
+        controls.sort(key=lambda d: sha256(f"{session_id}\0{d}".encode()).digest())
     by_domain = _responses_by_domain(responses)
     for d in controls:
         rows = by_domain.get(d, [])

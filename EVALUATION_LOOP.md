@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-20 · 诊断覆盖与等精度题量
+
+[交互演示](docs/engineering-delivery/diagnostic-coverage-20261220/diagnostic.html) · [实验记录](docs/engineering-delivery/diagnostic-coverage-20261220/README.md) · [续接](docs/engineering-delivery/diagnostic-coverage-20261220/continuation.json)。首轮 8 个策略比较未通过换序门槛。另取 4,000 名模拟学生做配对复核，稳定作答、自评全错时，十域双题覆盖率极差 66.50→5.98 个百分点，平均题量不变。总召回仍不足 36%。仅可选开启。实际用户效果、人工金标及历史缺失回执仍未解决。
+
 ## 2026-12-20 · 选段协议配对复测
 
 [倒排索引与 HTTP 配对](docs/engineering-delivery/selection-contract-20261220/README.md#http-实测) · 180 问逐字段一致。紧凑索引分配从 5.26 到 3.50 MB，构建增加约 107 ms。1152 次本机固定回执回放，缓存未命中总 P95 中位下降 14.6%，命中上升 6.9%。[匿名计时重算](scripts/postings_scorecard.py)。

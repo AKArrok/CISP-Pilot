@@ -1,0 +1,1099 @@
+{
+  "start": 7200,
+  "stop": 11200,
+  "groups": {
+    "noisy=False,wrong=0": {
+      "noisy": false,
+      "wrong": 0,
+      "budget": {
+        "curve": [
+          {
+            "recall": 0.917875,
+            "false_positive_rate": 0.00121875,
+            "questions": 6.0,
+            "brier": 0.239943,
+            "ece": 0.26476
+          },
+          {
+            "recall": 0.885625,
+            "false_positive_rate": 0.0009375,
+            "questions": 7.0,
+            "brier": 0.239762,
+            "ece": 0.272969
+          },
+          {
+            "recall": 0.849625,
+            "false_positive_rate": 0.0014375,
+            "questions": 8.0,
+            "brier": 0.239044,
+            "ece": 0.273901
+          },
+          {
+            "recall": 0.863625,
+            "false_positive_rate": 0.00153125,
+            "questions": 9.0,
+            "brier": 0.238761,
+            "ece": 0.266538
+          },
+          {
+            "recall": 0.863625,
+            "false_positive_rate": 0.001875,
+            "questions": 9.534,
+            "brier": 0.236052,
+            "ece": 0.260175
+          },
+          {
+            "recall": 0.867875,
+            "false_positive_rate": 0.0018125,
+            "questions": 10.068,
+            "brier": 0.23554,
+            "ece": 0.255705
+          },
+          {
+            "recall": 0.880875,
+            "false_positive_rate": 0.00140625,
+            "questions": 10.50525,
+            "brier": 0.235338,
+            "ece": 0.248856
+          }
+        ],
+        "sustained": {
+          "cap": 6,
+          "questions": 6.0
+        },
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "spread": 0.0
+      },
+      "permuted": {
+        "curve": [
+          {
+            "recall": 0.917875,
+            "false_positive_rate": 0.001125,
+            "questions": 6.0,
+            "brier": 0.23991,
+            "ece": 0.264715
+          },
+          {
+            "recall": 0.885625,
+            "false_positive_rate": 0.0009375,
+            "questions": 7.0,
+            "brier": 0.239822,
+            "ece": 0.272959
+          },
+          {
+            "recall": 0.849625,
+            "false_positive_rate": 0.00140625,
+            "questions": 8.0,
+            "brier": 0.23904,
+            "ece": 0.273996
+          },
+          {
+            "recall": 0.863625,
+            "false_positive_rate": 0.0015625,
+            "questions": 9.0,
+            "brier": 0.238792,
+            "ece": 0.266641
+          },
+          {
+            "recall": 0.863625,
+            "false_positive_rate": 0.00178125,
+            "questions": 9.534,
+            "brier": 0.23613,
+            "ece": 0.260209
+          },
+          {
+            "recall": 0.86875,
+            "false_positive_rate": 0.0020625,
+            "questions": 10.068,
+            "brier": 0.235618,
+            "ece": 0.255906
+          },
+          {
+            "recall": 0.881,
+            "false_positive_rate": 0.00153125,
+            "questions": 10.50525,
+            "brier": 0.235426,
+            "ece": 0.248918
+          }
+        ],
+        "sustained": {
+          "cap": 6,
+          "questions": 6.0
+        },
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "spread": 0.0
+      },
+      "differences": {
+        "recall": [
+          -0.000423,
+          0.000125,
+          0.000673
+        ],
+        "false_positive_rate": [
+          -0.000162,
+          0.000125,
+          0.000412
+        ],
+        "questions": [
+          0.0,
+          0,
+          0.0
+        ]
+      }
+    },
+    "noisy=False,wrong=1": {
+      "noisy": false,
+      "wrong": 1,
+      "budget": {
+        "curve": [
+          {
+            "recall": 0.471375,
+            "false_positive_rate": 0.04103125,
+            "questions": 6.0,
+            "brier": 0.23368,
+            "ece": 0.219448
+          },
+          {
+            "recall": 0.480875,
+            "false_positive_rate": 0.02603125,
+            "questions": 7.0,
+            "brier": 0.231793,
+            "ece": 0.209924
+          },
+          {
+            "recall": 0.502625,
+            "false_positive_rate": 0.01609375,
+            "questions": 8.0,
+            "brier": 0.229565,
+            "ece": 0.206561
+          },
+          {
+            "recall": 0.516125,
+            "false_positive_rate": 0.01775,
+            "questions": 9.0,
+            "brier": 0.227631,
+            "ece": 0.204128
+          },
+          {
+            "recall": 0.527,
+            "false_positive_rate": 0.01934375,
+            "questions": 9.90375,
+            "brier": 0.223452,
+            "ece": 0.195926
+          },
+          {
+            "recall": 0.51275,
+            "false_positive_rate": 0.020125,
+            "questions": 10.8075,
+            "brier": 0.222242,
+            "ece": 0.198273
+          },
+          {
+            "recall": 0.541125,
+            "false_positive_rate": 0.01775,
+            "questions": 11.671,
+            "brier": 0.221659,
+            "ece": 0.196119
+          }
+        ],
+        "sustained": {
+          "cap": 8,
+          "questions": 8.0
+        },
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          492,
+          498,
+          507,
+          496,
+          473,
+          484,
+          440,
+          443,
+          383,
+          399
+        ],
+        "spread": 0.140278
+      },
+      "permuted": {
+        "curve": [
+          {
+            "recall": 0.471,
+            "false_positive_rate": 0.04128125,
+            "questions": 6.0,
+            "brier": 0.2339,
+            "ece": 0.219771
+          },
+          {
+            "recall": 0.48425,
+            "false_positive_rate": 0.0263125,
+            "questions": 7.0,
+            "brier": 0.232109,
+            "ece": 0.210085
+          },
+          {
+            "recall": 0.503,
+            "false_positive_rate": 0.01603125,
+            "questions": 8.0,
+            "brier": 0.229707,
+            "ece": 0.206769
+          },
+          {
+            "recall": 0.516625,
+            "false_positive_rate": 0.018125,
+            "questions": 9.0,
+            "brier": 0.227828,
+            "ece": 0.204065
+          },
+          {
+            "recall": 0.529375,
+            "false_positive_rate": 0.01915625,
+            "questions": 9.90375,
+            "brier": 0.223592,
+            "ece": 0.195983
+          },
+          {
+            "recall": 0.515625,
+            "false_positive_rate": 0.01984375,
+            "questions": 10.8075,
+            "brier": 0.222474,
+            "ece": 0.198104
+          },
+          {
+            "recall": 0.543125,
+            "false_positive_rate": 0.0176875,
+            "questions": 11.671,
+            "brier": 0.221883,
+            "ece": 0.196068
+          }
+        ],
+        "sustained": {
+          "cap": 8,
+          "questions": 8.0
+        },
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          453,
+          461,
+          465,
+          469,
+          450,
+          484,
+          463,
+          488,
+          446,
+          456
+        ],
+        "spread": 0.04862
+      },
+      "differences": {
+        "recall": [
+          -0.00339,
+          0.002,
+          0.00739
+        ],
+        "false_positive_rate": [
+          -0.00088,
+          -6.3e-05,
+          0.000755
+        ],
+        "questions": [
+          0.0,
+          0,
+          0.0
+        ]
+      }
+    },
+    "noisy=False,wrong=2": {
+      "noisy": false,
+      "wrong": 2,
+      "budget": {
+        "curve": [
+          {
+            "recall": 0.08225,
+            "false_positive_rate": 0.07496875,
+            "questions": 6.0,
+            "brier": 0.226024,
+            "ece": 0.182599
+          },
+          {
+            "recall": 0.140625,
+            "false_positive_rate": 0.066,
+            "questions": 7.0,
+            "brier": 0.221725,
+            "ece": 0.17706
+          },
+          {
+            "recall": 0.192125,
+            "false_positive_rate": 0.067875,
+            "questions": 8.0,
+            "brier": 0.217537,
+            "ece": 0.171501
+          },
+          {
+            "recall": 0.247375,
+            "false_positive_rate": 0.072,
+            "questions": 9.0,
+            "brier": 0.213618,
+            "ece": 0.166217
+          },
+          {
+            "recall": 0.305875,
+            "false_positive_rate": 0.07428125,
+            "questions": 9.92,
+            "brier": 0.209655,
+            "ece": 0.161131
+          },
+          {
+            "recall": 0.36075,
+            "false_positive_rate": 0.05028125,
+            "questions": 10.84,
+            "brier": 0.207577,
+            "ece": 0.157805
+          },
+          {
+            "recall": 0.357375,
+            "false_positive_rate": 0.05009375,
+            "questions": 11.73675,
+            "brier": 0.206646,
+            "ece": 0.155621
+          }
+        ],
+        "sustained": null,
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          544,
+          510,
+          520,
+          522,
+          380,
+          324,
+          184,
+          68,
+          0,
+          0
+        ],
+        "spread": 0.665037
+      },
+      "permuted": {
+        "curve": [
+          {
+            "recall": 0.08675,
+            "false_positive_rate": 0.07559375,
+            "questions": 6.0,
+            "brier": 0.226155,
+            "ece": 0.183189
+          },
+          {
+            "recall": 0.143875,
+            "false_positive_rate": 0.066375,
+            "questions": 7.0,
+            "brier": 0.222164,
+            "ece": 0.178121
+          },
+          {
+            "recall": 0.19775,
+            "false_positive_rate": 0.06925,
+            "questions": 8.0,
+            "brier": 0.218013,
+            "ece": 0.172552
+          },
+          {
+            "recall": 0.253375,
+            "false_positive_rate": 0.0735625,
+            "questions": 9.0,
+            "brier": 0.21444,
+            "ece": 0.167318
+          },
+          {
+            "recall": 0.309375,
+            "false_positive_rate": 0.07609375,
+            "questions": 9.92,
+            "brier": 0.21054,
+            "ece": 0.162027
+          },
+          {
+            "recall": 0.36225,
+            "false_positive_rate": 0.0518125,
+            "questions": 10.84,
+            "brier": 0.208605,
+            "ece": 0.158642
+          },
+          {
+            "recall": 0.358125,
+            "false_positive_rate": 0.050875,
+            "questions": 11.73675,
+            "brier": 0.207698,
+            "ece": 0.156357
+          }
+        ],
+        "sustained": null,
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          325,
+          293,
+          297,
+          324,
+          259,
+          314,
+          328,
+          311,
+          290,
+          326
+        ],
+        "spread": 0.059764
+      },
+      "differences": {
+        "recall": [
+          -0.009846,
+          0.00075,
+          0.011346
+        ],
+        "false_positive_rate": [
+          -0.001003,
+          0.000781,
+          0.002566
+        ],
+        "questions": [
+          0.0,
+          0,
+          0.0
+        ]
+      }
+    },
+    "noisy=True,wrong=0": {
+      "noisy": true,
+      "wrong": 0,
+      "budget": {
+        "curve": [
+          {
+            "recall": 0.7785,
+            "false_positive_rate": 0.00509375,
+            "questions": 6.0,
+            "brier": 0.250485,
+            "ece": 0.240898
+          },
+          {
+            "recall": 0.69775,
+            "false_positive_rate": 0.00534375,
+            "questions": 7.0,
+            "brier": 0.249816,
+            "ece": 0.2384
+          },
+          {
+            "recall": 0.671125,
+            "false_positive_rate": 0.0065,
+            "questions": 8.0,
+            "brier": 0.249169,
+            "ece": 0.235429
+          },
+          {
+            "recall": 0.708625,
+            "false_positive_rate": 0.0079375,
+            "questions": 9.0,
+            "brier": 0.248391,
+            "ece": 0.232437
+          },
+          {
+            "recall": 0.708625,
+            "false_positive_rate": 0.00903125,
+            "questions": 9.58475,
+            "brier": 0.245908,
+            "ece": 0.226177
+          },
+          {
+            "recall": 0.704625,
+            "false_positive_rate": 0.00971875,
+            "questions": 10.1695,
+            "brier": 0.245305,
+            "ece": 0.222771
+          },
+          {
+            "recall": 0.739,
+            "false_positive_rate": 0.00765625,
+            "questions": 10.6375,
+            "brier": 0.245112,
+            "ece": 0.221604
+          }
+        ],
+        "sustained": {
+          "cap": 6,
+          "questions": 6.0
+        },
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "spread": 0.0
+      },
+      "permuted": {
+        "curve": [
+          {
+            "recall": 0.7785,
+            "false_positive_rate": 0.00490625,
+            "questions": 6.0,
+            "brier": 0.250509,
+            "ece": 0.24076
+          },
+          {
+            "recall": 0.69775,
+            "false_positive_rate": 0.005,
+            "questions": 7.0,
+            "brier": 0.250023,
+            "ece": 0.238363
+          },
+          {
+            "recall": 0.671125,
+            "false_positive_rate": 0.006625,
+            "questions": 8.0,
+            "brier": 0.24934,
+            "ece": 0.235276
+          },
+          {
+            "recall": 0.708625,
+            "false_positive_rate": 0.00734375,
+            "questions": 9.0,
+            "brier": 0.248472,
+            "ece": 0.232276
+          },
+          {
+            "recall": 0.708625,
+            "false_positive_rate": 0.00878125,
+            "questions": 9.58475,
+            "brier": 0.246285,
+            "ece": 0.226323
+          },
+          {
+            "recall": 0.70525,
+            "false_positive_rate": 0.01084375,
+            "questions": 10.1695,
+            "brier": 0.245658,
+            "ece": 0.223036
+          },
+          {
+            "recall": 0.738375,
+            "false_positive_rate": 0.00790625,
+            "questions": 10.6375,
+            "brier": 0.245447,
+            "ece": 0.222055
+          }
+        ],
+        "sustained": {
+          "cap": 6,
+          "questions": 6.0
+        },
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "spread": 0.0
+      },
+      "differences": {
+        "recall": [
+          -0.002155,
+          -0.000625,
+          0.000905
+        ],
+        "false_positive_rate": [
+          -0.00053,
+          0.00025,
+          0.00103
+        ],
+        "questions": [
+          0.0,
+          0,
+          0.0
+        ]
+      }
+    },
+    "noisy=True,wrong=1": {
+      "noisy": true,
+      "wrong": 1,
+      "budget": {
+        "curve": [
+          {
+            "recall": 0.400375,
+            "false_positive_rate": 0.05565625,
+            "questions": 6.0,
+            "brier": 0.242851,
+            "ece": 0.202036
+          },
+          {
+            "recall": 0.407,
+            "false_positive_rate": 0.0350625,
+            "questions": 7.0,
+            "brier": 0.24069,
+            "ece": 0.196006
+          },
+          {
+            "recall": 0.429,
+            "false_positive_rate": 0.02959375,
+            "questions": 8.0,
+            "brier": 0.238828,
+            "ece": 0.191715
+          },
+          {
+            "recall": 0.44625,
+            "false_positive_rate": 0.03653125,
+            "questions": 9.0,
+            "brier": 0.237025,
+            "ece": 0.187027
+          },
+          {
+            "recall": 0.45725,
+            "false_positive_rate": 0.03834375,
+            "questions": 9.82225,
+            "brier": 0.234601,
+            "ece": 0.180084
+          },
+          {
+            "recall": 0.42125,
+            "false_positive_rate": 0.03796875,
+            "questions": 10.6445,
+            "brier": 0.233887,
+            "ece": 0.179077
+          },
+          {
+            "recall": 0.4625,
+            "false_positive_rate": 0.03503125,
+            "questions": 11.39475,
+            "brier": 0.233682,
+            "ece": 0.177778
+          }
+        ],
+        "sustained": null,
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          500,
+          513,
+          508,
+          503,
+          465,
+          483,
+          439,
+          440,
+          383,
+          399
+        ],
+        "spread": 0.146729
+      },
+      "permuted": {
+        "curve": [
+          {
+            "recall": 0.400875,
+            "false_positive_rate": 0.055125,
+            "questions": 6.0,
+            "brier": 0.243093,
+            "ece": 0.202207
+          },
+          {
+            "recall": 0.409875,
+            "false_positive_rate": 0.035625,
+            "questions": 7.0,
+            "brier": 0.24111,
+            "ece": 0.196335
+          },
+          {
+            "recall": 0.431125,
+            "false_positive_rate": 0.03040625,
+            "questions": 8.0,
+            "brier": 0.23947,
+            "ece": 0.192282
+          },
+          {
+            "recall": 0.450125,
+            "false_positive_rate": 0.03628125,
+            "questions": 9.0,
+            "brier": 0.23756,
+            "ece": 0.187353
+          },
+          {
+            "recall": 0.46,
+            "false_positive_rate": 0.03753125,
+            "questions": 9.82225,
+            "brier": 0.235051,
+            "ece": 0.180566
+          },
+          {
+            "recall": 0.425,
+            "false_positive_rate": 0.0381875,
+            "questions": 10.6445,
+            "brier": 0.234532,
+            "ece": 0.179433
+          },
+          {
+            "recall": 0.4645,
+            "false_positive_rate": 0.03465625,
+            "questions": 11.39475,
+            "brier": 0.234357,
+            "ece": 0.178929
+          }
+        ],
+        "sustained": null,
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          450,
+          468,
+          467,
+          475,
+          445,
+          485,
+          475,
+          490,
+          447,
+          460
+        ],
+        "spread": 0.050125
+      },
+      "differences": {
+        "recall": [
+          -0.003901,
+          0.002,
+          0.007901
+        ],
+        "false_positive_rate": [
+          -0.001694,
+          -0.000375,
+          0.000944
+        ],
+        "questions": [
+          0.0,
+          0,
+          0.0
+        ]
+      }
+    },
+    "noisy=True,wrong=2": {
+      "noisy": true,
+      "wrong": 2,
+      "budget": {
+        "curve": [
+          {
+            "recall": 0.057625,
+            "false_positive_rate": 0.0948125,
+            "questions": 6.0,
+            "brier": 0.234658,
+            "ece": 0.17956
+          },
+          {
+            "recall": 0.092,
+            "false_positive_rate": 0.08171875,
+            "questions": 7.0,
+            "brier": 0.232149,
+            "ece": 0.173208
+          },
+          {
+            "recall": 0.123125,
+            "false_positive_rate": 0.08496875,
+            "questions": 8.0,
+            "brier": 0.2298,
+            "ece": 0.167523
+          },
+          {
+            "recall": 0.1595,
+            "false_positive_rate": 0.0933125,
+            "questions": 9.0,
+            "brier": 0.22779,
+            "ece": 0.16162
+          },
+          {
+            "recall": 0.196,
+            "false_positive_rate": 0.0960625,
+            "questions": 9.87875,
+            "brier": 0.225867,
+            "ece": 0.155868
+          },
+          {
+            "recall": 0.229875,
+            "false_positive_rate": 0.07153125,
+            "questions": 10.7575,
+            "brier": 0.224454,
+            "ece": 0.152415
+          },
+          {
+            "recall": 0.222875,
+            "false_positive_rate": 0.0728125,
+            "questions": 11.599,
+            "brier": 0.223975,
+            "ece": 0.15107
+          }
+        ],
+        "sustained": null,
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          380,
+          382,
+          374,
+          365,
+          255,
+          201,
+          128,
+          59,
+          0,
+          0
+        ],
+        "spread": 0.476309
+      },
+      "permuted": {
+        "curve": [
+          {
+            "recall": 0.06325,
+            "false_positive_rate": 0.09440625,
+            "questions": 6.0,
+            "brier": 0.234855,
+            "ece": 0.179891
+          },
+          {
+            "recall": 0.095,
+            "false_positive_rate": 0.0825625,
+            "questions": 7.0,
+            "brier": 0.232592,
+            "ece": 0.174135
+          },
+          {
+            "recall": 0.129375,
+            "false_positive_rate": 0.086125,
+            "questions": 8.0,
+            "brier": 0.230401,
+            "ece": 0.168124
+          },
+          {
+            "recall": 0.165125,
+            "false_positive_rate": 0.09303125,
+            "questions": 9.0,
+            "brier": 0.228451,
+            "ece": 0.162118
+          },
+          {
+            "recall": 0.2005,
+            "false_positive_rate": 0.095625,
+            "questions": 9.87875,
+            "brier": 0.226298,
+            "ece": 0.156599
+          },
+          {
+            "recall": 0.233625,
+            "false_positive_rate": 0.0721875,
+            "questions": 10.7575,
+            "brier": 0.224885,
+            "ece": 0.152828
+          },
+          {
+            "recall": 0.225125,
+            "false_positive_rate": 0.0716875,
+            "questions": 11.599,
+            "brier": 0.224415,
+            "ece": 0.150996
+          }
+        ],
+        "sustained": null,
+        "opportunities": [
+          818,
+          802,
+          805,
+          810,
+          747,
+          808,
+          807,
+          824,
+          777,
+          802
+        ],
+        "covered": [
+          220,
+          208,
+          210,
+          230,
+          178,
+          219,
+          238,
+          232,
+          213,
+          218
+        ],
+        "spread": 0.056633
+      },
+      "differences": {
+        "recall": [
+          -0.006699,
+          0.00225,
+          0.011199
+        ],
+        "false_positive_rate": [
+          -0.003202,
+          -0.001125,
+          0.000952
+        ],
+        "questions": [
+          0.0,
+          0,
+          0.0
+        ]
+      }
+    }
+  },
+  "passed": true
+}
