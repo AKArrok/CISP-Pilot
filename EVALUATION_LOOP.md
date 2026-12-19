@@ -2,6 +2,8 @@
 
 ## 2026-12-19 · 历史题隔离与证据盲审
 
+[100 题选段](docs/engineering-delivery/qa-splits-20261219/windows.json) · [配对评审](docs/engineering-delivery/qa-splits-20261219/verdicts.json) · [稳定性](docs/engineering-delivery/qa-splits-20261219/stability.json)。历史题选段 93/100 可渲染，88/100 实际选中标注来源。撤下 23 个越界风险解释后严格 AI 通过数 87→84，未证明质量提升。补行候选引入无关主体，未接入应用。270 次费用估算 ¥0.93886，授权余约 ¥3.79。下接引用展示一致性。
+
 [记录](docs/engineering-delivery/qa-splits-20261219/README.md) · [续接](docs/engineering-delivery/qa-splits-20261219/continuation.json) · [分组](docs/engineering-delivery/qa-splits-20261219/inventory.json)。用户已解除平台 30% 暂停线，付费预算继续按 ¥5 总额核算。518 条历史记录归一后有 244 个问法；20 组跨训练和已曝光实验，隔离处理。新建 96 道选择题的本机双人审核队列，独立人工验收仍为 0。分母按题型分开，下一步验证历史题回答质量。
 
 ## 2026-12-15 · 引用完整性和复习对照

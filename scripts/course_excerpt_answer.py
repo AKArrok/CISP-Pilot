@@ -167,8 +167,28 @@ def _course_line_excerpts(ranges: list, contexts: list[dict]) -> list[dict]:
     return excerpts
 
 
+def _adjacent_quotes(part, contexts, violations, emitted):
+    """Offer a flagged continuation, never expand to a new source or follow a chain."""
+    flagged = {(v["source"], v["line"]) for v in violations}
+    result = []
+    for item in part["ranges"]:
+        source, line = item["source"], item["end"] + 1
+        if (source, line) not in flagged:
+            continue
+        text = contexts[source - 1]["text"].split("\n")[line - 1]
+        if (not text.strip() or len(text) > 120 or "[资料" in text or "【出处】" in text
+                or any(s == source and text in quote.split("\n") for s, quote in emitted)):
+            continue
+        result.append(f"相邻原文：{text} [资料{source}]")
+        emitted.add((source, text))
+        if len(result) == 2:
+            break
+    return result
+
+
 def render_course_question_parts(raw: str, question: str, contexts: list[dict], *, allow_qualified: bool = False,
-                                 allow_explanation: bool = False, guard_window: bool = False) -> str:
+                                 allow_explanation: bool = False, guard_window: bool = False,
+                                 adjacent: bool = False) -> str:
     """Render exact question anchors and exact source lines, or a gap per part."""
     value = json.loads(raw)
     if (not isinstance(value, dict) or set(value) != {"parts"}
@@ -204,6 +224,7 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
         excerpts = _course_line_excerpts(part["ranges"], contexts)
         if qualified:
             rows.append("课件给出了以下有条件的联系，适用范围以原文所列条件为准。")
+        violations = []
         show_explanation = "explanation" in part
         if show_explanation:
             explanation = part["explanation"]
@@ -212,7 +233,8 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
             if (not isinstance(explanation, str) or not explanation.strip() or len(explanation) > 360
                     or any(marker in explanation for marker in ("[资料", "【出处】", "\n", "\r"))):
                 raise ValueError("A bounded explanation needs original evidence and no citation markup")
-            if guard_window and _window_violations([part], contexts):
+            violations = _window_violations([part], contexts) if guard_window else []
+            if violations:
                 observe("answer_renderer", "outside_window_excerpt_only")
                 show_explanation = False
             else:
@@ -233,6 +255,8 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
         if excerpts and not show_explanation and all((item["source"], item["quote"]) in previous_quotes for item in excerpts):
             refs = "".join(f"[资料{source}]" for source in dict.fromkeys(item["source"] for item in excerpts))
             rows.append(f"相关原文见前面的引文。{refs}")
+        if adjacent and violations:
+            rows.extend(_adjacent_quotes(part, contexts, violations, emitted))
         if relation_gap == "missing":
             rows.append("现有课件未直接说明本问所求的关系。")
         elif relation_gap == "unverified":

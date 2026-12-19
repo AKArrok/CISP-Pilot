@@ -15,8 +15,11 @@ def audit(root):
     raw = (base / "final-closeout-20261130/ledger-reconciliation.json").read_bytes()
     ledger = json.loads(raw)
     logs = list(base.glob("*-run/receipts.jsonl"))
-    for suffix in ("", "-identifier", "-remaining", "-guard", "-calibration", "-claims-v2", "-tail"):
-        followup = root / f"data/evaluation/flash-20261215{suffix}"
+    packets = ["flash-20261215" + suffix for suffix in
+               ("", "-identifier", "-remaining", "-guard", "-calibration", "-claims-v2", "-tail")]
+    packets.extend(("qa-flash-20261219", "qa-verdict-20261219", "qa-adjacent-20261219", "qa-stability-20261219"))
+    for packet in packets:
+        followup = root / "data/evaluation" / packet
         if not (followup / "ledger-reconciliation.json").exists():
             continue
         logs.append(followup / "receipts.jsonl")

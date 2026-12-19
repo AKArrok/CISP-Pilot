@@ -1,0 +1,822 @@
+{
+  "repeated": 50,
+  "changed_questions": 23,
+  "flips": [
+    "97-adjacent",
+    "97-guarded"
+  ],
+  "strict_in_changed_subset": [
+    {
+      "original": 22,
+      "guarded": 19,
+      "adjacent": 22
+    },
+    {
+      "original": 22,
+      "guarded": 20,
+      "adjacent": 21
+    }
+  ],
+  "paired": {
+    "12-adjacent": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "12-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "12-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "15-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "15-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "16-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "16-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "17-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "17-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "2-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "2-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "21-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "21-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "23-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "23-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "27-guarded": [
+      {
+        "support": false,
+        "complete": false,
+        "citation": false,
+        "gap": true,
+        "strict": false
+      },
+      {
+        "support": false,
+        "complete": false,
+        "citation": false,
+        "gap": true,
+        "strict": false
+      }
+    ],
+    "27-original": [
+      {
+        "support": true,
+        "complete": false,
+        "citation": true,
+        "gap": true,
+        "strict": false
+      },
+      {
+        "support": true,
+        "complete": false,
+        "citation": true,
+        "gap": true,
+        "strict": false
+      }
+    ],
+    "29-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "29-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "40-adjacent": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "40-guarded": [
+      {
+        "support": false,
+        "complete": false,
+        "citation": false,
+        "gap": false,
+        "strict": false
+      },
+      {
+        "support": false,
+        "complete": false,
+        "citation": false,
+        "gap": true,
+        "strict": false
+      }
+    ],
+    "40-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "45-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "45-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "46-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "46-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "47-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "47-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "58-adjacent": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "58-guarded": [
+      {
+        "support": true,
+        "complete": false,
+        "citation": true,
+        "gap": true,
+        "strict": false
+      },
+      {
+        "support": true,
+        "complete": false,
+        "citation": true,
+        "gap": true,
+        "strict": false
+      }
+    ],
+    "58-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "61-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "61-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "66-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "66-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "68-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "68-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "69-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "69-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "81-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "81-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "86-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "86-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "88-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "88-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "9-guarded": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "9-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "97-adjacent": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": false,
+        "citation": true,
+        "gap": false,
+        "strict": false
+      }
+    ],
+    "97-guarded": [
+      {
+        "support": true,
+        "complete": false,
+        "citation": true,
+        "gap": false,
+        "strict": false
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ],
+    "97-original": [
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      },
+      {
+        "support": true,
+        "complete": true,
+        "citation": true,
+        "gap": false,
+        "strict": true
+      }
+    ]
+  }
+}
