@@ -2,6 +2,8 @@
 
 ## 2026-12-19 · 历史题隔离与证据盲审
 
+**展示** · [单文件交互回放](docs/engineering-delivery/qa-splits-20261219/walkthrough.html) · [面试演示顺序](docs/CISP-Pilot-工程导读.md#两分钟演示顺序) · [当前记录](docs/engineering-delivery/qa-splits-20261219/README.md) · [续接](docs/engineering-delivery/qa-splits-20261219/continuation.json)。100 题历史回放、合成校准和 96 道待审选择题分开报告。发布门禁仍未通过。
+
 **缓存与接口** · 3 万背景键下内存缓存热读 P95 中位数 1.103→0.0738 ms，结果指纹相同。固定回执的本机 HTTP 三轮 576 次，534 次完成、42 次协议拒绝。[实测表](docs/engineering-delivery/qa-splits-20261219/README.md) · [公开重算](scripts/qa_scorecard.py)。未测试在线模型首字与跨机吞吐。
 
 **页面引用** · 旧页面展示前四个检索来源，93 条响应中 19 条漏链。实时页面按出处编号和位置核对后，本机 Chrome 模拟接口回放 93/93 链接匹配。协议拒绝和解释撤下均有单独提示。[复测详情](docs/engineering-delivery/qa-splits-20261219/README.md)。

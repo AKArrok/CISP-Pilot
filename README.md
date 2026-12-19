@@ -1,14 +1,16 @@
 # CISP Pilot · 可信问答与自适应学习
 
-[100 题回归与失败分析](docs/engineering-delivery/qa-splits-20261219/README.md) · 在 93 条能渲染的历史响应中，旧页面有 19 条漏掉了回答实际引用的链接。修复后，本机 Chrome 对照回放 93 条的链接全部匹配。回答质量仍有缺口，同模型严格评审通过数在撤下越界风险说明后从 87/100 降到 84/100。
+基于 LangGraph 的课程学习系统。用户可以对照原文提问、通过诊断发现薄弱知识域，再用练习和间隔复习检查掌握情况。
 
-**引用指向了正确的课件，解释就可信吗？** 在 10 道已用于调试的课程题上，模型生成的答案都引用了目标页，同模型两次评审也都通过。但其中 3 题的解释出现了所选行以外的文字。系统现在按问项撤下这类说明，保留原文和出处。安装项目依赖后运行 `python -B -m tests.demo_course_guard`，可在本地用合成材料复现这一问题，无需密钥。[检查原理与局限](docs/CISP-Pilot-工程导读.md#引用为什么还要查到行) · [原始失败和复测](docs/engineering-delivery/flash-retention-20261215/README.md)
+[3 分 10 秒演示](docs/engineering-delivery/resume-baseline-20261213/CISP-Pilot.mp4) · [交互回放（下载 HTML 后打开）](docs/engineering-delivery/qa-splits-20261219/walkthrough.html) · [架构与复现](docs/CISP-Pilot-工程导读.md) · [实验记录](docs/engineering-delivery/qa-splits-20261219/README.md)
 
-[3 分 10 秒演示](docs/engineering-delivery/resume-baseline-20261213/CISP-Pilot.mp4) · [公开复现步骤与架构图](docs/CISP-Pilot-工程导读.md) · [实验记录](docs/engineering-delivery/resume-baseline-20261213/README.md)
+|工程问题|实测结果与代价|
+|---|---|
+|[回答能否追溯到原文](docs/CISP-Pilot-工程导读.md#引用为什么还要查到行)|100 道历史题中，95 题召回标注来源，88 题实际选中。23 题撤下可能越界的解释后，同模型严格评审通过数从 87 降到 84。实时页面原来漏链的 19 条响应已修复，93 条可渲染响应全部通过本机浏览器链接回放。|
+|[用户自评错误时能否找回弱项](docs/engineering-delivery/resume-baseline-20261213/diagnosis-v7.json)|模拟学生自评两域全错、波动作答、每人最多 12 题时，弱域召回从 0 提高至 21.9%，平均多问 2.14 题。自评准确时召回下降 2.75 个百分点。真实学习效果待验证。|
+|[缓存提速是否改变答案](docs/engineering-delivery/qa-splits-20261219/loopback.json)|用已保存的模型响应做本机 HTTP 冷热回放，576 次请求中 534 次完成，42 次按协议拦截。三轮热读的成功请求首字 P95 都低于冷读，不含在线模型延迟。|
 
-**用户把薄弱域选错了，系统能发现吗？** 在每人最多 12 题、两个自评域均选错的波动作答模拟中，新策略识别出 21.9% 的真实设定弱域，原策略为 0%。代价是平均多问 2.14 题，非弱域误报率增加 2.4 个百分点。自评准确时召回下降 2.75 个百分点。以上为第七轮新增种子组的模拟结果，实际学习效果待验证。
-
-基于本地课程资料的 RAG 问答 + 真题刷题 + 薄弱点画像，采用基于 LangGraph 的多阶段 RAG 流水线，详见 `docs/`。
+在仓库根运行 `python -B -m scripts.qa_scorecard`，仅用 Python 标准库重算公开结果。安装项目依赖后，运行 `python -B -m tests.demo_course_guard` 可用合成案例复现引用编号正确但解释跨行的风险。两项均无需密钥或私有课件。
 
 ## 功能
 
