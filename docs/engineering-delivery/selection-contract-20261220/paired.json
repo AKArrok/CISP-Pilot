@@ -1,0 +1,409 @@
+[
+  {
+    "index": 25,
+    "control": false,
+    "before": null,
+    "result": {
+      "retrieved": false,
+      "relation": false,
+      "rendered": true,
+      "evidence": false,
+      "abstained": true,
+      "partial": false,
+      "selected": false,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": true,
+      "strict": false
+    }
+  },
+  {
+    "index": 28,
+    "control": false,
+    "before": null,
+    "result": {
+      "retrieved": false,
+      "relation": false,
+      "rendered": true,
+      "evidence": false,
+      "abstained": true,
+      "partial": false,
+      "selected": false,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": true,
+      "strict": false
+    }
+  },
+  {
+    "index": 37,
+    "control": false,
+    "before": null,
+    "result": {
+      "retrieved": false,
+      "relation": false,
+      "rendered": true,
+      "evidence": false,
+      "abstained": true,
+      "partial": false,
+      "selected": false,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": true,
+      "strict": false
+    }
+  },
+  {
+    "index": 35,
+    "control": false,
+    "before": null,
+    "result": {
+      "rejected": true
+    },
+    "after": null
+  },
+  {
+    "index": 49,
+    "control": false,
+    "before": null,
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": true,
+      "flagged": true,
+      "flagged_lines": 1,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 55,
+    "control": false,
+    "before": null,
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 60,
+    "control": false,
+    "before": null,
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 62,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 11,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": false,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 93,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 14,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 19,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 74,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 95,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  },
+  {
+    "index": 48,
+    "control": true,
+    "before": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    },
+    "result": {
+      "retrieved": true,
+      "relation": false,
+      "rendered": true,
+      "evidence": true,
+      "abstained": false,
+      "partial": false,
+      "selected": true,
+      "guarded": false,
+      "flagged": false,
+      "flagged_lines": 0,
+      "invalid_citation": false
+    },
+    "after": {
+      "support": true,
+      "complete": true,
+      "citation": true,
+      "gap": false,
+      "strict": true
+    }
+  }
+]

@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-20 · 选段协议配对复测
+
+[记录](docs/engineering-delivery/selection-contract-20261220/README.md) · [续接](docs/engineering-delivery/selection-contract-20261220/continuation.json) · [逐题结果](docs/engineering-delivery/selection-contract-20261220/paired.json)。7 道原失败中 3 道恢复严格通过，3 道缺证，1 道仍拒绝。8 道对照均保持严格通过。未达到 15/15 可展示，未接入。原 100 题成绩不改。100 题授权已用 299/300 次，¥5 预算余约 ¥3.70，后续离线。
+
 ## 2026-12-19 · 历史题隔离与证据盲审
 
 **展示** · [单文件交互回放](docs/engineering-delivery/qa-splits-20261219/walkthrough.html) · [面试演示顺序](docs/CISP-Pilot-工程导读.md#两分钟演示顺序) · [当前记录](docs/engineering-delivery/qa-splits-20261219/README.md) · [续接](docs/engineering-delivery/qa-splits-20261219/continuation.json)。100 题历史回放、合成校准和 96 道待审选择题分开报告。发布门禁仍未通过。

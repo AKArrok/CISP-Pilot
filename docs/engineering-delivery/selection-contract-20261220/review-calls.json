@@ -1,0 +1,119 @@
+{
+  "fingerprint": "94a2451c2dd641a586ac16ae42b963e74350e7fe6eb46f2a28e5e257ba03de9c",
+  "cap": "0.22693113465",
+  "calls": [
+    {
+      "index": 1,
+      "input": 760,
+      "output": 57,
+      "usd": "0.0002964",
+      "elapsed": 0.531,
+      "finish": "stop"
+    },
+    {
+      "index": 2,
+      "input": 992,
+      "output": 45,
+      "usd": "0.0003516",
+      "elapsed": 0.344,
+      "finish": "stop"
+    },
+    {
+      "index": 3,
+      "input": 902,
+      "output": 45,
+      "usd": "0.0003246",
+      "elapsed": 0.594,
+      "finish": "stop"
+    },
+    {
+      "index": 4,
+      "input": 1377,
+      "output": 47,
+      "usd": "0.0004695",
+      "elapsed": 0.75,
+      "finish": "stop"
+    },
+    {
+      "index": 5,
+      "input": 1403,
+      "output": 39,
+      "usd": "0.0004677",
+      "elapsed": 0.703,
+      "finish": "stop"
+    },
+    {
+      "index": 6,
+      "input": 1375,
+      "output": 63,
+      "usd": "0.0004881",
+      "elapsed": 0.359,
+      "finish": "stop"
+    },
+    {
+      "index": 7,
+      "input": 858,
+      "output": 47,
+      "usd": "0.0003138",
+      "elapsed": 0.328,
+      "finish": "stop"
+    },
+    {
+      "index": 8,
+      "input": 1397,
+      "output": 46,
+      "usd": "0.0004743",
+      "elapsed": 0.328,
+      "finish": "stop"
+    },
+    {
+      "index": 9,
+      "input": 2830,
+      "output": 63,
+      "usd": "0.0009246",
+      "elapsed": 0.406,
+      "finish": "stop"
+    },
+    {
+      "index": 10,
+      "input": 1431,
+      "output": 55,
+      "usd": "0.0004953",
+      "elapsed": 0.438,
+      "finish": "stop"
+    },
+    {
+      "index": 11,
+      "input": 828,
+      "output": 53,
+      "usd": "0.000312",
+      "elapsed": 1.015,
+      "finish": "stop"
+    },
+    {
+      "index": 12,
+      "input": 1576,
+      "output": 64,
+      "usd": "0.0005496",
+      "elapsed": 0.36,
+      "finish": "stop"
+    },
+    {
+      "index": 13,
+      "input": 983,
+      "output": 59,
+      "usd": "0.0003657",
+      "elapsed": 0.375,
+      "finish": "stop"
+    },
+    {
+      "index": 14,
+      "input": 1409,
+      "output": 42,
+      "usd": "0.0004731",
+      "elapsed": 0.359,
+      "finish": "stop"
+    }
+  ],
+  "cny": "0.04204221021"
+}

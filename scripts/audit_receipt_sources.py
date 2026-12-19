@@ -18,6 +18,7 @@ def audit(root):
     packets = ["flash-20261215" + suffix for suffix in
                ("", "-identifier", "-remaining", "-guard", "-calibration", "-claims-v2", "-tail")]
     packets.extend(("qa-flash-20261219", "qa-verdict-20261219", "qa-adjacent-20261219", "qa-stability-20261219"))
+    packets.extend(("qa-numbered-20261220", "qa-numbered-review-20261220"))
     for packet in packets:
         followup = root / "data/evaluation" / packet
         if not (followup / "ledger-reconciliation.json").exists():

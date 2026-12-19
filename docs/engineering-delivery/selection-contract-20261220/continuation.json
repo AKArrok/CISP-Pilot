@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-20",
+  "base": "95d2fc53458d95b50629b2c1b2ef53af62431999",
+  "status": "failed_numbered_gate_offline_followup",
+  "receipt_audit": "audit-review.json",
+  "budget_cny": 5,
+  "remaining_estimate_cny": "3.69759948803",
+  "dispatches": 299,
+  "dispatch_limit": 300,
+  "prior_unknown": "Do not retry Dec 15 522",
+  "paired": "paired.json",
+  "rendered": 14,
+  "strict": 11,
+  "control_strict": 8,
+  "human_verified": 0,
+  "next": "Offline sparse ranking and latency, keep old selection protocol. Do not retry or expand the paid cohort."
+}
