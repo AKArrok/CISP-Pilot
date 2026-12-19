@@ -2,6 +2,8 @@
 
 ## 2026-12-20 · 选段协议配对复测
 
+[倒排索引与 HTTP 配对](docs/engineering-delivery/selection-contract-20261220/README.md#http-实测) · 180 问逐字段一致。紧凑索引分配从 5.26 到 3.50 MB，构建增加约 107 ms。1152 次本机固定回执回放，缓存未命中总 P95 中位下降 14.6%，命中上升 6.9%。[匿名计时重算](scripts/postings_scorecard.py)。
+
 [同窗检索对照](docs/engineering-delivery/selection-contract-20261220/ranking.json) · 稀疏课程应用路径，首轮提前重排丢 2 题，未采用。改为窗口内前移后，80、100、10 题组前六来源全部保留，前两组 MRR@10 分别从 0.7932 到 0.8595、0.7919 到 0.8254。仅可选开启，未测生成质量。
 
 [记录](docs/engineering-delivery/selection-contract-20261220/README.md) · [续接](docs/engineering-delivery/selection-contract-20261220/continuation.json) · [逐题结果](docs/engineering-delivery/selection-contract-20261220/paired.json)。7 道原失败中 3 道恢复严格通过，3 道缺证，1 道仍拒绝。8 道对照均保持严格通过。未达到 15/15 可展示，未接入。原 100 题成绩不改。100 题授权已用 299/300 次，¥5 预算余约 ¥3.70，后续离线。

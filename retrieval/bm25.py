@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import re
+from array import array
 from collections import Counter
 
 import jieba
@@ -58,31 +59,40 @@ class _BM25Core:
     """单通道 BM25 打分（词级或 bigram 级共用）。"""
 
     def __init__(self, docs_tokens: list[list[str]]):
-        self.doc_lens = [len(d) for d in docs_tokens]
-        self.avgdl = sum(self.doc_lens) / max(len(docs_tokens), 1)
-        self.tfs = [Counter(d) for d in docs_tokens]
-        df: Counter = Counter()
-        for tf in self.tfs:
-            df.update(tf.keys())
-        n = len(docs_tokens)
-        # BM25+ 风格平滑 IDF
-        self.idf = {t: math.log(1 + (n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
+        self.size = len(docs_tokens)
+        avgdl = sum(map(len, docs_tokens)) / max(self.size, 1)
+        frequencies: Counter = Counter()
+        for tokens in docs_tokens:
+            frequencies.update(set(tokens))
+        # One contiguous slice per term. Each document contributes once per unique term.
+        self.postings: dict[str, range] = {}
+        self.docs = array("I", [0]) * sum(frequencies.values())
+        self.weights = array("d", [0]) * len(self.docs)
+        cursor = {}
+        idfs = {}
+        offset = 0
+        for term, df in frequencies.items():
+            self.postings[term] = range(offset, offset + df)
+            cursor[term] = offset
+            offset += df
+            idfs[term] = math.log(1 + (self.size - df + 0.5) / (df + 0.5))
+        k1, b = 1.5, 0.75
+        for i, tokens in enumerate(docs_tokens):
+            if not tokens:
+                continue
+            norm = k1 * (1 - b + b * len(tokens) / avgdl)
+            for term, count in Counter(tokens).items():
+                pos = cursor[term]
+                self.docs[pos] = i
+                self.weights[pos] = idfs[term] * count * (k1 + 1) / (count + norm)
+                cursor[term] += 1
 
     def score(self, q_tokens: list[str]) -> list[float]:
-        scores = []
-        k1, b = 1.5, 0.75
-        for i, tf in enumerate(self.tfs):
-            if not tf:
-                scores.append(0.0)
-                continue
-            s = 0.0
-            dl = self.doc_lens[i]
-            for t in q_tokens:
-                if t in tf:
-                    s += self.idf.get(t, 0.0) * tf[t] * (k1 + 1) / (
-                        tf[t] + k1 * (1 - b + b * dl / self.avgdl)
-                    )
-            scores.append(s)
+        scores = [0.0] * self.size
+        # Retain duplicates and addition order, including the mixed bigram channel.
+        for term in q_tokens:
+            for pos in self.postings.get(term, ()):
+                scores[self.docs[pos]] += self.weights[pos]
         return scores
 
 

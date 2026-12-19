@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
   "base": "95d2fc53458d95b50629b2c1b2ef53af62431999",
-  "status": "visible_ranking_opt_in",
+  "status": "paired_bm25_check",
   "receipt_audit": "audit-review.json",
   "budget_cny": 5,
   "remaining_estimate_cny": "3.69759948803",
@@ -13,9 +13,13 @@
   "strict": 11,
   "control_strict": 8,
   "human_verified": 0,
-  "next": "Benchmark sparse index parity, latency and memory. Keep paid queue closed.",
+  "next": "Verify CI for compact postings and continue offline diagnostic coverage. Do not retry paid calls.",
   "ci_success": {
-    "ef0f4ebb19d269152faedbfd215562cc66e08083": 50531255405
+    "ef0f4ebb19d269152faedbfd215562cc66e08083": 50531255405,
+    "669cc1298fb326439597baea372e09dee740a60b": 50531805007
   },
-  "ranking": "ranking.json"
+  "ranking": "ranking.json",
+  "performance": "postings.json",
+  "loopback": "http.json",
+  "recompute": "python -B -m scripts.postings_scorecard"
 }
