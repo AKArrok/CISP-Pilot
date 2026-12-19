@@ -28,6 +28,14 @@ def retriever(chunk):
     return instance
 
 
+def test_degraded_pool_size_is_part_of_retrieval_cache(isolated_cache, monkeypatch):
+    engine = retriever({"id": "x", "text": "example", "source": "manual", "page": 1})
+    for size in (30, 60):
+        monkeypatch.setattr(config, "DENSE_DEGRADED_SPARSE_K", size)
+        engine.retrieve("example", 1)
+    assert len(isolated_cache) == 2
+
+
 @pytest.mark.parametrize("change", [{"text": "account new source content"}, {"page": 2}])
 def test_new_corpus_does_not_reuse_old_text_or_citation(isolated_cache, change):
     original = {"id": "same-id", "source": "synthetic", "page": 1, "domain": "synthetic",

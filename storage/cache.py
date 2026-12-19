@@ -19,6 +19,7 @@ _live = False  # True = 真 Redis；False = 内存降级
 _mem_store: dict[str, tuple[float, bytes]] = {}
 _lock = threading.Lock()
 _counter_lock = threading.Lock()
+_mem_lock = threading.Lock()
 
 
 def _init():
@@ -46,37 +47,53 @@ class _MemClient:
 
     def __init__(self):
         self._data = _mem_store
+        self._sweep_at = 0.0
 
-    def _purge(self) -> None:
-        now = time.time()
-        expired = [k for k, (exp, _) in self._data.items() if exp and exp < now]
-        for k in expired:
-            self._data.pop(k, None)
+    def _lookup(self, key: str, now: float):
+        item = self._data.get(key)
+        if item and item[0] is not None and item[0] <= now:
+            del self._data[key]
+            return None
+        return item
+
+    def _sweep(self, now: float) -> None:
+        # Reads always enforce their key's deadline. Reclaim untouched keys on writes.
+        if now >= self._sweep_at:
+            for key in [k for k, (exp, _) in self._data.items() if exp is not None and exp <= now]:
+                del self._data[key]
+            self._sweep_at = now + 30
 
     def set(self, key: str, value: bytes, ex: int | None = None) -> None:
-        self._purge()
-        self._data[key] = ((time.time() + ex) if ex else None, value)
+        with _mem_lock:
+            now = time.time()
+            self._sweep(now)
+            self._data[key] = (now + ex if ex is not None else None, value)
 
     def get(self, key: str) -> bytes | None:
-        self._purge()
-        item = self._data.get(key)
-        return item[1] if item else None
+        with _mem_lock:
+            item = self._lookup(key, time.time())
+            return item[1] if item else None
 
     def delete(self, *keys: str) -> None:
-        for k in keys:
-            self._data.pop(k, None)
+        with _mem_lock:
+            for k in keys:
+                self._data.pop(k, None)
 
     def incr(self, key: str) -> int:
-        self._purge()
-        exp, val = self._data.get(key, (None, b"0"))
-        n = int(val) + 1
-        self._data[key] = (exp, str(n).encode())
-        return n
+        with _mem_lock:
+            now = time.time()
+            self._sweep(now)
+            exp, val = self._lookup(key, now) or (None, b"0")
+            n = int(val) + 1
+            self._data[key] = (exp, str(n).encode())
+            return n
 
     def expire(self, key: str, seconds: int) -> None:
-        if key in self._data:
-            exp, val = self._data[key]
-            self._data[key] = (time.time() + seconds, val)
+        with _mem_lock:
+            now = time.time()
+            item = self._lookup(key, now)
+            if item:
+                self._data[key] = (now + seconds, item[1])
 
     def ping(self) -> bool:
         return True

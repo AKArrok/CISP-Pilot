@@ -1,0 +1,166 @@
+{
+  "config": {
+    "ENABLE_DENSE_RETRIEVAL": false,
+    "ENABLE_FEATURE_RERANKING": false,
+    "ENABLE_QUERY_REWRITE": false,
+    "ENABLE_LEARNED_RANKING": false,
+    "ENABLE_RERANKING": false,
+    "CISP_COURSE_EVIDENCE_MODE": true,
+    "DENSE_DEGRADED_SPARSE_K": 30,
+    "RRF_K": 20,
+    "RETRIEVAL_CACHE_TTL": 600
+  },
+  "trials": [
+    {
+      "seed": 0,
+      "background": 0,
+      "cold": {
+        "n": 100,
+        "hits": 95,
+        "qps": 247.6,
+        "p50_ms": 3.6986,
+        "p95_ms": 7.2429
+      },
+      "warm": {
+        "n": 100,
+        "hits": 95,
+        "qps": 18559.4,
+        "p50_ms": 0.048,
+        "p95_ms": 0.084
+      },
+      "warm8": {
+        "n": 100,
+        "hits": 95,
+        "qps": 8815.5,
+        "p50_ms": 0.0515,
+        "p95_ms": 0.1053
+      }
+    },
+    {
+      "seed": 0,
+      "background": 30000,
+      "cold": {
+        "n": 100,
+        "hits": 95,
+        "qps": 163.8,
+        "p50_ms": 5.388,
+        "p95_ms": 9.4452
+      },
+      "warm": {
+        "n": 100,
+        "hits": 95,
+        "qps": 1187.2,
+        "p50_ms": 0.8016,
+        "p95_ms": 1.103
+      },
+      "warm8": {
+        "n": 100,
+        "hits": 95,
+        "qps": 1099.6,
+        "p50_ms": 0.8129,
+        "p95_ms": 1.144
+      }
+    },
+    {
+      "seed": 1,
+      "background": 0,
+      "cold": {
+        "n": 100,
+        "hits": 95,
+        "qps": 251.5,
+        "p50_ms": 3.6572,
+        "p95_ms": 7.1478
+      },
+      "warm": {
+        "n": 100,
+        "hits": 95,
+        "qps": 19644.0,
+        "p50_ms": 0.0461,
+        "p95_ms": 0.0845
+      },
+      "warm8": {
+        "n": 100,
+        "hits": 95,
+        "qps": 10143.3,
+        "p50_ms": 0.05,
+        "p95_ms": 0.0918
+      }
+    },
+    {
+      "seed": 1,
+      "background": 30000,
+      "cold": {
+        "n": 100,
+        "hits": 95,
+        "qps": 171.1,
+        "p50_ms": 5.4082,
+        "p95_ms": 9.1315
+      },
+      "warm": {
+        "n": 100,
+        "hits": 95,
+        "qps": 1190.3,
+        "p50_ms": 0.8346,
+        "p95_ms": 0.9912
+      },
+      "warm8": {
+        "n": 100,
+        "hits": 95,
+        "qps": 1113.3,
+        "p50_ms": 0.8158,
+        "p95_ms": 1.0891
+      }
+    },
+    {
+      "seed": 2,
+      "background": 0,
+      "cold": {
+        "n": 100,
+        "hits": 95,
+        "qps": 245.7,
+        "p50_ms": 3.6604,
+        "p95_ms": 7.0131
+      },
+      "warm": {
+        "n": 100,
+        "hits": 95,
+        "qps": 18780.8,
+        "p50_ms": 0.0501,
+        "p95_ms": 0.073
+      },
+      "warm8": {
+        "n": 100,
+        "hits": 95,
+        "qps": 9605.5,
+        "p50_ms": 0.051,
+        "p95_ms": 0.1023
+      }
+    },
+    {
+      "seed": 2,
+      "background": 30000,
+      "cold": {
+        "n": 100,
+        "hits": 95,
+        "qps": 166.4,
+        "p50_ms": 5.694,
+        "p95_ms": 8.9023
+      },
+      "warm": {
+        "n": 100,
+        "hits": 95,
+        "qps": 1108.6,
+        "p50_ms": 0.8725,
+        "p95_ms": 1.1327
+      },
+      "warm8": {
+        "n": 100,
+        "hits": 95,
+        "qps": 906.1,
+        "p50_ms": 0.8254,
+        "p95_ms": 1.1454
+      }
+    }
+  ],
+  "content_sha256": "d11fb87709fcc1a64a4ac494a28cd461f8a62d887f4537d2d84191c070f7196b"
+}

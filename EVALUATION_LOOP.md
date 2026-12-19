@@ -2,6 +2,8 @@
 
 ## 2026-12-19 · 历史题隔离与证据盲审
 
+**缓存与接口** · 3 万背景键下内存缓存热读 P95 中位数 1.103→0.0738 ms，结果指纹相同。固定回执的本机 HTTP 三轮 576 次，534 次完成、42 次协议拒绝。[实测表](docs/engineering-delivery/qa-splits-20261219/README.md) · [公开重算](scripts/qa_scorecard.py)。未测试在线模型首字与跨机吞吐。
+
 **页面引用** · 旧页面展示前四个检索来源，93 条响应中 19 条漏链。实时页面按出处编号和位置核对后，本机 Chrome 模拟接口回放 93/93 链接匹配。协议拒绝和解释撤下均有单独提示。[复测详情](docs/engineering-delivery/qa-splits-20261219/README.md)。
 
 [100 题选段](docs/engineering-delivery/qa-splits-20261219/windows.json) · [配对评审](docs/engineering-delivery/qa-splits-20261219/verdicts.json) · [稳定性](docs/engineering-delivery/qa-splits-20261219/stability.json)。历史题选段 93/100 可渲染，88/100 实际选中标注来源。撤下 23 个越界风险解释后严格 AI 通过数 87→84，未证明质量提升。补行候选引入无关主体，未接入应用。270 次费用估算 ¥0.93886，授权余约 ¥3.79。下接引用展示一致性。

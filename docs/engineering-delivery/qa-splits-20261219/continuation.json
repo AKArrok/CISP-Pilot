@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "base": "1a466a1380ba33cb5447cf20cf2f002662049f75",
-  "status": "live_citation_links_verified",
+  "status": "cache_and_http_verified",
   "pause_remaining_percent": 0,
   "budget_cny": 5,
   "remaining_estimate_cny": "3.79325596631",
@@ -10,11 +10,12 @@
   "review": "data/evaluation/qa-splits-20261219-v2/review.html",
   "review_candidates": 96,
   "human_verified": 0,
-  "next": "Cold vs warm retrieval benchmark on isolated cache with pinned quality checks.",
+  "next": "Verify public reproduction in clean snapshot and prepare evidence walkthrough.",
   "dispatches": 270,
   "strict_previous": 87,
   "strict_guarded": 84,
   "adjacent": "not adopted",
-  "verified_commit": "0506f5227d888bbea092c85690839c16d0145156",
-  "ci": 50496060632
+  "verified_commit": "cb3fee8029754e2cbc00fd1f5428e676e53b0efc",
+  "ci": 50496611908,
+  "reproduce": "python -B -m scripts.qa_scorecard"
 }

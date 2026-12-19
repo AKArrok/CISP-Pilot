@@ -109,6 +109,7 @@ class HybridRetriever:
             f"{query}|{retrieval_query}|{top_k}|{domain}|ctx{ctx_fp}|var{var_fp}|corpus{self._corpus_fingerprint}|"
             f"dense{int(config.ENABLE_DENSE_RETRIEVAL and not self._dense_degraded)}|"
             f"d{config.DENSE_K}|s{config.SPARSE_K}|rrf{config.RRF_K}|"
+            f"fallback_pool{config.DENSE_DEGRADED_SPARSE_K}|"
             f"feature{config.ENABLE_FEATURE_RERANKING}|"
             f"course_titles{config.CISP_COURSE_EVIDENCE_MODE}|"
             f"learned{config.ENABLE_LEARNED_RANKING}:{config.LEARNED_RANKER_QUERY_TYPES}:{config.LEARNED_RANKER_PATH}|"
