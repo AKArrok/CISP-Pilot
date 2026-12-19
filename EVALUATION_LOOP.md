@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-19 · 历史题隔离与证据盲审
+
+[记录](docs/engineering-delivery/qa-splits-20261219/README.md) · [续接](docs/engineering-delivery/qa-splits-20261219/continuation.json) · [分组](docs/engineering-delivery/qa-splits-20261219/inventory.json)。用户已解除平台 30% 暂停线，付费预算继续按 ¥5 总额核算。518 条历史记录归一后有 244 个问法；20 组跨训练和已曝光实验，隔离处理。新建 96 道选择题的本机双人审核队列，独立人工验收仍为 0。分母按题型分开，下一步验证历史题回答质量。
+
 ## 2026-12-15 · 引用完整性和复习对照
 
 **第五阶段** · [工程导读](docs/CISP-Pilot-工程导读.md#引用为什么还要查到行) 新增引用核对案例。运行 `python -B -m tests.demo_course_guard` 复现越界说明和保留原文的处理过程，无需模型。个人贡献与独立人工评测待确认。

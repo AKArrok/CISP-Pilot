@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-19",
+  "base": "1a466a1380ba33cb5447cf20cf2f002662049f75",
+  "status": "offline_review_queue_ready",
+  "pause_remaining_percent": 0,
+  "budget_cny": 5,
+  "remaining_estimate_cny": "4.73211466058",
+  "previous_unknown": "Dec 15 claims item 29 HTTP 522, never retry",
+  "receipt_audit": "../flash-retention-20261215/audit-tail.json",
+  "review": "data/evaluation/qa-splits-20261219-v2/review.html",
+  "review_candidates": 96,
+  "human_verified": 0,
+  "next": "Run historical answer baseline, report missing judgments and verification limits. No automatic dispatch."
+}
