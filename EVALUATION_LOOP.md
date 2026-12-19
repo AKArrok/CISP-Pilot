@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-20 · 公开检索解释实验
+
+[单文件演示](docs/engineering-delivery/retrieval-lab-20261220/lab.html) · [验收与复算](docs/engineering-delivery/retrieval-lab-20261220/README.md) · [续接](docs/engineering-delivery/retrieval-lab-20261220/continuation.json)。冻结 NIST 32 道开发题，双语检索 31 题首位、32 题前二命中目标来源。205 次逐词屏蔽中有 7 次目标跌出前二，涉及 5 题。只解释来源排名，未做答案验收。
+
 ## 2026-12-20 · 诊断覆盖与等精度题量
 
 [交互演示](docs/engineering-delivery/diagnostic-coverage-20261220/diagnostic.html) · [实验记录](docs/engineering-delivery/diagnostic-coverage-20261220/README.md) · [续接](docs/engineering-delivery/diagnostic-coverage-20261220/continuation.json)。首轮 8 个策略比较未通过换序门槛。另取 4,000 名模拟学生做配对复核，稳定作答、自评全错时，十域双题覆盖率极差 66.50→5.98 个百分点，平均题量不变。总召回仍不足 36%。仅可选开启。实际用户效果、人工金标及历史缺失回执仍未解决。

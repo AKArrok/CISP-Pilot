@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-20",
+  "base": "20d8c13c47f67e5d09f38e5aba6a042433a0f05b",
+  "status": "public_explanation_verified_locally",
+  "diagnostic": {
+    "development": "../diagnostic-coverage-20261220/curves.json",
+    "first_passed": false,
+    "confirmation": "../diagnostic-coverage-20261220/confirm.json",
+    "confirm_passed": true,
+    "demo": "../diagnostic-coverage-20261220/diagnostic.html",
+    "default_enabled": false,
+    "real_students": 0
+  },
+  "ci_success": {
+    "ef0f4ebb19d269152faedbfd215562cc66e08083": 50531255405,
+    "669cc1298fb326439597baea372e09dee740a60b": 50531805007,
+    "04323d09222ed00f641221ea6d700122cc8eded4": 50532664693,
+    "20d8c13c47f67e5d09f38e5aba6a042433a0f05b": 50533385350
+  },
+  "receipt_audit": "../selection-contract-20261220/audit-review.json",
+  "budget_cny": 5,
+  "remaining_estimate_cny": "3.69759948803",
+  "dispatches": 299,
+  "dispatch_limit": 300,
+  "prior_unknown": "No retry of Dec 15 HTTP 522",
+  "next": "Verify pushed commit and CI, reproduce public artifacts from git archive. Preserve 299/300 calls, no new dispatch.",
+  "public_lab": "lab.html"
+}

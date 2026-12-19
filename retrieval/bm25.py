@@ -165,6 +165,25 @@ class BM25Index:
         hit = sum(1 for t in probe if t in self._vocab)
         return hit / len(probe) < self._OOV_BLEND_COVERAGE
 
+    def explain(self, query: str) -> dict:
+        """Return additive query features for local inspection. Never added to runtime traces."""
+        words = tokenize(query)
+        mixed = self._is_degraded(words)
+        core = self._mixed if mixed else self._word
+        features = [(word, word, "word") for word in words]
+        if mixed:
+            features.extend((word, pair, "bigram") for word in words
+                            for pair in _word_tokens_to_bigrams([word]))
+        return {
+            "channel": "mixed" if mixed else "word",
+            "features": [
+                {"owner": word, "term": term, "kind": kind,
+                 "postings": [[core.docs[pos], core.weights[pos]]
+                              for pos in core.postings.get(term, ())]}
+                for word, term, kind in features
+            ],
+        }
+
     def search(self, query: str, top_k: int) -> list[dict]:
         q_tokens = tokenize(query)
         word_scores = self._word.score(q_tokens)

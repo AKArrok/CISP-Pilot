@@ -4,7 +4,7 @@
 
 [3 分 10 秒演示](docs/engineering-delivery/resume-baseline-20261213/CISP-Pilot.mp4) · [问答回放](docs/engineering-delivery/qa-splits-20261219/walkthrough.html) · [交互诊断实验](docs/engineering-delivery/diagnostic-coverage-20261220/diagnostic.html) · [架构与复现](docs/CISP-Pilot-工程导读.md) · [实验记录](EVALUATION_LOOP.md)
 
-两份交互演示下载后即可离线打开。诊断页可以切换自评偏差、观察题数和模拟人群。
+**先试 [哪个词改变了检索排名？](docs/engineering-delivery/retrieval-lab-20261220/lab.html)** 下载 HTML 后离线打开，关闭「员工」观察来源变化，再重置并关闭「培训」。页面按实际倒排权重重算 32 道公开题。问答回放和诊断实验也能离线打开。
 
 |工程问题|实测结果与代价|
 |---|---|
