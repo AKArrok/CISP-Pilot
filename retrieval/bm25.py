@@ -127,6 +127,10 @@ class BM25Index:
     def search_with_titles(self, query: str, top_k: int) -> list[dict]:
         """Experimental title/content recall; preserve original relevance scores."""
         base = self.search(query, len(self.metadata))
+        return self.rank_with_titles(query, top_k, base)
+
+    def rank_with_titles(self, query: str, top_k: int, base: list[dict]) -> list[dict]:
+        """Fuse a complete, already ranked body pool with titles."""
         if not hasattr(self, "_title_index"):
             self._title_index = BM25Index(
                 [tokenize(c.get("title", "")) for c in self.metadata], self.metadata)

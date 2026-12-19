@@ -97,6 +97,7 @@ RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "30"))
 RETRIEVER_K = int(os.getenv("RETRIEVER_K", "5"))
 # Candidate evaluated against frozen course evidence before enabling it for users.
 CISP_COURSE_EVIDENCE_MODE = os.getenv("CISP_COURSE_EVIDENCE_MODE", "false").lower() == "true"
+COURSE_SPARSE_BODY_FIRST = os.getenv("COURSE_SPARSE_BODY_FIRST", "false").lower() == "true"
 DENSE_K = int(os.getenv("DENSE_K", "10"))
 SPARSE_K = int(os.getenv("SPARSE_K", "20"))
 RRF_K = int(os.getenv("RRF_K", "20"))

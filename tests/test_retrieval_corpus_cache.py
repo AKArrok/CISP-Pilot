@@ -59,3 +59,25 @@ def test_same_corpus_reuses_cache_across_instances(isolated_cache):
     equivalent._bm25 = SimpleNamespace(search=unexpected_search)
     assert equivalent.retrieve("account", top_k=1) == expected
     assert len(isolated_cache) == 1
+
+
+@pytest.mark.parametrize("titles,limit,changes", [(2, 6, True), (6, 8, False), (2, 1, False)])
+def test_body_first_respects_visible_window(isolated_cache, monkeypatch, titles, limit, changes):
+    chunks = [{"id": str(i), "title": "key" if 0 < i <= titles else "other",
+               "text": "key key" if not i else "key filler", "domain": "a"} for i in range(8)]
+    engine = retriever(chunks[0])
+    engine._chunks_by_id = {r["id"]: r for r in chunks}
+    engine._bm25 = BM25Index.build(chunks)
+    monkeypatch.setattr(config, "CISP_COURSE_EVIDENCE_MODE", True)
+    monkeypatch.setattr(config, "COURSE_SPARSE_BODY_FIRST", False)
+    before = engine.retrieve("key", limit)
+    assert before[0]["id"] != "0"
+    monkeypatch.setattr(config, "COURSE_SPARSE_BODY_FIRST", True)
+    after = engine.retrieve("key", limit)
+    assert len(isolated_cache) == 2
+    assert (after != before) == changes
+    assert (after[0]["id"] == "0") == changes
+    assert sorted(after[:6], key=lambda c: c["id"]) == sorted(before[:6], key=lambda c: c["id"])
+    assert before[6:] == after[6:]
+    assert engine.retrieve("key", limit, domain="a") == before
+    assert engine.retrieve("key", limit, context_pages=[("source", 1)]) == before

@@ -2,6 +2,8 @@
 
 ## 2026-12-20 · 选段协议配对复测
 
+[同窗检索对照](docs/engineering-delivery/selection-contract-20261220/ranking.json) · 稀疏课程应用路径，首轮提前重排丢 2 题，未采用。改为窗口内前移后，80、100、10 题组前六来源全部保留，前两组 MRR@10 分别从 0.7932 到 0.8595、0.7919 到 0.8254。仅可选开启，未测生成质量。
+
 [记录](docs/engineering-delivery/selection-contract-20261220/README.md) · [续接](docs/engineering-delivery/selection-contract-20261220/continuation.json) · [逐题结果](docs/engineering-delivery/selection-contract-20261220/paired.json)。7 道原失败中 3 道恢复严格通过，3 道缺证，1 道仍拒绝。8 道对照均保持严格通过。未达到 15/15 可展示，未接入。原 100 题成绩不改。100 题授权已用 299/300 次，¥5 预算余约 ¥3.70，后续离线。
 
 ## 2026-12-19 · 历史题隔离与证据盲审

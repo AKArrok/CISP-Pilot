@@ -111,7 +111,7 @@ class HybridRetriever:
             f"d{config.DENSE_K}|s{config.SPARSE_K}|rrf{config.RRF_K}|"
             f"fallback_pool{config.DENSE_DEGRADED_SPARSE_K}|"
             f"feature{config.ENABLE_FEATURE_RERANKING}|"
-            f"course_titles{config.CISP_COURSE_EVIDENCE_MODE}|"
+            f"course_titles{config.CISP_COURSE_EVIDENCE_MODE}:{config.COURSE_SPARSE_BODY_FIRST}|"
             f"learned{config.ENABLE_LEARNED_RANKING}:{config.LEARNED_RANKER_QUERY_TYPES}:{config.LEARNED_RANKER_PATH}|"
             f"rerank{config.ENABLE_RERANKING}:{config.RERANK_BACKEND}:{config.RERANK_TOP_K}"
         )
@@ -126,17 +126,19 @@ class HybridRetriever:
         # 逐查询跑召回核心；多变体时 RRF 融合（原查询权重加倍），
         # 单查询路径不做融合，保持既有打分语义零扰动。
         degraded_at_start = self._dense_degraded
-        pool_lists = [self._core_retrieval(
+        first, body_id = self._core_retrieval(
             retrieval_query,
             domain,
             not config.ENABLE_DENSE_RETRIEVAL or self._dense_degraded,
-        )]
+        )
+        pool_lists = [first]
         for variant in variants:
-            pool_lists.append(self._core_retrieval(
+            pool, _ = self._core_retrieval(
                 variant,
                 domain,
                 not config.ENABLE_DENSE_RETRIEVAL or self._dense_degraded,
-            ))
+            )
+            pool_lists.append(pool)
         full = pool_lists[0] if len(pool_lists) == 1 else _merge_pools(pool_lists, k=config.RRF_K)
         # 同一 Parent 的多个 Child 只保留召回排名最高者，避免重复上下文挤占 top-k。
         unique_parents = []
@@ -177,6 +179,13 @@ class HybridRetriever:
         else:
             observe("retrieval_rerank", "disabled")
         results = full[:top_k]
+        if (body_id is not None and not variants and not domain and not context_pages
+                and not config.ENABLE_LEARNED_RANKING and not config.ENABLE_RERANKING):
+            # Only reorder the visible course window. Never displace a source or rescore it.
+            for pos, row in enumerate(results[:6]):
+                if row["id"] == body_id:
+                    results.insert(0, results.pop(pos))
+                    break
         # 首次 dense 故障发生在 cache key 计算之后；不要把 BM25 结果写进 dense key。
         if self._dense_degraded == degraded_at_start:
             # set_json has no backend receipt; this is not a durable-write claim.
@@ -187,7 +196,7 @@ class HybridRetriever:
         return results
 
     def _core_retrieval(self, retrieval_query: str, domain: str | None,
-                        degraded: bool) -> list[dict]:
+                        degraded: bool) -> tuple[list[dict], str | None]:
         """单查询召回核心：dense+BM25 → RRF → 补全元数据 → 域过滤/兜底。"""
         from llms import get_embeddings
 
@@ -217,7 +226,13 @@ class HybridRetriever:
             dense_scores = {}
         sparse_k = config.SPARSE_K if query_vec is not None else config.DENSE_DEGRADED_SPARSE_K
         search = self._bm25.search_with_titles if config.CISP_COURSE_EVIDENCE_MODE else self._bm25.search
-        sparse = search(retrieval_query, sparse_k)
+        body_id = None
+        if config.CISP_COURSE_EVIDENCE_MODE and query_vec is None and config.COURSE_SPARSE_BODY_FIRST:
+            base = self._bm25.search(retrieval_query, len(self._bm25.metadata))
+            body_id = base[0]["id"] if base else None
+            sparse = self._bm25.rank_with_titles(retrieval_query, sparse_k, base)
+        else:
+            sparse = search(retrieval_query, sparse_k)
         fused = _rrf_fuse(dense, sparse, k=config.RRF_K)
         # 统一补全 chunk 元数据（向量库 metadata 只含 id）；
         # dense_score 供回答层做相关性门限判断，不参与排序。
@@ -237,7 +252,7 @@ class HybridRetriever:
                 extra = [c for c in search(retrieval_query, config.SPARSE_K * 2)
                          if c["domain"] == domain and c["id"] not in seen]
                 full.extend(extra[:config.RETRIEVER_K - len(full)])
-        return full
+        return full, body_id
 
 
 if __name__ == "__main__":
