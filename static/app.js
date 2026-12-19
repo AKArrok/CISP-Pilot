@@ -519,6 +519,28 @@ function makeSourceLink(source, page, locator = null, sourceUrl = null) {
   return link;
 }
 
+function citedSources(answer, sources) {
+  const footer = answer.match(/(?:^|\n)【出处】([^\n]+)\s*$/);
+  if (!footer) return [];
+  const result = [];
+  const seen = new Set();
+  for (const entry of footer[1].split("；")) {
+    const match = entry.match(/^\[资料([1-9]\d*)\]/);
+    if (!match) return [];
+    const index = Number(match[1]);
+    const item = sources[index - 1];
+    if (!item || !item.source || (item.page == null && !item.locator)) return [];
+    const location = item.page == null ? `定位【${item.locator}】` : `第${item.page}页`;
+    if (entry !== `[资料${index}]《${item.source}》${location}`) return [];
+    if (!seen.has(index)) result.push({index, item});
+    seen.add(index);
+  }
+  for (const ref of answer.slice(0, footer.index).matchAll(/\[资料(\d+)\]/g)) {
+    if (!seen.has(Number(ref[1]))) return [];
+  }
+  return result;
+}
+
 async function sendChat() {
   if (!threadId || chatHistoryLoading || $("chat-send").disabled) return;
   const epoch = sessionEpoch;
@@ -533,6 +555,9 @@ async function sendChat() {
   $("chat-send").disabled = true;
 
   const sources = [];
+  let cited = [];
+  let excerptOnly = false;
+  let rejected = false;
   let completed = false;
   try {
     const resp = await apiFetch("/chat/stream", {
@@ -574,9 +599,13 @@ async function sendChat() {
         else if (ev.type === "contexts") {
           ev.contexts.forEach(c => sources.push(c));
         }
-        else if (ev.type === "trace") showRequestTrace(ev);
+        else if (ev.type === "trace") {
+          excerptOnly = ev.excerpt_only === true;
+          showRequestTrace(ev);
+        }
         else if (ev.type === "error") {
           showRequestTrace(ev);
+          rejected = ev.code === "course_selection_rejected";
           throw new Error(ev.message);
         }
         else if (ev.type === "done") completed = true;
@@ -584,19 +613,30 @@ async function sendChat() {
       }
     }
     if (!completed) throw new Error("本轮未确认保存，请刷新历史后再试。");
+    cited = citedSources(full, sources);
     bot.innerHTML = renderMarkdown(full.replace(/\n?【出处】[^\n]*$/, ""));
   } catch (e) {
     if (epoch !== sessionEpoch) return;
-    bot.textContent += "\n[连接出错: " + e.message + "]";
+    if (rejected) bot.textContent = e.message;
+    else bot.textContent += "\n[连接出错: " + e.message + "]";
   }
   if (epoch !== sessionEpoch) return;
-  if (sources.length) {
+  if (completed && excerptOnly) {
+    const notice = document.createElement("div");
+    notice.className = "ctx";
+    notice.setAttribute("role", "status");
+    notice.textContent = "部分解释超出所选原文，已撤下。保留的引文可能未完整回答问题，请核对出处。";
+    bot.appendChild(notice);
+  }
+  if (completed && sources.length) {
     const ctx = document.createElement("div");
     ctx.className = "ctx";
-    ctx.append("【出处】");
-    const uniqueSources = [...new Map(sources.map(c => [`${c.source}:${c.page ?? c.locator}`, c])).values()];
-    uniqueSources.slice(0, 4).forEach((c, index) => {
-      if (index) ctx.append("；");
+    ctx.append(cited.length ? "【出处】" : "【检索候选，未核实引用】");
+    const candidates = [...new Map(sources.map(c => [`${c.source}:${c.page ?? c.locator}`, c])).values()];
+    const links = cited.length ? cited : candidates.slice(0, 4).map(item => ({item}));
+    links.forEach(({item: c, index}, position) => {
+      if (position) ctx.append("；");
+      if (index) ctx.append(`[资料${index}]`);
       ctx.appendChild(makeSourceLink(c.source, c.page, c.locator, c.source_url));
     });
     bot.appendChild(ctx);

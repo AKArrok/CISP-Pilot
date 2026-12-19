@@ -285,8 +285,13 @@ async def chat_stream(req: ChatRequest, user: dict = WRITE_DEPENDENCY):
             trace.observe("graph", "completed")
             persisted = save_trace("completed")
             terminal = True
-            yield sse({"type": "trace", "request_id": request_id, "trace_persisted": persisted,
-                       "conversation_commit": trace.snapshot()["conversation_commit"]})
+            snapshot = trace.snapshot()
+            receipt = {"type": "trace", "request_id": request_id, "trace_persisted": persisted,
+                       "conversation_commit": snapshot["conversation_commit"]}
+            if any(e["stage"] == "answer_renderer" and e["outcome"] == "outside_window_excerpt_only"
+                   for e in snapshot["events"]):
+                receipt["excerpt_only"] = True
+            yield sse(receipt)
             yield sse({"type": "done"})
         except (asyncio.CancelledError, GeneratorExit):
             if not terminal:
@@ -299,10 +304,18 @@ async def chat_stream(req: ChatRequest, user: dict = WRITE_DEPENDENCY):
             trace.observe("graph", "failed")
             persisted = save_trace("failed")
             terminal = True
-            logging.exception("Chat failed; completion withheld")
-            yield sse({"type": "error", "message": "本轮未确认完成，请刷新历史后再试。",
-                       "request_id": request_id, "trace_persisted": persisted,
-                       "conversation_commit": trace.snapshot()["conversation_commit"]})
+            from scripts.course_excerpt_answer import CourseSelectionRejected
+
+            error = {"type": "error", "message": "本轮未确认完成，请刷新历史后再试。",
+                     "request_id": request_id, "trace_persisted": persisted,
+                     "conversation_commit": trace.snapshot()["conversation_commit"]}
+            if isinstance(exc, CourseSelectionRejected):
+                logging.warning("Course selection rejected; completion withheld")
+                error.update(code="course_selection_rejected",
+                             message="模型的选段无法与问题或证据逐项对应，已拦截回答。请核对历史，可将多个问题拆开提问。")
+            else:
+                logging.exception("Chat failed; completion withheld")
+            yield sse(error)
         finally:
             current_budget.reset(budget_token)
             current_trace.reset(token)

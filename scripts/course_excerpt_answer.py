@@ -31,6 +31,10 @@ COURSE_SELECTION_EMPTY_RANGES_BAN = (
 _PROTOCOL_VIOLATION = "Model output violated the frozen protocol:"
 
 
+class CourseSelectionRejected(ValueError):
+    """Model output cannot be bound to the supplied question or its evidence."""
+
+
 def _protocol_violation(reason: str) -> ValueError:
     """Build the protocol error and leave a trace outcome for every call site.
 
@@ -40,7 +44,7 @@ def _protocol_violation(reason: str) -> ValueError:
     the application's render_selection_with_receipt wrapper (2026-12-05 batch B
     CISP-06-02: rejection correct, trace outcome missing).
     """
-    error = ValueError(f"{_PROTOCOL_VIOLATION} {reason}")
+    error = CourseSelectionRejected(f"{_PROTOCOL_VIOLATION} {reason}")
     observe("answer_renderer", "empty_ranges_with_explanation")
     return error
 
@@ -218,7 +222,8 @@ def render_course_question_parts(raw: str, question: str, contexts: list[dict], 
         ask = part["ask"]
         position = question.find(ask, offset)
         if position < 0 or any(marker in ask for marker in ("[资料", "【出处】", "\n", "\r")):
-            raise ValueError("Question anchors must be original and ordered")
+            observe("answer_renderer", "invalid_question_anchor")
+            raise CourseSelectionRejected("Question anchors must be original and ordered")
         offset = position + len(ask)
         rows.append(f"{index}. 本问「{ask}」")
         excerpts = _course_line_excerpts(part["ranges"], contexts)

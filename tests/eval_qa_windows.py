@@ -2,10 +2,12 @@
 from collections import Counter
 import json
 from pathlib import Path
+import re
 
 from agents.course_evidence import LINE_SYSTEM, course_relation_questions
 from agents.sources import citation_is_verifiable
 from retrieval.bm25 import BM25Index
+from scripts.qa_inventory import PRIVATE, write
 from scripts.course_excerpt_answer import (
     explanation_window_violations, number_course_contexts, render_course_question_parts,
 )
@@ -82,5 +84,22 @@ def report():
     return dict(n=len(rows), totals=dict(counts), rows=rows)
 
 
+def browser_packet():
+    rows = []
+    for i, (_, contexts, _, answer) in enumerate(replay(), 1):
+        if answer:
+            refs = re.findall(r"\[资料(\d+)\]", answer.split("【出处】")[0])
+            rows.append(dict(index=i, answer=answer, expected=list(dict.fromkeys(map(int, refs))),
+                             sources=[dict(source=c["source"], page=c["page"]) for c in contexts]))
+    return rows
+
+
 if __name__ == "__main__":
-    print(json.dumps(report(), indent=2))
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--browser", action="store_true")
+    if parser.parse_args().browser:
+        write(PRIVATE / "citation-replay.json", browser_packet())
+    else:
+        print(json.dumps(report(), indent=2))
