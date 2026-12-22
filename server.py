@@ -22,6 +22,7 @@ from agents.graph import SessionStore
 from storage import cache
 from storage.evaluation_http import router as evaluation_router
 from storage.data_http import router as data_router
+from storage import trends_http
 from storage.http_auth import (
     USER_DEPENDENCY, WRITE_DEPENDENCY, require_thread, require_diagnostic,
     router as auth_router, validate_origin_config,
@@ -74,6 +75,7 @@ app = FastAPI(title="CISP 备考问答机器人", lifespan=lifespan,
 app.include_router(auth_router)
 app.include_router(evaluation_router)
 app.include_router(data_router)
+app.include_router(trends_http.router)
 
 
 @app.middleware("http")
@@ -472,7 +474,10 @@ def diagnostic_report(session_id: str, user: dict = USER_DEPENDENCY):
 def api_stats(thread_id: str, user: dict = USER_DEPENDENCY):
     require_thread(thread_id, user)
     from quiz import get_stats
-    return get_stats(thread_id)
+    stats = get_stats(thread_id)
+    if trends_http.enabled():
+        return {**stats, "trend_enabled": True}
+    return stats
 
 
 @app.get("/api/attributions")

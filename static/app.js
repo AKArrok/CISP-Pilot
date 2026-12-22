@@ -57,6 +57,7 @@ async function responsePayload(response) {
 }
 
 function resetBusinessState() {
+  window.courseTrends?.reset();
   resetRequestTrace();
   chatHistoryLoading = false;
   resetDiagnosticRequests();
@@ -196,6 +197,7 @@ function selectThread(id) {
   showAccount();
   if (threadId) {
     initDomains();
+    if (!$("quiz-panel").classList.contains("hidden") && serviceReady) void loadStats();
     void loadDiagnosticList();
     void loadChatHistory();
   }
@@ -1180,6 +1182,7 @@ async function choose(letter, el) {
     related.appendChild(item);
   }
   $("q-feedback").classList.remove("hidden");
+  window.courseTrends?.refresh();
   if (diagnosticMode && result.status === "completed") {
     renderDiagnosticReport(result.report);
     void loadDiagnosticList(true);
@@ -1619,6 +1622,8 @@ async function loadStats({refreshAttributionReview = true} = {}) {
   try {
     const s = await (await apiFetch(`/api/stats?thread_id=${encodeURIComponent(threadId)}`)).json();
     if (epoch !== sessionEpoch) return;
+    if (s.trend_enabled) window.courseTrends?.connect(threadId, apiFetch);
+    else window.courseTrends?.reset();
     if (!s.total_attempts) {
       const counts = s.attribution_status_counts || {};
       const pending = (s.pending_calibrations || []).length;

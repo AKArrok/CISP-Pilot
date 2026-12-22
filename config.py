@@ -100,6 +100,11 @@ CISP_COURSE_EVIDENCE_MODE = os.getenv("CISP_COURSE_EVIDENCE_MODE", "false").lowe
 COURSE_SPARSE_BODY_FIRST = os.getenv("COURSE_SPARSE_BODY_FIRST", "false").lower() == "true"
 # New diagnostics only. Existing sessions retain their original probe order.
 DIAGNOSTIC_SHUFFLE_CONTROLS = os.getenv("DIAGNOSTIC_SHUFFLE_CONTROLS", "false").lower() == "true"
+try:
+    ANALYTICS_PORT = int(os.getenv("ANALYTICS_PORT", ""))
+except ValueError:
+    ANALYTICS_PORT = None
+ANALYTICS_TOKEN = os.getenv("ANALYTICS_TOKEN", "")
 DENSE_K = int(os.getenv("DENSE_K", "10"))
 SPARSE_K = int(os.getenv("SPARSE_K", "20"))
 RRF_K = int(os.getenv("RRF_K", "20"))

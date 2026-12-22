@@ -6,6 +6,7 @@
 <title>CISP 备考助手</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="trends.css?v=1">
 </head>
 <body>
 <header>
@@ -127,6 +128,29 @@
     </div>
   </section>
 
+  <section id="trends" class="card" hidden aria-labelledby="trend-heading">
+    <div class="trend-head">
+      <div><h3 id="trend-heading">练习趋势</h3><small>当前线程 · 仅含已计入画像的作答 · 北京时间</small></div>
+      <div id="trend-periods" role="group" aria-label="统计范围">
+        <button type="button" data-days="7" aria-pressed="true">近 7 天</button>
+        <button type="button" data-days="30" aria-pressed="false">近 30 天</button>
+      </div>
+    </div>
+    <div id="trend-status" role="status"></div>
+    <button id="trend-retry" type="button" hidden>重新加载</button>
+    <div id="trend-content" hidden>
+      <dl id="trend-numbers"></dl>
+      <div class="trend-head"><strong>每日作答</strong><span class="trend-legend">答对 <i></i> 答错</span></div>
+      <div id="trend-chart" role="group" aria-label="各日练习详情"></div>
+      <div class="trend-navigator">
+        <button type="button" id="trend-prev" aria-label="前一天">‹</button>
+        <div id="trend-day" aria-live="polite"></div>
+        <button type="button" id="trend-next" aria-label="后一天">›</button>
+      </div>
+      <div class="trend-head"><strong>知识域</strong><small>按答错次数排序</small></div>
+      <div id="trend-domains"></div>
+    </div>
+  </section>
   <section id="quiz-stats" class="card">
     <h3>📊 薄弱点画像</h3>
     <div id="stats-summary"></div>
@@ -172,6 +196,7 @@
   </section>
 </main>
 
-<script src="app.js?v=19"></script>
+<script src="trends.js?v=1"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

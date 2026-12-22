@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-22 · Java / MySQL 学习趋势
+
+[离线演示](docs/engineering-delivery/java-mysql-20261222/demo.html) · [执行与验收](docs/engineering-delivery/java-mysql-20261222/README.md) · [续接](docs/engineering-delivery/java-mysql-20261222/continuation.json) · [模块说明](learning-analytics/README.md)。Java 21 统计、MySQL 8 覆盖索引、刷题页 7 / 30 天趋势已完成本机合成测试。逐日与域汇总一致，验证回执重放、越权、空线程、服务故障及手机端。6 万行基准的 7 天 SQL P95 为 47.28 → 0.98 ms，批插耗时上升。默认关闭，未迁移业务库。下一项为验证高并发读写下的答题尾延迟和故障隔离，不能从单连接 SQL 推断。
+
 ## 2026-12-20 · 公开检索解释实验
 
 [单文件演示](docs/engineering-delivery/retrieval-lab-20261220/lab.html) · [验收与复算](docs/engineering-delivery/retrieval-lab-20261220/README.md) · [续接](docs/engineering-delivery/retrieval-lab-20261220/continuation.json)。冻结 NIST 32 道开发题，双语检索 31 题首位、32 题前二命中目标来源。205 次逐词屏蔽中有 7 次目标跌出前二，涉及 5 题。只解释来源排名，未做答案验收。

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CISP Pilot · 从练习记录到查询计划</title>
+<style>
+:root { --primary:#1a5fb4; --bg:#f4f6f9; --border:#d8dee4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { margin:auto; max-width:860px; padding:26px 16px; background:var(--bg); color:#192e48; font-family:system-ui,sans-serif; }
+.card { background:white; border:1px solid var(--border); border-radius:10px; padding:16px; }
+h1 { margin:7px 0; font-size:clamp(22px,4vw,30px); }
+h2 { font-size:18px; } h3 { margin:12px 0; font-size:15px; }
+p { font-size:14px; line-height:1.75; color:#485b72; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-variant-numeric:tabular-nums; font-size:14px; }
+th, td { border-bottom:1px solid #dde6ef; text-align:right; padding:9px 0; }
+th:first-child { text-align:left; } tbody tr:last-child { color:#116d64; }
+summary { color:var(--primary); cursor:pointer; font-size:14px; margin:14px 0; }
+pre { overflow-wrap:anywhere; white-space:pre-wrap; font-size:12px; padding:12px; background:#eff4fa; }
+#trends {
+  --hit: #147d76;
+  --miss: #e89246;
+  margin: 14px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#trends[hidden], #trends [hidden] { display: none; }
+#trends h3 { font-size: 18px; margin: 0 0 4px; }
+#trends small, #trends dt, .trend-legend { color: #526278; font-size: 12px; }
+.trend-head { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+#trend-periods { display: flex; background: var(--bg); border-radius: 8px; padding: 3px; }
+#trends button { border: none; background: transparent; color: #40536a; border-radius: 6px; cursor: pointer; padding: 7px 13px; }
+#trends button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+#trend-periods [aria-pressed=true], #trends #trend-retry { background: var(--primary); color: white; }
+#trend-status:not(:empty) { padding: 15px 0 8px; color: #526278; }
+#trend-numbers { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0; padding: 14px 0; background: #f2f7fc; border-radius: 10px; }
+#trend-numbers div { text-align: center; }
+#trend-numbers div + div { border-left: 1px solid #d7e4ef; }
+#trend-numbers dd { color: #153b68; font-size: clamp(18px, 4vw, 25px); font-weight: 600; margin-top: 3px; }
+.trend-legend::before, .trend-legend i { content: ""; width: 10px; height: 10px; background: var(--hit); display: inline-block; border-radius: 2px; }
+.trend-legend i { background: var(--miss); margin-left: 10px; }
+#trend-chart { display: flex; margin: 12px 0 7px; }
+#trend-chart button { flex: 1; min-width: 0; padding: 4px 0; }
+#trend-chart button:hover, #trend-chart button[aria-pressed=true] { background: #eaf2fb; }
+#trend-chart button > span {
+  display: flex; flex-direction: column-reverse; align-items: center; height: 108px;
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(to top, transparent 0 34px, #e1e9ef 34px 35px);
+}
+#trend-chart i { width: min(58%, 32px); background: var(--hit); }
+#trend-chart i + i { background: var(--miss); }
+#trend-chart small { display: block; height: 16px; margin-top: 5px; font-size: 11px; }
+#trend-chart[data-days="30"] small { width: max-content; position: relative; left: 50%; transform: translateX(-50%); }
+#trend-chart[data-days="30"] button:first-child small { left: 0; transform: none; }
+#trend-chart[data-days="30"] button:last-child small { left: 100%; transform: translateX(-100%); }
+.trend-navigator { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 10px 0 16px; }
+#trends .trend-navigator button { width: 40px; height: 40px; background: var(--bg); color: var(--primary); font-size: 21px; padding: 0; }
+#trends .trend-navigator button:disabled { opacity: .45; cursor: default; }
+#trend-day { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; color: #355574; font-size: 13px; width: min(380px, calc(100% - 92px)); }
+#trend-domains > div {
+  display: grid; grid-template-columns: 1.2fr 2fr 105px 62px; gap: 10px;
+  align-items: center; text-align: right; margin-top: 12px; font-size: 13px;
+}
+#trend-domains b { text-align: left; overflow-wrap: anywhere; font-weight: 500; }
+#trend-domains span:first-of-type { background: #e4edf3; border-radius: 6px; overflow: hidden; }
+#trend-domains i { display: block; height: 7px; background: var(--hit); }
+#trend-domains span:last-of-type { color: #526278; }
+@media (max-width: 560px) {
+  #trend-domains > div { grid-template-columns: 1fr auto 54px; gap: 6px; }
+  #trend-domains span:first-of-type { grid-column: 1 / -1; grid-row: 2; }
+  #trend-day { font-size: 12px; }
+}
+
+</style>
+<main>
+<b style="color:#1a5fb4">CISP Pilot · Java 21 / Spring Boot / MySQL 8</b>
+<h1>从练习记录到查询计划</h1>
+<p>切换周期，查看合成账号的作答分布和下方对应的数据库实验。页面离线回放已验证的接口数据，不连接服务。</p>
+<section id="trends" class="card" hidden aria-labelledby="trend-heading">
+    <div class="trend-head">
+      <div><h3 id="trend-heading">练习趋势</h3><small>当前线程 · 仅含已计入画像的作答 · 北京时间</small></div>
+      <div id="trend-periods" role="group" aria-label="统计范围">
+        <button type="button" data-days="7" aria-pressed="true">近 7 天</button>
+        <button type="button" data-days="30" aria-pressed="false">近 30 天</button>
+      </div>
+    </div>
+    <div id="trend-status" role="status"></div>
+    <button id="trend-retry" type="button" hidden>重新加载</button>
+    <div id="trend-content" hidden>
+      <dl id="trend-numbers"></dl>
+      <div class="trend-head"><strong>每日作答</strong><span class="trend-legend">答对 <i></i> 答错</span></div>
+      <div id="trend-chart" role="group" aria-label="各日练习详情"></div>
+      <div class="trend-navigator">
+        <button type="button" id="trend-prev" aria-label="前一天">‹</button>
+        <div id="trend-day" aria-live="polite"></div>
+        <button type="button" id="trend-next" aria-label="后一天">›</button>
+      </div>
+      <div class="trend-head"><strong>知识域</strong><small>按答错次数排序</small></div>
+      <div id="trend-domains"></div>
+    </div>
+  </section>
+<article class="card">
+
+        <section id="sql-7" hidden>
+          <h2>近 7 天的聚合查询</h2>
+          <table><thead><tr><th>MySQL 8</th><th>P50 · ms</th><th>P95 · ms</th></tr></thead>
+          <tbody><tr><th scope="row">原有索引</th><td>45.11</td><td>47.28</td></tr><tr><th scope="row">新增联合索引</th><td>0.83</td><td>0.98</td></tr></tbody></table>
+          <details><summary>展开 EXPLAIN ANALYZE 执行计划</summary><h3>原有索引</h3><pre>-&gt; Table scan on &lt;temporary&gt;  (actual time=51.7..51.7 rows=14 loops=1)
+    -&gt; Aggregate using temporary table  (actual time=51.7..51.7 rows=14 loops=1)
+        -&gt; Nested loop left join  (cost=3263 rows=29986) (actual time=0.19..51.3 rows=506 loops=1)
+            -&gt; Rows fetched before execution  (cost=0..0 rows=1) (actual time=200e-6..200e-6 rows=1 loops=1)
+            -&gt; Filter: ((a.attribution_status = &#x27;confirmed&#x27;) and (a.thread_id = &#x27;long&#x27;) and (cast(a.thread_id as char charset binary) = &lt;cache&gt;(cast(&#x27;long&#x27; as char charset binary))) and (a.answered_at &gt;= 1797350400) and (a.answered_at &lt; 1797955200) and (a.domain is not null))  (cost=3263 rows=29986) (actual time=0.189..51.3 rows=506 loops=1)
+                -&gt; Index lookup on a using ix_learner_attempts_profile_applied (profile_applied=1)  (cost=3263 rows=29986) (actual time=0.185..46.9 rows=56470 loops=1)</pre><h3>新增联合索引</h3><pre>-&gt; Table scan on &lt;temporary&gt;  (actual time=0.459..0.46 rows=14 loops=1)
+    -&gt; Aggregate using temporary table  (actual time=0.458..0.458 rows=14 loops=1)
+        -&gt; Nested loop left join  (cost=130 rows=506) (actual time=0.0235..0.244 rows=506 loops=1)
+            -&gt; Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)
+            -&gt; Filter: ((a.profile_applied = 1) and (a.attribution_status = &#x27;confirmed&#x27;) and (a.thread_id = &#x27;long&#x27;) and (cast(a.thread_id as char charset binary) = &lt;cache&gt;(cast(&#x27;long&#x27; as char charset binary))) and (a.answered_at &gt;= 1797350400) and (a.answered_at &lt; 1797955200) and (a.domain is not null))  (cost=130 rows=506) (actual time=0.0218..0.227 rows=506 loops=1)
+                -&gt; Covering index range scan on a using ix_attempt_window over (thread_id = &#x27;long&#x27; AND attribution_status = &#x27;confirmed&#x27; AND profile_applied = 1 AND 1797350400 &lt;= answered_at &lt; 1797955200)  (cost=130 rows=506) (actual time=0.0191..0.154 rows=506 loops=1)</pre></details>
+        </section>
+        <section id="sql-30" hidden>
+          <h2>近 30 天的聚合查询</h2>
+          <table><thead><tr><th>MySQL 8</th><th>P50 · ms</th><th>P95 · ms</th></tr></thead>
+          <tbody><tr><th scope="row">原有索引</th><td>45.83</td><td>48.94</td></tr><tr><th scope="row">新增联合索引</th><td>2.24</td><td>2.43</td></tr></tbody></table>
+          <details><summary>展开 EXPLAIN ANALYZE 执行计划</summary><h3>原有索引</h3><pre>-&gt; Table scan on &lt;temporary&gt;  (actual time=47.8..47.8 rows=60 loops=1)
+    -&gt; Aggregate using temporary table  (actual time=47.8..47.8 rows=60 loops=1)
+        -&gt; Nested loop left join  (cost=3263 rows=29986) (actual time=0.0952..46.7 rows=2164 loops=1)
+            -&gt; Rows fetched before execution  (cost=0..0 rows=1) (actual time=200e-6..300e-6 rows=1 loops=1)
+            -&gt; Filter: ((a.attribution_status = &#x27;confirmed&#x27;) and (a.thread_id = &#x27;long&#x27;) and (cast(a.thread_id as char charset binary) = &lt;cache&gt;(cast(&#x27;long&#x27; as char charset binary))) and (a.answered_at &gt;= 1795363200) and (a.answered_at &lt; 1797955200) and (a.domain is not null))  (cost=3263 rows=29986) (actual time=0.0941..46.6 rows=2164 loops=1)
+                -&gt; Index lookup on a using ix_learner_attempts_profile_applied (profile_applied=1)  (cost=3263 rows=29986) (actual time=0.0916..42.1 rows=56470 loops=1)</pre><h3>新增联合索引</h3><pre>-&gt; Table scan on &lt;temporary&gt;  (actual time=1.9..1.91 rows=60 loops=1)
+    -&gt; Aggregate using temporary table  (actual time=1.9..1.9 rows=60 loops=1)
+        -&gt; Nested loop left join  (cost=554 rows=2164) (actual time=0.0358..1 rows=2164 loops=1)
+            -&gt; Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)
+            -&gt; Filter: ((a.profile_applied = 1) and (a.attribution_status = &#x27;confirmed&#x27;) and (a.thread_id = &#x27;long&#x27;) and (cast(a.thread_id as char charset binary) = &lt;cache&gt;(cast(&#x27;long&#x27; as char charset binary))) and (a.answered_at &gt;= 1795363200) and (a.answered_at &lt; 1797955200) and (a.domain is not null))  (cost=554 rows=2164) (actual time=0.035..0.936 rows=2164 loops=1)
+                -&gt; Covering index range scan on a using ix_attempt_window over (thread_id = &#x27;long&#x27; AND attribution_status = &#x27;confirmed&#x27; AND profile_applied = 1 AND 1795363200 &lt;= answered_at &lt; 1797955200)  (cost=554 rows=2164) (actual time=0.0333..0.631 rows=2164 loops=1)</pre></details>
+        </section>
+<p>查询数据来自另一组 6 万条合成作答。单连接预热后测量 30 次，建索引前后返回结果一致。批插 1,000 条的中位耗时从 15.12 增至 17.76 ms，未计事务提交。以上均为本机 SQL 测量。</p>
+</article></main>
+<script>
+/* Uses the existing authenticated request path. Results never survive a thread switch. */
+window.courseTrends = (() => {
+  const byId = id => document.getElementById("trend-" + id);
+  const panel = document.getElementById("trends");
+  let active, request, controller, days = 7;
+  const accuracy = (correct, count) => count ? (100 * correct / count).toFixed(1) + "%" : "—";
+  const node = (type, text) => {
+    const el = document.createElement(type);
+    el.textContent = text;
+    return el;
+  };
+
+  function clear() {
+    controller?.abort();
+    byId("content").hidden = byId("retry").hidden = true;
+    for (const id of ["numbers", "chart", "domains", "day", "status"]) byId(id).replaceChildren();
+    for (const button of byId("periods").children) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.days) === days));
+    }
+  }
+
+  function render({daily, domains}) {
+    const total = daily.reduce((sum, row) => sum + row.attempts, 0);
+    const correct = daily.reduce((sum, row) => sum + row.correct, 0);
+    const peak = Math.max(...daily.map(row => row.attempts));
+    byId("status").textContent = total ? "" : "这段时间还没有计入画像的作答。";
+    if (!total) return;
+    for (const [title, value] of [["作答次数", total], ["正确率", accuracy(correct, total)],
+        ["练习天数", daily.filter(row => row.attempts).length + " / " + days]]) {
+      const block = document.createElement("div");
+      block.append(node("dt", title), node("dd", value));
+      byId("numbers").append(block);
+    }
+    const chart = byId("chart");
+    chart.dataset.days = days;
+    let selected;
+    function step(delta) {
+      chart.children[selected + delta]?.onclick();
+    }
+    byId("prev").onclick = () => step(-1);
+    byId("next").onclick = () => step(1);
+    for (const [index, day] of daily.entries()) {
+      const {date, attempts, correct} = day;
+      const text = date + "　作答 " + attempts + " 次，答对 " + correct + " 次，正确率 " + accuracy(correct, attempts);
+      const bar = document.createElement("button");
+      bar.type = "button";
+      bar.title = text;
+      bar.setAttribute("aria-label", text);
+      const label = days === 7 || [0, 9, 19, 29].includes(index) ? date.slice(5).replace("-", "/") : "";
+      const tower = document.createElement("span");
+      for (const count of [correct, attempts - correct]) {
+        const seg = document.createElement("i");
+        seg.style.height = (count * 100 / peak) + "%";
+        tower.append(seg);
+      }
+      bar.append(tower, node("small", label));
+      bar.onclick = bar.onfocus = () => {
+        selected = index;
+        byId("prev").disabled = index === 0;
+        byId("next").disabled = index === daily.length - 1;
+        byId("day").replaceChildren(node("span", date), node("span", text.slice(date.length).trim()));
+        for (const b of chart.children) b.setAttribute("aria-pressed", String(b === bar));
+      };
+      chart.append(bar);
+    }
+    chart.lastElementChild.onclick();
+    for (const domain of domains) {
+      const row = document.createElement("div");
+      const track = document.createElement("span");
+      const fill = document.createElement("i");
+      fill.style.width = (100 * domain.correct / domain.attempts) + "%";
+      track.append(fill);
+      row.append(node("b", domain.name), track,
+          node("span", "答错 " + (domain.attempts - domain.correct) + " / " + domain.attempts),
+          node("strong", accuracy(domain.correct, domain.attempts)));
+      byId("domains").append(row);
+    }
+    byId("content").hidden = false;
+  }
+
+  async function refresh() {
+    if (!active) return;
+    clear();
+    const current = controller = new AbortController();
+    byId("status").textContent = "正在读取练习记录…";
+    try {
+      const res = await request("/api/stats/trend?" + new URLSearchParams({thread_id: active, days}),
+        {cache: "no-store", signal: current.signal});
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      if (!current.signal.aborted) render(data);
+    } catch {
+      if (current.signal.aborted) return;
+      byId("status").textContent = "趋势暂时不可用，仍可继续练习。";
+      byId("retry").hidden = false;
+    }
+  }
+
+  for (const button of byId("periods").children) button.onclick = () => {
+    days = Number(button.dataset.days);
+    void refresh();
+  };
+  byId("retry").onclick = refresh;
+  return {
+    connect(id, fetcher) {
+      active = id;
+      request = fetcher;
+      panel.hidden = false;
+      void refresh();
+    },
+    refresh,
+    reset() {
+      active = request = null;
+      panel.hidden = true;
+      days = 7;
+      clear();
+    },
+  };
+})();
+
+const snapshots = {"7": {"daily": [{"date": "2026-12-16", "attempts": 11, "correct": 9}, {"date": "2026-12-17", "attempts": 3, "correct": 2}, {"date": "2026-12-18", "attempts": 0, "correct": 0}, {"date": "2026-12-19", "attempts": 15, "correct": 12}, {"date": "2026-12-20", "attempts": 8, "correct": 7}, {"date": "2026-12-21", "attempts": 14, "correct": 11}, {"date": "2026-12-22", "attempts": 8, "correct": 6}], "domains": [{"name": "信息安全管理", "attempts": 15, "correct": 10}, {"name": "网络安全", "attempts": 13, "correct": 9}, {"name": "软件安全开发", "attempts": 15, "correct": 13}, {"name": "业务连续性", "attempts": 14, "correct": 13}, {"name": "信息安全保障", "attempts": 1, "correct": 1}, {"name": "边界样本", "attempts": 1, "correct": 1}]}, "30": {"daily": [{"date": "2026-11-23", "attempts": 16, "correct": 13}, {"date": "2026-11-24", "attempts": 8, "correct": 6}, {"date": "2026-11-25", "attempts": 14, "correct": 12}, {"date": "2026-11-26", "attempts": 7, "correct": 6}, {"date": "2026-11-27", "attempts": 13, "correct": 10}, {"date": "2026-11-28", "attempts": 6, "correct": 5}, {"date": "2026-11-29", "attempts": 12, "correct": 9}, {"date": "2026-11-30", "attempts": 0, "correct": 0}, {"date": "2026-12-01", "attempts": 11, "correct": 9}, {"date": "2026-12-02", "attempts": 4, "correct": 3}, {"date": "2026-12-03", "attempts": 10, "correct": 8}, {"date": "2026-12-04", "attempts": 3, "correct": 2}, {"date": "2026-12-05", "attempts": 9, "correct": 8}, {"date": "2026-12-06", "attempts": 15, "correct": 12}, {"date": "2026-12-07", "attempts": 8, "correct": 6}, {"date": "2026-12-08", "attempts": 14, "correct": 11}, {"date": "2026-12-09", "attempts": 0, "correct": 0}, {"date": "2026-12-10", "attempts": 13, "correct": 11}, {"date": "2026-12-11", "attempts": 6, "correct": 5}, {"date": "2026-12-12", "attempts": 12, "correct": 9}, {"date": "2026-12-13", "attempts": 5, "correct": 4}, {"date": "2026-12-14", "attempts": 11, "correct": 9}, {"date": "2026-12-15", "attempts": 5, "correct": 5}, {"date": "2026-12-16", "attempts": 11, "correct": 9}, {"date": "2026-12-17", "attempts": 3, "correct": 2}, {"date": "2026-12-18", "attempts": 0, "correct": 0}, {"date": "2026-12-19", "attempts": 15, "correct": 12}, {"date": "2026-12-20", "attempts": 8, "correct": 7}, {"date": "2026-12-21", "attempts": 14, "correct": 11}, {"date": "2026-12-22", "attempts": 8, "correct": 6}], "domains": [{"name": "网络安全", "attempts": 64, "correct": 49}, {"name": "信息安全管理", "attempts": 65, "correct": 51}, {"name": "业务连续性", "attempts": 64, "correct": 53}, {"name": "软件安全开发", "attempts": 64, "correct": 53}, {"name": "信息安全保障", "attempts": 1, "correct": 1}, {"name": "边界样本", "attempts": 3, "correct": 3}]}};
+window.courseTrends.connect("synthetic", async url => {
+  const days = new URL(url, location.href).searchParams.get("days");
+  for (const period of ["7","30"]) document.getElementById("sql-" + period).hidden = period !== days;
+  return {ok:true, json: async () => snapshots[days]};
+});
+</script></html>

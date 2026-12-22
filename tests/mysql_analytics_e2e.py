@@ -1,0 +1,306 @@
+"""Opt-in end-to-end test. Only synthetic fixtures and disposable loopback services."""
+
+from collections import Counter
+from contextlib import ExitStack
+from datetime import datetime, timedelta
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import time
+
+import httpx
+import pymysql
+
+from tests.linux_runtime_smoke import copy_application, request, stop, wait_ready
+from tests.mysql_analytics_smoke import (
+    DDL,
+    MODULE,
+    ROOT,
+    ZONE,
+    insert_rows,
+    instance,
+    migrate,
+    port,
+)
+
+
+def reader(db, work, number, password):
+    with db.cursor() as cur:
+        for statement in DDL.read_text("utf8").split(";"):
+            if statement.strip():
+                cur.execute(statement)
+        cur.execute("CREATE USER 'trend_reader'@'127.0.0.1' IDENTIFIED BY %s", (password,))
+        for table, columns in [
+            ("threads", "id,owner_user_id"),
+            (
+                "learner_attempts",
+                "thread_id,domain,correct,attribution_status,profile_applied,answered_at",
+            ),
+        ]:
+            cur.execute(
+                f"GRANT SELECT ({columns}) ON analytics_demo.{table} TO 'trend_reader'@'127.0.0.1'"
+            )
+    with (
+        pymysql.connect(
+            host="127.0.0.1",
+            port=number,
+            user="trend_reader",
+            password=password,
+            database="analytics_demo",
+            ssl_ca=str(work / "mysql/ca.pem"),
+            ssl_verify_cert=True,
+            ssl_verify_identity=False,
+        ) as conn,
+        conn.cursor() as cur,
+    ):
+        for statement in [
+            "SELECT choice FROM learner_attempts LIMIT 0",
+            "UPDATE learner_attempts SET correct=0 WHERE 1=0",
+        ]:
+            try:
+                cur.execute(statement)
+            except pymysql.Error as exc:
+                assert exc.args[0] in (1142, 1143)
+            else:
+                raise AssertionError("excessive reader permissions")
+
+
+def seed(db, thread):
+    end = datetime.now(ZONE).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+    midnight = int(end.timestamp())
+    domains = ["网络安全", "信息安全管理", "软件安全开发", "业务连续性"]
+    rows = [
+        (
+            thread,
+            domains[(i + j) % 4],
+            (i + 2 * j) % 5 != 0,
+            midnight - 86400 * i - 1 - j,
+            "confirmed",
+            1,
+        )
+        for i in range(30)
+        if i % 9 != 4
+        for j in range(3 + (7 * i + 4) % 13)
+    ]
+    rows.extend(
+        (thread, "边界样本", 1, midnight - offset, "confirmed", 1)
+        for offset in (0, 604800, 604801, 2592000, 2592001)
+    )
+    rows.extend(
+        (thread, d, 1, midnight - 1, status, applied)
+        for d, status, applied in [
+            ("待定", "probable", 1),
+            ("排除", "confirmed", 0),
+            (None, "confirmed", 1),
+        ]
+    )
+    with db.cursor() as cur:
+        insert_rows(cur, rows)
+    return end.date()
+
+
+def verify(db, thread, end, days, data):
+    start = end - timedelta(days=days)
+    totals, correct, subjects, hits = Counter(), Counter(), Counter(), Counter()
+    with db.cursor() as cur:
+        cur.execute(
+            "SELECT domain,correct,answered_at,attribution_status,profile_applied FROM learner_attempts WHERE thread_id=%s",
+            (thread,),
+        )
+        for name, ok, ts, status, applied in cur:
+            day = datetime.fromtimestamp(ts, ZONE).date()
+            if name is not None and status == "confirmed" and applied and start <= day < end:
+                totals[day] += 1
+                correct[day] += ok
+                subjects[name] += 1
+                hits[name] += ok
+    assert data["daily"] == [
+        dict(date=d.isoformat(), attempts=totals[d], correct=correct[d])
+        for d in (start + timedelta(days=i) for i in range(days))
+    ]
+    assert data["domains"] == [
+        dict(name=n, attempts=subjects[n], correct=hits[n])
+        for n in sorted(subjects, key=lambda n: (hits[n] - subjects[n], n))
+    ]
+    print("days", days, "attempts", sum(totals.values()), "correct", sum(correct.values()))
+
+
+def exercise(db, owner, other, internal, origin, token, java):
+    creds = dict(username="demo-" + secrets.token_hex(6), password=secrets.token_urlsafe(24))
+    users = []
+    for client, account in [
+        (owner, creds),
+        (other, {**creds, "username": "second-" + secrets.token_hex(6)}),
+    ]:
+        request(client, "POST", "/api/auth/register", 201, json=account)
+        login = request(client, "POST", "/api/auth/login", json=account).json()
+        client.headers["X-CSRF-Token"] = login["csrf_token"]
+        users.append(login["user"]["id"])
+    thread, second = [request(owner, "POST", "/api/threads", 201).json()["id"] for _ in range(2)]
+    path = "/api/stats/trend"
+    params = dict(thread_id=thread)
+    assert request(owner, "GET", "/api/stats", params=params).json()["trend_enabled"]
+    request(other, "GET", path, 404, params=params, headers={"X-Owner-Id": users[0]})
+    request(
+        internal,
+        "GET",
+        "/internal/trends",
+        404,
+        params=dict(thread=thread, days=7),
+        headers={"X-Owner-Id": users[1], "X-Analytics-Key": token},
+    )
+    request(owner, "GET", path, 422, params=dict(**params, days=31))
+    empty = request(owner, "GET", path, params=params).json()
+    assert (
+        not empty["domains"]
+        and len(empty["daily"]) == 7
+        and not any(d["attempts"] for d in empty["daily"])
+    )
+    payload = dict(
+        **params, question_id="demo-q-01-1", choice="A", submission_id="analytics-smoke-1"
+    )
+    receipt = request(owner, "POST", "/quiz/answer", json=payload).json()
+    assert request(owner, "POST", "/quiz/answer", json=payload).json() == receipt
+    assert (
+        sum(d["attempts"] for d in request(owner, "GET", path, params=params).json()["daily"]) == 1
+    )
+    end = seed(db, thread)
+    aggregates = {}
+    for days in [7, 30]:
+        res = request(owner, "GET", path, params=dict(**params, days=days))
+        assert "no-store" in res.headers["cache-control"]
+        verify(db, thread, end, days, res.json())
+        aggregates[str(days)] = res.json()
+    subprocess.run(
+        ["node", "tests/browser_mysql_analytics.cjs"],
+        cwd=ROOT,
+        check=True,
+        timeout=90,
+        input=json.dumps(dict(**creds, origin=origin, thread=thread, second=second)).encode(),
+    )
+    stop(java)
+    request(owner, "GET", path, 503, params=params)
+    request(owner, "GET", "/api/stats", params=params)
+    request(owner, "POST", "/quiz/answer", json={**payload, "submission_id": "analytics-smoke-2"})
+    if output := os.getenv("QA_TREND_AGGREGATES"):
+        with Path(output).open("x", encoding="utf8") as out:
+            json.dump(aggregates, out, ensure_ascii=False, indent=2)
+            out.write("\n")
+    print("PASS reader, authorization, replay, boundaries, browser, outage and subsequent answer")
+
+
+def run(work, db, settings, number):
+    python = [sys.executable, "-B"]
+    java_port, web_port = port(), port()
+    origin = f"http://127.0.0.1:{web_port}"
+    app = work / "app"
+    copy_application(ROOT, app)
+    env = {
+        k: os.environ[k]
+        for k in ("PATH", "SYSTEMROOT", "TEMP", "TMP", "JAVA_HOME", "LANG")
+        if k in os.environ
+    }
+    env.update(
+        PYTHONUTF8="1",
+        PYTHON_DOTENV_DISABLED="1",
+        MYSQL_PASSWORD="",
+        REDIS_URL="redis://127.0.0.1:1",
+        LLM_BASE_URL="http://127.0.0.1:1/v1",
+        ENABLE_DENSE_RETRIEVAL="false",
+        ENABLE_RERANKING="false",
+        ENABLE_QUERY_REWRITE="false",
+        CISP_PUBLIC_ORIGIN=origin,
+    )
+    subprocess.run(
+        [*python, "scripts/prepare_demo.py", "--output-dir", str(work / "demo")],
+        cwd=app,
+        env=env,
+        check=True,
+    )
+    shutil.copytree(work / "demo", app / "data")
+    app_env = dict(
+        env, DATABASE_URL=settings["DATABASE_URL"], CISP_DB_PATH=settings["CISP_DB_PATH"]
+    )
+    migrate(app_env, "d5e6f7a8b9c0")
+    subprocess.run([*python, "scripts/import_to_db.py"], cwd=app, env=app_env, check=True)
+    password = secrets.token_hex(24)
+    reader(db, work, number, password)
+    shared = dict(ANALYTICS_PORT=str(java_port), ANALYTICS_TOKEN=secrets.token_hex(24))
+    java_env = dict(
+        env,
+        **shared,
+        ANALYTICS_DB_USER="trend_reader",
+        ANALYTICS_DB_PASSWORD=password,
+        ANALYTICS_JDBC_URL=f"jdbc:mysql://127.0.0.1:{number}/analytics_demo?sslMode=REQUIRED&connectionTimeZone=UTC",
+    )
+    with ExitStack() as stack:
+
+        def launch(command, config):
+            log = stack.enter_context((work / (str(len(command)) + ".log")).open("ab"))
+            proc = subprocess.Popen(command, env=config, cwd=app, stdout=log, stderr=log)
+            stack.callback(stop, proc)
+            return proc
+
+        java = launch(
+            [
+                str(Path(env["JAVA_HOME"]) / "bin/java"),
+                "-jar",
+                str(MODULE / "target/learning-analytics-1.0.0.jar"),
+            ],
+            java_env,
+        )
+        web = launch(
+            [
+                *python,
+                "-m",
+                "uvicorn",
+                "server:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(web_port),
+            ],
+            dict(app_env, **shared),
+        )
+        owner, other = [
+            stack.enter_context(
+                httpx.Client(
+                    base_url=origin, headers={"Origin": origin}, trust_env=False, timeout=20
+                )
+            )
+            for _ in range(2)
+        ]
+        internal = stack.enter_context(
+            httpx.Client(base_url=f"http://127.0.0.1:{java_port}", trust_env=False)
+        )
+        wait_ready(owner, web)
+        for _ in range(120):
+            if java.poll() is not None:
+                raise RuntimeError("Java exited")
+            try:
+                request(
+                    internal,
+                    "GET",
+                    "/internal/trends",
+                    403,
+                    params=dict(thread="fake", days=7),
+                    headers={"X-Owner-Id": "fake"},
+                )
+                break
+            except httpx.TransportError:
+                time.sleep(0.25)
+        else:
+            raise RuntimeError("Spring startup timeout")
+        exercise(db, owner, other, internal, origin, shared["ANALYTICS_TOKEN"], java)
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory(prefix="cisp-trend-") as tmp:
+        with instance(Path(tmp)) as (db, env, number, version):
+            print("isolated MySQL", version)
+            run(Path(tmp), db, env, number)

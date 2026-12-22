@@ -7,7 +7,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -21,6 +21,16 @@ jobs:
       # 不安装 sentence-transformers/torch：离线测试不会加载本地模型。
       - name: Install offline test dependencies
         run: python -m pip install --no-build-isolation --require-hashes -r requirements-ci.lock.txt
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: learning-analytics/pom.xml
+
+      - name: Build and test Spring analytics
+        run: mvn -B -ntp -f learning-analytics/pom.xml verify
 
       - name: Lint
         run: ruff check .
@@ -96,6 +106,13 @@ jobs:
           --node "$(command -v node)"
           --playwright-module "$GITHUB_WORKSPACE/node_modules/playwright"
           --browser-root "${{ runner.temp }}/cisp-browser-runtime"
+
+      - name: Synthetic Java and MySQL browser integration
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/cisp-browser-runtime/browsers
+        run: |
+          mysqld --version
+          python -B -m tests.mysql_analytics_e2e
 
       - name: Preserve browser failure logs
         if: failure()

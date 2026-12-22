@@ -1,0 +1,259 @@
+{
+  "7": {
+    "daily": [
+      {
+        "date": "2026-12-16",
+        "attempts": 11,
+        "correct": 9
+      },
+      {
+        "date": "2026-12-17",
+        "attempts": 3,
+        "correct": 2
+      },
+      {
+        "date": "2026-12-18",
+        "attempts": 0,
+        "correct": 0
+      },
+      {
+        "date": "2026-12-19",
+        "attempts": 15,
+        "correct": 12
+      },
+      {
+        "date": "2026-12-20",
+        "attempts": 8,
+        "correct": 7
+      },
+      {
+        "date": "2026-12-21",
+        "attempts": 14,
+        "correct": 11
+      },
+      {
+        "date": "2026-12-22",
+        "attempts": 8,
+        "correct": 6
+      }
+    ],
+    "domains": [
+      {
+        "name": "信息安全管理",
+        "attempts": 15,
+        "correct": 10
+      },
+      {
+        "name": "网络安全",
+        "attempts": 13,
+        "correct": 9
+      },
+      {
+        "name": "软件安全开发",
+        "attempts": 15,
+        "correct": 13
+      },
+      {
+        "name": "业务连续性",
+        "attempts": 14,
+        "correct": 13
+      },
+      {
+        "name": "信息安全保障",
+        "attempts": 1,
+        "correct": 1
+      },
+      {
+        "name": "边界样本",
+        "attempts": 1,
+        "correct": 1
+      }
+    ]
+  },
+  "30": {
+    "daily": [
+      {
+        "date": "2026-11-23",
+        "attempts": 16,
+        "correct": 13
+      },
+      {
+        "date": "2026-11-24",
+        "attempts": 8,
+        "correct": 6
+      },
+      {
+        "date": "2026-11-25",
+        "attempts": 14,
+        "correct": 12
+      },
+      {
+        "date": "2026-11-26",
+        "attempts": 7,
+        "correct": 6
+      },
+      {
+        "date": "2026-11-27",
+        "attempts": 13,
+        "correct": 10
+      },
+      {
+        "date": "2026-11-28",
+        "attempts": 6,
+        "correct": 5
+      },
+      {
+        "date": "2026-11-29",
+        "attempts": 12,
+        "correct": 9
+      },
+      {
+        "date": "2026-11-30",
+        "attempts": 0,
+        "correct": 0
+      },
+      {
+        "date": "2026-12-01",
+        "attempts": 11,
+        "correct": 9
+      },
+      {
+        "date": "2026-12-02",
+        "attempts": 4,
+        "correct": 3
+      },
+      {
+        "date": "2026-12-03",
+        "attempts": 10,
+        "correct": 8
+      },
+      {
+        "date": "2026-12-04",
+        "attempts": 3,
+        "correct": 2
+      },
+      {
+        "date": "2026-12-05",
+        "attempts": 9,
+        "correct": 8
+      },
+      {
+        "date": "2026-12-06",
+        "attempts": 15,
+        "correct": 12
+      },
+      {
+        "date": "2026-12-07",
+        "attempts": 8,
+        "correct": 6
+      },
+      {
+        "date": "2026-12-08",
+        "attempts": 14,
+        "correct": 11
+      },
+      {
+        "date": "2026-12-09",
+        "attempts": 0,
+        "correct": 0
+      },
+      {
+        "date": "2026-12-10",
+        "attempts": 13,
+        "correct": 11
+      },
+      {
+        "date": "2026-12-11",
+        "attempts": 6,
+        "correct": 5
+      },
+      {
+        "date": "2026-12-12",
+        "attempts": 12,
+        "correct": 9
+      },
+      {
+        "date": "2026-12-13",
+        "attempts": 5,
+        "correct": 4
+      },
+      {
+        "date": "2026-12-14",
+        "attempts": 11,
+        "correct": 9
+      },
+      {
+        "date": "2026-12-15",
+        "attempts": 5,
+        "correct": 5
+      },
+      {
+        "date": "2026-12-16",
+        "attempts": 11,
+        "correct": 9
+      },
+      {
+        "date": "2026-12-17",
+        "attempts": 3,
+        "correct": 2
+      },
+      {
+        "date": "2026-12-18",
+        "attempts": 0,
+        "correct": 0
+      },
+      {
+        "date": "2026-12-19",
+        "attempts": 15,
+        "correct": 12
+      },
+      {
+        "date": "2026-12-20",
+        "attempts": 8,
+        "correct": 7
+      },
+      {
+        "date": "2026-12-21",
+        "attempts": 14,
+        "correct": 11
+      },
+      {
+        "date": "2026-12-22",
+        "attempts": 8,
+        "correct": 6
+      }
+    ],
+    "domains": [
+      {
+        "name": "网络安全",
+        "attempts": 64,
+        "correct": 49
+      },
+      {
+        "name": "信息安全管理",
+        "attempts": 65,
+        "correct": 51
+      },
+      {
+        "name": "业务连续性",
+        "attempts": 64,
+        "correct": 53
+      },
+      {
+        "name": "软件安全开发",
+        "attempts": 64,
+        "correct": 53
+      },
+      {
+        "name": "信息安全保障",
+        "attempts": 1,
+        "correct": 1
+      },
+      {
+        "name": "边界样本",
+        "attempts": 3,
+        "correct": 3
+      }
+    ]
+  }
+}

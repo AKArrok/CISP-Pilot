@@ -16,6 +16,14 @@
 
 在仓库根运行 `python -B -m scripts.qa_scorecard`，仅用 Python 标准库重算公开结果。安装项目依赖后，运行 `python -B -m tests.demo_course_guard` 可用合成案例复现引用编号正确但解释跨行的风险。两项均无需密钥或私有课件。
 
+## Java 与 MySQL 学习趋势
+
+[打开离线演示](docs/engineering-delivery/java-mysql-20261222/demo.html) · [手机截图](docs/engineering-delivery/java-mysql-20261222/mobile.png) · [Spring Boot 服务和复现步骤](learning-analytics/README.md) · [SQL 原始计划与代价](docs/engineering-delivery/java-mysql-20261222/README.md)
+
+刷题页可切换近 7 / 30 天，查看每天的答题分布和各知识域的错误次数。FastAPI 管理会话和写入，Java 21 + Spring JDBC 负责只读统计。MySQL 8 联合索引在 6 万条合成作答上将 7 天查询的实际访问行数从 56,470 降至 506，P95 从 47.28 降至 0.98 ms。批插 1,000 条的中位耗时由 15.12 增至 17.76 ms。数据来自本机 SQL 测试，功能默认关闭。
+
+![合成账号的七天练习趋势](docs/engineering-delivery/java-mysql-20261222/desktop.png)
+
 ## 功能
 
 - **问答**：基于 10 大知识域课件/知识点总结的混合检索（DashScope flash 向量 + BM25 → RRF → 特征重排；外部 text-rerank 可选，当前默认关闭；embedding API 不可用时自动降级 BM25 兜底召回，远端向量与精排分数带磁盘缓存避免重复计费），流式回答并标注课件出处；支持多轮追问（指代消解）

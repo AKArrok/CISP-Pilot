@@ -9,6 +9,7 @@ from datetime import datetime
 
 from sqlalchemy import BigInteger, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.dialects.mysql import DOUBLE
 
 
 class Base(DeclarativeBase):
@@ -128,7 +129,7 @@ class LearnerAttempt(Base):
     stem: Mapped[str | None] = mapped_column(Text, nullable=True)
     choice: Mapped[str] = mapped_column(String(8))
     correct: Mapped[bool] = mapped_column(Boolean)
-    answered_at: Mapped[float] = mapped_column(Float)
+    answered_at: Mapped[float] = mapped_column(Float().with_variant(DOUBLE(asdecimal=False), "mysql"))
     attribution_status: Mapped[str] = mapped_column(
         String(16), default="confirmed", server_default="confirmed", index=True
     )
