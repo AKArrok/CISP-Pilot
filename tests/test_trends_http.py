@@ -15,7 +15,7 @@ def test_default_disabled_and_ownership_first(accounts, monkeypatch):
     def unexpected(*args, **kwargs):
         raise AssertionError("unexpected analytics call")
 
-    monkeypatch.setattr(api.httpx, "get", unexpected)
+    monkeypatch.setitem(owner.app_state, "trend_client", httpx.MockTransport(unexpected))
     monkeypatch.setattr(config, "ANALYTICS_PORT", 9071)
     monkeypatch.setattr(config, "ANALYTICS_TOKEN", "x" * 32)
     url = f"/api/stats/trend?thread_id={thread}"
@@ -31,7 +31,7 @@ def test_default_disabled_and_ownership_first(accounts, monkeypatch):
 
 
 def test_only_session_identity_and_valid_projection(accounts, monkeypatch):
-    users, (owner, _), (thread, _) = accounts
+    users, (owner, other), (thread, second) = accounts
     monkeypatch.setattr(api, "enabled", lambda: True)
     monkeypatch.setattr(config, "ANALYTICS_PORT", 9071)
     monkeypatch.setattr(config, "ANALYTICS_TOKEN", "s" * 32)
@@ -48,22 +48,33 @@ def test_only_session_identity_and_valid_projection(accounts, monkeypatch):
         ]
     )
 
-    def get(url, **options):
-        assert url == "http://127.0.0.1:9071/internal/trends"
-        assert options["headers"] == {"X-Owner-Id": users[0]["id"], "X-Analytics-Key": "s" * 32}
-        assert options["params"] == dict(thread=thread, days=7)
-        assert not options["follow_redirects"] and not options["trust_env"]
+    def get(req):
+        assert str(req.url).split("?")[0] == "http://127.0.0.1:9071/internal/trends"
+        assert "cookie" not in req.headers
+        assert req.headers["X-Analytics-Key"] == "s" * 32
+        assert req.url.params["days"] == "7"
+        if req.url.params["thread"] == second:
+            assert req.headers["X-Owner-Id"] == users[1]["id"]
+            return httpx.Response(302, headers={"Location": "http://invalid.invalid/"})
+        assert req.url.params["thread"] == thread
+        assert req.headers["X-Owner-Id"] == users[0]["id"]
         payload = next(replies)
         if payload is None:
             raise httpx.ReadTimeout("internal")
-        return httpx.Response(200, json=payload, request=httpx.Request("GET", url))
+        return httpx.Response(200, json=payload, headers={"Set-Cookie": "probe=alice; Path=/"})
 
-    monkeypatch.setattr(api.httpx, "get", get)
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", lambda self, req: get(req))
     monkeypatch.setattr(api, "_slots", BoundedSemaphore(1))
     url = f"/api/stats/trend?thread_id={thread}"
-    for _ in range(5):
-        result = owner.get(url)
-        assert result.status_code == 503 and "internal" not in result.text
-    result = owner.get(url, headers={"X-Owner-Id": users[1]["id"], "X-Analytics-Key": "spoof"})
-    assert result.status_code == 200 and result.headers["Cache-Control"] == "no-store"
-    assert result.json() == dict(daily=days, domains=domains)
+    with api.client_scope() as pool:
+        for browser in (owner, other):
+            monkeypatch.setitem(browser.app_state, "trend_client", pool)
+        for _ in range(5):
+            result = owner.get(url)
+            assert result.status_code == 503 and "internal" not in result.text
+        result = owner.get(url, headers={"X-Owner-Id": users[1]["id"], "X-Analytics-Key": "spoof"})
+        assert result.status_code == 200 and result.headers["Cache-Control"] == "no-store"
+        assert result.json() == dict(daily=days, domains=domains)
+        assert pool.cookies.get("probe") == "alice"
+        assert other.get(f"/api/stats/trend?thread_id={second}").status_code == 503
+    assert pool.is_closed

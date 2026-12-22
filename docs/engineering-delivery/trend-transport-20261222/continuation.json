@@ -1,0 +1,16 @@
+{
+  "stage": "trend-transport",
+  "baseline": "4e22b72e11d8fd1ca7f48656a17beb18948a2c10",
+  "status": "local_passed",
+  "report": "README.md",
+  "artifacts": [
+    "baseline.jsonl",
+    "pairs.jsonl",
+    "pooled.jsonl",
+    "paired-mix.jsonl"
+  ],
+  "model_calls": 0,
+  "cost_cny": 0,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "next": "Verify push CI. Separate MySQL lock waits and worker queue delays on isolated multi-user data."
+}

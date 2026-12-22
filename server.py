@@ -65,7 +65,8 @@ async def lifespan(_app: FastAPI):
 
     worker = start_worker()
     try:
-        yield
+        with trends_http.client_scope() as client:
+            yield {"trend_client": client}
     finally:
         stop_worker(worker)
 

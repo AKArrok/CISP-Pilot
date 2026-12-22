@@ -25,6 +25,8 @@ FastAPI  校验连续日期、计数、两组汇总一致性，投影后返回
 
 Spring 初始化时先验证时间列为 DOUBLE，并以空标识执行实际只读查询以验证授权和连接。未达到条件会阻止统计服务启动，主应用仍可使用。HikariCP 保留 1 个空闲连接，上限仍为 4。旧 MySQL 需在批准的维护窗口升级精度后才能启动该服务。
 
+FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最多 4 条。每次独立构造请求，只传当前用户 ID 和服务密钥，避免转发客户端积累的 Cookie。[配对测试和端到端代价](../docs/engineering-delivery/trend-transport-20261222/README.md)记录了查询与答题延迟的差异。
+
 ## 从仓库根目录复现
 
 准备已安装 CI 依赖的 Python 3.11、JDK 21（设置 JAVA_HOME）、Maven、Node.js、Playwright Chromium、PATH 内的 MySQL 8.0.44 服务端程序。可设置 PLAYWRIGHT_EXECUTABLE_PATH 指向本地 Chrome。无需现成数据库、模型密钥或私有课件。

@@ -1,9 +1,10 @@
 """Optional read-only Spring analytics. Never forward cookies or accept an owner from the browser."""
 
+from contextlib import nullcontext
 from datetime import date, timedelta
 from threading import BoundedSemaphore
 
-from fastapi import APIRouter, HTTPException, Query, Response
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 import httpx
 from pydantic import BaseModel, Field, ValidationError
 
@@ -33,6 +34,17 @@ class Trend(BaseModel):
     domains: list[Subject]
 
 
+def client_scope():
+    if not config.ANALYTICS_PORT:
+        return nullcontext(None)
+    return httpx.Client(
+        timeout=httpx.Timeout(3.5, connect=0.5),
+        trust_env=False,
+        follow_redirects=False,
+        limits=httpx.Limits(max_connections=4, max_keepalive_connections=4),
+    )
+
+
 def enabled() -> bool:
     return (
         config.ANALYTICS_PORT is not None
@@ -44,6 +56,7 @@ def enabled() -> bool:
 
 @router.get("/api/stats/trend")
 def trend(
+    request: Request,
     response: Response,
     thread_id: str = Query(min_length=1, max_length=64),
     days: int = 7,
@@ -52,20 +65,21 @@ def trend(
     require_thread(thread_id, user)
     if days not in (7, 30):
         raise HTTPException(422, "仅支持最近 7 天或 30 天")
-    if not enabled():
+    client = getattr(request.state, "trend_client", None)
+    if not enabled() or client is None:
         raise HTTPException(503, "学习趋势未启用")
     response.headers["Cache-Control"] = "no-store"
     if not _slots.acquire(blocking=False):
         raise HTTPException(503, "学习趋势繁忙，请稍后重试")
     try:
-        result = httpx.get(
+        # Send a standalone request. Client.build_request would merge its cookie jar.
+        outbound = httpx.Request(
+            "GET",
             f"http://127.0.0.1:{config.ANALYTICS_PORT}/internal/trends",
             params={"thread": thread_id, "days": days},
             headers={"X-Owner-Id": user["id"], "X-Analytics-Key": config.ANALYTICS_TOKEN},
-            timeout=httpx.Timeout(3.5, connect=0.5),
-            trust_env=False,
-            follow_redirects=False,
         )
+        result = client.send(outbound)
         result.raise_for_status()
         data = Trend.model_validate_json(result.content)
         if (

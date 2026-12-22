@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-22 · Java 趋势接口连接复用
+
+[四轮实验与限制](docs/engineering-delivery/trend-transport-20261222/README.md) · [续接](docs/engineering-delivery/trend-transport-20261222/continuation.json)。同进程 48 对合成并发批次，查询 P95 102.77 → 58.27 ms，答题 P95 84.57 → 81.40 ms，但答题 P50 59.83 → 64.62 ms。跨进程首轮未观察到改善。已验证连接生命周期与 Cookie 隔离，下一步再区分锁等待与线程池排队。
+
 ## 2026-12-22 · Java 数据库就绪检查
 
 [复测与失败记录](docs/engineering-delivery/mysql-mixed-20261222/README.md#跨平台复测失败与修订) · [续接](docs/engineering-delivery/mysql-mixed-20261222/continuation.json)。Linux 首次鉴权后查询出现 500，原始异常类型未知。现启动时检查时间列和只读查询，保留一个空闲连接。旧 FLOAT 拒绝启动、正确结构及跨账号 404 在隔离 MySQL 8.0.44 通过。
