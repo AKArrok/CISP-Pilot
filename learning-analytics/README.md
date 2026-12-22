@@ -32,6 +32,7 @@ mvn -B -ntp -f learning-analytics/pom.xml verify
 npm ci --ignore-scripts --no-audit --no-fund
 npx --no-install playwright install chromium
 python -B -m tests.mysql_analytics_e2e
+python -B -m tests.mysql_analytics_mix --output mixed-run.jsonl
 python -B -m tests.mysql_analytics_smoke --output mysql-run.json
 ```
 

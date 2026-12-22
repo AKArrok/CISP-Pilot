@@ -114,6 +114,9 @@ jobs:
           mysqld --version
           python -B -m tests.mysql_analytics_e2e
 
+      - name: MySQL concurrent replay and transaction rollback
+        run: python -B -m tests.mysql_analytics_mix --output "${{ runner.temp }}/mysql-mix.jsonl"
+
       - name: Preserve browser failure logs
         if: failure()
         uses: actions/upload-artifact@v4

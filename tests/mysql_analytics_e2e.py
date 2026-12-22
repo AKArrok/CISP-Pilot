@@ -194,7 +194,7 @@ def exercise(db, owner, other, internal, origin, token, java):
     print("PASS reader, authorization, replay, boundaries, browser, outage and subsequent answer")
 
 
-def run(work, db, settings, number):
+def run(work, db, settings, number, check=exercise):
     python = [sys.executable, "-B"]
     java_port, web_port = port(), port()
     origin = f"http://127.0.0.1:{web_port}"
@@ -296,7 +296,7 @@ def run(work, db, settings, number):
                 time.sleep(0.25)
         else:
             raise RuntimeError("Spring startup timeout")
-        exercise(db, owner, other, internal, origin, shared["ANALYTICS_TOKEN"], java)
+        check(db, owner, other, internal, origin, shared["ANALYTICS_TOKEN"], java)
 
 
 if __name__ == "__main__":

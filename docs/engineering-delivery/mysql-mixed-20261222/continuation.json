@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-22",
+  "baseline": "14e170a8f71555613f622f1cd1d13fcc53504427",
+  "baseline_ci": 50981986487,
+  "report": "README.md",
+  "stage": "mysql-mixed",
+  "trials": [
+    "trial-1.jsonl",
+    "trial-2.jsonl",
+    "trial-3.jsonl"
+  ],
+  "status": "local_passed_after_correcting_expected_status",
+  "kept_failures": [
+    2
+  ],
+  "writes": 384,
+  "distinct_keys": 96,
+  "conflict_409": 4,
+  "rollback_status": [
+    503,
+    200,
+    200
+  ],
+  "model_calls": 0,
+  "cost_cny": 0,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "next": "Verify exact push CI. Profile added answer latency during concurrent trend reads using only a temporary instance."
+}

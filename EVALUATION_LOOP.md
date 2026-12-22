@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-22 · MySQL 四表回滚与 Java 并发读取
+
+[报告与三轮记录](docs/engineering-delivery/mysql-mixed-20261222/README.md) · [续接](docs/engineering-delivery/mysql-mixed-20261222/continuation.json) · [前端离线演示](docs/engineering-delivery/java-mysql-20261222/demo.html)。第三轮 96 个提交键各并发 4 次，无重复落账。模拟回执写入异常，四张表一起回滚，同键重发后只计一次。故障检查第二轮误期望 500，按原中间件 503 约定更正并验证了 MySQL 错误计数。正常并发读取时答题 P95 三轮均上升，下一步定位额外等待时间。
+
 ## 2026-12-22 · Java / MySQL 学习趋势
 
 [离线演示](docs/engineering-delivery/java-mysql-20261222/demo.html) · [执行与验收](docs/engineering-delivery/java-mysql-20261222/README.md) · [续接](docs/engineering-delivery/java-mysql-20261222/continuation.json) · [模块说明](learning-analytics/README.md)。Java 21 统计、MySQL 8 覆盖索引、刷题页 7 / 30 天趋势已完成本机合成测试。逐日与域汇总一致，验证回执重放、越权、空线程、服务故障及手机端。6 万行基准的 7 天 SQL P95 为 47.28 → 0.98 ms，批插耗时上升。默认关闭，未迁移业务库。下一项为验证高并发读写下的答题尾延迟和故障隔离，不能从单连接 SQL 推断。
