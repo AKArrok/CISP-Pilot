@@ -41,3 +41,11 @@
 先按[模块说明](../../../learning-analytics/README.md)构建 Java，再在仓库根目录执行 `python -B -m tests.mysql_analytics_mix --output <新文件.jsonl>`。沿用[全链路夹具](../../../tests/mysql_analytics_e2e.py)，仅在临时空库使用合成材料和专用触发器。测试使用 MySQL 8 的 performance_schema，要求开启错误计数。代码见[并发实验](../../../tests/mysql_analytics_mix.py)，[MySQL 行锁](../../../storage/submissions.py)和[锁内二次检查](../../../quiz/__init__.py)。本轮验证已有作答事务，新增 Java 读取与并发故障实验。第三轮脚本 SHA256 284901de25e859583725c7711155eb6f1e74ad67e517c22d621c6cccc61324bd，夹具 6e56e687f0ef68ec209a46f83d311073e521e554f9a5b24d0b903fc2f943b22b。
 
 [首个功能提交的 CI](https://github.com/AKArrok/CISP-Pilot/actions/runs/50981986487) 通过，JUnit 3，Python 1039 通过、21 跳过，Docker、Linux 浏览器及 MySQL 8.4.13 全链路通过。本轮新增并发与回滚检查需单独核验最新提交。默认库哈希与开头一致，隔离服务已退出。无模型费用。后续优先分析并发读取的额外耗时，再决定是否复用内部 HTTP 连接。
+
+## 跨平台复测失败与修订
+
+[提交 a5c28f8 的 CI](https://github.com/AKArrok/CISP-Pilot/actions/runs/50983076831) 在 Linux MySQL 8.4.13 上首次带密钥访问 Java 数据库时，错误所有者应返回 404，实测 500，未返回数据。Python 1039 通过、21 跳过，Java 3 通过，Docker 及原浏览器检查通过，后续并发步骤未运行。该轮临时进程日志未保留，无法确认具体 SQL 异常。原就绪探针只验证无令牌 403，连接池最低空闲为 0，不能证明首个连接、表结构与列权限可用。本机第一次预热两个请求超过 1 秒，冷启动是待验证假设。
+
+本次把真实只读查询和 DOUBLE 时间列类型检查前移到 Spring Bean 初始化阶段，保留一个空闲连接，仍限制 4 个。错误只汇报异常类名。测试继续要求缺令牌 403、错误归属 404、正确归属返回精确计数，不重试 500。
+
+离线 Maven package 和 JUnit 3 项通过。相同 `python -B -m tests.mysql_analytics_e2e` 在 MySQL 8.0.44 获取 403 / 404，正确账号 7 天 59 次对 47，30 天 261 次对 210，浏览器与停机路径通过。单独新建第二个临时库，沿用 instance、migrate 和 reader，把空表 answered_at 改回 FLOAT，再运行同一 JAR，进程非零退出，包含预期 Expected DOUBLE for learner_attempts.answered_at。此负例仅在隔离库执行，未动已有数据库。

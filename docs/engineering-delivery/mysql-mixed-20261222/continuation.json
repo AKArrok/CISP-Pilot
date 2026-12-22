@@ -9,7 +9,8 @@
     "trial-2.jsonl",
     "trial-3.jsonl"
   ],
-  "status": "local_passed_after_correcting_expected_status",
+  "status": "local_preflight_retest_passed",
+  "previous_ci_failure": 50983076831,
   "kept_failures": [
     2
   ],

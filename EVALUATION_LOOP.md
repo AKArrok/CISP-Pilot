@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-22 · Java 数据库就绪检查
+
+[复测与失败记录](docs/engineering-delivery/mysql-mixed-20261222/README.md#跨平台复测失败与修订) · [续接](docs/engineering-delivery/mysql-mixed-20261222/continuation.json)。Linux 首次鉴权后查询出现 500，原始异常类型未知。现启动时检查时间列和只读查询，保留一个空闲连接。旧 FLOAT 拒绝启动、正确结构及跨账号 404 在隔离 MySQL 8.0.44 通过。
+
 ## 2026-12-22 · MySQL 四表回滚与 Java 并发读取
 
 [报告与三轮记录](docs/engineering-delivery/mysql-mixed-20261222/README.md) · [续接](docs/engineering-delivery/mysql-mixed-20261222/continuation.json) · [前端离线演示](docs/engineering-delivery/java-mysql-20261222/demo.html)。第三轮 96 个提交键各并发 4 次，无重复落账。模拟回执写入异常，四张表一起回滚，同键重发后只计一次。故障检查第二轮误期望 500，按原中间件 503 约定更正并验证了 MySQL 错误计数。正常并发读取时答题 P95 三轮均上升，下一步定位额外等待时间。

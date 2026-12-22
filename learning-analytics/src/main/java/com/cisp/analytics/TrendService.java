@@ -2,6 +2,7 @@ package com.cisp.analytics;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.sql.Types;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -35,6 +37,19 @@ class TrendService {
         this.jdbc = jdbc;
         this.clock = clock;
         this.statement = new ClassPathResource("trend.sql").getContentAsString(StandardCharsets.UTF_8);
+    }
+
+    @PostConstruct
+    void verifyDatabase() {
+        // An authentication rejection alone does not exercise the JDBC pool or the column grants.
+        Integer type = jdbc.getJdbcTemplate().query(
+                "SELECT answered_at FROM learner_attempts WHERE 1 = 0",
+                rs -> { return rs.getMetaData().getColumnType(1); });
+        if (type == null || type != Types.DOUBLE) {
+            throw new IllegalStateException("Expected DOUBLE for learner_attempts.answered_at");
+        }
+        // Empty identifiers cannot be requested through the API. Discard the query result.
+        load("", "", 7);
     }
 
     Optional<Trend> load(String owner, String thread, int days) {

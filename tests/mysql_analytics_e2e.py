@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
@@ -240,8 +241,14 @@ def run(work, db, settings, number, check=exercise):
     )
     with ExitStack() as stack:
 
-        def launch(command, config):
-            log = stack.enter_context((work / (str(len(command)) + ".log")).open("ab"))
+        def report_java_failure():
+            if sys.exc_info()[0] is not None:
+                log = (work / "java.log").read_text(encoding="utf8", errors="replace")
+                classes = re.findall(r"\b(?:[a-zA-Z]+\.)+([A-Za-z]+(?:Exception|Error))\b", log)
+                print("Java exception classes:", sorted(set(classes)))
+
+        def launch(command, config, name):
+            log = stack.enter_context((work / name).open("ab"))
             proc = subprocess.Popen(command, env=config, cwd=app, stdout=log, stderr=log)
             stack.callback(stop, proc)
             return proc
@@ -253,7 +260,9 @@ def run(work, db, settings, number, check=exercise):
                 str(MODULE / "target/learning-analytics-1.0.0.jar"),
             ],
             java_env,
+            "java.log",
         )
+        stack.callback(report_java_failure)
         web = launch(
             [
                 *python,
@@ -266,6 +275,7 @@ def run(work, db, settings, number, check=exercise):
                 str(web_port),
             ],
             dict(app_env, **shared),
+            "web.log",
         )
         owner, other = [
             stack.enter_context(
