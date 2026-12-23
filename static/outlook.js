@@ -14,9 +14,75 @@ window.reviewOutlook = (() => {
     controller = current = null;
     panel.hidden = byId("body").hidden = byId("goal").hidden = true;
     byId("save").onclick = byId("default").onclick = null;
+    const log = document.getElementById("goal-log");
+    log.ontoggle = document.getElementById("goal-more").onclick = null;
+    log.open = false;
+    log.hidden = true;
+    document.getElementById("goal-versions").replaceChildren();
+    document.getElementById("goal-log-status").textContent = "";
     for (const id of ["status", "count", "options", "result", "chart", "detail", "advice", "saved", "feedback"]) {
       byId(id).replaceChildren();
     }
+  }
+
+  function historyControls(goal, active, save) {
+    if (!goal.version) return;
+    const log = document.getElementById("goal-log");
+    const list = document.getElementById("goal-versions");
+    const status = document.getElementById("goal-log-status");
+    const more = document.getElementById("goal-more");
+    let before = null, busy = false;
+    log.hidden = false;
+    more.hidden = true;
+    const format = new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    });
+    async function readPage() {
+      if (busy || controller !== active) return;
+      busy = true;
+      more.hidden = true;
+      status.textContent = "正在读取记录…";
+      const params = new URLSearchParams({thread_id: current});
+      if (before) params.set("before", before);
+      try {
+        const page = await responsePayload(await apiFetch("/api/review/goal/history?" + params,
+          {signal: active.signal, cache: "no-store"}));
+        if (controller !== active) return;
+        if (!before && page.items[0]?.version !== goal.version) {
+          status.textContent = "目标已更新，请刷新预估后查看记录。";
+          return;
+        }
+        for (const item of page.items) {
+          const row = document.createElement("li");
+          const text = item.capacity ? "每天 " + item.capacity + " 题" : "默认题量";
+          row.append(node("b", text), node("small", "第 " + item.version + " 版 · " + format.format(item.changedAt * 1000)));
+          if (item.version === goal.version || item.capacity === goal.capacity) {
+            row.append(node("span", item.version === goal.version ? "当前版本" : "与当前相同"));
+          } else {
+            const restore = node("button", "恢复此版");
+            restore.type = "button";
+            restore.setAttribute("aria-label", "恢复第 " + item.version + " 版，" + text);
+            restore.onclick = () => save(item.capacity);
+            row.append(restore);
+          }
+          list.append(row);
+        }
+        before = page.nextBefore;
+        more.hidden = before == null;
+        more.textContent = "加载更早记录";
+        status.textContent = before ? "" : "已显示全部记录。";
+      } catch {
+        if (controller !== active) return;
+        status.textContent = "记录暂时不可用。";
+        more.textContent = "重试加载";
+        more.hidden = false;
+      } finally {
+        busy = false;
+      }
+    }
+    log.ontoggle = () => { if (log.open && !list.childElementCount) void readPage(); };
+    more.onclick = readPage;
   }
 
   function goalControls(goal, message) {
@@ -33,6 +99,7 @@ window.reviewOutlook = (() => {
       submit.textContent = busy ? "正在保存…" : pending ? "重试原提交" :
         selection === goal.capacity ? "已保存" : "保存每天 " + selection + " 题";
       for (const btn of byId("options").children) btn.disabled = !!pending;
+      for (const btn of document.querySelectorAll("#goal-versions button")) btn.disabled = !!pending;
     }
     async function save(capacity) {
       if (busy || active !== controller || (!pending && capacity === goal.capacity)) return;
@@ -63,6 +130,7 @@ window.reviewOutlook = (() => {
     }
     submit.onclick = () => save(selection);
     clear.onclick = () => save(0);
+    historyControls(goal, active, capacity => { if (!pending) void save(capacity); });
     return n => { selection = n; update(); };
   }
 
@@ -75,7 +143,7 @@ window.reviewOutlook = (() => {
     const future = arrivals.reduce((a, b) => a + b, 0);
     const empty = !dueNow && !future;
     byId("status").textContent = empty ? "未来七天暂无到期卡片。" : "";
-    if (empty && !data.goal?.capacity) return;
+    if (empty && !data.goal?.version) return;
     byId("count").textContent = "当前到期 " + dueNow + " 题 · 七天内另有 " + future + " 题到期";
     const offset = Math.round((Date.parse(limitingDay) - Date.parse(start)) / 86400000);
     const tail = arrivals.slice(offset).reduce((a, b) => a + b, offset ? 0 : dueNow);

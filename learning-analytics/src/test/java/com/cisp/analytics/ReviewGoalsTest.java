@@ -9,6 +9,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ReviewGoalsTest {
     @Test
+    void pageUsesLastVisibleVersionAsExclusiveCursor() {
+        var rows = java.util.stream.IntStream.rangeClosed(1, 6)
+                .mapToObj(i -> new Revision(7 - i, 10, 12345)).toList();
+        var first = page(rows);
+        assertEquals(rows.subList(0, 5), first.items());
+        assertEquals(2, first.nextBefore());
+        assertNull(page(rows.subList(0, 5)).nextBefore());
+        assertNull(page(List.of()).nextBefore());
+    }
+
+    @Test
     void requireDistinctWriterAndValidRevision() {
         assertThrows(IllegalArgumentException.class, () -> new ReviewGoals("unused","same","same","test"));
         assertThrows(IllegalArgumentException.class, () -> new ReviewGoals("unused","r","w",""));

@@ -2,6 +2,7 @@
 
 from contextlib import nullcontext
 from datetime import date, timedelta
+from itertools import pairwise
 from threading import BoundedSemaphore
 from typing import Annotated, Literal
 
@@ -129,6 +130,47 @@ class ReviewProjection(BaseModel):
 class ReviewGoal(BaseModel):
     version: int = Field(strict=True, ge=0, le=2**31 - 1)
     capacity: int = Field(strict=True, ge=0, le=2**31 - 1)
+
+
+class GoalRevision(ReviewGoal):
+    version: int = Field(strict=True, ge=1, le=2**31 - 1)
+    changedAt: int = Field(strict=True, ge=0, le=2**32 - 1)
+
+
+class GoalHistory(BaseModel):
+    items: list[GoalRevision] = Field(max_length=5)
+    nextBefore: int | None
+
+
+@router.get("/api/review/goal/history")
+def goal_history(
+    request: Request,
+    response: Response,
+    thread_id: str = Query(min_length=1, max_length=36),
+    before: int | None = Query(default=None, ge=1, lt=2**31),
+    user: dict = USER_DEPENDENCY,
+) -> GoalHistory:
+    require_thread(thread_id, user)
+    if not review_enabled() or not config.ANALYTICS_GOALS_ENABLED:
+        raise HTTPException(503, "每日目标未启用")
+    params = {"thread": thread_id}
+    if before is not None:
+        params["before"] = before
+    body = _fetch(request, response, user, "review/goal/history", **params)
+    try:
+        page = GoalHistory.model_validate_json(body)
+        versions = [row.version for row in page.items]
+        if versions and (
+            versions[0] >= (before or 2**31)
+            or any(a - b != 1 for a, b in pairwise(versions))
+        ):
+            raise ValueError("Invalid history order")
+        cursor = versions[-1] if versions and versions[-1] > 1 else None
+        if cursor != page.nextBefore or (cursor and len(versions) != 5):
+            raise ValueError("Invalid cursor")
+        return page
+    except ValueError:
+        raise HTTPException(503, "目标历史暂时不可用") from None
 
 
 class GoalChange(BaseModel):

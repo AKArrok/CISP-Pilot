@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · 目标历史与恢复
+
+[报告](docs/engineering-delivery/goal-history-20261223/README.md) · [续接](docs/engineering-delivery/goal-history-20261223/continuation.json)。Java 通过复合主键按版本翻页，旧容量恢复为新版本。两万条合成历史最深页读取 19,906 → 6 行，保留初版首页变慢的执行计划。下一步验证多客户端竞争和连接池繁忙时的行为，要求同号重放一致、异号同版单一赢家、故障恢复无额外版本。
+
 ## 2026-12-23 · Java 每日目标保存与冲突恢复
 
 [报告](docs/engineering-delivery/review-goals-20261223/README.md) · [续接](docs/engineering-delivery/review-goals-20261223/continuation.json)。每日容量单独开关，Spring 独立连接池只向 MySQL 新表追加版本。12 组同号重放，12 组版本竞争，模拟插入失败、目标表不可用及浏览器丢回执均通过。下一步做历史版本查询与恢复，检查游标翻页稳定性、跨线程隔离和执行计划。

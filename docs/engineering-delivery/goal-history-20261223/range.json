@@ -1,0 +1,214 @@
+{
+  "mysql": "8.0.44",
+  "size": 20000,
+  "sql_sha256": "90dd1efd3bc865b0954a423acb5b56eddb4c7326b2cd1e56e57c0eae1c832a3d",
+  "benchmark_sha256": "43fb79a5adec09264e6bed69a20a76b7cdab69cf7367cd90c7514339a4075db5",
+  "cases": {
+    "0": {
+      "offset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (cost=1012 rows=6) (actual time=0.219..0.222 rows=6 loops=1)",
+          "    -> Index lookup on g using PRIMARY (thread_id='goal-history') (reverse)  (cost=1012 rows=10075) (actual time=0.218..0.221 rows=6 loops=1)"
+        ],
+        "ns": [
+          621500,
+          612800,
+          579300,
+          590200,
+          610100,
+          587500,
+          575000,
+          578100,
+          590100,
+          587700,
+          602900,
+          621400,
+          591300,
+          592800,
+          586800,
+          593600,
+          574900,
+          582000,
+          567900,
+          564200
+        ],
+        "p50_ms": 0.5889,
+        "p95_ms": 0.6214
+      },
+      "keyset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (cost=3241 rows=6) (actual time=0.146..0.15 rows=6 loops=1)",
+          "    -> Filter: ((g.thread_id = 'goal-history') and (g.version < 20001))  (cost=3241 rows=10075) (actual time=0.146..0.149 rows=6 loops=1)",
+          "        -> Index range scan on g using PRIMARY over (thread_id = 'goal-history' AND version < 20001) (reverse)  (cost=3241 rows=10075) (actual time=0.144..0.146 rows=6 loops=1)"
+        ],
+        "ns": [
+          628300,
+          588800,
+          580400,
+          686300,
+          615500,
+          584400,
+          583300,
+          565800,
+          574900,
+          596600,
+          584800,
+          600100,
+          591800,
+          581300,
+          594700,
+          591400,
+          605900,
+          587600,
+          566800,
+          585300
+        ],
+        "p50_ms": 0.5882,
+        "p95_ms": 0.6283
+      }
+    },
+    "10000": {
+      "offset": {
+        "plan": [
+          "-> Limit/Offset: 6/10000 row(s)  (cost=1012 rows=6) (actual time=3.71..3.72 rows=6 loops=1)",
+          "    -> Index lookup on g using PRIMARY (thread_id='goal-history') (reverse)  (cost=1012 rows=10075) (actual time=0.148..3.43 rows=10006 loops=1)"
+        ],
+        "ns": [
+          3792800,
+          3882600,
+          3995300,
+          4347500,
+          3899100,
+          3790700,
+          3831700,
+          3783000,
+          4003700,
+          4261700,
+          3923300,
+          3960800,
+          3996400,
+          3747500,
+          3773500,
+          4094300,
+          3794900,
+          3750900,
+          3730700,
+          3820000
+        ],
+        "p50_ms": 3.85715,
+        "p95_ms": 4.2617
+      },
+      "keyset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (cost=3241 rows=6) (actual time=0.132..0.136 rows=6 loops=1)",
+          "    -> Filter: ((g.thread_id = 'goal-history') and (g.version < 10001))  (cost=3241 rows=10075) (actual time=0.131..0.135 rows=6 loops=1)",
+          "        -> Index range scan on g using PRIMARY over (thread_id = 'goal-history' AND version < 10001) (reverse)  (cost=3241 rows=10075) (actual time=0.13..0.132 rows=6 loops=1)"
+        ],
+        "ns": [
+          625800,
+          671200,
+          612900,
+          866400,
+          706300,
+          822200,
+          648800,
+          752600,
+          677000,
+          922000,
+          738600,
+          833100,
+          808700,
+          642600,
+          610900,
+          738200,
+          738400,
+          660800,
+          616300,
+          629000
+        ],
+        "p50_ms": 0.69165,
+        "p95_ms": 0.8664
+      }
+    },
+    "19900": {
+      "offset": {
+        "plan": [
+          "-> Limit/Offset: 6/19900 row(s)  (cost=1012 rows=0) (actual time=7.12..7.12 rows=6 loops=1)",
+          "    -> Index lookup on g using PRIMARY (thread_id='goal-history') (reverse)  (cost=1012 rows=10075) (actual time=0.151..6.56 rows=19906 loops=1)"
+        ],
+        "ns": [
+          7240600,
+          7554900,
+          7410300,
+          7052900,
+          7423500,
+          7289500,
+          7292800,
+          7341900,
+          7551300,
+          7487500,
+          6970700,
+          6911300,
+          7018100,
+          6942200,
+          7088400,
+          6884400,
+          6989500,
+          6874600,
+          7273500,
+          7137600
+        ],
+        "p50_ms": 7.1891,
+        "p95_ms": 7.5513
+      },
+      "keyset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (cost=20.3 rows=6) (actual time=0.0159..0.0194 rows=6 loops=1)",
+          "    -> Filter: ((g.thread_id = 'goal-history') and (g.version < 101))  (cost=20.3 rows=100) (actual time=0.0153..0.0188 rows=6 loops=1)",
+          "        -> Index range scan on g using PRIMARY over (thread_id = 'goal-history' AND version < 101) (reverse)  (cost=20.3 rows=100) (actual time=0.0136..0.0158 rows=6 loops=1)"
+        ],
+        "ns": [
+          492500,
+          672300,
+          488100,
+          626900,
+          521500,
+          619900,
+          496100,
+          652400,
+          533000,
+          691900,
+          611800,
+          568600,
+          503700,
+          638400,
+          551700,
+          593900,
+          489900,
+          549600,
+          505800,
+          664500
+        ],
+        "p50_ms": 0.56015,
+        "p95_ms": 0.6723
+      }
+    }
+  },
+  "after_append": {
+    "before": 19996,
+    "by_offset": [
+      19996,
+      19995,
+      19994,
+      19993,
+      19992
+    ],
+    "by_keyset": [
+      19995,
+      19994,
+      19993,
+      19992,
+      19991
+    ]
+  }
+}

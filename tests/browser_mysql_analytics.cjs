@@ -147,6 +147,35 @@ async function verify({origin, username, password, thread, second, review, outlo
     await page.click("#outlook-default");
     await page.getByText("已恢复默认。").waitFor();
     assert.equal(await page.innerText("#outlook-options [aria-pressed=true]"), "5");
+    await page.route("**/api/review/goal/history?*", route => route.fulfill({status: 503}), {times: 1});
+    await page.click("#goal-log summary");
+    await page.getByText("记录暂时不可用。").waitFor();
+    await page.click("#goal-more");
+    await page.getByText("已显示全部记录。").waitFor();
+    assert.equal(await page.locator("#goal-versions li").count(), 3);
+    await page.getByRole("button", {name:"恢复第 1 版，每天 14 题"}).click();
+    await page.getByText("已保存 · 每天 14 题").waitFor();
+    for (const target of ["20", "5"]) {
+      await page.locator("#outlook-options").getByRole("button", {name:target, exact:true}).click();
+      await page.click("#outlook-save");
+      await page.getByText("已保存 · 每天 " + target + " 题").waitFor();
+    }
+    await page.click("#goal-log summary");
+    await page.waitForSelector("#goal-more:not([hidden])");
+    assert.equal(await page.locator("#goal-versions li").count(), 5);
+    await page.click("#goal-more");
+    await page.getByText("已显示全部记录。").waitFor();
+    const versions = await page.locator("#goal-versions small").allTextContents();
+    assert.deepEqual(versions.map(v => Number(v.split(" ")[1])), [6,5,4,3,2,1]);
+    assert.equal(await page.locator("#goal-versions li b").nth(2).innerText(), "每天 14 题");
+    for (const width of [320, 390, 1300]) {
+      await page.setViewportSize({width, height: 940});
+      assert.ok(await forecast.evaluate(el => el.scrollWidth <= el.clientWidth));
+      if (process.env.QA_GOAL_DIR) {
+        await forecast.screenshot({path: path.join(process.env.QA_GOAL_DIR, "history-" + width + ".png")});
+      }
+    }
+    console.log("PASS goal history retry, append-only restore and paging");
     console.log("PASS goal lost receipt, second tab conflict, reload, reset");
     let delivered, resume;
     const captured = new Promise(resolve => { delivered = resolve; });
@@ -163,6 +192,7 @@ async function verify({origin, username, password, thread, second, review, outlo
     resume();
     assert.ok(await forecast.isHidden());
     assert.equal(await page.innerText("#outlook-saved"), "");
+    assert.equal(await page.locator("#goal-versions li").count(), 0);
     const reviewMode = async () => {
       await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
       await page.selectOption("#quiz-mode", "review");

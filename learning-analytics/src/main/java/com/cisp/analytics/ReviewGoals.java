@@ -1,5 +1,7 @@
 package com.cisp.analytics;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Optional;
 
@@ -8,6 +10,7 @@ import com.zaxxer.hikari.HikariDataSource;
 import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.JdbcTransactionManager;
@@ -19,7 +22,11 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 @ConditionalOnProperty(name = {"analytics.review-enabled", "analytics.goals-enabled"}, havingValue = "true")
 class ReviewGoals {
+    static final int PAGE_SIZE = 5;
+    static final long FIRST = 1L + Integer.MAX_VALUE;
     record Goal(int version, int capacity) {}
+    record Revision(int version, int capacity, long changedAt) {}
+    record History(List<Revision> items, Integer nextBefore) {}
     record Change(Integer expectedVersion, Integer capacity, String submissionId) {
         boolean valid() {
             return expectedVersion != null && expectedVersion >= 0 && expectedVersion < Integer.MAX_VALUE
@@ -38,14 +45,16 @@ class ReviewGoals {
     private final HikariDataSource pool;
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transaction;
+    private final String historySql;
 
     ReviewGoals(@Value("${spring.datasource.url}") String url,
                 @Value("${spring.datasource.username}") String reader,
                 @Value("${analytics.goal-user}") String writer,
-                @Value("${analytics.goal-password}") String password) {
+                @Value("${analytics.goal-password}") String password) throws IOException {
         if (writer.isBlank() || password.isBlank() || reader.equals(writer)) {
             throw new IllegalArgumentException("A separate goal writer is required");
         }
+        historySql = new ClassPathResource("goal-history.sql").getContentAsString(StandardCharsets.UTF_8);
         var config = new HikariConfig();
         config.setPoolName("review-goals");
         config.setJdbcUrl(url);
@@ -72,16 +81,32 @@ class ReviewGoals {
     }
 
     Goal current(String owner, String thread) {
-        List<Goal> rows = jdbc.query("""
-                SELECT g.version, g.capacity FROM threads t
-                LEFT JOIN review_goal_revisions g ON g.thread_id = t.id
-                WHERE t.id = ? AND CAST(t.id AS BINARY) = CAST(? AS BINARY)
-                  AND CAST(t.owner_user_id AS BINARY) = CAST(? AS BINARY)
-                ORDER BY g.version DESC LIMIT 1
-                """, (rs, i) -> new Goal(rs.getInt(1), rs.getInt(2)), thread, thread, owner);
-        // For an owned thread without a goal, JDBC maps both nulls to zero.
-        if (rows.isEmpty()) throw new NotOwned();
-        return rows.getFirst();
+        var rows = read(owner, thread, FIRST, 1);
+        if (rows.isEmpty()) return new Goal(0, 0);
+        var latest = rows.getFirst();
+        return new Goal(latest.version(), latest.capacity());
+    }
+
+    History history(String owner, String thread, long before) {
+        return page(read(owner, thread, before, PAGE_SIZE + 1));
+    }
+
+    static History page(List<Revision> rows) {
+        if (rows.size() <= PAGE_SIZE) return new History(List.copyOf(rows), null);
+        var items = List.copyOf(rows.subList(0, PAGE_SIZE));
+        return new History(items, items.getLast().version());
+    }
+
+    private List<Revision> read(String owner, String thread, long before, int limit) {
+        var rows = jdbc.query(historySql, (rs, i) ->
+                new Revision(rs.getInt(1), rs.getInt(2), rs.getLong(3)),
+                before, thread, thread, owner, limit);
+        // An outer join forces a filesort on long histories. Check empty pages separately.
+        if (rows.isEmpty() && jdbc.queryForList("""
+                SELECT id FROM threads WHERE id = ? AND CAST(id AS BINARY) = CAST(? AS BINARY)
+                  AND CAST(owner_user_id AS BINARY) = CAST(? AS BINARY)
+                """, String.class, thread, thread, owner).isEmpty()) throw new NotOwned();
+        return rows;
     }
 
     Goal save(String owner, String thread, Change change) {

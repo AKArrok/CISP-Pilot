@@ -18,7 +18,7 @@ def provision(db, work, port, password):
         cur.execute("CREATE USER 'goal_writer'@'127.0.0.1' IDENTIFIED BY %s", (password,))
         cur.execute("GRANT SELECT (id,owner_user_id) ON analytics_demo.threads "
                     "TO 'goal_writer'@'127.0.0.1'")
-        cur.execute("GRANT SELECT (thread_id,version,submission_id,capacity), "
+        cur.execute("GRANT SELECT (thread_id,version,submission_id,capacity,created_at), "
                     "INSERT (thread_id,version,submission_id,capacity) "
                     "ON analytics_demo.review_goal_revisions TO 'goal_writer'@'127.0.0.1'")
     with (
@@ -67,6 +67,12 @@ def verify_goals(db, owner, other, internal, token, users):
             return list(pool.map(post, (first, second)))
 
     initial = payload(0, 8, "initial")
+    history = endpoint + "/history"
+    assert request(owner, "GET", history, params=params).json() == {"items": [], "nextBefore": None}
+    request(other, "GET", history, 404, params=params)
+    request(owner, "GET", history, 422, params=dict(**params, before=0))
+    request(internal, "GET", "/internal/review/goal/history", 404, params={"thread": thread},
+            headers={"X-Owner-Id": users[1], "X-Analytics-Key": token})
     assert outlook()["goal"] == {"version": 0, "capacity": 0}
     request(other, "POST", endpoint, 404, json={**params, **initial})
     request(owner, "POST", endpoint, 403, headers={"X-CSRF-Token": ""}, json={**params, **initial})
@@ -100,6 +106,11 @@ def verify_goals(db, owner, other, internal, token, users):
     submit(payload(1, 8, "op-0"), 409)
     assert submit(payload(0, 8, "op-0")).json() == {"version": 1, "capacity": 8}
     assert outlook()["goal"]["version"] == 24
+    page = request(owner, "GET", history, params=params)
+    assert page.headers["cache-control"] == "no-store"
+    first = page.json()
+    assert first["nextBefore"] == 20
+    revisions = first["items"]
 
     # An error raised after insertion must not leave a phantom receipt or a version gap.
     with db.cursor() as cur:
@@ -123,6 +134,18 @@ def verify_goals(db, owner, other, internal, token, users):
         finally:
             cur.execute("RENAME TABLE held_goal_revisions TO review_goal_revisions")
         assert outlook()["goal"] == {"version": 25, "capacity": 0}
+    cursor = first["nextBefore"]
+    while cursor is not None:
+        page = request(owner, "GET", history, params=dict(**params, before=cursor)).json()
+        revisions.extend(page["items"])
+        assert page["nextBefore"] is None or page["nextBefore"] < cursor
+        cursor = page["nextBefore"]
+    assert all(set(r) == {"version", "capacity", "changedAt"} for r in revisions)
+    assert [(r["version"], r["capacity"]) for r in revisions] == [
+        (version, capacity) for version, _, capacity in reversed(expected[:-1])
+    ]
+    assert request(owner, "GET", history, params=params).json()["items"][0]["version"] == 25
+    print("PASS five history pages retained 24 revisions across an append")
     print("PASS goal permissions, revision races, history replay, rollback and outage", counts)
     if target := os.getenv("QA_GOAL_DIR"):
         with (Path(target) / "revisions.json").open("x", encoding="utf8") as out:

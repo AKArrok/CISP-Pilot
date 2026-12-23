@@ -123,6 +123,9 @@ jobs:
       - name: Verify pending review SQL parity on isolated MySQL
         run: python -B -m tests.mysql_review_pending --output "${{ runner.temp }}/pending.json"
 
+      - name: Verify MySQL goal history paging across an append
+        run: python -B -m tests.mysql_goal_history --output "${{ runner.temp }}/goal-pages.json"
+
       - name: Replay scheduling experiments in an offline browser
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/cisp-browser-runtime/browsers

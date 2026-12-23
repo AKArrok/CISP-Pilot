@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="trends.css?v=1">
-<link rel="stylesheet" href="outlook.css?v=2">
+<link rel="stylesheet" href="outlook.css?v=3">
 </head>
 <body>
 <header>
@@ -153,6 +153,13 @@
           </div>
         </div>
         <p id="outlook-feedback" role="status"></p>
+        <details id="goal-log" hidden>
+          <summary>目标修改记录</summary>
+          <p>按北京时间显示。恢复会保存一个新版本，旧记录仍可查阅。</p>
+          <ol id="goal-versions"></ol>
+          <p id="goal-log-status" role="status"></p>
+          <button type="button" id="goal-more" hidden>加载更早记录</button>
+        </details>
       </div>
       <p class="outlook-foot">按北京时间每天结束时估算。每张卡只算一次，未计入之后答题产生的新安排。</p>
     </div>
@@ -246,7 +253,7 @@
 </main>
 
 <script src="trends.js?v=1"></script>
-<script src="outlook.js?v=2"></script>
+<script src="outlook.js?v=3"></script>
 <script src="app.js?v=22"></script>
 </body>
 </html>

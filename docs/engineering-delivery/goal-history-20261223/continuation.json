@@ -1,0 +1,16 @@
+{
+  "stage": "goal-history-20261223",
+  "baseline": "e739608dad6b21d89bb969cf97cd56bb93d47094",
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "java_tests": 14,
+  "python_tests": 17,
+  "benchmark": "range.json",
+  "previous": "paging.json",
+  "browser": "history-390.png",
+  "next": "Verify push CI and test goal writer contention."
+}

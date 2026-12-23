@@ -83,6 +83,24 @@ class TrendController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(outlook);
     }
 
+    @GetMapping("/internal/review/goal/history")
+    ResponseEntity<ReviewGoals.History> goalHistory(
+            @RequestHeader(value = "X-Analytics-Key", defaultValue = "") String token,
+            @RequestHeader("X-Owner-Id") String owner,
+            @RequestParam String thread, @RequestParam(required = false) Integer before) {
+        authorize(token, thread);
+        if (before != null && before <= 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        var store = goals.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        try {
+            var history = store.history(owner, thread, before == null ? ReviewGoals.FIRST : before);
+            return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(history);
+        } catch (ReviewGoals.NotOwned missing) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        } catch (DataAccessException unavailable) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
+        }
+    }
+
     @PostMapping("/internal/review/goal")
     ResponseEntity<ReviewGoals.Goal> saveGoal(
             @RequestHeader(value = "X-Analytics-Key", defaultValue = "") String token,

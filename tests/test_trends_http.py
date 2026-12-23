@@ -152,6 +152,32 @@ def test_goal_auth_csrf_validation_and_receipt_binding(accounts, monkeypatch):
         assert saved.headers["Cache-Control"] == "no-store"
 
 
+def test_goal_page_rejects_repeats_skips_and_invalid_cursors(accounts, monkeypatch):
+    _, (owner, other), (thread, _) = accounts
+    path = f"/api/review/goal/history?thread_id={thread}"
+    monkeypatch.setattr(api, "review_enabled", lambda: True)
+    monkeypatch.setattr(config, "ANALYTICS_GOALS_ENABLED", True)
+    assert other.get(path).status_code == 404
+    assert owner.get(path + "&before=0").status_code == 422
+    rows = [dict(version=i, capacity=5, changedAt=1) for i in range(6, 0, -1)]
+    good = dict(items=rows[:5], nextBefore=2)
+    bad = [
+        dict(good, items=rows), dict(good, items=[rows[0]] * 5),
+        dict(good, items=[*rows[:3], *rows[4:]]), dict(good, nextBefore=1),
+        dict(good, items=rows[:4]), dict(good, items=[dict(rows[0], version=7), *rows[1:5]]),
+    ]
+    replies = iter([*bad, dict(good, items=[dict(r, submissionId="private") for r in rows[:5]])])
+
+    def fetch(request, response, user, endpoint, **params):
+        assert endpoint == "review/goal/history" and params == {"thread": thread, "before": 7}
+        return httpx.Response(200, json=next(replies)).content
+
+    monkeypatch.setattr(api, "_fetch", fetch)
+    for _ in bad:
+        assert owner.get(path + "&before=7").status_code == 503
+    assert owner.get(path + "&before=7").json() == good
+
+
 def test_review_requires_enabled_fsrs_and_filters_private_fields(accounts, monkeypatch):
     from quiz.selector import QuestionBank
 

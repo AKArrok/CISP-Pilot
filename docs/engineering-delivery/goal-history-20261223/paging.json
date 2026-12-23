@@ -1,0 +1,239 @@
+{
+  "mysql": "8.0.44",
+  "size": 20000,
+  "sql_sha256": "ef327baa5884b3983557309b434cc0617a9ad0d6a0859562d2190052cb014dd1",
+  "benchmark_sha256": "43fb79a5adec09264e6bed69a20a76b7cdab69cf7367cd90c7514339a4075db5",
+  "cases": {
+    "0": {
+      "offset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (actual time=20.8..20.8 rows=6 loops=1)",
+          "    -> Sort: g.version DESC, limit input to 6 row(s) per chunk  (actual time=20.8..20.8 rows=6 loops=1)",
+          "        -> Stream results  (cost=1011 rows=10067) (actual time=0.62..17.7 rows=20000 loops=1)",
+          "            -> Nested loop left join  (cost=1011 rows=10067) (actual time=0.191..10.8 rows=20000 loops=1)",
+          "                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)",
+          "                -> Filter: (g.version < 2147483648)  (cost=1011 rows=10067) (actual time=0.189..9.71 rows=20000 loops=1)",
+          "                    -> Index lookup on g using PRIMARY (thread_id='goal-history')  (cost=1011 rows=10067) (actual time=0.188..7.91 rows=20000 loops=1)"
+        ],
+        "ns": [
+          13908100,
+          13311900,
+          12919700,
+          12914100,
+          12406100,
+          12688100,
+          13181200,
+          12814400,
+          13104800,
+          12635200,
+          13439300,
+          12904400,
+          13372100,
+          13894300,
+          13692500,
+          13842800,
+          12531600,
+          12562000,
+          12933100,
+          13168300
+        ],
+        "p50_ms": 13.01895,
+        "p95_ms": 13.8943
+      },
+      "keyset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (actual time=48..48 rows=6 loops=1)",
+          "    -> Sort: g.version DESC, limit input to 6 row(s) per chunk  (actual time=48..48 rows=6 loops=1)",
+          "        -> Stream results  (cost=1079 rows=10067) (actual time=1.18..44.6 rows=20000 loops=1)",
+          "            -> Nested loop left join  (cost=1079 rows=10067) (actual time=1.17..38 rows=20000 loops=1)",
+          "                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0..0 rows=1 loops=1)",
+          "                -> Index lookup on g using uq_goal_submission (thread_id='goal-history'), with index condition: <if>(is_not_null_compl(g), (g.version < 20001), true)  (cost=1079 rows=10067) (actual time=1.17..36.9 rows=20000 loops=1)"
+        ],
+        "ns": [
+          35392800,
+          34545000,
+          34222400,
+          34432400,
+          39150200,
+          35120500,
+          34378800,
+          34429700,
+          36458000,
+          35227000,
+          34289200,
+          33442100,
+          35151200,
+          34779900,
+          35192800,
+          35884100,
+          33792600,
+          34782500,
+          35260900,
+          34888000
+        ],
+        "p50_ms": 34.83525,
+        "p95_ms": 36.458
+      }
+    },
+    "10000": {
+      "offset": {
+        "plan": [
+          "-> Limit/Offset: 6/10000 row(s)  (actual time=24.7..24.7 rows=6 loops=1)",
+          "    -> Sort: g.version DESC, limit input to 10006 row(s) per chunk  (actual time=24.2..24.5 rows=10006 loops=1)",
+          "        -> Stream results  (cost=1011 rows=10067) (actual time=0.134..17.5 rows=20000 loops=1)",
+          "            -> Nested loop left join  (cost=1011 rows=10067) (actual time=0.131..10.6 rows=20000 loops=1)",
+          "                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0..100e-6 rows=1 loops=1)",
+          "                -> Filter: (g.version < 2147483648)  (cost=1011 rows=10067) (actual time=0.129..9.49 rows=20000 loops=1)",
+          "                    -> Index lookup on g using PRIMARY (thread_id='goal-history')  (cost=1011 rows=10067) (actual time=0.129..7.78 rows=20000 loops=1)"
+        ],
+        "ns": [
+          15842700,
+          15364100,
+          15604600,
+          15923300,
+          16637800,
+          16401400,
+          15572000,
+          15214900,
+          17560400,
+          16658600,
+          17504300,
+          16930700,
+          17322100,
+          15327700,
+          16472600,
+          15836900,
+          16343700,
+          15684700,
+          16408800,
+          16072400
+        ],
+        "p50_ms": 16.20805,
+        "p95_ms": 17.5043
+      },
+      "keyset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (actual time=12.3..12.3 rows=6 loops=1)",
+          "    -> Sort: g.version DESC, limit input to 6 row(s) per chunk  (actual time=12.3..12.3 rows=6 loops=1)",
+          "        -> Stream results  (cost=1079 rows=10067) (actual time=1.03..11.3 rows=10000 loops=1)",
+          "            -> Nested loop left join  (cost=1079 rows=10067) (actual time=1.02..10 rows=10000 loops=1)",
+          "                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..200e-6 rows=1 loops=1)",
+          "                -> Index lookup on g using uq_goal_submission (thread_id='goal-history'), with index condition: <if>(is_not_null_compl(g), (g.version < 10001), true)  (cost=1079 rows=10067) (actual time=1.02..9.68 rows=10000 loops=1)"
+        ],
+        "ns": [
+          19394800,
+          19208500,
+          19700900,
+          20232700,
+          19440200,
+          19494600,
+          19793500,
+          19211000,
+          18701800,
+          19209200,
+          19815300,
+          20305400,
+          30720700,
+          19045700,
+          20360900,
+          19992000,
+          20885500,
+          19870500,
+          19327200,
+          20322100
+        ],
+        "p50_ms": 19.7472,
+        "p95_ms": 20.8855
+      }
+    },
+    "19900": {
+      "offset": {
+        "plan": [
+          "-> Limit/Offset: 6/19900 row(s)  (actual time=24.4..24.4 rows=6 loops=1)",
+          "    -> Sort: g.version DESC, limit input to 19906 row(s) per chunk  (actual time=23..23.9 rows=19906 loops=1)",
+          "        -> Stream results  (cost=1011 rows=10067) (actual time=0.132..16.8 rows=20000 loops=1)",
+          "            -> Nested loop left join  (cost=1011 rows=10067) (actual time=0.128..10.7 rows=20000 loops=1)",
+          "                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..200e-6 rows=1 loops=1)",
+          "                -> Filter: (g.version < 2147483648)  (cost=1011 rows=10067) (actual time=0.127..9.56 rows=20000 loops=1)",
+          "                    -> Index lookup on g using PRIMARY (thread_id='goal-history')  (cost=1011 rows=10067) (actual time=0.126..7.62 rows=20000 loops=1)"
+        ],
+        "ns": [
+          16328500,
+          16441000,
+          15985500,
+          15831700,
+          16115000,
+          17305500,
+          15749500,
+          18239600,
+          16424200,
+          15931400,
+          17337800,
+          18521300,
+          20482800,
+          19377300,
+          17122900,
+          16081400,
+          12257800,
+          16619400,
+          16548400,
+          16297200
+        ],
+        "p50_ms": 16.4326,
+        "p95_ms": 19.3773
+      },
+      "keyset": {
+        "plan": [
+          "-> Limit: 6 row(s)  (actual time=0.164..0.165 rows=6 loops=1)",
+          "    -> Sort: g.version DESC, limit input to 6 row(s) per chunk  (actual time=0.164..0.164 rows=6 loops=1)",
+          "        -> Stream results  (cost=20.3 rows=100) (actual time=0.0234..0.144 rows=100 loops=1)",
+          "            -> Nested loop left join  (cost=20.3 rows=100) (actual time=0.0196..0.1 rows=100 loops=1)",
+          "                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)",
+          "                -> Filter: ((g.thread_id = 'goal-history') and (g.version < 101))  (cost=20.3 rows=100) (actual time=0.0178..0.093 rows=100 loops=1)",
+          "                    -> Index range scan on g using PRIMARY over (thread_id = 'goal-history' AND version < 101) (reverse)  (cost=20.3 rows=100) (actual time=0.0167..0.0675 rows=100 loops=1)"
+        ],
+        "ns": [
+          665100,
+          788100,
+          594500,
+          767000,
+          626600,
+          828000,
+          686100,
+          810800,
+          702000,
+          760300,
+          650500,
+          801800,
+          661800,
+          873600,
+          703900,
+          829200,
+          698000,
+          1011800,
+          693600,
+          791100
+        ],
+        "p50_ms": 0.7321,
+        "p95_ms": 0.8736
+      }
+    }
+  },
+  "after_append": {
+    "before": 19996,
+    "by_offset": [
+      19996,
+      19995,
+      19994,
+      19993,
+      19992
+    ],
+    "by_keyset": [
+      19995,
+      19994,
+      19993,
+      19992,
+      19991
+    ]
+  }
+}

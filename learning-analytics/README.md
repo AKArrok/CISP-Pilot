@@ -55,13 +55,15 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 七天计划默认只提供试算。在获批的 MySQL 8 实例中审核 [005_review_goals.sql](mysql/005_review_goals.sql)，核对线程主键的类型和字符集。表与权限不自动创建。既有分析身份保持只读。额外为专用账号配置以下权限。
 
 - `threads` 的 `id,owner_user_id` 两列可读。
-- `review_goal_revisions` 的 `thread_id,version,submission_id,capacity` 四列可读和插入，不需要更新或删除。
+- `review_goal_revisions` 的 `thread_id,version,submission_id,capacity` 四列可读和插入，`created_at` 只读，不需要更新或删除。已启用旧版本的实例需要先补齐时间列的读取权限。
 
 两端均需启用到期复习及 `ANALYTICS_GOALS_ENABLED=true`，仅在 Java 进程设置 `ANALYTICS_GOAL_USER`、`ANALYTICS_GOAL_PASSWORD`。目标账号使用同一 JDBC 地址和独立 HikariCP 池，最多两条连接。回退时关闭目标开关并重启，保留历史。配置错误时不应复用分析账号。
 
 `POST /api/review/goal` 接收 thread_id、expectedVersion、capacity、submissionId。容量 0 表示恢复默认，版本从 0 开始，成功后加一。网络异常用原请求体和同一提交号确认。409 时刷新并让用户确认，禁止自动覆盖。目标存储不可用时七天预估仍可展示。保存容量只改变预估默认选择，不限制实际练习。
 
 [版本并发、回执与回滚实测](../docs/engineering-delivery/review-goals-20261223/README.md)。
+
+通过 `GET /api/review/goal/history?thread_id=...` 查询最近五次变更，时间戳以秒计。下一页用响应的 `nextBefore` 作为 `before`，为空时结束。服务端按线程与版本主键逆序读取，最多取六条。恢复操作把旧容量和当前计划的版本号一起提交，成功后产生新版本。期间发生并发写入时，用户需要重新确认。[翻页及历史恢复实测](../docs/engineering-delivery/goal-history-20261223/README.md)。
 
 ## 从仓库根目录复现
 
