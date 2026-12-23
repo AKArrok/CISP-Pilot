@@ -117,6 +117,9 @@ jobs:
       - name: MySQL concurrent replay and transaction rollback
         run: python -B -m tests.mysql_analytics_mix --output "${{ runner.temp }}/mysql-mix.jsonl"
 
+      - name: Verify Java review ordering against a synthetic reference
+        run: python -B -m tests.mysql_review_policy --output "${{ runner.temp }}/mysql-review.json"
+
       - name: Preserve browser failure logs
         if: failure()
         uses: actions/upload-artifact@v4

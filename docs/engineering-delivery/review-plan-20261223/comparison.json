@@ -1,0 +1,9827 @@
+{
+  "seed": 20261223,
+  "now": 1798005498,
+  "sql_sha256": "181e745ba16617798707c12446edde6d67c12c295e3c845171f94494d30d940b",
+  "INVISIBLE": {
+    "uniform": {
+      "plan": [
+        "-> Nested loop left join  (cost=3.18 rows=6) (actual time=1.1..1.12 rows=50 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..200e-6 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=0.529..3.18 rows=6) (actual time=1.1..1.12 rows=50 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=1.1..1.11 rows=250 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=1.09..1.09 rows=250 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=0.956..1.03 rows=250 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=0.953..0.965 rows=250 loops=1)",
+        "                        -> Stream results  (cost=56.8 rows=6.25) (actual time=0.0321..0.867 rows=250 loops=1)",
+        "                            -> Nested loop inner join  (cost=56.8 rows=6.25) (actual time=0.0303..0.78 rows=250 loops=1)",
+        "                                -> Filter: ((c.due <= 1798005498) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('uniform-0' as char charset binary))))  (cost=13 rows=125) (actual time=0.0215..0.197 rows=250 loops=1)",
+        "                                    -> Index lookup on c using PRIMARY (thread_id='uniform-0')  (cost=13 rows=500) (actual time=0.0174..0.152 rows=500 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=0.00219..0.00224 rows=1 loops=250)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=0.00202..0.00204 rows=1 loops=250)"
+      ],
+      "ns": [
+        1206800,
+        1212200,
+        1266400,
+        1161800,
+        1114100,
+        1395800,
+        1192600,
+        1140100,
+        1144500,
+        1122500,
+        1141900,
+        1110200,
+        1084000,
+        1086000,
+        1232400,
+        1423600,
+        1580100,
+        1310000,
+        1262700,
+        1102300,
+        1261200,
+        1122600,
+        1125900,
+        1100000,
+        1107300,
+        1361400,
+        1208300,
+        1237500,
+        1114200,
+        1095900
+      ],
+      "p50": 1.15315,
+      "p95": 1.4236,
+      "digest": "8244886b370f8925c484316201215d6038239c4a0407c862ffaa78c84703294d"
+    },
+    "sparse": {
+      "plan": [
+        "-> Nested loop left join  (cost=3.18 rows=6) (actual time=0.323..0.328 rows=25 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=200e-6..200e-6 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=0.529..3.18 rows=6) (actual time=0.322..0.326 rows=25 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=0.322..0.324 rows=25 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=0.321..0.321 rows=25 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=0.305..0.312 rows=25 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=0.303..0.305 rows=25 loops=1)",
+        "                        -> Stream results  (cost=56.8 rows=6.25) (actual time=0.0194..0.193 rows=25 loops=1)",
+        "                            -> Nested loop inner join  (cost=56.8 rows=6.25) (actual time=0.0183..0.184 rows=25 loops=1)",
+        "                                -> Filter: ((c.due <= 1798005498) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('sparse-0' as char charset binary))))  (cost=13 rows=125) (actual time=0.0148..0.157 rows=25 loops=1)",
+        "                                    -> Index lookup on c using PRIMARY (thread_id='sparse-0')  (cost=13 rows=500) (actual time=0.0136..0.138 rows=500 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=960e-6..0.00101 rows=1 loops=25)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=788e-6..800e-6 rows=1 loops=25)"
+      ],
+      "ns": [
+        591800,
+        627200,
+        634500,
+        581700,
+        615200,
+        623000,
+        633900,
+        621000,
+        690700,
+        644100,
+        625200,
+        621400,
+        669200,
+        588300,
+        615400,
+        687700,
+        734400,
+        816400,
+        702200,
+        681100,
+        698200,
+        674800,
+        673500,
+        690800,
+        672700,
+        730800,
+        795500,
+        848300,
+        737800,
+        664900
+      ],
+      "p50": 0.67095,
+      "p95": 0.8164,
+      "digest": "a0735b5f489820bb86cbe126b1248023169db444c4819a7269e5e0eca787f679"
+    }
+  },
+  "VISIBLE": {
+    "uniform": {
+      "plan": [
+        "-> Nested loop left join  (cost=3.18 rows=6) (actual time=0.833..0.858 rows=50 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0..0 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=0.529..3.18 rows=6) (actual time=0.831..0.856 rows=50 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=0.831..0.848 rows=250 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=0.83..0.83 rows=250 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=0.709..0.783 rows=250 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=0.707..0.72 rows=250 loops=1)",
+        "                        -> Stream results  (cost=56.8 rows=6.25) (actual time=0.0219..0.623 rows=250 loops=1)",
+        "                            -> Nested loop inner join  (cost=56.8 rows=6.25) (actual time=0.0203..0.554 rows=250 loops=1)",
+        "                                -> Filter: ((c.due <= 1798005498) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('uniform-0' as char charset binary))))  (cost=13 rows=125) (actual time=0.0162..0.22 rows=250 loops=1)",
+        "                                    -> Index lookup on c using PRIMARY (thread_id='uniform-0')  (cost=13 rows=500) (actual time=0.0148..0.179 rows=500 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=0.00119..0.00125 rows=1 loops=250)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=0.00101..0.00103 rows=1 loops=250)"
+      ],
+      "ns": [
+        1130100,
+        1126000,
+        1205800,
+        1126700,
+        1125500,
+        1129700,
+        1100900,
+        1152700,
+        1139900,
+        1130800,
+        1192100,
+        1321100,
+        1364800,
+        1150800,
+        1140200,
+        1077500,
+        1109600,
+        1274000,
+        1242300,
+        1296600,
+        1327200,
+        1175500,
+        1337000,
+        1502400,
+        1234600,
+        1226500,
+        1294000,
+        1210700,
+        1109700,
+        1074800
+      ],
+      "p50": 1.1641,
+      "p95": 1.3648,
+      "digest": "8244886b370f8925c484316201215d6038239c4a0407c862ffaa78c84703294d"
+    },
+    "sparse": {
+      "plan": [
+        "-> Nested loop left join  (cost=2.73 rows=2) (actual time=0.0906..0.0939 rows=25 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=1.36..2.73 rows=2) (actual time=0.0895..0.0924 rows=25 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=0.0893..0.0917 rows=25 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=0.0886..0.0886 rows=25 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=0.0726..0.0803 rows=25 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=0.0711..0.0724 rows=25 loops=1)",
+        "                        -> Stream results  (cost=10.3 rows=0.625) (actual time=0.015..0.0598 rows=25 loops=1)",
+        "                            -> Nested loop inner join  (cost=10.3 rows=0.625) (actual time=0.0136..0.0514 rows=25 loops=1)",
+        "                                -> Filter: ((c.thread_id = 'sparse-0') and (c.due <= 1798005498) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('sparse-0' as char charset binary))))  (cost=5.93 rows=12.5) (actual time=0.0098..0.0214 rows=25 loops=1)",
+        "                                    -> Covering index range scan on c using ix_review_due over (thread_id = 'sparse-0' AND due <= 1798005498)  (cost=5.93 rows=25) (actual time=0.0083..0.0167 rows=25 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=0.00104..0.00108 rows=1 loops=25)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=832e-6..852e-6 rows=1 loops=25)"
+      ],
+      "ns": [
+        543400,
+        625300,
+        549700,
+        515800,
+        552900,
+        503600,
+        562000,
+        523400,
+        529500,
+        550600,
+        626300,
+        771800,
+        615200,
+        550400,
+        543300,
+        552800,
+        540600,
+        542200,
+        532400,
+        504900,
+        573800,
+        544700,
+        689200,
+        579800,
+        558200,
+        532800,
+        550800,
+        532200,
+        511700,
+        503400
+      ],
+      "p50": 0.5472,
+      "p95": 0.6892,
+      "digest": "a0735b5f489820bb86cbe126b1248023169db444c4819a7269e5e0eca787f679"
+    }
+  },
+  "cases": {
+    "one": [
+      {
+        "fifo": [
+          [
+            "policy-0-117",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-208",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-108",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-155",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-224",
+            "d-0",
+            713
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-117",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-208",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-108",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-155",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-224",
+            "d-0",
+            713
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-112",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-077",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-148",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-235",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-244",
+            "d-0",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-112",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-077",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-148",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-235",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-244",
+            "d-0",
+            712
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-161",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-189",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-223",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-055",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            705
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-161",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-189",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-223",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-055",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            705
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-039",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-198",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-056",
+            "d-0",
+            702
+          ],
+          [
+            "policy-0-170",
+            "d-0",
+            702
+          ],
+          [
+            "policy-0-129",
+            "d-0",
+            699
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-039",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-198",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-056",
+            "d-0",
+            702
+          ],
+          [
+            "policy-0-170",
+            "d-0",
+            702
+          ],
+          [
+            "policy-0-129",
+            "d-0",
+            699
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-208",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-196",
+            "d-0",
+            698
+          ],
+          [
+            "policy-0-207",
+            "d-0",
+            698
+          ],
+          [
+            "policy-0-216",
+            "d-0",
+            695
+          ],
+          [
+            "policy-0-175",
+            "d-0",
+            687
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-208",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-196",
+            "d-0",
+            698
+          ],
+          [
+            "policy-0-207",
+            "d-0",
+            698
+          ],
+          [
+            "policy-0-216",
+            "d-0",
+            695
+          ],
+          [
+            "policy-0-175",
+            "d-0",
+            687
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-103",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-104",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-077",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-243",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-148",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-103",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-104",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-077",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-243",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-148",
+            "d-0",
+            703
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-192",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-001",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-146",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-075",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-070",
+            "d-0",
+            713
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-192",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-001",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-146",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-075",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-070",
+            "d-0",
+            713
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-220",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-052",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-057",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-126",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-197",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-220",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-052",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-057",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-126",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-197",
+            "d-0",
+            703
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-032",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-042",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-063",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-175",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-181",
+            "d-0",
+            706
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-032",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-042",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-063",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-175",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-181",
+            "d-0",
+            706
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-221",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-239",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-024",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-217",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-186",
+            "d-0",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-221",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-239",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-024",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-217",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-186",
+            "d-0",
+            708
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-069",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-193",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-178",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-145",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-220",
+            "d-0",
+            715
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-069",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-193",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-178",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-145",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-220",
+            "d-0",
+            715
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-087",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-089",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-218",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-184",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-114",
+            "d-0",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-087",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-089",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-218",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-184",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-114",
+            "d-0",
+            702
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-185",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-081",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-028",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-092",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-143",
+            "d-0",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-185",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-081",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-028",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-092",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-143",
+            "d-0",
+            711
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-069",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-236",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-216",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-187",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-052",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-069",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-236",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-216",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-187",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-052",
+            "d-0",
+            710
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-152",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-244",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-083",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-163",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            709
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-152",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-244",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-083",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-163",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            709
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-092",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-032",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-140",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-053",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-055",
+            "d-0",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-092",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-032",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-140",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-053",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-055",
+            "d-0",
+            708
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-031",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-076",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-233",
+            "d-0",
+            700
+          ],
+          [
+            "policy-0-140",
+            "d-0",
+            696
+          ],
+          [
+            "policy-0-154",
+            "d-0",
+            695
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-031",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-076",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-233",
+            "d-0",
+            700
+          ],
+          [
+            "policy-0-140",
+            "d-0",
+            696
+          ],
+          [
+            "policy-0-154",
+            "d-0",
+            695
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-140",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-037",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-023",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-181",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-245",
+            "d-0",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-140",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-037",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-023",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-181",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-245",
+            "d-0",
+            711
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-137",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-012",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-152",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-044",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-155",
+            "d-0",
+            709
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-137",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-012",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-152",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-044",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-155",
+            "d-0",
+            709
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-092",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-022",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-105",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-076",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-092",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-022",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-105",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-076",
+            "d-0",
+            703
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-219",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-107",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-122",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-065",
+            "d-0",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-219",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-107",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-122",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-065",
+            "d-0",
+            708
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-025",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-127",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-144",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-015",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-093",
+            "d-0",
+            709
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-025",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-127",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-144",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-015",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-093",
+            "d-0",
+            709
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-146",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-208",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-097",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-124",
+            "d-0",
+            704
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-146",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-208",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-097",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-124",
+            "d-0",
+            704
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-170",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-112",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-118",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-205",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-031",
+            "d-0",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-170",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-112",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-118",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-205",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-031",
+            "d-0",
+            712
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-079",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-000",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-071",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-075",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-246",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-079",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-000",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-071",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-075",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-246",
+            "d-0",
+            703
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-118",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-041",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-031",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-073",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-009",
+            "d-0",
+            705
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-118",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-041",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-031",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-073",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-009",
+            "d-0",
+            705
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-069",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-220",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-166",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-194",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-206",
+            "d-0",
+            700
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-069",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-220",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-166",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-194",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-206",
+            "d-0",
+            700
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-008",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-019",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-081",
+            "d-0",
+            701
+          ],
+          [
+            "policy-0-032",
+            "d-0",
+            696
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            695
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-008",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-019",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-081",
+            "d-0",
+            701
+          ],
+          [
+            "policy-0-032",
+            "d-0",
+            696
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            695
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-035",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-090",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-061",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-171",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-063",
+            "d-0",
+            709
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-035",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-090",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-061",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-171",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-063",
+            "d-0",
+            709
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-229",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-212",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-042",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-230",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-037",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-229",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-212",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-042",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-230",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-037",
+            "d-0",
+            710
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-082",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-087",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-053",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-131",
+            "d-0",
+            704
+          ],
+          [
+            "policy-0-094",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-082",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-087",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-053",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-131",
+            "d-0",
+            704
+          ],
+          [
+            "policy-0-094",
+            "d-0",
+            703
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-054",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-128",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-034",
+            "d-0",
+            701
+          ],
+          [
+            "policy-0-032",
+            "d-0",
+            701
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            701
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-054",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-128",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-034",
+            "d-0",
+            701
+          ],
+          [
+            "policy-0-032",
+            "d-0",
+            701
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            701
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-155",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-198",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-154",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-051",
+            "d-0",
+            705
+          ],
+          [
+            "policy-0-161",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-155",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-198",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-154",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-051",
+            "d-0",
+            705
+          ],
+          [
+            "policy-0-161",
+            "d-0",
+            703
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-167",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-048",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-107",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-008",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-114",
+            "d-0",
+            707
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-167",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-048",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-107",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-008",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-114",
+            "d-0",
+            707
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-010",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-089",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-029",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-123",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-007",
+            "d-0",
+            714
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-010",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-089",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-029",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-123",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-007",
+            "d-0",
+            714
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-071",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-170",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-132",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-061",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-191",
+            "d-0",
+            706
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-071",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-170",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-132",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-061",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-191",
+            "d-0",
+            706
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-060",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-094",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-232",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-055",
+            "d-0",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-060",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-094",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-232",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-055",
+            "d-0",
+            711
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-001",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-163",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-122",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-216",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-236",
+            "d-0",
+            705
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-001",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-163",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-122",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-216",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-236",
+            "d-0",
+            705
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-036",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-065",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-085",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-221",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-086",
+            "d-0",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-036",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-065",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-085",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-221",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-086",
+            "d-0",
+            711
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-164",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-181",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-036",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-037",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-116",
+            "d-0",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-164",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-181",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-036",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-037",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-116",
+            "d-0",
+            712
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      }
+    ],
+    "uniform": [
+      {
+        "fifo": [
+          [
+            "policy-2-198",
+            "d-2",
+            718
+          ],
+          [
+            "policy-8-124",
+            "d-8",
+            717
+          ],
+          [
+            "policy-7-121",
+            "d-7",
+            716
+          ],
+          [
+            "policy-9-062",
+            "d-9",
+            715
+          ],
+          [
+            "policy-8-093",
+            "d-8",
+            715
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-198",
+            "d-2",
+            718
+          ],
+          [
+            "policy-8-124",
+            "d-8",
+            717
+          ],
+          [
+            "policy-7-121",
+            "d-7",
+            716
+          ],
+          [
+            "policy-9-062",
+            "d-9",
+            715
+          ],
+          [
+            "policy-1-171",
+            "d-1",
+            710
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-239",
+            "d-8",
+            711
+          ],
+          [
+            "policy-4-136",
+            "d-4",
+            711
+          ],
+          [
+            "policy-1-085",
+            "d-1",
+            709
+          ],
+          [
+            "policy-0-056",
+            "d-0",
+            705
+          ],
+          [
+            "policy-3-074",
+            "d-3",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-239",
+            "d-8",
+            711
+          ],
+          [
+            "policy-4-136",
+            "d-4",
+            711
+          ],
+          [
+            "policy-1-085",
+            "d-1",
+            709
+          ],
+          [
+            "policy-0-056",
+            "d-0",
+            705
+          ],
+          [
+            "policy-3-074",
+            "d-3",
+            702
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-249",
+            "d-2",
+            718
+          ],
+          [
+            "policy-1-092",
+            "d-1",
+            718
+          ],
+          [
+            "policy-4-179",
+            "d-4",
+            714
+          ],
+          [
+            "policy-7-142",
+            "d-7",
+            713
+          ],
+          [
+            "policy-5-216",
+            "d-5",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-249",
+            "d-2",
+            718
+          ],
+          [
+            "policy-1-092",
+            "d-1",
+            718
+          ],
+          [
+            "policy-4-179",
+            "d-4",
+            714
+          ],
+          [
+            "policy-7-142",
+            "d-7",
+            713
+          ],
+          [
+            "policy-5-216",
+            "d-5",
+            710
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-195",
+            "d-9",
+            719
+          ],
+          [
+            "policy-2-198",
+            "d-2",
+            718
+          ],
+          [
+            "policy-5-031",
+            "d-5",
+            717
+          ],
+          [
+            "policy-0-117",
+            "d-0",
+            715
+          ],
+          [
+            "policy-6-055",
+            "d-6",
+            714
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-195",
+            "d-9",
+            719
+          ],
+          [
+            "policy-2-198",
+            "d-2",
+            718
+          ],
+          [
+            "policy-5-031",
+            "d-5",
+            717
+          ],
+          [
+            "policy-0-117",
+            "d-0",
+            715
+          ],
+          [
+            "policy-6-055",
+            "d-6",
+            714
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-076",
+            "d-4",
+            717
+          ],
+          [
+            "policy-9-147",
+            "d-9",
+            707
+          ],
+          [
+            "policy-4-214",
+            "d-4",
+            703
+          ],
+          [
+            "policy-5-230",
+            "d-5",
+            703
+          ],
+          [
+            "policy-0-200",
+            "d-0",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-076",
+            "d-4",
+            717
+          ],
+          [
+            "policy-9-147",
+            "d-9",
+            707
+          ],
+          [
+            "policy-5-230",
+            "d-5",
+            703
+          ],
+          [
+            "policy-0-200",
+            "d-0",
+            702
+          ],
+          [
+            "policy-7-216",
+            "d-7",
+            701
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-070",
+            "d-1",
+            718
+          ],
+          [
+            "policy-1-189",
+            "d-1",
+            710
+          ],
+          [
+            "policy-7-249",
+            "d-7",
+            708
+          ],
+          [
+            "policy-2-207",
+            "d-2",
+            701
+          ],
+          [
+            "policy-9-155",
+            "d-9",
+            695
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-070",
+            "d-1",
+            718
+          ],
+          [
+            "policy-7-249",
+            "d-7",
+            708
+          ],
+          [
+            "policy-2-207",
+            "d-2",
+            701
+          ],
+          [
+            "policy-9-155",
+            "d-9",
+            695
+          ],
+          [
+            "policy-3-033",
+            "d-3",
+            688
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 4.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-233",
+            "d-4",
+            716
+          ],
+          [
+            "policy-7-161",
+            "d-7",
+            714
+          ],
+          [
+            "policy-4-131",
+            "d-4",
+            714
+          ],
+          [
+            "policy-2-077",
+            "d-2",
+            710
+          ],
+          [
+            "policy-9-141",
+            "d-9",
+            700
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-233",
+            "d-4",
+            716
+          ],
+          [
+            "policy-7-161",
+            "d-7",
+            714
+          ],
+          [
+            "policy-2-077",
+            "d-2",
+            710
+          ],
+          [
+            "policy-9-141",
+            "d-9",
+            700
+          ],
+          [
+            "policy-8-071",
+            "d-8",
+            688
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 5.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-133",
+            "d-5",
+            718
+          ],
+          [
+            "policy-0-024",
+            "d-0",
+            713
+          ],
+          [
+            "policy-3-014",
+            "d-3",
+            712
+          ],
+          [
+            "policy-3-097",
+            "d-3",
+            709
+          ],
+          [
+            "policy-3-168",
+            "d-3",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-133",
+            "d-5",
+            718
+          ],
+          [
+            "policy-0-024",
+            "d-0",
+            713
+          ],
+          [
+            "policy-3-014",
+            "d-3",
+            712
+          ],
+          [
+            "policy-7-079",
+            "d-7",
+            689
+          ],
+          [
+            "policy-9-160",
+            "d-9",
+            688
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 6.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-116",
+            "d-8",
+            719
+          ],
+          [
+            "policy-6-246",
+            "d-6",
+            717
+          ],
+          [
+            "policy-5-102",
+            "d-5",
+            716
+          ],
+          [
+            "policy-2-153",
+            "d-2",
+            714
+          ],
+          [
+            "policy-8-169",
+            "d-8",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-116",
+            "d-8",
+            719
+          ],
+          [
+            "policy-6-246",
+            "d-6",
+            717
+          ],
+          [
+            "policy-5-102",
+            "d-5",
+            716
+          ],
+          [
+            "policy-2-153",
+            "d-2",
+            714
+          ],
+          [
+            "policy-0-218",
+            "d-0",
+            706
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-082",
+            "d-4",
+            720
+          ],
+          [
+            "policy-1-167",
+            "d-1",
+            714
+          ],
+          [
+            "policy-9-087",
+            "d-9",
+            711
+          ],
+          [
+            "policy-3-182",
+            "d-3",
+            709
+          ],
+          [
+            "policy-1-163",
+            "d-1",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-082",
+            "d-4",
+            720
+          ],
+          [
+            "policy-1-167",
+            "d-1",
+            714
+          ],
+          [
+            "policy-9-087",
+            "d-9",
+            711
+          ],
+          [
+            "policy-3-182",
+            "d-3",
+            709
+          ],
+          [
+            "policy-8-181",
+            "d-8",
+            706
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-088",
+            "d-4",
+            720
+          ],
+          [
+            "policy-8-043",
+            "d-8",
+            719
+          ],
+          [
+            "policy-0-052",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-228",
+            "d-0",
+            716
+          ],
+          [
+            "policy-2-229",
+            "d-2",
+            714
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-088",
+            "d-4",
+            720
+          ],
+          [
+            "policy-8-043",
+            "d-8",
+            719
+          ],
+          [
+            "policy-0-052",
+            "d-0",
+            718
+          ],
+          [
+            "policy-2-229",
+            "d-2",
+            714
+          ],
+          [
+            "policy-7-242",
+            "d-7",
+            712
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-160",
+            "d-9",
+            720
+          ],
+          [
+            "policy-7-206",
+            "d-7",
+            715
+          ],
+          [
+            "policy-2-138",
+            "d-2",
+            714
+          ],
+          [
+            "policy-1-182",
+            "d-1",
+            705
+          ],
+          [
+            "policy-9-204",
+            "d-9",
+            700
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-160",
+            "d-9",
+            720
+          ],
+          [
+            "policy-7-206",
+            "d-7",
+            715
+          ],
+          [
+            "policy-2-138",
+            "d-2",
+            714
+          ],
+          [
+            "policy-1-182",
+            "d-1",
+            705
+          ],
+          [
+            "policy-5-072",
+            "d-5",
+            694
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-031",
+            "d-4",
+            720
+          ],
+          [
+            "policy-6-124",
+            "d-6",
+            718
+          ],
+          [
+            "policy-2-043",
+            "d-2",
+            703
+          ],
+          [
+            "policy-9-168",
+            "d-9",
+            703
+          ],
+          [
+            "policy-7-077",
+            "d-7",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-031",
+            "d-4",
+            720
+          ],
+          [
+            "policy-6-124",
+            "d-6",
+            718
+          ],
+          [
+            "policy-2-043",
+            "d-2",
+            703
+          ],
+          [
+            "policy-9-168",
+            "d-9",
+            703
+          ],
+          [
+            "policy-7-077",
+            "d-7",
+            702
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-114",
+            "d-0",
+            720
+          ],
+          [
+            "policy-5-235",
+            "d-5",
+            718
+          ],
+          [
+            "policy-8-013",
+            "d-8",
+            715
+          ],
+          [
+            "policy-2-134",
+            "d-2",
+            709
+          ],
+          [
+            "policy-4-230",
+            "d-4",
+            707
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-114",
+            "d-0",
+            720
+          ],
+          [
+            "policy-5-235",
+            "d-5",
+            718
+          ],
+          [
+            "policy-8-013",
+            "d-8",
+            715
+          ],
+          [
+            "policy-2-134",
+            "d-2",
+            709
+          ],
+          [
+            "policy-4-230",
+            "d-4",
+            707
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-117",
+            "d-5",
+            719
+          ],
+          [
+            "policy-0-012",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-237",
+            "d-0",
+            718
+          ],
+          [
+            "policy-8-174",
+            "d-8",
+            715
+          ],
+          [
+            "policy-8-081",
+            "d-8",
+            714
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-117",
+            "d-5",
+            719
+          ],
+          [
+            "policy-0-012",
+            "d-0",
+            718
+          ],
+          [
+            "policy-8-174",
+            "d-8",
+            715
+          ],
+          [
+            "policy-7-037",
+            "d-7",
+            714
+          ],
+          [
+            "policy-6-207",
+            "d-6",
+            709
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 1.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-038",
+            "d-8",
+            720
+          ],
+          [
+            "policy-7-161",
+            "d-7",
+            710
+          ],
+          [
+            "policy-7-133",
+            "d-7",
+            709
+          ],
+          [
+            "policy-3-005",
+            "d-3",
+            708
+          ],
+          [
+            "policy-6-151",
+            "d-6",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-038",
+            "d-8",
+            720
+          ],
+          [
+            "policy-7-161",
+            "d-7",
+            710
+          ],
+          [
+            "policy-3-005",
+            "d-3",
+            708
+          ],
+          [
+            "policy-6-151",
+            "d-6",
+            702
+          ],
+          [
+            "policy-9-034",
+            "d-9",
+            690
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-138",
+            "d-4",
+            719
+          ],
+          [
+            "policy-7-241",
+            "d-7",
+            719
+          ],
+          [
+            "policy-9-152",
+            "d-9",
+            718
+          ],
+          [
+            "policy-2-221",
+            "d-2",
+            717
+          ],
+          [
+            "policy-4-028",
+            "d-4",
+            713
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-138",
+            "d-4",
+            719
+          ],
+          [
+            "policy-7-241",
+            "d-7",
+            719
+          ],
+          [
+            "policy-9-152",
+            "d-9",
+            718
+          ],
+          [
+            "policy-2-221",
+            "d-2",
+            717
+          ],
+          [
+            "policy-1-145",
+            "d-1",
+            712
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-153",
+            "d-8",
+            719
+          ],
+          [
+            "policy-4-198",
+            "d-4",
+            719
+          ],
+          [
+            "policy-2-113",
+            "d-2",
+            718
+          ],
+          [
+            "policy-1-071",
+            "d-1",
+            717
+          ],
+          [
+            "policy-3-029",
+            "d-3",
+            717
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-153",
+            "d-8",
+            719
+          ],
+          [
+            "policy-4-198",
+            "d-4",
+            719
+          ],
+          [
+            "policy-2-113",
+            "d-2",
+            718
+          ],
+          [
+            "policy-1-071",
+            "d-1",
+            717
+          ],
+          [
+            "policy-3-029",
+            "d-3",
+            717
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-047",
+            "d-9",
+            718
+          ],
+          [
+            "policy-8-038",
+            "d-8",
+            714
+          ],
+          [
+            "policy-9-091",
+            "d-9",
+            714
+          ],
+          [
+            "policy-7-141",
+            "d-7",
+            712
+          ],
+          [
+            "policy-4-240",
+            "d-4",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-047",
+            "d-9",
+            718
+          ],
+          [
+            "policy-8-038",
+            "d-8",
+            714
+          ],
+          [
+            "policy-7-141",
+            "d-7",
+            712
+          ],
+          [
+            "policy-4-240",
+            "d-4",
+            711
+          ],
+          [
+            "policy-5-056",
+            "d-5",
+            697
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-6-159",
+            "d-6",
+            720
+          ],
+          [
+            "policy-2-050",
+            "d-2",
+            718
+          ],
+          [
+            "policy-4-095",
+            "d-4",
+            711
+          ],
+          [
+            "policy-3-026",
+            "d-3",
+            711
+          ],
+          [
+            "policy-9-030",
+            "d-9",
+            709
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-6-159",
+            "d-6",
+            720
+          ],
+          [
+            "policy-2-050",
+            "d-2",
+            718
+          ],
+          [
+            "policy-4-095",
+            "d-4",
+            711
+          ],
+          [
+            "policy-3-026",
+            "d-3",
+            711
+          ],
+          [
+            "policy-9-030",
+            "d-9",
+            709
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-202",
+            "d-4",
+            716
+          ],
+          [
+            "policy-4-221",
+            "d-4",
+            715
+          ],
+          [
+            "policy-4-227",
+            "d-4",
+            714
+          ],
+          [
+            "policy-5-032",
+            "d-5",
+            706
+          ],
+          [
+            "policy-6-146",
+            "d-6",
+            701
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-202",
+            "d-4",
+            716
+          ],
+          [
+            "policy-5-032",
+            "d-5",
+            706
+          ],
+          [
+            "policy-6-146",
+            "d-6",
+            701
+          ],
+          [
+            "policy-3-187",
+            "d-3",
+            699
+          ],
+          [
+            "policy-0-041",
+            "d-0",
+            698
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 6.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-015",
+            "d-0",
+            720
+          ],
+          [
+            "policy-9-033",
+            "d-9",
+            719
+          ],
+          [
+            "policy-3-082",
+            "d-3",
+            716
+          ],
+          [
+            "policy-0-227",
+            "d-0",
+            713
+          ],
+          [
+            "policy-9-151",
+            "d-9",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-015",
+            "d-0",
+            720
+          ],
+          [
+            "policy-9-033",
+            "d-9",
+            719
+          ],
+          [
+            "policy-3-082",
+            "d-3",
+            716
+          ],
+          [
+            "policy-7-136",
+            "d-7",
+            710
+          ],
+          [
+            "policy-4-191",
+            "d-4",
+            708
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 1.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-122",
+            "d-2",
+            717
+          ],
+          [
+            "policy-5-203",
+            "d-5",
+            716
+          ],
+          [
+            "policy-6-064",
+            "d-6",
+            707
+          ],
+          [
+            "policy-5-225",
+            "d-5",
+            707
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            699
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-122",
+            "d-2",
+            717
+          ],
+          [
+            "policy-5-203",
+            "d-5",
+            716
+          ],
+          [
+            "policy-6-064",
+            "d-6",
+            707
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            699
+          ],
+          [
+            "policy-8-136",
+            "d-8",
+            699
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-059",
+            "d-9",
+            719
+          ],
+          [
+            "policy-3-241",
+            "d-3",
+            719
+          ],
+          [
+            "policy-5-001",
+            "d-5",
+            717
+          ],
+          [
+            "policy-0-007",
+            "d-0",
+            716
+          ],
+          [
+            "policy-7-096",
+            "d-7",
+            716
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-059",
+            "d-9",
+            719
+          ],
+          [
+            "policy-3-241",
+            "d-3",
+            719
+          ],
+          [
+            "policy-5-001",
+            "d-5",
+            717
+          ],
+          [
+            "policy-0-007",
+            "d-0",
+            716
+          ],
+          [
+            "policy-7-096",
+            "d-7",
+            716
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-6-117",
+            "d-6",
+            717
+          ],
+          [
+            "policy-0-042",
+            "d-0",
+            715
+          ],
+          [
+            "policy-3-241",
+            "d-3",
+            714
+          ],
+          [
+            "policy-3-061",
+            "d-3",
+            713
+          ],
+          [
+            "policy-3-217",
+            "d-3",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-6-117",
+            "d-6",
+            717
+          ],
+          [
+            "policy-0-042",
+            "d-0",
+            715
+          ],
+          [
+            "policy-3-241",
+            "d-3",
+            714
+          ],
+          [
+            "policy-5-147",
+            "d-5",
+            709
+          ],
+          [
+            "policy-7-165",
+            "d-7",
+            708
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 1.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-166",
+            "d-7",
+            719
+          ],
+          [
+            "policy-0-229",
+            "d-0",
+            719
+          ],
+          [
+            "policy-1-239",
+            "d-1",
+            717
+          ],
+          [
+            "policy-7-100",
+            "d-7",
+            715
+          ],
+          [
+            "policy-8-186",
+            "d-8",
+            714
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-166",
+            "d-7",
+            719
+          ],
+          [
+            "policy-0-229",
+            "d-0",
+            719
+          ],
+          [
+            "policy-1-239",
+            "d-1",
+            717
+          ],
+          [
+            "policy-8-186",
+            "d-8",
+            714
+          ],
+          [
+            "policy-3-230",
+            "d-3",
+            714
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-052",
+            "d-0",
+            714
+          ],
+          [
+            "policy-9-088",
+            "d-9",
+            714
+          ],
+          [
+            "policy-9-220",
+            "d-9",
+            711
+          ],
+          [
+            "policy-0-102",
+            "d-0",
+            708
+          ],
+          [
+            "policy-1-081",
+            "d-1",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-052",
+            "d-0",
+            714
+          ],
+          [
+            "policy-9-088",
+            "d-9",
+            714
+          ],
+          [
+            "policy-1-081",
+            "d-1",
+            702
+          ],
+          [
+            "policy-5-073",
+            "d-5",
+            698
+          ],
+          [
+            "policy-3-008",
+            "d-3",
+            698
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-239",
+            "d-5",
+            712
+          ],
+          [
+            "policy-8-075",
+            "d-8",
+            712
+          ],
+          [
+            "policy-9-247",
+            "d-9",
+            710
+          ],
+          [
+            "policy-2-109",
+            "d-2",
+            704
+          ],
+          [
+            "policy-8-064",
+            "d-8",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-239",
+            "d-5",
+            712
+          ],
+          [
+            "policy-8-075",
+            "d-8",
+            712
+          ],
+          [
+            "policy-9-247",
+            "d-9",
+            710
+          ],
+          [
+            "policy-2-109",
+            "d-2",
+            704
+          ],
+          [
+            "policy-4-026",
+            "d-4",
+            687
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-163",
+            "d-4",
+            720
+          ],
+          [
+            "policy-2-201",
+            "d-2",
+            718
+          ],
+          [
+            "policy-1-042",
+            "d-1",
+            714
+          ],
+          [
+            "policy-7-134",
+            "d-7",
+            708
+          ],
+          [
+            "policy-4-171",
+            "d-4",
+            701
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-163",
+            "d-4",
+            720
+          ],
+          [
+            "policy-2-201",
+            "d-2",
+            718
+          ],
+          [
+            "policy-1-042",
+            "d-1",
+            714
+          ],
+          [
+            "policy-7-134",
+            "d-7",
+            708
+          ],
+          [
+            "policy-9-100",
+            "d-9",
+            695
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-093",
+            "d-0",
+            716
+          ],
+          [
+            "policy-8-141",
+            "d-8",
+            715
+          ],
+          [
+            "policy-3-238",
+            "d-3",
+            710
+          ],
+          [
+            "policy-7-167",
+            "d-7",
+            708
+          ],
+          [
+            "policy-3-181",
+            "d-3",
+            706
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-093",
+            "d-0",
+            716
+          ],
+          [
+            "policy-8-141",
+            "d-8",
+            715
+          ],
+          [
+            "policy-3-238",
+            "d-3",
+            710
+          ],
+          [
+            "policy-7-167",
+            "d-7",
+            708
+          ],
+          [
+            "policy-5-163",
+            "d-5",
+            697
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-222",
+            "d-1",
+            719
+          ],
+          [
+            "policy-4-087",
+            "d-4",
+            717
+          ],
+          [
+            "policy-9-054",
+            "d-9",
+            716
+          ],
+          [
+            "policy-3-102",
+            "d-3",
+            716
+          ],
+          [
+            "policy-3-122",
+            "d-3",
+            716
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-222",
+            "d-1",
+            719
+          ],
+          [
+            "policy-4-087",
+            "d-4",
+            717
+          ],
+          [
+            "policy-9-054",
+            "d-9",
+            716
+          ],
+          [
+            "policy-3-102",
+            "d-3",
+            716
+          ],
+          [
+            "policy-5-014",
+            "d-5",
+            714
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-139",
+            "d-8",
+            718
+          ],
+          [
+            "policy-6-243",
+            "d-6",
+            715
+          ],
+          [
+            "policy-7-234",
+            "d-7",
+            711
+          ],
+          [
+            "policy-9-176",
+            "d-9",
+            708
+          ],
+          [
+            "policy-7-110",
+            "d-7",
+            706
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-139",
+            "d-8",
+            718
+          ],
+          [
+            "policy-6-243",
+            "d-6",
+            715
+          ],
+          [
+            "policy-7-234",
+            "d-7",
+            711
+          ],
+          [
+            "policy-9-176",
+            "d-9",
+            708
+          ],
+          [
+            "policy-5-228",
+            "d-5",
+            690
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-195",
+            "d-4",
+            720
+          ],
+          [
+            "policy-9-012",
+            "d-9",
+            711
+          ],
+          [
+            "policy-9-084",
+            "d-9",
+            709
+          ],
+          [
+            "policy-3-031",
+            "d-3",
+            700
+          ],
+          [
+            "policy-0-237",
+            "d-0",
+            698
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-195",
+            "d-4",
+            720
+          ],
+          [
+            "policy-9-012",
+            "d-9",
+            711
+          ],
+          [
+            "policy-3-031",
+            "d-3",
+            700
+          ],
+          [
+            "policy-0-237",
+            "d-0",
+            698
+          ],
+          [
+            "policy-2-035",
+            "d-2",
+            686
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-3-099",
+            "d-3",
+            719
+          ],
+          [
+            "policy-1-064",
+            "d-1",
+            718
+          ],
+          [
+            "policy-3-010",
+            "d-3",
+            707
+          ],
+          [
+            "policy-5-105",
+            "d-5",
+            707
+          ],
+          [
+            "policy-9-051",
+            "d-9",
+            706
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-3-099",
+            "d-3",
+            719
+          ],
+          [
+            "policy-1-064",
+            "d-1",
+            718
+          ],
+          [
+            "policy-5-105",
+            "d-5",
+            707
+          ],
+          [
+            "policy-9-051",
+            "d-9",
+            706
+          ],
+          [
+            "policy-2-236",
+            "d-2",
+            702
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-3-089",
+            "d-3",
+            717
+          ],
+          [
+            "policy-3-214",
+            "d-3",
+            716
+          ],
+          [
+            "policy-1-100",
+            "d-1",
+            715
+          ],
+          [
+            "policy-2-059",
+            "d-2",
+            711
+          ],
+          [
+            "policy-9-081",
+            "d-9",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-3-089",
+            "d-3",
+            717
+          ],
+          [
+            "policy-1-100",
+            "d-1",
+            715
+          ],
+          [
+            "policy-2-059",
+            "d-2",
+            711
+          ],
+          [
+            "policy-9-081",
+            "d-9",
+            710
+          ],
+          [
+            "policy-5-150",
+            "d-5",
+            700
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-6-096",
+            "d-6",
+            720
+          ],
+          [
+            "policy-1-062",
+            "d-1",
+            720
+          ],
+          [
+            "policy-2-182",
+            "d-2",
+            719
+          ],
+          [
+            "policy-6-196",
+            "d-6",
+            716
+          ],
+          [
+            "policy-1-236",
+            "d-1",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-6-096",
+            "d-6",
+            720
+          ],
+          [
+            "policy-1-062",
+            "d-1",
+            720
+          ],
+          [
+            "policy-2-182",
+            "d-2",
+            719
+          ],
+          [
+            "policy-7-026",
+            "d-7",
+            709
+          ],
+          [
+            "policy-4-229",
+            "d-4",
+            705
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 2.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-028",
+            "d-1",
+            718
+          ],
+          [
+            "policy-9-137",
+            "d-9",
+            716
+          ],
+          [
+            "policy-6-088",
+            "d-6",
+            715
+          ],
+          [
+            "policy-1-161",
+            "d-1",
+            711
+          ],
+          [
+            "policy-3-133",
+            "d-3",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-028",
+            "d-1",
+            718
+          ],
+          [
+            "policy-9-137",
+            "d-9",
+            716
+          ],
+          [
+            "policy-6-088",
+            "d-6",
+            715
+          ],
+          [
+            "policy-3-133",
+            "d-3",
+            710
+          ],
+          [
+            "policy-0-090",
+            "d-0",
+            708
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-091",
+            "d-9",
+            720
+          ],
+          [
+            "policy-8-062",
+            "d-8",
+            719
+          ],
+          [
+            "policy-8-163",
+            "d-8",
+            716
+          ],
+          [
+            "policy-5-108",
+            "d-5",
+            714
+          ],
+          [
+            "policy-4-079",
+            "d-4",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-091",
+            "d-9",
+            720
+          ],
+          [
+            "policy-8-062",
+            "d-8",
+            719
+          ],
+          [
+            "policy-5-108",
+            "d-5",
+            714
+          ],
+          [
+            "policy-4-079",
+            "d-4",
+            708
+          ],
+          [
+            "policy-6-042",
+            "d-6",
+            706
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 2.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-103",
+            "d-1",
+            708
+          ],
+          [
+            "policy-3-157",
+            "d-3",
+            703
+          ],
+          [
+            "policy-4-165",
+            "d-4",
+            700
+          ],
+          [
+            "policy-9-008",
+            "d-9",
+            698
+          ],
+          [
+            "policy-3-039",
+            "d-3",
+            696
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-103",
+            "d-1",
+            708
+          ],
+          [
+            "policy-3-157",
+            "d-3",
+            703
+          ],
+          [
+            "policy-4-165",
+            "d-4",
+            700
+          ],
+          [
+            "policy-9-008",
+            "d-9",
+            698
+          ],
+          [
+            "policy-2-091",
+            "d-2",
+            695
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-012",
+            "d-1",
+            720
+          ],
+          [
+            "policy-5-225",
+            "d-5",
+            713
+          ],
+          [
+            "policy-5-014",
+            "d-5",
+            711
+          ],
+          [
+            "policy-2-129",
+            "d-2",
+            705
+          ],
+          [
+            "policy-8-150",
+            "d-8",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-012",
+            "d-1",
+            720
+          ],
+          [
+            "policy-5-225",
+            "d-5",
+            713
+          ],
+          [
+            "policy-2-129",
+            "d-2",
+            705
+          ],
+          [
+            "policy-8-150",
+            "d-8",
+            703
+          ],
+          [
+            "policy-7-223",
+            "d-7",
+            699
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 2.4
+      }
+    ],
+    "skew": [
+      {
+        "fifo": [
+          [
+            "policy-0-215",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-131",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-055",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-039",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-068",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-215",
+            "d-0",
+            717
+          ],
+          [
+            "policy-7-018",
+            "d-7",
+            693
+          ],
+          [
+            "policy-8-194",
+            "d-8",
+            662
+          ],
+          [
+            "policy-6-158",
+            "d-6",
+            651
+          ],
+          [
+            "policy-2-054",
+            "d-2",
+            635
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 40.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-078",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-160",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-208",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-110",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-063",
+            "d-0",
+            705
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-078",
+            "d-0",
+            717
+          ],
+          [
+            "policy-6-096",
+            "d-6",
+            704
+          ],
+          [
+            "policy-4-237",
+            "d-4",
+            677
+          ],
+          [
+            "policy-9-013",
+            "d-9",
+            675
+          ],
+          [
+            "policy-7-119",
+            "d-7",
+            646
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 29.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-078",
+            "d-8",
+            716
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-087",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-147",
+            "d-0",
+            714
+          ],
+          [
+            "policy-6-113",
+            "d-6",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-078",
+            "d-8",
+            716
+          ],
+          [
+            "policy-0-072",
+            "d-0",
+            715
+          ],
+          [
+            "policy-6-113",
+            "d-6",
+            712
+          ],
+          [
+            "policy-7-084",
+            "d-7",
+            707
+          ],
+          [
+            "policy-3-228",
+            "d-3",
+            661
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 12.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-037",
+            "d-0",
+            704
+          ],
+          [
+            "policy-0-172",
+            "d-0",
+            703
+          ],
+          [
+            "policy-4-060",
+            "d-4",
+            702
+          ],
+          [
+            "policy-0-003",
+            "d-0",
+            702
+          ],
+          [
+            "policy-0-168",
+            "d-0",
+            698
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-037",
+            "d-0",
+            704
+          ],
+          [
+            "policy-4-060",
+            "d-4",
+            702
+          ],
+          [
+            "policy-2-229",
+            "d-2",
+            664
+          ],
+          [
+            "policy-5-122",
+            "d-5",
+            619
+          ],
+          [
+            "policy-6-220",
+            "d-6",
+            593
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 45.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-210",
+            "d-9",
+            718
+          ],
+          [
+            "policy-0-130",
+            "d-0",
+            707
+          ],
+          [
+            "policy-2-054",
+            "d-2",
+            707
+          ],
+          [
+            "policy-0-121",
+            "d-0",
+            702
+          ],
+          [
+            "policy-0-091",
+            "d-0",
+            700
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-210",
+            "d-9",
+            718
+          ],
+          [
+            "policy-0-130",
+            "d-0",
+            707
+          ],
+          [
+            "policy-2-054",
+            "d-2",
+            707
+          ],
+          [
+            "policy-4-245",
+            "d-4",
+            698
+          ],
+          [
+            "policy-6-194",
+            "d-6",
+            684
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 4.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-090",
+            "d-7",
+            720
+          ],
+          [
+            "policy-7-230",
+            "d-7",
+            718
+          ],
+          [
+            "policy-3-203",
+            "d-3",
+            711
+          ],
+          [
+            "policy-6-234",
+            "d-6",
+            709
+          ],
+          [
+            "policy-0-129",
+            "d-0",
+            707
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-090",
+            "d-7",
+            720
+          ],
+          [
+            "policy-3-203",
+            "d-3",
+            711
+          ],
+          [
+            "policy-6-234",
+            "d-6",
+            709
+          ],
+          [
+            "policy-0-129",
+            "d-0",
+            707
+          ],
+          [
+            "policy-9-168",
+            "d-9",
+            684
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 6.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-214",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-009",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-118",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-047",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-145",
+            "d-0",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-214",
+            "d-0",
+            719
+          ],
+          [
+            "policy-3-161",
+            "d-3",
+            642
+          ],
+          [
+            "policy-8-034",
+            "d-8",
+            639
+          ],
+          [
+            "policy-5-195",
+            "d-5",
+            633
+          ],
+          [
+            "policy-4-064",
+            "d-4",
+            612
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 67.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-178",
+            "d-4",
+            714
+          ],
+          [
+            "policy-0-218",
+            "d-0",
+            713
+          ],
+          [
+            "policy-2-215",
+            "d-2",
+            712
+          ],
+          [
+            "policy-0-065",
+            "d-0",
+            704
+          ],
+          [
+            "policy-0-027",
+            "d-0",
+            702
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-178",
+            "d-4",
+            714
+          ],
+          [
+            "policy-0-218",
+            "d-0",
+            713
+          ],
+          [
+            "policy-2-215",
+            "d-2",
+            712
+          ],
+          [
+            "policy-6-127",
+            "d-6",
+            672
+          ],
+          [
+            "policy-9-050",
+            "d-9",
+            619
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 23.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-229",
+            "d-4",
+            718
+          ],
+          [
+            "policy-0-227",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-240",
+            "d-0",
+            715
+          ],
+          [
+            "policy-7-142",
+            "d-7",
+            710
+          ],
+          [
+            "policy-0-219",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-229",
+            "d-4",
+            718
+          ],
+          [
+            "policy-0-227",
+            "d-0",
+            716
+          ],
+          [
+            "policy-7-142",
+            "d-7",
+            710
+          ],
+          [
+            "policy-6-147",
+            "d-6",
+            706
+          ],
+          [
+            "policy-3-244",
+            "d-3",
+            704
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 3.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-174",
+            "d-2",
+            720
+          ],
+          [
+            "policy-8-078",
+            "d-8",
+            719
+          ],
+          [
+            "policy-0-104",
+            "d-0",
+            718
+          ],
+          [
+            "policy-8-173",
+            "d-8",
+            711
+          ],
+          [
+            "policy-0-237",
+            "d-0",
+            701
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-174",
+            "d-2",
+            720
+          ],
+          [
+            "policy-8-078",
+            "d-8",
+            719
+          ],
+          [
+            "policy-0-104",
+            "d-0",
+            718
+          ],
+          [
+            "policy-5-208",
+            "d-5",
+            701
+          ],
+          [
+            "policy-7-007",
+            "d-7",
+            688
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-044",
+            "d-1",
+            713
+          ],
+          [
+            "policy-0-084",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-203",
+            "d-0",
+            702
+          ],
+          [
+            "policy-8-066",
+            "d-8",
+            701
+          ],
+          [
+            "policy-0-012",
+            "d-0",
+            697
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-044",
+            "d-1",
+            713
+          ],
+          [
+            "policy-0-084",
+            "d-0",
+            708
+          ],
+          [
+            "policy-8-066",
+            "d-8",
+            701
+          ],
+          [
+            "policy-4-208",
+            "d-4",
+            669
+          ],
+          [
+            "policy-9-037",
+            "d-9",
+            656
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 14.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-137",
+            "d-0",
+            716
+          ],
+          [
+            "policy-7-084",
+            "d-7",
+            716
+          ],
+          [
+            "policy-0-027",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-123",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-149",
+            "d-0",
+            714
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-137",
+            "d-0",
+            716
+          ],
+          [
+            "policy-7-084",
+            "d-7",
+            716
+          ],
+          [
+            "policy-8-224",
+            "d-8",
+            711
+          ],
+          [
+            "policy-9-038",
+            "d-9",
+            700
+          ],
+          [
+            "policy-6-218",
+            "d-6",
+            675
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 11.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-213",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-228",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-057",
+            "d-0",
+            705
+          ],
+          [
+            "policy-0-198",
+            "d-0",
+            705
+          ],
+          [
+            "policy-0-107",
+            "d-0",
+            701
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-213",
+            "d-0",
+            711
+          ],
+          [
+            "policy-2-208",
+            "d-2",
+            659
+          ],
+          [
+            "policy-9-141",
+            "d-9",
+            641
+          ],
+          [
+            "policy-6-247",
+            "d-6",
+            614
+          ],
+          [
+            "policy-3-069",
+            "d-3",
+            613
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 58.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-137",
+            "d-7",
+            717
+          ],
+          [
+            "policy-9-130",
+            "d-9",
+            710
+          ],
+          [
+            "policy-0-232",
+            "d-0",
+            704
+          ],
+          [
+            "policy-4-204",
+            "d-4",
+            700
+          ],
+          [
+            "policy-0-120",
+            "d-0",
+            698
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-137",
+            "d-7",
+            717
+          ],
+          [
+            "policy-9-130",
+            "d-9",
+            710
+          ],
+          [
+            "policy-0-232",
+            "d-0",
+            704
+          ],
+          [
+            "policy-4-204",
+            "d-4",
+            700
+          ],
+          [
+            "policy-1-226",
+            "d-1",
+            661
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-232",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-202",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-093",
+            "d-0",
+            707
+          ],
+          [
+            "policy-8-023",
+            "d-8",
+            707
+          ],
+          [
+            "policy-0-199",
+            "d-0",
+            706
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-232",
+            "d-0",
+            711
+          ],
+          [
+            "policy-8-023",
+            "d-8",
+            707
+          ],
+          [
+            "policy-7-237",
+            "d-7",
+            700
+          ],
+          [
+            "policy-1-226",
+            "d-1",
+            695
+          ],
+          [
+            "policy-9-136",
+            "d-9",
+            670
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 11.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-036",
+            "d-0",
+            719
+          ],
+          [
+            "policy-9-053",
+            "d-9",
+            719
+          ],
+          [
+            "policy-0-209",
+            "d-0",
+            716
+          ],
+          [
+            "policy-1-187",
+            "d-1",
+            714
+          ],
+          [
+            "policy-0-093",
+            "d-0",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-036",
+            "d-0",
+            719
+          ],
+          [
+            "policy-9-053",
+            "d-9",
+            719
+          ],
+          [
+            "policy-1-187",
+            "d-1",
+            714
+          ],
+          [
+            "policy-2-158",
+            "d-2",
+            703
+          ],
+          [
+            "policy-7-185",
+            "d-7",
+            696
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 5.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-227",
+            "d-0",
+            720
+          ],
+          [
+            "policy-1-078",
+            "d-1",
+            718
+          ],
+          [
+            "policy-0-012",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-225",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-107",
+            "d-0",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-227",
+            "d-0",
+            720
+          ],
+          [
+            "policy-1-078",
+            "d-1",
+            718
+          ],
+          [
+            "policy-4-054",
+            "d-4",
+            705
+          ],
+          [
+            "policy-8-186",
+            "d-8",
+            701
+          ],
+          [
+            "policy-6-061",
+            "d-6",
+            665
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 11.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-035",
+            "d-0",
+            719
+          ],
+          [
+            "policy-9-115",
+            "d-9",
+            716
+          ],
+          [
+            "policy-0-097",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-236",
+            "d-0",
+            715
+          ],
+          [
+            "policy-7-061",
+            "d-7",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-035",
+            "d-0",
+            719
+          ],
+          [
+            "policy-9-115",
+            "d-9",
+            716
+          ],
+          [
+            "policy-7-061",
+            "d-7",
+            710
+          ],
+          [
+            "policy-6-243",
+            "d-6",
+            665
+          ],
+          [
+            "policy-2-056",
+            "d-2",
+            663
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 20.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-113",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-121",
+            "d-0",
+            717
+          ],
+          [
+            "policy-8-105",
+            "d-8",
+            717
+          ],
+          [
+            "policy-4-043",
+            "d-4",
+            714
+          ],
+          [
+            "policy-0-202",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-113",
+            "d-0",
+            717
+          ],
+          [
+            "policy-8-105",
+            "d-8",
+            717
+          ],
+          [
+            "policy-4-043",
+            "d-4",
+            714
+          ],
+          [
+            "policy-2-149",
+            "d-2",
+            709
+          ],
+          [
+            "policy-5-129",
+            "d-5",
+            705
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 2.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-242",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-206",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-110",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-182",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-079",
+            "d-0",
+            709
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-242",
+            "d-0",
+            717
+          ],
+          [
+            "policy-1-246",
+            "d-1",
+            705
+          ],
+          [
+            "policy-9-070",
+            "d-9",
+            697
+          ],
+          [
+            "policy-6-201",
+            "d-6",
+            664
+          ],
+          [
+            "policy-2-188",
+            "d-2",
+            636
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 29.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-136",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-046",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-124",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-114",
+            "d-0",
+            707
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-136",
+            "d-0",
+            716
+          ],
+          [
+            "policy-7-202",
+            "d-7",
+            690
+          ],
+          [
+            "policy-5-023",
+            "d-5",
+            660
+          ],
+          [
+            "policy-8-236",
+            "d-8",
+            654
+          ],
+          [
+            "policy-9-174",
+            "d-9",
+            647
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 37.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-015",
+            "d-0",
+            717
+          ],
+          [
+            "policy-6-103",
+            "d-6",
+            715
+          ],
+          [
+            "policy-0-199",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-147",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-056",
+            "d-0",
+            713
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-015",
+            "d-0",
+            717
+          ],
+          [
+            "policy-6-103",
+            "d-6",
+            715
+          ],
+          [
+            "policy-3-186",
+            "d-3",
+            704
+          ],
+          [
+            "policy-5-104",
+            "d-5",
+            684
+          ],
+          [
+            "policy-2-058",
+            "d-2",
+            674
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 15.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-082",
+            "d-5",
+            713
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-022",
+            "d-0",
+            703
+          ],
+          [
+            "policy-0-093",
+            "d-0",
+            699
+          ],
+          [
+            "policy-0-239",
+            "d-0",
+            699
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-082",
+            "d-5",
+            713
+          ],
+          [
+            "policy-0-173",
+            "d-0",
+            713
+          ],
+          [
+            "policy-6-057",
+            "d-6",
+            679
+          ],
+          [
+            "policy-1-007",
+            "d-1",
+            676
+          ],
+          [
+            "policy-9-226",
+            "d-9",
+            650
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 19.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-132",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-080",
+            "d-0",
+            718
+          ],
+          [
+            "policy-7-034",
+            "d-7",
+            714
+          ],
+          [
+            "policy-0-238",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-230",
+            "d-0",
+            701
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-132",
+            "d-0",
+            720
+          ],
+          [
+            "policy-7-034",
+            "d-7",
+            714
+          ],
+          [
+            "policy-3-008",
+            "d-3",
+            680
+          ],
+          [
+            "policy-2-085",
+            "d-2",
+            670
+          ],
+          [
+            "policy-8-214",
+            "d-8",
+            550
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 46.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-013",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-240",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-093",
+            "d-0",
+            718
+          ],
+          [
+            "policy-0-125",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-060",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-013",
+            "d-0",
+            720
+          ],
+          [
+            "policy-8-095",
+            "d-8",
+            708
+          ],
+          [
+            "policy-4-084",
+            "d-4",
+            704
+          ],
+          [
+            "policy-9-245",
+            "d-9",
+            684
+          ],
+          [
+            "policy-7-034",
+            "d-7",
+            615
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 30.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-047",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-146",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-080",
+            "d-0",
+            710
+          ],
+          [
+            "policy-0-122",
+            "d-0",
+            710
+          ],
+          [
+            "policy-9-176",
+            "d-9",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-047",
+            "d-0",
+            716
+          ],
+          [
+            "policy-9-176",
+            "d-9",
+            710
+          ],
+          [
+            "policy-8-076",
+            "d-8",
+            697
+          ],
+          [
+            "policy-6-168",
+            "d-6",
+            691
+          ],
+          [
+            "policy-5-131",
+            "d-5",
+            685
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 12.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-007",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-121",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-203",
+            "d-0",
+            711
+          ],
+          [
+            "policy-0-174",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-079",
+            "d-0",
+            703
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-007",
+            "d-0",
+            713
+          ],
+          [
+            "policy-8-220",
+            "d-8",
+            690
+          ],
+          [
+            "policy-4-027",
+            "d-4",
+            684
+          ],
+          [
+            "policy-9-249",
+            "d-9",
+            603
+          ],
+          [
+            "policy-5-116",
+            "d-5",
+            598
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 51.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-019",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-137",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-003",
+            "d-0",
+            713
+          ],
+          [
+            "policy-4-221",
+            "d-4",
+            711
+          ],
+          [
+            "policy-0-227",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-019",
+            "d-0",
+            715
+          ],
+          [
+            "policy-4-221",
+            "d-4",
+            711
+          ],
+          [
+            "policy-8-010",
+            "d-8",
+            684
+          ],
+          [
+            "policy-7-164",
+            "d-7",
+            667
+          ],
+          [
+            "policy-2-012",
+            "d-2",
+            638
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 29.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-222",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-115",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-160",
+            "d-0",
+            717
+          ],
+          [
+            "policy-2-213",
+            "d-2",
+            716
+          ],
+          [
+            "policy-0-127",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-222",
+            "d-0",
+            720
+          ],
+          [
+            "policy-2-213",
+            "d-2",
+            716
+          ],
+          [
+            "policy-6-243",
+            "d-6",
+            691
+          ],
+          [
+            "policy-8-124",
+            "d-8",
+            682
+          ],
+          [
+            "policy-3-026",
+            "d-3",
+            661
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 22.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-187",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-036",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-084",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-126",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-037",
+            "d-0",
+            712
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-187",
+            "d-0",
+            719
+          ],
+          [
+            "policy-2-128",
+            "d-2",
+            694
+          ],
+          [
+            "policy-1-193",
+            "d-1",
+            672
+          ],
+          [
+            "policy-5-165",
+            "d-5",
+            659
+          ],
+          [
+            "policy-9-079",
+            "d-9",
+            647
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 35.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-014",
+            "d-8",
+            719
+          ],
+          [
+            "policy-0-096",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-030",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-158",
+            "d-0",
+            713
+          ],
+          [
+            "policy-0-157",
+            "d-0",
+            710
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-014",
+            "d-8",
+            719
+          ],
+          [
+            "policy-0-096",
+            "d-0",
+            719
+          ],
+          [
+            "policy-1-063",
+            "d-1",
+            668
+          ],
+          [
+            "policy-9-023",
+            "d-9",
+            652
+          ],
+          [
+            "policy-6-145",
+            "d-6",
+            650
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 33.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-076",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-113",
+            "d-0",
+            716
+          ],
+          [
+            "policy-6-157",
+            "d-6",
+            714
+          ],
+          [
+            "policy-0-165",
+            "d-0",
+            713
+          ],
+          [
+            "policy-5-094",
+            "d-5",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-076",
+            "d-0",
+            717
+          ],
+          [
+            "policy-6-157",
+            "d-6",
+            714
+          ],
+          [
+            "policy-5-094",
+            "d-5",
+            711
+          ],
+          [
+            "policy-9-054",
+            "d-9",
+            694
+          ],
+          [
+            "policy-8-127",
+            "d-8",
+            683
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 10.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-073",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-159",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-212",
+            "d-0",
+            713
+          ],
+          [
+            "policy-5-199",
+            "d-5",
+            710
+          ],
+          [
+            "policy-0-244",
+            "d-0",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-073",
+            "d-0",
+            717
+          ],
+          [
+            "policy-5-199",
+            "d-5",
+            710
+          ],
+          [
+            "policy-2-195",
+            "d-2",
+            672
+          ],
+          [
+            "policy-9-081",
+            "d-9",
+            646
+          ],
+          [
+            "policy-6-210",
+            "d-6",
+            646
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 34.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-116",
+            "d-7",
+            718
+          ],
+          [
+            "policy-0-156",
+            "d-0",
+            713
+          ],
+          [
+            "policy-8-020",
+            "d-8",
+            711
+          ],
+          [
+            "policy-0-119",
+            "d-0",
+            708
+          ],
+          [
+            "policy-0-205",
+            "d-0",
+            706
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-116",
+            "d-7",
+            718
+          ],
+          [
+            "policy-0-156",
+            "d-0",
+            713
+          ],
+          [
+            "policy-8-020",
+            "d-8",
+            711
+          ],
+          [
+            "policy-5-191",
+            "d-5",
+            665
+          ],
+          [
+            "policy-2-234",
+            "d-2",
+            655
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 18.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-3-236",
+            "d-3",
+            720
+          ],
+          [
+            "policy-3-163",
+            "d-3",
+            717
+          ],
+          [
+            "policy-0-121",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-088",
+            "d-0",
+            712
+          ],
+          [
+            "policy-0-104",
+            "d-0",
+            709
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-3-236",
+            "d-3",
+            720
+          ],
+          [
+            "policy-0-121",
+            "d-0",
+            717
+          ],
+          [
+            "policy-8-101",
+            "d-8",
+            692
+          ],
+          [
+            "policy-2-047",
+            "d-2",
+            657
+          ],
+          [
+            "policy-9-033",
+            "d-9",
+            655
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 26.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-003",
+            "d-0",
+            719
+          ],
+          [
+            "policy-3-014",
+            "d-3",
+            718
+          ],
+          [
+            "policy-0-000",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-194",
+            "d-0",
+            709
+          ],
+          [
+            "policy-0-050",
+            "d-0",
+            707
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-003",
+            "d-0",
+            719
+          ],
+          [
+            "policy-3-014",
+            "d-3",
+            718
+          ],
+          [
+            "policy-1-001",
+            "d-1",
+            689
+          ],
+          [
+            "policy-4-173",
+            "d-4",
+            663
+          ],
+          [
+            "policy-9-097",
+            "d-9",
+            657
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 24.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-196",
+            "d-0",
+            719
+          ],
+          [
+            "policy-5-185",
+            "d-5",
+            719
+          ],
+          [
+            "policy-0-211",
+            "d-0",
+            717
+          ],
+          [
+            "policy-0-021",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-156",
+            "d-0",
+            714
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-196",
+            "d-0",
+            719
+          ],
+          [
+            "policy-5-185",
+            "d-5",
+            719
+          ],
+          [
+            "policy-4-227",
+            "d-4",
+            687
+          ],
+          [
+            "policy-9-192",
+            "d-9",
+            677
+          ],
+          [
+            "policy-8-111",
+            "d-8",
+            671
+          ]
+        ],
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 22.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-232",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-113",
+            "d-0",
+            719
+          ],
+          [
+            "policy-0-106",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-063",
+            "d-0",
+            715
+          ],
+          [
+            "policy-0-172",
+            "d-0",
+            711
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-232",
+            "d-0",
+            719
+          ],
+          [
+            "policy-9-138",
+            "d-9",
+            705
+          ],
+          [
+            "policy-1-081",
+            "d-1",
+            689
+          ],
+          [
+            "policy-8-145",
+            "d-8",
+            686
+          ],
+          [
+            "policy-2-220",
+            "d-2",
+            685
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 19.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-021",
+            "d-0",
+            716
+          ],
+          [
+            "policy-0-169",
+            "d-0",
+            714
+          ],
+          [
+            "policy-0-071",
+            "d-0",
+            713
+          ],
+          [
+            "policy-8-020",
+            "d-8",
+            709
+          ],
+          [
+            "policy-3-142",
+            "d-3",
+            708
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-021",
+            "d-0",
+            716
+          ],
+          [
+            "policy-8-020",
+            "d-8",
+            709
+          ],
+          [
+            "policy-3-142",
+            "d-3",
+            708
+          ],
+          [
+            "policy-7-090",
+            "d-7",
+            647
+          ],
+          [
+            "policy-1-210",
+            "d-1",
+            639
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 28.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-094",
+            "d-0",
+            720
+          ],
+          [
+            "policy-0-083",
+            "d-0",
+            707
+          ],
+          [
+            "policy-0-022",
+            "d-0",
+            706
+          ],
+          [
+            "policy-0-028",
+            "d-0",
+            705
+          ],
+          [
+            "policy-0-104",
+            "d-0",
+            705
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-094",
+            "d-0",
+            720
+          ],
+          [
+            "policy-4-062",
+            "d-4",
+            700
+          ],
+          [
+            "policy-1-118",
+            "d-1",
+            696
+          ],
+          [
+            "policy-9-110",
+            "d-9",
+            679
+          ],
+          [
+            "policy-6-194",
+            "d-6",
+            648
+          ]
+        ],
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 20.0
+      }
+    ],
+    "sparse": [
+      {
+        "fifo": [
+          [
+            "policy-4-008",
+            "d-4",
+            708
+          ],
+          [
+            "policy-9-019",
+            "d-9",
+            656
+          ],
+          [
+            "policy-6-012",
+            "d-6",
+            646
+          ],
+          [
+            "policy-1-015",
+            "d-1",
+            625
+          ],
+          [
+            "policy-4-013",
+            "d-4",
+            625
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-008",
+            "d-4",
+            708
+          ],
+          [
+            "policy-9-019",
+            "d-9",
+            656
+          ],
+          [
+            "policy-6-012",
+            "d-6",
+            646
+          ],
+          [
+            "policy-1-015",
+            "d-1",
+            625
+          ],
+          [
+            "policy-5-014",
+            "d-5",
+            564
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 12.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-011",
+            "d-9",
+            711
+          ],
+          [
+            "policy-5-000",
+            "d-5",
+            626
+          ],
+          [
+            "policy-0-004",
+            "d-0",
+            622
+          ],
+          [
+            "policy-0-017",
+            "d-0",
+            610
+          ],
+          [
+            "policy-0-024",
+            "d-0",
+            543
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-011",
+            "d-9",
+            711
+          ],
+          [
+            "policy-5-000",
+            "d-5",
+            626
+          ],
+          [
+            "policy-0-004",
+            "d-0",
+            622
+          ],
+          [
+            "policy-3-019",
+            "d-3",
+            528
+          ],
+          [
+            "policy-4-016",
+            "d-4",
+            508
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 23.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-4-002",
+            "d-4",
+            720
+          ],
+          [
+            "policy-7-014",
+            "d-7",
+            666
+          ],
+          [
+            "policy-8-011",
+            "d-8",
+            632
+          ],
+          [
+            "policy-7-019",
+            "d-7",
+            626
+          ],
+          [
+            "policy-9-017",
+            "d-9",
+            616
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-4-002",
+            "d-4",
+            720
+          ],
+          [
+            "policy-7-014",
+            "d-7",
+            666
+          ],
+          [
+            "policy-8-011",
+            "d-8",
+            632
+          ],
+          [
+            "policy-9-017",
+            "d-9",
+            616
+          ],
+          [
+            "policy-6-008",
+            "d-6",
+            588
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-015",
+            "d-7",
+            707
+          ],
+          [
+            "policy-4-020",
+            "d-4",
+            686
+          ],
+          [
+            "policy-5-010",
+            "d-5",
+            666
+          ],
+          [
+            "policy-0-023",
+            "d-0",
+            663
+          ],
+          [
+            "policy-3-013",
+            "d-3",
+            659
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-015",
+            "d-7",
+            707
+          ],
+          [
+            "policy-4-020",
+            "d-4",
+            686
+          ],
+          [
+            "policy-5-010",
+            "d-5",
+            666
+          ],
+          [
+            "policy-0-023",
+            "d-0",
+            663
+          ],
+          [
+            "policy-3-013",
+            "d-3",
+            659
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-008",
+            "d-8",
+            701
+          ],
+          [
+            "policy-3-004",
+            "d-3",
+            679
+          ],
+          [
+            "policy-8-016",
+            "d-8",
+            674
+          ],
+          [
+            "policy-2-003",
+            "d-2",
+            670
+          ],
+          [
+            "policy-1-014",
+            "d-1",
+            638
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-008",
+            "d-8",
+            701
+          ],
+          [
+            "policy-3-004",
+            "d-3",
+            679
+          ],
+          [
+            "policy-2-003",
+            "d-2",
+            670
+          ],
+          [
+            "policy-1-014",
+            "d-1",
+            638
+          ],
+          [
+            "policy-6-011",
+            "d-6",
+            543
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 26.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-016",
+            "d-2",
+            711
+          ],
+          [
+            "policy-3-014",
+            "d-3",
+            639
+          ],
+          [
+            "policy-5-008",
+            "d-5",
+            619
+          ],
+          [
+            "policy-3-021",
+            "d-3",
+            599
+          ],
+          [
+            "policy-1-024",
+            "d-1",
+            573
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-016",
+            "d-2",
+            711
+          ],
+          [
+            "policy-3-014",
+            "d-3",
+            639
+          ],
+          [
+            "policy-5-008",
+            "d-5",
+            619
+          ],
+          [
+            "policy-1-024",
+            "d-1",
+            573
+          ],
+          [
+            "policy-9-004",
+            "d-9",
+            409
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 38.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-008",
+            "d-5",
+            679
+          ],
+          [
+            "policy-2-018",
+            "d-2",
+            671
+          ],
+          [
+            "policy-5-022",
+            "d-5",
+            669
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            663
+          ],
+          [
+            "policy-8-014",
+            "d-8",
+            648
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-008",
+            "d-5",
+            679
+          ],
+          [
+            "policy-2-018",
+            "d-2",
+            671
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            663
+          ],
+          [
+            "policy-8-014",
+            "d-8",
+            648
+          ],
+          [
+            "policy-9-003",
+            "d-9",
+            618
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 10.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-002",
+            "d-1",
+            718
+          ],
+          [
+            "policy-3-013",
+            "d-3",
+            701
+          ],
+          [
+            "policy-5-003",
+            "d-5",
+            699
+          ],
+          [
+            "policy-5-005",
+            "d-5",
+            688
+          ],
+          [
+            "policy-1-018",
+            "d-1",
+            663
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-002",
+            "d-1",
+            718
+          ],
+          [
+            "policy-3-013",
+            "d-3",
+            701
+          ],
+          [
+            "policy-5-003",
+            "d-5",
+            699
+          ],
+          [
+            "policy-2-019",
+            "d-2",
+            645
+          ],
+          [
+            "policy-9-006",
+            "d-9",
+            594
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 22.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-3-013",
+            "d-3",
+            702
+          ],
+          [
+            "policy-2-024",
+            "d-2",
+            693
+          ],
+          [
+            "policy-2-000",
+            "d-2",
+            664
+          ],
+          [
+            "policy-4-003",
+            "d-4",
+            655
+          ],
+          [
+            "policy-9-016",
+            "d-9",
+            652
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-3-013",
+            "d-3",
+            702
+          ],
+          [
+            "policy-2-024",
+            "d-2",
+            693
+          ],
+          [
+            "policy-4-003",
+            "d-4",
+            655
+          ],
+          [
+            "policy-9-016",
+            "d-9",
+            652
+          ],
+          [
+            "policy-1-012",
+            "d-1",
+            627
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-016",
+            "d-8",
+            701
+          ],
+          [
+            "policy-0-013",
+            "d-0",
+            699
+          ],
+          [
+            "policy-4-012",
+            "d-4",
+            681
+          ],
+          [
+            "policy-4-020",
+            "d-4",
+            671
+          ],
+          [
+            "policy-3-007",
+            "d-3",
+            667
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-016",
+            "d-8",
+            701
+          ],
+          [
+            "policy-0-013",
+            "d-0",
+            699
+          ],
+          [
+            "policy-4-012",
+            "d-4",
+            681
+          ],
+          [
+            "policy-3-007",
+            "d-3",
+            667
+          ],
+          [
+            "policy-6-003",
+            "d-6",
+            637
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 6.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-000",
+            "d-8",
+            712
+          ],
+          [
+            "policy-3-022",
+            "d-3",
+            691
+          ],
+          [
+            "policy-7-017",
+            "d-7",
+            654
+          ],
+          [
+            "policy-6-020",
+            "d-6",
+            642
+          ],
+          [
+            "policy-4-003",
+            "d-4",
+            560
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-000",
+            "d-8",
+            712
+          ],
+          [
+            "policy-3-022",
+            "d-3",
+            691
+          ],
+          [
+            "policy-7-017",
+            "d-7",
+            654
+          ],
+          [
+            "policy-6-020",
+            "d-6",
+            642
+          ],
+          [
+            "policy-4-003",
+            "d-4",
+            560
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-000",
+            "d-8",
+            704
+          ],
+          [
+            "policy-2-005",
+            "d-2",
+            680
+          ],
+          [
+            "policy-7-020",
+            "d-7",
+            609
+          ],
+          [
+            "policy-9-019",
+            "d-9",
+            582
+          ],
+          [
+            "policy-3-023",
+            "d-3",
+            522
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-000",
+            "d-8",
+            704
+          ],
+          [
+            "policy-2-005",
+            "d-2",
+            680
+          ],
+          [
+            "policy-7-020",
+            "d-7",
+            609
+          ],
+          [
+            "policy-9-019",
+            "d-9",
+            582
+          ],
+          [
+            "policy-3-023",
+            "d-3",
+            522
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-023",
+            "d-7",
+            695
+          ],
+          [
+            "policy-1-005",
+            "d-1",
+            693
+          ],
+          [
+            "policy-9-014",
+            "d-9",
+            647
+          ],
+          [
+            "policy-9-024",
+            "d-9",
+            617
+          ],
+          [
+            "policy-8-019",
+            "d-8",
+            576
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-023",
+            "d-7",
+            695
+          ],
+          [
+            "policy-1-005",
+            "d-1",
+            693
+          ],
+          [
+            "policy-9-014",
+            "d-9",
+            647
+          ],
+          [
+            "policy-8-019",
+            "d-8",
+            576
+          ],
+          [
+            "policy-4-006",
+            "d-4",
+            494
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 24.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-000",
+            "d-2",
+            718
+          ],
+          [
+            "policy-0-019",
+            "d-0",
+            702
+          ],
+          [
+            "policy-1-018",
+            "d-1",
+            702
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            675
+          ],
+          [
+            "policy-7-004",
+            "d-7",
+            611
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-000",
+            "d-2",
+            718
+          ],
+          [
+            "policy-0-019",
+            "d-0",
+            702
+          ],
+          [
+            "policy-1-018",
+            "d-1",
+            702
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            675
+          ],
+          [
+            "policy-7-004",
+            "d-7",
+            611
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-3-021",
+            "d-3",
+            720
+          ],
+          [
+            "policy-5-023",
+            "d-5",
+            709
+          ],
+          [
+            "policy-6-015",
+            "d-6",
+            706
+          ],
+          [
+            "policy-0-018",
+            "d-0",
+            697
+          ],
+          [
+            "policy-7-008",
+            "d-7",
+            626
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-3-021",
+            "d-3",
+            720
+          ],
+          [
+            "policy-5-023",
+            "d-5",
+            709
+          ],
+          [
+            "policy-6-015",
+            "d-6",
+            706
+          ],
+          [
+            "policy-0-018",
+            "d-0",
+            697
+          ],
+          [
+            "policy-7-008",
+            "d-7",
+            626
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-011",
+            "d-7",
+            686
+          ],
+          [
+            "policy-8-000",
+            "d-8",
+            675
+          ],
+          [
+            "policy-5-015",
+            "d-5",
+            620
+          ],
+          [
+            "policy-4-020",
+            "d-4",
+            583
+          ],
+          [
+            "policy-1-021",
+            "d-1",
+            516
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-011",
+            "d-7",
+            686
+          ],
+          [
+            "policy-8-000",
+            "d-8",
+            675
+          ],
+          [
+            "policy-5-015",
+            "d-5",
+            620
+          ],
+          [
+            "policy-4-020",
+            "d-4",
+            583
+          ],
+          [
+            "policy-1-021",
+            "d-1",
+            516
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-015",
+            "d-0",
+            690
+          ],
+          [
+            "policy-1-021",
+            "d-1",
+            666
+          ],
+          [
+            "policy-1-012",
+            "d-1",
+            665
+          ],
+          [
+            "policy-6-010",
+            "d-6",
+            655
+          ],
+          [
+            "policy-4-002",
+            "d-4",
+            649
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-015",
+            "d-0",
+            690
+          ],
+          [
+            "policy-1-021",
+            "d-1",
+            666
+          ],
+          [
+            "policy-6-010",
+            "d-6",
+            655
+          ],
+          [
+            "policy-4-002",
+            "d-4",
+            649
+          ],
+          [
+            "policy-2-013",
+            "d-2",
+            579
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 17.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-6-002",
+            "d-6",
+            717
+          ],
+          [
+            "policy-7-014",
+            "d-7",
+            636
+          ],
+          [
+            "policy-0-010",
+            "d-0",
+            635
+          ],
+          [
+            "policy-3-011",
+            "d-3",
+            615
+          ],
+          [
+            "policy-5-024",
+            "d-5",
+            606
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-6-002",
+            "d-6",
+            717
+          ],
+          [
+            "policy-7-014",
+            "d-7",
+            636
+          ],
+          [
+            "policy-0-010",
+            "d-0",
+            635
+          ],
+          [
+            "policy-3-011",
+            "d-3",
+            615
+          ],
+          [
+            "policy-5-024",
+            "d-5",
+            606
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-3-020",
+            "d-3",
+            707
+          ],
+          [
+            "policy-0-014",
+            "d-0",
+            675
+          ],
+          [
+            "policy-1-000",
+            "d-1",
+            599
+          ],
+          [
+            "policy-8-004",
+            "d-8",
+            577
+          ],
+          [
+            "policy-4-017",
+            "d-4",
+            566
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-3-020",
+            "d-3",
+            707
+          ],
+          [
+            "policy-0-014",
+            "d-0",
+            675
+          ],
+          [
+            "policy-1-000",
+            "d-1",
+            599
+          ],
+          [
+            "policy-8-004",
+            "d-8",
+            577
+          ],
+          [
+            "policy-4-017",
+            "d-4",
+            566
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-024",
+            "d-2",
+            643
+          ],
+          [
+            "policy-6-001",
+            "d-6",
+            636
+          ],
+          [
+            "policy-6-007",
+            "d-6",
+            621
+          ],
+          [
+            "policy-5-002",
+            "d-5",
+            598
+          ],
+          [
+            "policy-8-012",
+            "d-8",
+            567
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-024",
+            "d-2",
+            643
+          ],
+          [
+            "policy-6-001",
+            "d-6",
+            636
+          ],
+          [
+            "policy-5-002",
+            "d-5",
+            598
+          ],
+          [
+            "policy-8-012",
+            "d-8",
+            567
+          ],
+          [
+            "policy-4-023",
+            "d-4",
+            474
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 29.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-010",
+            "d-0",
+            716
+          ],
+          [
+            "policy-6-007",
+            "d-6",
+            697
+          ],
+          [
+            "policy-5-012",
+            "d-5",
+            674
+          ],
+          [
+            "policy-7-017",
+            "d-7",
+            631
+          ],
+          [
+            "policy-6-016",
+            "d-6",
+            624
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-010",
+            "d-0",
+            716
+          ],
+          [
+            "policy-6-007",
+            "d-6",
+            697
+          ],
+          [
+            "policy-5-012",
+            "d-5",
+            674
+          ],
+          [
+            "policy-7-017",
+            "d-7",
+            631
+          ],
+          [
+            "policy-4-015",
+            "d-4",
+            587
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-6-012",
+            "d-6",
+            698
+          ],
+          [
+            "policy-7-010",
+            "d-7",
+            692
+          ],
+          [
+            "policy-1-008",
+            "d-1",
+            685
+          ],
+          [
+            "policy-7-014",
+            "d-7",
+            677
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            635
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-6-012",
+            "d-6",
+            698
+          ],
+          [
+            "policy-7-010",
+            "d-7",
+            692
+          ],
+          [
+            "policy-1-008",
+            "d-1",
+            685
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            635
+          ],
+          [
+            "policy-8-018",
+            "d-8",
+            605
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 14.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-7-023",
+            "d-7",
+            650
+          ],
+          [
+            "policy-9-017",
+            "d-9",
+            648
+          ],
+          [
+            "policy-4-001",
+            "d-4",
+            622
+          ],
+          [
+            "policy-1-018",
+            "d-1",
+            619
+          ],
+          [
+            "policy-6-007",
+            "d-6",
+            607
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-7-023",
+            "d-7",
+            650
+          ],
+          [
+            "policy-9-017",
+            "d-9",
+            648
+          ],
+          [
+            "policy-4-001",
+            "d-4",
+            622
+          ],
+          [
+            "policy-1-018",
+            "d-1",
+            619
+          ],
+          [
+            "policy-6-007",
+            "d-6",
+            607
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-3-017",
+            "d-3",
+            720
+          ],
+          [
+            "policy-0-016",
+            "d-0",
+            602
+          ],
+          [
+            "policy-8-001",
+            "d-8",
+            573
+          ],
+          [
+            "policy-6-022",
+            "d-6",
+            568
+          ],
+          [
+            "policy-6-008",
+            "d-6",
+            549
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-3-017",
+            "d-3",
+            720
+          ],
+          [
+            "policy-0-016",
+            "d-0",
+            602
+          ],
+          [
+            "policy-8-001",
+            "d-8",
+            573
+          ],
+          [
+            "policy-6-022",
+            "d-6",
+            568
+          ],
+          [
+            "policy-4-000",
+            "d-4",
+            479
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 14.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-023",
+            "d-8",
+            662
+          ],
+          [
+            "policy-8-018",
+            "d-8",
+            591
+          ],
+          [
+            "policy-0-006",
+            "d-0",
+            562
+          ],
+          [
+            "policy-4-013",
+            "d-4",
+            556
+          ],
+          [
+            "policy-8-015",
+            "d-8",
+            465
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-023",
+            "d-8",
+            662
+          ],
+          [
+            "policy-0-006",
+            "d-0",
+            562
+          ],
+          [
+            "policy-4-013",
+            "d-4",
+            556
+          ],
+          [
+            "policy-9-010",
+            "d-9",
+            452
+          ],
+          [
+            "policy-7-008",
+            "d-7",
+            442
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 32.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-022",
+            "d-1",
+            666
+          ],
+          [
+            "policy-3-023",
+            "d-3",
+            659
+          ],
+          [
+            "policy-7-006",
+            "d-7",
+            650
+          ],
+          [
+            "policy-1-003",
+            "d-1",
+            600
+          ],
+          [
+            "policy-6-005",
+            "d-6",
+            579
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-022",
+            "d-1",
+            666
+          ],
+          [
+            "policy-3-023",
+            "d-3",
+            659
+          ],
+          [
+            "policy-7-006",
+            "d-7",
+            650
+          ],
+          [
+            "policy-6-005",
+            "d-6",
+            579
+          ],
+          [
+            "policy-2-019",
+            "d-2",
+            577
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-002",
+            "d-9",
+            718
+          ],
+          [
+            "policy-9-010",
+            "d-9",
+            697
+          ],
+          [
+            "policy-1-011",
+            "d-1",
+            667
+          ],
+          [
+            "policy-8-019",
+            "d-8",
+            664
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            654
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-002",
+            "d-9",
+            718
+          ],
+          [
+            "policy-1-011",
+            "d-1",
+            667
+          ],
+          [
+            "policy-8-019",
+            "d-8",
+            664
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            654
+          ],
+          [
+            "policy-0-020",
+            "d-0",
+            620
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 15.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-021",
+            "d-2",
+            707
+          ],
+          [
+            "policy-3-024",
+            "d-3",
+            641
+          ],
+          [
+            "policy-0-014",
+            "d-0",
+            582
+          ],
+          [
+            "policy-0-001",
+            "d-0",
+            565
+          ],
+          [
+            "policy-3-004",
+            "d-3",
+            522
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-021",
+            "d-2",
+            707
+          ],
+          [
+            "policy-3-024",
+            "d-3",
+            641
+          ],
+          [
+            "policy-0-014",
+            "d-0",
+            582
+          ],
+          [
+            "policy-5-020",
+            "d-5",
+            513
+          ],
+          [
+            "policy-7-010",
+            "d-7",
+            474
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 20.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-017",
+            "d-1",
+            716
+          ],
+          [
+            "policy-9-007",
+            "d-9",
+            710
+          ],
+          [
+            "policy-1-000",
+            "d-1",
+            702
+          ],
+          [
+            "policy-1-001",
+            "d-1",
+            651
+          ],
+          [
+            "policy-0-020",
+            "d-0",
+            626
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-017",
+            "d-1",
+            716
+          ],
+          [
+            "policy-9-007",
+            "d-9",
+            710
+          ],
+          [
+            "policy-0-020",
+            "d-0",
+            626
+          ],
+          [
+            "policy-6-002",
+            "d-6",
+            601
+          ],
+          [
+            "policy-3-024",
+            "d-3",
+            573
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 35.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-6-001",
+            "d-6",
+            720
+          ],
+          [
+            "policy-4-002",
+            "d-4",
+            712
+          ],
+          [
+            "policy-4-019",
+            "d-4",
+            683
+          ],
+          [
+            "policy-7-010",
+            "d-7",
+            644
+          ],
+          [
+            "policy-5-017",
+            "d-5",
+            532
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-6-001",
+            "d-6",
+            720
+          ],
+          [
+            "policy-4-002",
+            "d-4",
+            712
+          ],
+          [
+            "policy-7-010",
+            "d-7",
+            644
+          ],
+          [
+            "policy-5-017",
+            "d-5",
+            532
+          ],
+          [
+            "policy-2-013",
+            "d-2",
+            524
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 31.8
+      },
+      {
+        "fifo": [
+          [
+            "policy-0-001",
+            "d-0",
+            708
+          ],
+          [
+            "policy-4-009",
+            "d-4",
+            679
+          ],
+          [
+            "policy-4-000",
+            "d-4",
+            662
+          ],
+          [
+            "policy-6-005",
+            "d-6",
+            661
+          ],
+          [
+            "policy-0-018",
+            "d-0",
+            648
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-0-001",
+            "d-0",
+            708
+          ],
+          [
+            "policy-4-009",
+            "d-4",
+            679
+          ],
+          [
+            "policy-6-005",
+            "d-6",
+            661
+          ],
+          [
+            "policy-8-017",
+            "d-8",
+            572
+          ],
+          [
+            "policy-1-023",
+            "d-1",
+            572
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 33.2
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-021",
+            "d-5",
+            689
+          ],
+          [
+            "policy-6-014",
+            "d-6",
+            624
+          ],
+          [
+            "policy-5-018",
+            "d-5",
+            617
+          ],
+          [
+            "policy-2-013",
+            "d-2",
+            613
+          ],
+          [
+            "policy-2-006",
+            "d-2",
+            607
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-021",
+            "d-5",
+            689
+          ],
+          [
+            "policy-6-014",
+            "d-6",
+            624
+          ],
+          [
+            "policy-2-013",
+            "d-2",
+            613
+          ],
+          [
+            "policy-1-011",
+            "d-1",
+            497
+          ],
+          [
+            "policy-4-003",
+            "d-4",
+            475
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 50.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-1-022",
+            "d-1",
+            664
+          ],
+          [
+            "policy-9-021",
+            "d-9",
+            659
+          ],
+          [
+            "policy-2-014",
+            "d-2",
+            657
+          ],
+          [
+            "policy-4-023",
+            "d-4",
+            645
+          ],
+          [
+            "policy-7-001",
+            "d-7",
+            611
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-1-022",
+            "d-1",
+            664
+          ],
+          [
+            "policy-9-021",
+            "d-9",
+            659
+          ],
+          [
+            "policy-2-014",
+            "d-2",
+            657
+          ],
+          [
+            "policy-4-023",
+            "d-4",
+            645
+          ],
+          [
+            "policy-7-001",
+            "d-7",
+            611
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-9-010",
+            "d-9",
+            713
+          ],
+          [
+            "policy-9-016",
+            "d-9",
+            696
+          ],
+          [
+            "policy-8-020",
+            "d-8",
+            666
+          ],
+          [
+            "policy-2-012",
+            "d-2",
+            637
+          ],
+          [
+            "policy-0-007",
+            "d-0",
+            588
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-9-010",
+            "d-9",
+            713
+          ],
+          [
+            "policy-8-020",
+            "d-8",
+            666
+          ],
+          [
+            "policy-2-012",
+            "d-2",
+            637
+          ],
+          [
+            "policy-0-007",
+            "d-0",
+            588
+          ],
+          [
+            "policy-7-002",
+            "d-7",
+            568
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 25.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-6-024",
+            "d-6",
+            668
+          ],
+          [
+            "policy-9-011",
+            "d-9",
+            533
+          ],
+          [
+            "policy-0-017",
+            "d-0",
+            525
+          ],
+          [
+            "policy-5-020",
+            "d-5",
+            507
+          ],
+          [
+            "policy-7-021",
+            "d-7",
+            482
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-6-024",
+            "d-6",
+            668
+          ],
+          [
+            "policy-9-011",
+            "d-9",
+            533
+          ],
+          [
+            "policy-0-017",
+            "d-0",
+            525
+          ],
+          [
+            "policy-5-020",
+            "d-5",
+            507
+          ],
+          [
+            "policy-7-021",
+            "d-7",
+            482
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-013",
+            "d-8",
+            691
+          ],
+          [
+            "policy-1-005",
+            "d-1",
+            646
+          ],
+          [
+            "policy-7-004",
+            "d-7",
+            643
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            594
+          ],
+          [
+            "policy-2-012",
+            "d-2",
+            559
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-013",
+            "d-8",
+            691
+          ],
+          [
+            "policy-1-005",
+            "d-1",
+            646
+          ],
+          [
+            "policy-7-004",
+            "d-7",
+            643
+          ],
+          [
+            "policy-3-017",
+            "d-3",
+            594
+          ],
+          [
+            "policy-2-012",
+            "d-2",
+            559
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-002",
+            "d-5",
+            694
+          ],
+          [
+            "policy-2-015",
+            "d-2",
+            689
+          ],
+          [
+            "policy-5-020",
+            "d-5",
+            664
+          ],
+          [
+            "policy-3-003",
+            "d-3",
+            640
+          ],
+          [
+            "policy-5-004",
+            "d-5",
+            633
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-002",
+            "d-5",
+            694
+          ],
+          [
+            "policy-2-015",
+            "d-2",
+            689
+          ],
+          [
+            "policy-3-003",
+            "d-3",
+            640
+          ],
+          [
+            "policy-4-022",
+            "d-4",
+            595
+          ],
+          [
+            "policy-0-005",
+            "d-0",
+            595
+          ]
+        ],
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 21.4
+      },
+      {
+        "fifo": [
+          [
+            "policy-8-009",
+            "d-8",
+            719
+          ],
+          [
+            "policy-1-001",
+            "d-1",
+            714
+          ],
+          [
+            "policy-5-005",
+            "d-5",
+            662
+          ],
+          [
+            "policy-4-004",
+            "d-4",
+            642
+          ],
+          [
+            "policy-3-010",
+            "d-3",
+            622
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-8-009",
+            "d-8",
+            719
+          ],
+          [
+            "policy-1-001",
+            "d-1",
+            714
+          ],
+          [
+            "policy-5-005",
+            "d-5",
+            662
+          ],
+          [
+            "policy-4-004",
+            "d-4",
+            642
+          ],
+          [
+            "policy-3-010",
+            "d-3",
+            622
+          ]
+        ],
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo": [
+          [
+            "policy-2-021",
+            "d-2",
+            680
+          ],
+          [
+            "policy-3-009",
+            "d-3",
+            674
+          ],
+          [
+            "policy-6-020",
+            "d-6",
+            651
+          ],
+          [
+            "policy-2-016",
+            "d-2",
+            616
+          ],
+          [
+            "policy-1-010",
+            "d-1",
+            604
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-2-021",
+            "d-2",
+            680
+          ],
+          [
+            "policy-3-009",
+            "d-3",
+            674
+          ],
+          [
+            "policy-6-020",
+            "d-6",
+            651
+          ],
+          [
+            "policy-1-010",
+            "d-1",
+            604
+          ],
+          [
+            "policy-7-018",
+            "d-7",
+            573
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 8.6
+      },
+      {
+        "fifo": [
+          [
+            "policy-5-004",
+            "d-5",
+            688
+          ],
+          [
+            "policy-0-002",
+            "d-0",
+            652
+          ],
+          [
+            "policy-4-000",
+            "d-4",
+            590
+          ],
+          [
+            "policy-4-020",
+            "d-4",
+            581
+          ],
+          [
+            "policy-9-011",
+            "d-9",
+            556
+          ]
+        ],
+        "balanced": [
+          [
+            "policy-5-004",
+            "d-5",
+            688
+          ],
+          [
+            "policy-0-002",
+            "d-0",
+            652
+          ],
+          [
+            "policy-4-000",
+            "d-4",
+            590
+          ],
+          [
+            "policy-9-011",
+            "d-9",
+            556
+          ],
+          [
+            "policy-3-019",
+            "d-3",
+            555
+          ]
+        ],
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 5.2
+      }
+    ]
+  }
+}

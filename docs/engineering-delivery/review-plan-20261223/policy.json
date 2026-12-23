@@ -1,0 +1,1187 @@
+{
+  "seed": 20261223,
+  "now": 1798005417,
+  "sql_sha256": "181e745ba16617798707c12446edde6d67c12c295e3c845171f94494d30d940b",
+  "INVISIBLE": {
+    "uniform": {
+      "plan": [
+        "-> Nested loop left join  (cost=3.18 rows=6) (actual time=1.34..1.36 rows=50 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=0.529..3.18 rows=6) (actual time=1.33..1.36 rows=50 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=1.33..1.35 rows=250 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=1.33..1.33 rows=250 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=1.18..1.26 rows=250 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=1.18..1.19 rows=250 loops=1)",
+        "                        -> Stream results  (cost=56.8 rows=6.25) (actual time=0.0616..1.06 rows=250 loops=1)",
+        "                            -> Nested loop inner join  (cost=56.8 rows=6.25) (actual time=0.0581..0.972 rows=250 loops=1)",
+        "                                -> Filter: ((c.due <= 1798005417) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('uniform-0' as char charset binary))))  (cost=13 rows=125) (actual time=0.0424..0.261 rows=250 loops=1)",
+        "                                    -> Index lookup on c using PRIMARY (thread_id='uniform-0')  (cost=13 rows=500) (actual time=0.0322..0.196 rows=500 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=0.00269..0.00274 rows=1 loops=250)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=0.00242..0.00244 rows=1 loops=250)"
+      ],
+      "ns": [
+        1278900,
+        1237500,
+        1194700,
+        1191000,
+        1226300,
+        1343500,
+        1319100,
+        1285000,
+        1440600,
+        1198600,
+        1188100,
+        1171900,
+        1189100,
+        1208700,
+        1180100,
+        1164000,
+        1229100,
+        1172300,
+        1158400,
+        1204800,
+        1277300,
+        1430400,
+        1280700,
+        1192800,
+        1251600,
+        1195900,
+        1259600,
+        1183400,
+        1219000,
+        1185600
+      ],
+      "p50": 1.20675,
+      "p95": 1.4304,
+      "digest": "871fb0c0a9b825f18acd61b4cdf71d14add5fc56d6a96b778387dbba5ce215d2"
+    },
+    "sparse": {
+      "plan": [
+        "-> Nested loop left join  (cost=3.18 rows=6) (actual time=0.279..0.284 rows=25 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=0.529..3.18 rows=6) (actual time=0.278..0.281 rows=25 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=0.277..0.279 rows=25 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=0.277..0.277 rows=25 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=0.259..0.267 rows=25 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=0.257..0.258 rows=25 loops=1)",
+        "                        -> Stream results  (cost=56.8 rows=6.25) (actual time=0.0244..0.245 rows=25 loops=1)",
+        "                            -> Nested loop inner join  (cost=56.8 rows=6.25) (actual time=0.0229..0.236 rows=25 loops=1)",
+        "                                -> Filter: ((c.due <= 1798005417) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('sparse-0' as char charset binary))))  (cost=13 rows=125) (actual time=0.0183..0.181 rows=25 loops=1)",
+        "                                    -> Index lookup on c using PRIMARY (thread_id='sparse-0')  (cost=13 rows=500) (actual time=0.0167..0.159 rows=500 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=0.00206..0.00214 rows=1 loops=25)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=0.00185..0.00187 rows=1 loops=25)"
+      ],
+      "ns": [
+        721800,
+        745600,
+        782100,
+        778100,
+        704400,
+        717000,
+        727100,
+        724500,
+        705900,
+        700300,
+        756100,
+        903100,
+        900700,
+        944100,
+        785900,
+        832000,
+        731900,
+        732400,
+        722800,
+        670900,
+        671100,
+        713500,
+        805900,
+        806300,
+        773200,
+        772900,
+        763400,
+        741700,
+        779500,
+        780400
+      ],
+      "p50": 0.75085,
+      "p95": 0.9031,
+      "digest": "f5677b939f1aa8531b20a3a31e30a30e3211c666b6a70f8dba861d3abaeeb3c6"
+    }
+  },
+  "VISIBLE": {
+    "uniform": {
+      "plan": [
+        "-> Nested loop left join  (cost=3.18 rows=6) (actual time=0.785..0.812 rows=50 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=0.529..3.18 rows=6) (actual time=0.783..0.809 rows=50 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=0.782..0.801 rows=250 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=0.782..0.782 rows=250 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=0.651..0.728 rows=250 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=0.649..0.662 rows=250 loops=1)",
+        "                        -> Stream results  (cost=56.8 rows=6.25) (actual time=0.028..0.567 rows=250 loops=1)",
+        "                            -> Nested loop inner join  (cost=56.8 rows=6.25) (actual time=0.0262..0.495 rows=250 loops=1)",
+        "                                -> Filter: ((c.due <= 1798005417) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('uniform-0' as char charset binary))))  (cost=13 rows=125) (actual time=0.0206..0.207 rows=250 loops=1)",
+        "                                    -> Index lookup on c using PRIMARY (thread_id='uniform-0')  (cost=13 rows=500) (actual time=0.0183..0.164 rows=500 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=0.001..0.00106 rows=1 loops=250)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=810e-6..826e-6 rows=1 loops=250)"
+      ],
+      "ns": [
+        1306900,
+        1318000,
+        1350700,
+        1447900,
+        1547800,
+        1611800,
+        1365700,
+        1548000,
+        1363800,
+        1269600,
+        1322000,
+        1311800,
+        1254000,
+        1433200,
+        1357600,
+        1309600,
+        1359900,
+        1229300,
+        1218100,
+        1341100,
+        1251400,
+        1138500,
+        1137800,
+        1106700,
+        1304900,
+        1376900,
+        1417800,
+        1282500,
+        1218400,
+        1224200
+      ],
+      "p50": 1.3149,
+      "p95": 1.548,
+      "digest": "871fb0c0a9b825f18acd61b4cdf71d14add5fc56d6a96b778387dbba5ce215d2"
+    },
+    "sparse": {
+      "plan": [
+        "-> Nested loop left join  (cost=2.73 rows=2) (actual time=0.103..0.107 rows=25 loops=1)",
+        "    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=200e-6..300e-6 rows=1 loops=1)",
+        "    -> Filter: (r.position_in_domain <= 5)  (cost=1.36..2.73 rows=2) (actual time=0.102..0.105 rows=25 loops=1)",
+        "        -> Table scan on r  (cost=2.5..2.5 rows=0) (actual time=0.102..0.104 rows=25 loops=1)",
+        "            -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=0.101..0.101 rows=25 loops=1)",
+        "                -> Window aggregate: row_number() OVER (PARTITION BY `cast(c.domain as char charset binary)` ORDER BY c.due,c.lapses desc,`cast(c.question_id as char charset binary)` )   (actual time=0.0835..0.092 rows=25 loops=1)",
+        "                    -> Sort: `cast(c.domain as char charset binary)`, c.due, c.lapses DESC, `cast(c.question_id as char charset binary)`  (actual time=0.0821..0.0837 rows=25 loops=1)",
+        "                        -> Stream results  (cost=10.3 rows=0.625) (actual time=0.0205..0.0691 rows=25 loops=1)",
+        "                            -> Nested loop inner join  (cost=10.3 rows=0.625) (actual time=0.019..0.061 rows=25 loops=1)",
+        "                                -> Filter: ((c.thread_id = 'sparse-0') and (c.due <= 1798005417) and (c.domain is not null) and (c.domain <> '') and (cast(c.thread_id as char charset binary) = <cache>(cast('sparse-0' as char charset binary))))  (cost=5.93 rows=12.5) (actual time=0.0144..0.0267 rows=25 loops=1)",
+        "                                    -> Covering index range scan on c using ix_review_due over (thread_id = 'sparse-0' AND due <= 1798005417)  (cost=5.93 rows=25) (actual time=0.0128..0.0216 rows=25 loops=1)",
+        "                                -> Filter: ((q.needs_review = 0) and ((q.dup_of is null) or (q.dup_of = '')) and (cast(q.id as char charset binary) = cast(c.question_id as char charset binary)))  (cost=0.25 rows=0.05) (actual time=0.00117..0.00123 rows=1 loops=25)",
+        "                                    -> Single-row index lookup on q using PRIMARY (id=c.question_id)  (cost=0.25 rows=1) (actual time=916e-6..940e-6 rows=1 loops=25)"
+      ],
+      "ns": [
+        719900,
+        590500,
+        565700,
+        575600,
+        585600,
+        578100,
+        566200,
+        591800,
+        586800,
+        602000,
+        662000,
+        549700,
+        540700,
+        594900,
+        602400,
+        609200,
+        581700,
+        568400,
+        549800,
+        627400,
+        596000,
+        568500,
+        539300,
+        573300,
+        501800,
+        530500,
+        489100,
+        546900,
+        486600,
+        569900
+      ],
+      "p50": 0.57445,
+      "p95": 0.662,
+      "digest": "f5677b939f1aa8531b20a3a31e30a30e3211c666b6a70f8dba861d3abaeeb3c6"
+    }
+  },
+  "cases": {
+    "one": [
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 1,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      }
+    ],
+    "uniform": [
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 4.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 5.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 6.8
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.8
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.2
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 1.8
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.8
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.2
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.4
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 6.4
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 1.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.6
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 1.2
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.2
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.2
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.8
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.2
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 1.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 3.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 2.8
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.6
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 2.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 0.2
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 2.4
+      }
+    ],
+    "skew": [
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 40.4
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 29.6
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 12.0
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 45.4
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 4.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 6.8
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 67.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 23.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 3.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 14.8
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 11.4
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 58.6
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.4
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 11.4
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 5.6
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 11.8
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 20.4
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 2.6
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 29.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 37.8
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 15.8
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 19.2
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 46.2
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 30.0
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 12.4
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 51.4
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 29.8
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 22.4
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 35.8
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 33.4
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 10.4
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 34.4
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 18.8
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 26.8
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 24.4
+      },
+      {
+        "fifo_domains": 2,
+        "plan_domains": 5,
+        "retained": 2,
+        "due_gap_hours": 22.0
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 19.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 28.2
+      },
+      {
+        "fifo_domains": 1,
+        "plan_domains": 5,
+        "retained": 1,
+        "due_gap_hours": 20.0
+      }
+    ],
+    "sparse": [
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 12.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 23.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.6
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 26.2
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 38.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 10.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 22.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 6.8
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 24.6
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 17.2
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 29.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 7.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 14.4
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 14.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 32.4
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 4.6
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 15.4
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 20.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 35.8
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 31.8
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 33.2
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 50.4
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 25.6
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 3,
+        "plan_domains": 5,
+        "retained": 3,
+        "due_gap_hours": 21.4
+      },
+      {
+        "fifo_domains": 5,
+        "plan_domains": 5,
+        "retained": 5,
+        "due_gap_hours": 0.0
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 8.6
+      },
+      {
+        "fifo_domains": 4,
+        "plan_domains": 5,
+        "retained": 4,
+        "due_gap_hours": 5.2
+      }
+    ]
+  }
+}

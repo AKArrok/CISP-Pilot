@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CISP 备考助手</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="trends.css?v=1">
 </head>
 <body>
@@ -61,10 +61,17 @@
       <select id="quiz-mode">
         <option value="random">随机练习</option>
         <option value="weak">薄弱强化</option>
+        <option id="review-mode" value="review" hidden>到期复习</option>
         <option value="diagnostic">入门诊断</option>
       </select>
     </label>
-    <label>知识域
+    <label id="review-order-label" hidden>排序
+      <select id="review-order">
+        <option value="balanced">按域轮换</option>
+        <option value="oldest">最早到期</option>
+      </select>
+    </label>
+    <label id="quiz-domain-label">知识域
       <select id="quiz-domain"><option value="">全部</option></select>
     </label>
     <div id="diagnostic-form" class="hidden">
@@ -107,6 +114,11 @@
       </div>
     </div>
     <button id="quiz-next">出一题</button>
+    <div id="review-strip" hidden>
+      <div class="review-head"><b id="review-title">到期复习</b><span id="review-score"></span></div>
+      <ol id="review-steps" aria-label="本轮进度"></ol>
+      <p id="review-note" role="status"></p>
+    </div>
   </section>
 
   <section id="quiz-question" class="card hidden">
@@ -197,6 +209,6 @@
 </main>
 
 <script src="trends.js?v=1"></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

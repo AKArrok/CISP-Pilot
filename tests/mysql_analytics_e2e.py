@@ -30,13 +30,26 @@ from tests.mysql_analytics_smoke import (
 )
 
 
-def reader(db, work, number, password):
+def reader(db, work, number, password, review=False):
     with db.cursor() as cur:
         for statement in DDL.read_text("utf8").split(";"):
             if statement.strip():
                 cur.execute(statement)
+        if review:
+            for statement in (MODULE / "mysql/002_due_window.sql").read_text("utf8").split(";"):
+                if statement.strip():
+                    cur.execute(statement)
         cur.execute("CREATE USER 'trend_reader'@'127.0.0.1' IDENTIFIED BY %s", (password,))
+        extra_grants = (
+            [
+                ("learner_review_cards", "thread_id,question_id,domain,due,lapses"),
+                ("questions", "id,needs_review,dup_of"),
+            ]
+            if review
+            else []
+        )
         for table, columns in [
+            *extra_grants,
             ("threads", "id,owner_user_id"),
             (
                 "learner_attempts",
@@ -61,6 +74,8 @@ def reader(db, work, number, password):
     ):
         for statement in [
             "SELECT choice FROM learner_attempts LIMIT 0",
+            "SELECT answer FROM questions LIMIT 0",
+            "SELECT stem FROM questions LIMIT 0",
             "UPDATE learner_attempts SET correct=0 WHERE 1=0",
         ]:
             try:
@@ -158,6 +173,72 @@ def check_migration_gate(db, owner, payload):
     print("PASS missing and stale MySQL version block writes, restoration reopens")
 
 
+def prepare_review(db, owner, other, internal, token, users):
+    thread = request(owner, "POST", "/api/threads", 201).json()["id"]
+    params = dict(thread_id=thread)
+    endpoint = "/api/review/plan"
+    assert request(owner, "GET", "/api/stats", params=params).json()["review_enabled"]
+    assert request(owner, "GET", endpoint, params=params).json() == []
+    request(other, "GET", endpoint, 404, params=params)
+    request(
+        internal,
+        "GET",
+        "/internal/review",
+        403,
+        params=dict(thread=thread),
+        headers={"X-Owner-Id": users[0]},
+    )
+    request(
+        internal,
+        "GET",
+        "/internal/review",
+        404,
+        params=dict(thread=thread),
+        headers={"X-Analytics-Key": token, "X-Owner-Id": users[1]},
+    )
+    suffixes = ["01-1", "01-2", "02-1", "02-2", "03-1", "04-1", "05-1", "06-1", "07-1"]
+    qids = ["demo-q-" + s for s in suffixes]
+    # Create real FSRS cards, then control only the due dates and two exclusion flags.
+    now = int(time.time())
+    with db.cursor() as cur:
+        for index, (qid, days) in enumerate(zip(qids, [9, 8, 7, 6, 3, 1, -1, 11, 12], strict=True)):
+            request(
+                owner,
+                "POST",
+                "/quiz/answer",
+                json=dict(**params, question_id=qid, choice="B", submission_id=f"seed-{index}"),
+            )
+            cur.execute(
+                "UPDATE learner_review_cards SET due=%s WHERE thread_id=%s AND question_id=%s",
+                (now - days * 86400, thread, qid),
+            )
+            assert cur.rowcount == 1
+        cur.execute("UPDATE questions SET needs_review=1 WHERE id=%s", (qids[7],))
+        cur.execute("UPDATE questions SET dup_of=%s WHERE id=%s", (qids[0], qids[8]))
+    plan = request(owner, "GET", endpoint, params=params)
+    assert "no-store" in plan.headers["cache-control"]
+    cards = plan.json()
+    assert [c["id"] for c in cards] == [qids[i] for i in (0, 2, 4, 5, 1)]
+    assert len({c["domain"] for c in cards}) == 4 and cards[0]["lapses"] == 1
+    assert all(
+        set(c) == {"id", "domain", "overdueMinutes", "lapses", "source", "stem", "options"}
+        for c in cards
+    )
+    assert request(owner, "GET", endpoint, params=params).json()[0]["id"] == qids[0]
+    fifo = request(owner, "GET", endpoint, params=dict(**params, order="oldest")).json()
+    assert [item["id"] for item in fifo] == qids[:5]
+    request(owner, "GET", endpoint, 422, params=dict(**params, order="invalid"))
+    request(
+        internal,
+        "GET",
+        "/internal/review",
+        400,
+        params=dict(thread=thread, order="INVALID"),
+        headers={"X-Analytics-Key": token, "X-Owner-Id": users[0]},
+    )
+    return thread
+
+
 def exercise(db, owner, other, internal, origin, token, java):
     creds = dict(username="demo-" + secrets.token_hex(6), password=secrets.token_urlsafe(24))
     users = []
@@ -205,14 +286,28 @@ def exercise(db, owner, other, internal, origin, token, java):
         assert "no-store" in res.headers["cache-control"]
         verify(db, thread, end, days, res.json())
         aggregates[str(days)] = res.json()
+    review = prepare_review(db, owner, other, internal, token, users)
     subprocess.run(
         ["node", "tests/browser_mysql_analytics.cjs"],
         cwd=ROOT,
         check=True,
         timeout=90,
-        input=json.dumps(dict(**creds, origin=origin, thread=thread, second=second)).encode(),
+        input=json.dumps(
+            dict(**creds, origin=origin, thread=thread, second=second, review=review)
+        ).encode(),
+    )
+    with db.cursor() as cur:
+        cur.execute(
+            "SELECT COUNT(*),SUM(reps) FROM learner_review_cards WHERE thread_id=%s", (review,)
+        )
+        assert cur.fetchone() == (9, 14)
+    remaining = request(owner, "GET", "/api/review/plan", params={"thread_id": review}).json()
+    assert [item["id"] for item in remaining] == ["demo-q-02-2"]
+    print(
+        "PASS plan ownership, exclusions, coverage, hidden answers, five FSRS updates and next batch"
     )
     stop(java)
+    request(owner, "GET", "/api/review/plan", 503, params={"thread_id": review})
     request(owner, "GET", path, 503, params=params)
     request(owner, "GET", "/api/stats", params=params)
     request(owner, "POST", "/quiz/answer", json={**payload, "submission_id": "analytics-smoke-2"})
@@ -223,7 +318,7 @@ def exercise(db, owner, other, internal, origin, token, java):
     print("PASS reader, authorization, replay, boundaries, browser, outage and subsequent answer")
 
 
-def run(work, db, settings, number, check=exercise):
+def run(work, db, settings, number, check=exercise, *, review=False):
     python = [sys.executable, "-B"]
     java_port, web_port = port(), port()
     origin = f"http://127.0.0.1:{web_port}"
@@ -258,8 +353,12 @@ def run(work, db, settings, number, check=exercise):
     migrate(app_env, "d5e6f7a8b9c0")
     subprocess.run([*python, "scripts/import_to_db.py"], cwd=app, env=app_env, check=True)
     password = secrets.token_hex(24)
-    reader(db, work, number, password)
-    shared = dict(ANALYTICS_PORT=str(java_port), ANALYTICS_TOKEN=secrets.token_hex(24))
+    reader(db, work, number, password, review)
+    shared = dict(
+        ANALYTICS_PORT=str(java_port),
+        ANALYTICS_TOKEN=secrets.token_hex(24),
+        ANALYTICS_REVIEW_ENABLED="true" if review else "false",
+    )
     java_env = dict(
         env,
         **shared,
@@ -341,4 +440,4 @@ if __name__ == "__main__":
     with TemporaryDirectory(prefix="cisp-trend-") as tmp:
         with instance(Path(tmp)) as (db, env, number, version):
             print("isolated MySQL", version)
-            run(Path(tmp), db, env, number)
+            run(Path(tmp), db, env, number, review=True)

@@ -3,7 +3,7 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const {chromium} = require("playwright");
 
-async function verify({origin, username, password, thread, second}) {
+async function verify({origin, username, password, thread, second, review}) {
   const browser = await chromium.launch({executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH});
   try {
     const page = await browser.newPage({viewport: {width: 1300, height: 970}});
@@ -64,6 +64,88 @@ async function verify({origin, username, password, thread, second}) {
     await select(thread);
     await page.click("#trend-retry");
     await bars(7);
+    const reviewMode = async () => {
+      await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
+      await page.selectOption("#quiz-mode", "review");
+      await page.click("#quiz-next");
+    };
+    await select(second);
+    await reviewMode();
+    await page.getByText("当前没有可复习的到期题。", {exact: false}).waitFor();
+    await select(review);
+    await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
+    await page.selectOption("#quiz-mode", "review");
+    await page.selectOption("#review-order", "oldest");
+    const oldest = page.waitForResponse(res => res.url().includes("/api/review/plan?") && res.url().includes("order=oldest"));
+    await page.click("#quiz-next");
+    assert.equal((await (await oldest).json())[1].id, "demo-q-01-2");
+    await page.waitForSelector("#review-steps li[aria-current]");
+    assert.ok(await page.isDisabled("#review-order"));
+    await page.selectOption("#quiz-mode", "random");
+    assert.ok(await page.isHidden("#quiz-question"));
+    await page.selectOption("#quiz-mode", "review");
+    await page.selectOption("#review-order", "balanced");
+    // A late plan must not overwrite an ordinary quiz after a mode switch.
+    let releasePlan;
+    const waitPlan = new Promise(resolve => { releasePlan = resolve; });
+    const planRequested = page.waitForRequest("**/api/review/plan?*");
+    await page.route("**/api/review/plan?*", async route => {
+      const response = await route.fetch();
+      await waitPlan;
+      await route.fulfill({response});
+    }, {times: 1});
+    const delayed = page.waitForResponse("**/api/review/plan?*");
+    await page.click("#quiz-next");
+    await planRequested;
+    await page.selectOption("#quiz-mode", "random");
+    releasePlan();
+    await delayed;
+    assert.ok(await page.isHidden("#review-strip"));
+    assert.ok(await page.isHidden("#quiz-question"));
+    await page.route("**/api/review/plan?*", route => route.fulfill({status: 503}), {times: 1});
+    await reviewMode();
+    await page.getByText("复习计划暂时不可用", {exact: false}).waitFor();
+    await page.click("#quiz-next");
+    const dir = process.env.QA_SCREENSHOT_DIR;
+    for (let i = 0; i < 5; i++) {
+      await page.waitForSelector("#review-steps li[aria-current]");
+      assert.equal(await page.locator("#review-steps li[aria-current]").innerText(), String(i+1));
+      assert.ok(await page.isDisabled("#quiz-next"));
+      assert.ok(await page.isHidden("#q-feedback"));
+      if (i === 1) {
+        for (const width of [390, 1300]) {
+          await page.setViewportSize({width, height: 1000});
+          const controls = page.locator(".quiz-controls");
+          assert.ok(await controls.evaluate(el => el.scrollWidth <= el.clientWidth));
+          if (dir) {
+            await controls.scrollIntoViewIfNeeded();
+            const box = await controls.boundingBox();
+            const quiz = await page.locator("#quiz-question").boundingBox();
+            const scroll = await page.evaluate(() => window.scrollY);
+            await page.screenshot({path: path.join(dir, "plan-" + width + ".png"),
+              clip: {x: box.x, y: box.y + scroll, width: box.width, height: quiz.y + quiz.height - box.y}});
+          }
+        }
+      }
+      if (i === 0) {
+        await page.route("**/quiz/answer", route => route.fulfill({
+          status: 503, contentType: "application/json", body: "{}"
+        }), {times: 1});
+        await page.locator("#q-options .option").first().click();
+        await page.getByText("判分失败", {exact: false}).waitFor();
+        assert.ok(await page.isDisabled("#quiz-next"));
+      }
+      await page.locator("#q-options .option").nth(i === 4 ? 1 : 0).click();
+      await page.waitForSelector("#q-feedback:not(.hidden)");
+      assert.ok(await page.isEnabled("#quiz-next"));
+      if (i < 4) await page.click("#quiz-next");
+    }
+    assert.equal(await page.innerText("#review-title"), "本轮完成");
+    assert.ok(await page.isEnabled("#review-order"));
+    assert.equal(await page.innerText("#review-score"), "已答对 5 题");
+    await select(second);
+    assert.ok(await page.isHidden("#review-strip"));
+    assert.equal(await page.locator("#review-steps li").count(), 0);
     await page.click("#auth-logout");
     await panel.waitFor({state: "hidden"});
     assert.equal(await page.locator("#trend-chart button").count(), 0);

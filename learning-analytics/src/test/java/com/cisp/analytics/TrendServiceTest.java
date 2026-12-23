@@ -33,6 +33,6 @@ class TrendServiceTest {
 
     @Test
     void rejectMissingServiceKey() {
-        assertThrows(IllegalArgumentException.class, () -> new TrendController(null, ""));
+        assertThrows(IllegalArgumentException.class, () -> new TrendController(null, null, ""));
     }
 }

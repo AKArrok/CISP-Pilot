@@ -16,6 +16,14 @@
 
 在仓库根运行 `python -B -m scripts.qa_scorecard`，仅用 Python 标准库重算公开结果。安装项目依赖后，运行 `python -B -m tests.demo_course_guard` 可用合成案例复现引用编号正确但解释跨行的风险。两项均无需密钥或私有课件。
 
+## Java 排程与 MySQL 到期复习
+
+**[下载离线演示后打开，比较首批五题](docs/engineering-delivery/review-plan-20261223/lab.html)** · [手机截图](docs/engineering-delivery/review-plan-20261223/mobile.png) · [实验与复现](docs/engineering-delivery/review-plan-20261223/README.md) · [服务配置](learning-analytics/README.md#到期复习独立开关)
+
+在刷题页选择「到期复习」，可优先清理逾期最久的题，也可让每个知识域先出一道。MySQL 8 用窗口函数挑选候选，Java 21 + Spring Boot 负责编排，FastAPI 校验会话并沿用现有 FSRS 作答事务。复习模式默认关闭。
+
+在 8 万张合成卡、160 个线程上对照两种排序。80% 卡片集中于一个域时，按域轮换将首批平均覆盖从 2.13 个域提高到 5 个，同时选中卡的平均逾期时长少了 23.69 小时。部分积压更久的题会推迟到下一批。实验衡量排程取舍，未评估学习效果。
+
 ## Java 与 MySQL 学习趋势
 
 [打开离线演示](docs/engineering-delivery/java-mysql-20261222/demo.html) · [手机截图](docs/engineering-delivery/java-mysql-20261222/mobile.png) · [Spring Boot 服务和复现步骤](learning-analytics/README.md) · [SQL 原始计划与代价](docs/engineering-delivery/java-mysql-20261222/README.md)

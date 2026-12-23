@@ -477,6 +477,8 @@ def api_stats(thread_id: str, user: dict = USER_DEPENDENCY):
     from quiz import get_stats
     stats = get_stats(thread_id)
     if trends_http.enabled():
+        if trends_http.review_enabled():
+            return {**stats, "trend_enabled": True, "review_enabled": True}
         return {**stats, "trend_enabled": True}
     return stats
 

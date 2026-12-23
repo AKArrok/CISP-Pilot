@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · Java 到期复习与首批五题对照
+
+[交互演示](docs/engineering-delivery/review-plan-20261223/lab.html) · [报告](docs/engineering-delivery/review-plan-20261223/README.md) · [续接](docs/engineering-delivery/review-plan-20261223/continuation.json)。按域轮换、最早到期均可在刷题页选择，默认关闭。MySQL 窗口查询和 Java 排序已在 160 个合成线程上与独立参考逐题对照。集中积压时首批平均覆盖 2.125 → 5 域，同时平均逾期时长差 23.685 小时。稀疏场景覆盖索引扫描 25 行，半数到期时优化器选主键。下一步可在固定每日题量下测多轮积压和域覆盖，不能将首批覆盖直接当成学习效果。
+
 ## 2026-12-23 · 拆分行锁和工作线程等待
 
 [四轮测量](docs/engineering-delivery/mysql-waits-20261223/README.md) · [续接](docs/engineering-delivery/mysql-waits-20261223/continuation.json)。跨四账号的混合读写没有观察到行锁等待，同键重放则存在等待。MySQL 写入就绪检查使用单连接查询指定版本表，不再枚举整库。40 对的作答 P95 从 56.51 降至 51.47 ms，重采样区间包含零，保留不确定性。迁移版本缺失与过期均阻止写入。

@@ -18,7 +18,10 @@ class TrendController {
     private final TrendService service;
     private final byte[] key;
 
-    TrendController(TrendService service, @Value("${analytics.token}") String token) {
+    private final ReviewPlanner planner;
+
+    TrendController(TrendService service, ReviewPlanner planner, @Value("${analytics.token}") String token) {
+        this.planner = planner;
         if (token.isBlank() || token.length() < 32) throw new IllegalArgumentException("Missing service key");
         this.service = service;
         this.key = token.getBytes(StandardCharsets.UTF_8);
@@ -29,14 +32,33 @@ class TrendController {
             @RequestHeader(value = "X-Analytics-Key", defaultValue = "") String token,
             @RequestHeader("X-Owner-Id") String owner,
             @RequestParam String thread, @RequestParam int days) {
-        if (!MessageDigest.isEqual(key, token.getBytes(StandardCharsets.UTF_8))) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        }
-        if (days != 7 && days != 30 || thread.isBlank() || thread.length() > 64) {
+        authorize(token, thread);
+        if (days != 7 && days != 30) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         var result = service.load(owner, thread, days)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(result);
+    }
+
+    @GetMapping("/internal/review")
+    ResponseEntity<ReviewPlanner.Plan> review(
+            @RequestHeader(value = "X-Analytics-Key", defaultValue = "") String token,
+            @RequestHeader("X-Owner-Id") String owner,
+            @RequestParam String thread,
+            @RequestParam(defaultValue = "BALANCED") ReviewPlanner.Order order) {
+        authorize(token, thread);
+        var plan = planner.load(owner, thread, order)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(plan);
+    }
+
+    private void authorize(String token, String thread) {
+        if (!MessageDigest.isEqual(key, token.getBytes(StandardCharsets.UTF_8))) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        if (thread.isBlank() || thread.length() > 64) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
     }
 }

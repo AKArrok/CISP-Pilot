@@ -1,0 +1,21 @@
+{
+  "stage": "java-review",
+  "baseline": "6067725f71b646a6f91f7aeddc3b80fb3b781044",
+  "previous_ci": 51260034414,
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "demo": "lab.html",
+  "artifacts": [
+    "comparison.json",
+    "policy.json",
+    "desktop.png",
+    "mobile.png"
+  ],
+  "java_tests": 6,
+  "python_focus_tests": 8,
+  "model_calls": 0,
+  "cost_cny": 0,
+  "next": "Verify exact CI. Evaluate repeated daily scheduling with a fixed budget on synthetic profiles."
+}

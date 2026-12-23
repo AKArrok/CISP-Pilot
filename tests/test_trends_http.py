@@ -78,3 +78,58 @@ def test_only_session_identity_and_valid_projection(accounts, monkeypatch):
         assert pool.cookies.get("probe") == "alice"
         assert other.get(f"/api/stats/trend?thread_id={second}").status_code == 503
     assert pool.is_closed
+
+
+def test_review_requires_enabled_fsrs_and_filters_private_fields(accounts, monkeypatch):
+    from quiz.selector import QuestionBank
+
+    users, (owner, other), (thread, _) = accounts
+    path = f"/api/review/plan?thread_id={thread}"
+    monkeypatch.setattr(api, "enabled", lambda: True)
+    monkeypatch.setattr(config, "ANALYTICS_REVIEW_ENABLED", False)
+    assert owner.get(path).status_code == 503
+    assert other.get(path).status_code == 404
+    monkeypatch.setattr(config, "ANALYTICS_REVIEW_ENABLED", True)
+    monkeypatch.setattr(config, "ENABLE_FSRS_REVIEW", False)
+    assert owner.get(path).status_code == 503
+    monkeypatch.setattr(config, "ENABLE_FSRS_REVIEW", True)
+    assert owner.get(path + "&order=typo").status_code == 422
+
+    card = dict(id="card", domain="A", overdueMinutes=0, lapses=1)
+
+    def bank_question(self, qid):
+        if qid == "missing":
+            return None
+        return dict(
+            id=qid,
+            stem="sample",
+            source="fixture",
+            options={"A": "one", "B": "two"},
+            answer="B",
+            analysis="hidden",
+            needs_review=qid == "hidden",
+            dup_of="card" if qid == "dup" else None,
+        )
+
+    monkeypatch.setattr(QuestionBank, "_instance", object.__new__(QuestionBank))
+    monkeypatch.setattr(QuestionBank, "get_by_id", bank_question)
+    results = iter(
+        [
+            [card, card],
+            [card] * 6,
+            [dict(card, lapses=-1)],
+            [dict(card, id=qid, answer="A") for qid in ("missing", "hidden", "dup", "card")],
+        ]
+    )
+
+    def fetch(request, response, user, endpoint, **params):
+        assert user["id"] == users[0]["id"] and endpoint == "review"
+        assert params == dict(thread=thread, order="OLDEST")
+        return httpx.Response(200, json={"items": next(results)}).content
+
+    monkeypatch.setattr(api, "_fetch", fetch)
+    for _ in range(3):
+        assert owner.get(path + "&order=oldest").status_code == 503
+    assert owner.get(path + "&order=oldest").json() == [
+        dict(card, source="fixture", stem="sample", options={"A": "one", "B": "two"})
+    ]

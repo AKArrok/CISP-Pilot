@@ -1,4 +1,4 @@
-# 学习趋势服务
+# 学习趋势与到期复习服务
 
 [单文件离线演示](../docs/engineering-delivery/java-mysql-20261222/demo.html) · [真实链路测试与执行计划](../docs/engineering-delivery/java-mysql-20261222/README.md)
 
@@ -27,6 +27,23 @@ Spring 初始化时先验证时间列为 DOUBLE，并以空标识执行实际只
 
 FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最多 4 条。每次独立构造请求，只传当前用户 ID 和服务密钥，避免转发客户端积累的 Cookie。[配对测试和端到端代价](../docs/engineering-delivery/trend-transport-20261222/README.md)记录了查询与答题延迟的差异。
 
+## 到期复习（独立开关）
+
+[两个策略的交互对照](../docs/engineering-delivery/review-plan-20261223/lab.html) · [实测与限制](../docs/engineering-delivery/review-plan-20261223/README.md) · [手机端](../docs/engineering-delivery/review-plan-20261223/mobile.png)
+
+在启用趋势的基础上，FastAPI 与 Java 同时配置 `ANALYTICS_REVIEW_ENABLED=true`，并保持 FastAPI 的 `ENABLE_FSRS_REVIEW=true`。两端默认关闭新模式，原先只授权两张表的账号仍可使用趋势功能。需要先在获批库审核 [002_due_window.sql](mysql/002_due_window.sql)，旧库的 `learner_review_cards.due` 必须为 DOUBLE。新建表已采用 DOUBLE 时跳过 ALTER。索引为可选优化，优先在到期占比低的长队列测试。额外只读授权限以下列。
+
+- `learner_review_cards(thread_id,question_id,domain,due,lapses)`
+- `questions(id,needs_review,dup_of)`
+
+开启后 Spring 启动检查列类型和查询授权。若未准备好，请关闭两端新开关后再启动。表变更、回退及权限调整不会自动执行。
+
+1. 在「刷题」选择「到期复习」。默认按域轮换，也可选最早到期。一次获取最多 5 题。无卡时只提示空队列。计划在当前页面内存中保留，退出、切线程或改模式会清空。
+2. `GET /api/review/plan?thread_id=…&order=balanced` 由 FastAPI 验证归属，再用登录身份请求 `/internal/review`。也支持 `order=oldest`。复用趋势连接池，同进程共享 4 个请求名额。
+3. [MySQL 查询](src/main/resources/review.sql)在同一语句中核实归属、排除未来卡、缺题、待审和重复题。窗口函数给每个域按时间、累计错次和题号排序。首批总共只有 5 个位置，同域第 6 张不可能入选两种策略的首批。数据库只向 Java 返回候选元数据。
+4. [Java 排程器](src/main/java/com/cisp/analytics/ReviewPlanner.java)将候选放进一个全局队列或多个域队列，按轮取队首。FastAPI 以当前题库再过滤无效项目，排除标准答案、解析。若题库变更使候选无效，这一批可能不足 5 题。
+5. 通过原 `/quiz/answer` 提交。只有成功收到作答回执才推进进度。FSRS 的下次到期时间由 Python 的原作答事务更新。已获取的批次是请求时快照，不能替代跨设备锁定。同一用户在其他设备作答后，需要重新开始一批才能看到新排程。
+
 ## 从仓库根目录复现
 
 准备已安装 CI 依赖的 Python 3.11、JDK 21（设置 JAVA_HOME）、Maven、Node.js、Playwright Chromium、PATH 内的 MySQL 8.0.44 服务端程序。可设置 PLAYWRIGHT_EXECUTABLE_PATH 指向本地 Chrome。无需现成数据库、模型密钥或私有课件。
@@ -36,6 +53,7 @@ mvn -B -ntp -f learning-analytics/pom.xml verify
 npm ci --ignore-scripts --no-audit --no-fund
 npx --no-install playwright install chromium
 python -B -m tests.mysql_analytics_e2e
+python -B -m tests.mysql_review_policy --output policy-run.json
 python -B -m tests.mysql_analytics_mix --output mixed-run.jsonl
 python -B -m tests.mysql_analytics_smoke --output mysql-run.json
 ```

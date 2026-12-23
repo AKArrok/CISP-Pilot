@@ -174,7 +174,7 @@ class LearnerReviewCard(Base):
     step: Mapped[int | None] = mapped_column(Integer, nullable=True)
     stability: Mapped[float] = mapped_column(Float, default=0.0)
     difficulty: Mapped[float] = mapped_column(Float, default=0.0)
-    due: Mapped[float] = mapped_column(Float, index=True)
+    due: Mapped[float] = mapped_column(Float().with_variant(DOUBLE(asdecimal=False), "mysql"), index=True)
     last_review: Mapped[float | None] = mapped_column(Float, nullable=True)
     reps: Mapped[int] = mapped_column(Integer, default=0)
     lapses: Mapped[int] = mapped_column(Integer, default=0)

@@ -58,6 +58,9 @@ async function responsePayload(response) {
 
 function resetBusinessState() {
   window.courseTrends?.reset();
+  resetReview(false);
+  $("review-mode").hidden = true;
+  $("review-order").value = "balanced";
   resetRequestTrace();
   chatHistoryLoading = false;
   resetDiagnosticRequests();
@@ -291,6 +294,8 @@ function setApplicationEnabled(enabled) {
   if (enabled) {
     updateDiagnosticListAction();
     if (chatHistoryLoading) $("chat-send").disabled = true;
+    if (reviewBatch?.waiting) $("quiz-next").disabled = true;
+    if (reviewBatch && reviewBatch.results.length < reviewBatch.cards.length) $("review-order").disabled = true;
   }
 }
 
@@ -1066,11 +1071,103 @@ ${calibrationEvidence ? `答题信心校准信号：${calibrationEvidence}。` :
   sendChat();
 }
 
+let quizRevision = 0;
+let reviewBatch = null;
+
+function resetReview(active) {
+  quizRevision++;
+  reviewBatch = null;
+  $("quiz-domain-label").hidden = active;
+  $("review-strip").hidden = !active;
+  $("review-order-label").hidden = !active;
+  $("review-order").disabled = false;
+  $("review-title").textContent = "到期复习";
+  $("review-score").textContent = "";
+  $("review-steps").replaceChildren();
+  $("review-note").textContent = !active ? "" : $("review-order").value === "oldest"
+    ? "每轮最多 5 题，优先处理逾期最久的卡片，不限制同一知识域的题数。"
+    : "每轮最多 5 题，各知识域先取一题，再取第二题。每轮内按到期时间排序。";
+  $("quiz-next").textContent = active ? "开始复习" : "出一题";
+  $("quiz-next").disabled = false;
+  $("q-similar").classList.toggle("hidden", active);
+}
+
+function reviewProgress() {
+  const {cards, results} = reviewBatch;
+  const finished = results.length === cards.length;
+  const position = results.length + (reviewBatch.waiting ? 1 : 0);
+  $("review-title").textContent = finished ? "本轮完成" : "到期复习 · 第 " + position + " / " + cards.length + " 题";
+  $("review-score").textContent = "已答对 " + results.filter(Boolean).length + " 题";
+  const steps = cards.map((card, i) => {
+    const step = document.createElement("li");
+    const done = i < results.length;
+    step.textContent = done ? (results[i] ? "✓" : "×") : String(i + 1);
+    step.setAttribute("aria-label", "第 " + (i + 1) + " 题 " + card.domain
+        + (done ? (results[i] ? " 答对" : " 答错") : " 未答"));
+    if (done) step.className = results[i] ? "correct" : "wrong";
+    else if (reviewBatch.waiting && i === results.length) step.setAttribute("aria-current", "step");
+    return step;
+  });
+  $("review-steps").replaceChildren(...steps);
+  if (finished) {
+    $("review-order").disabled = false;
+    $("review-note").textContent = "已更新复习卡。重新检查可查看其余到期题。";
+  } else {
+    const card = cards[position - 1];
+    const mins = card.overdueMinutes;
+    const overdue = mins < 60 ? mins + " 分钟" :
+      mins < 1440 ? Math.floor(mins / 60) + " 小时" : Math.floor(mins / 1440) + " 天";
+    $("review-note").textContent = card.domain + " · " + (mins ? "已逾期 " + overdue : "刚刚到期")
+        + " · 累计答错 " + card.lapses + " 次";
+  }
+}
+
+async function nextReview() {
+  if (reviewBatch?.waiting) return;
+  const button = $("quiz-next");
+  button.disabled = true;
+  if (!reviewBatch || reviewBatch.cards.length === reviewBatch.results.length) {
+    resetReview(true);
+    const loading = quizRevision;
+    button.disabled = true;
+    $("quiz-question").classList.add("hidden");
+    $("review-note").textContent = "正在检查到期卡片…";
+    try {
+      const params = new URLSearchParams({thread_id: threadId, order: $("review-order").value});
+      const cards = await responsePayload(await apiFetch("/api/review/plan?" + params, {cache: "no-store"}));
+      if (loading !== quizRevision) return;
+      if (!cards.length) {
+        $("review-note").textContent = "当前没有可复习的到期题。可以切换到随机练习。";
+        button.textContent = "重新检查";
+        button.disabled = false;
+        return;
+      }
+      reviewBatch = {cards, results: []};
+      $("review-order").disabled = true;
+    } catch {
+      if (loading !== quizRevision) return;
+      $("review-note").textContent = "复习计划暂时不可用，仍可切换到其他练习模式。";
+      button.textContent = "重试";
+      button.disabled = false;
+      return;
+    }
+  }
+  const {cards, results} = reviewBatch;
+  reviewBatch.waiting = true;
+  reviewProgress();
+  button.textContent = results.length + 1 === cards.length ? "重新检查" : "下一题";
+  $("quiz-question").classList.remove("hidden");
+  $("q-feedback").classList.add("hidden");
+  renderQuestion(cards[results.length]);
+}
+
 async function nextQuestion() {
   if (!threadId) return;
   const epoch = sessionEpoch;
   if (diagnosticMode) return nextDiagnosticQuestion();
   const mode = $("quiz-mode").value;
+  if (mode === "review") return nextReview();
+  const revision = quizRevision;
   const domain = $("quiz-domain").value || null;
   currentQuestion = null;
   quizSubmission = null;
@@ -1087,13 +1184,13 @@ async function nextQuestion() {
     });
     if (!resp.ok) throw new Error((await resp.json()).detail || resp.statusText);
     const payload = await resp.json();
-    if (epoch !== sessionEpoch) return;
+    if (epoch !== sessionEpoch || revision !== quizRevision) return;
     renderQuestion(payload);
   } catch (e) {
-    if (epoch !== sessionEpoch) return;
+    if (epoch !== sessionEpoch || revision !== quizRevision) return;
     $("q-stem").textContent = "出题失败: " + e.message;
   }
-  if (epoch !== sessionEpoch) return;
+  if (epoch !== sessionEpoch || revision !== quizRevision) return;
   $("quiz-next").disabled = false;
 }
 
@@ -1182,6 +1279,12 @@ async function choose(letter, el) {
     related.appendChild(item);
   }
   $("q-feedback").classList.remove("hidden");
+  if (reviewBatch?.waiting && reviewBatch.cards[reviewBatch.results.length] === question) {
+    reviewBatch.waiting = false;
+    reviewBatch.results.push(result.correct);
+    $("quiz-next").disabled = false;
+    reviewProgress();
+  }
   window.courseTrends?.refresh();
   if (diagnosticMode && result.status === "completed") {
     renderDiagnosticReport(result.report);
@@ -1211,7 +1314,8 @@ function deepDive() {
 
 /* 再练一道同类题：以当前题为锚点定向生成 */
 async function similarQuestion() {
-  if (!currentQuestion) return;
+  if (!currentQuestion || reviewBatch) return;
+  const revision = quizRevision;
   const epoch = sessionEpoch;
   const question = currentQuestion;
   currentQuestion = null;
@@ -1231,13 +1335,13 @@ async function similarQuestion() {
     });
     if (!resp.ok) throw new Error((await resp.json()).detail || resp.statusText);
     const payload = await resp.json();
-    if (epoch !== sessionEpoch) return;
+    if (epoch !== sessionEpoch || revision !== quizRevision) return;
     renderQuestion(payload);
   } catch (e) {
-    if (epoch !== sessionEpoch) return;
+    if (epoch !== sessionEpoch || revision !== quizRevision) return;
     $("q-stem").textContent = "出题失败: " + e.message;
   }
-  if (epoch !== sessionEpoch) return;
+  if (epoch !== sessionEpoch || revision !== quizRevision) return;
   $("quiz-next").disabled = false;
 }
 
@@ -1622,6 +1726,7 @@ async function loadStats({refreshAttributionReview = true} = {}) {
   try {
     const s = await (await apiFetch(`/api/stats?thread_id=${encodeURIComponent(threadId)}`)).json();
     if (epoch !== sessionEpoch) return;
+    $("review-mode").hidden = !s.review_enabled;
     if (s.trend_enabled) window.courseTrends?.connect(threadId, apiFetch);
     else window.courseTrends?.reset();
     if (!s.total_attempts) {
@@ -1693,7 +1798,20 @@ async function loadStats({refreshAttributionReview = true} = {}) {
   } catch (e) { /* 忽略 */ }
 }
 
-$("quiz-mode").onchange = () => setDiagnosticMode($("quiz-mode").value === "diagnostic");
+$("review-order").onchange = () => {
+  currentQuestion = quizSubmission = null;
+  $("quiz-question").classList.add("hidden");
+  resetReview(true);
+};
+$("quiz-mode").onchange = () => {
+  const mode = $("quiz-mode").value;
+  if (mode === "review" || !$("review-strip").hidden) {
+    currentQuestion = quizSubmission = null;
+    $("quiz-question").classList.add("hidden");
+  }
+  resetReview(mode === "review");
+  setDiagnosticMode(mode === "diagnostic");
+};
 $("diagnostic-start").onclick = startDiagnostic;
 $("diagnostic-next").onclick = nextDiagnosticQuestion;
 $("diagnostic-list").onchange = () => {

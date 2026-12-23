@@ -1,0 +1,93 @@
+package com.cisp.analytics;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.sql.Types;
+import java.time.Clock;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Service;
+
+@Service
+class ReviewPlanner {
+    static final int BATCH_SIZE = 5;
+    enum Order { BALANCED, OLDEST }
+    record Card(String id, String domain, double due, int lapses) {}
+    record Item(String id, String domain, long overdueMinutes, int lapses) {}
+    record Plan(List<Item> items) {}
+
+    private final NamedParameterJdbcTemplate jdbc;
+    private final Clock clock;
+    private final boolean enabled;
+    private final String sql;
+
+    ReviewPlanner(NamedParameterJdbcTemplate jdbc, Clock clock,
+                  @Value("${analytics.review-enabled}") boolean enabled) throws IOException {
+        this.jdbc = jdbc;
+        this.clock = clock;
+        this.enabled = enabled;
+        sql = new ClassPathResource("review.sql").getContentAsString(StandardCharsets.UTF_8);
+    }
+
+    @PostConstruct
+    void verifyDatabase() {
+        if (!enabled) return;
+        Integer type = jdbc.getJdbcTemplate().query(
+                "SELECT due FROM learner_review_cards WHERE 1 = 0",
+                rs -> { return rs.getMetaData().getColumnType(1); });
+        if (type == null || type != Types.DOUBLE) {
+            throw new IllegalStateException("Expected DOUBLE for learner_review_cards.due");
+        }
+        load("", "", Order.BALANCED);
+    }
+
+    Optional<Plan> load(String owner, String thread, Order order) {
+        if (!enabled) return Optional.empty();
+        double now = clock.millis() / 1000.0;
+        var params = Map.of("thread", thread, "owner", owner, "now", now, "batchSize", BATCH_SIZE);
+        List<Card> rows = jdbc.query(sql, params, (rs, i) -> new Card(
+                rs.getString("question_id"), rs.getString("domain"), rs.getDouble("due"), rs.getInt("lapses")));
+        // An owned, empty queue yields a single NULL row. Other owners get no rows.
+        if (rows.isEmpty()) return Optional.empty();
+        return Optional.of(schedule(rows, now, order));
+    }
+
+    static Plan schedule(List<Card> candidates, double now, Order order) {
+        var queues = new HashMap<String, List<Card>>();
+        var priority = Comparator.comparingDouble(Card::due)
+                .thenComparing(Comparator.comparingInt(Card::lapses).reversed())
+                .thenComparing(Card::id);
+        for (Card card : candidates) {
+            if (card.id() != null && card.due() <= now) {
+                // One shared queue yields the global oldest five. No domain can contribute more than five.
+                String queue = order == Order.OLDEST ? "" : card.domain();
+                queues.computeIfAbsent(queue, key -> new ArrayList<>()).add(card);
+            }
+        }
+        queues.values().forEach(cards -> cards.sort(priority));
+        var result = new ArrayList<Item>();
+        // Each round offers one card per domain, oldest first, even if a domain dominates the backlog.
+        for (int round = 0; round < BATCH_SIZE; round++) {
+            var heads = new ArrayList<Card>();
+            for (var cards : queues.values()) {
+                if (cards.size() > round) heads.add(cards.get(round));
+            }
+            if (heads.isEmpty()) break;
+            heads.sort(priority);
+            for (Card card : heads) {
+                result.add(new Item(card.id(), card.domain(), (long) ((now - card.due()) / 60), card.lapses()));
+                if (result.size() == BATCH_SIZE) return new Plan(List.copyOf(result));
+            }
+        }
+        return new Plan(List.copyOf(result));
+    }
+}
