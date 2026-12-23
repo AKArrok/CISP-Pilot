@@ -1,0 +1,16 @@
+{
+  "stage": "mysql-waits",
+  "baseline": "067ed4c5835e0a646fbd48bd9140b58b9a6bcfbd",
+  "artifacts": [
+    "baseline.jsonl",
+    "dispatch.jsonl",
+    "targeted.jsonl",
+    "paired.jsonl"
+  ],
+  "report": "README.md",
+  "status": "local_probe_pass",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "model_calls": 0,
+  "cost_cny": 0,
+  "next": "Verify this commit in CI. Extend Java into the due-review workflow."
+}

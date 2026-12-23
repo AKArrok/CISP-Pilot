@@ -98,8 +98,17 @@ def schema_status() -> dict:
     """Read-only migration status for readiness and deployment audits."""
     engine = get_engine()
     revisions: list[str] = []
-    if "alembic_version" in inspect(engine).get_table_names():
-        with engine.connect() as connection:
+    with engine.connect() as connection:
+        if connection.dialect.name == "mysql":
+            # Check the actual table on every write, without enumerating the whole database.
+            names = connection.execute(text(
+                "SELECT TABLE_NAME FROM information_schema.tables "
+                "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'alembic_version' "
+                "AND TABLE_TYPE = 'BASE TABLE'"
+            )).scalars().all()
+        else:
+            names = inspect(connection).get_table_names()
+        if "alembic_version" in names:
             revisions = sorted(
                 row[0]
                 for row in connection.execute(

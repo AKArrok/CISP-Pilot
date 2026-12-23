@@ -131,6 +131,33 @@ def verify(db, thread, end, days, data):
     print("days", days, "attempts", sum(totals.values()), "correct", sum(correct.values()))
 
 
+def check_migration_gate(db, owner, payload):
+    """Only on the disposable schema. Restore before the normal answer/replay checks."""
+
+    def blocked():
+        request(owner, "GET", "/api/ready", 503)
+        request(owner, "POST", "/quiz/answer", 503, json=payload)
+
+    with db.cursor() as cur:
+        cur.execute("SELECT version_num FROM alembic_version")
+        (head,) = cur.fetchone()
+        cur.execute("RENAME TABLE alembic_version TO saved_test_version")
+        try:
+            blocked()
+        finally:
+            cur.execute("RENAME TABLE saved_test_version TO alembic_version")
+        request(owner, "GET", "/api/ready")
+        cur.execute("UPDATE alembic_version SET version_num='stale-test'")
+        try:
+            blocked()
+        finally:
+            cur.execute("UPDATE alembic_version SET version_num=%s", (head,))
+        request(owner, "GET", "/api/ready")
+        cur.execute("SELECT COUNT(*) FROM answer_submissions")
+        assert cur.fetchone()[0] == 0
+    print("PASS missing and stale MySQL version block writes, restoration reopens")
+
+
 def exercise(db, owner, other, internal, origin, token, java):
     creds = dict(username="demo-" + secrets.token_hex(6), password=secrets.token_urlsafe(24))
     users = []
@@ -165,6 +192,7 @@ def exercise(db, owner, other, internal, origin, token, java):
     payload = dict(
         **params, question_id="demo-q-01-1", choice="A", submission_id="analytics-smoke-1"
     )
+    check_migration_gate(db, owner, payload)
     receipt = request(owner, "POST", "/quiz/answer", json=payload).json()
     assert request(owner, "POST", "/quiz/answer", json=payload).json() == receipt
     assert (

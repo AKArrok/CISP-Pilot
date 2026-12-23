@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · 拆分行锁和工作线程等待
+
+[四轮测量](docs/engineering-delivery/mysql-waits-20261223/README.md) · [续接](docs/engineering-delivery/mysql-waits-20261223/continuation.json)。跨四账号的混合读写没有观察到行锁等待，同键重放则存在等待。MySQL 写入就绪检查使用单连接查询指定版本表，不再枚举整库。40 对的作答 P95 从 56.51 降至 51.47 ms，重采样区间包含零，保留不确定性。迁移版本缺失与过期均阻止写入。
+
 ## 2026-12-22 · Java 趋势接口连接复用
 
 [四轮实验与限制](docs/engineering-delivery/trend-transport-20261222/README.md) · [续接](docs/engineering-delivery/trend-transport-20261222/continuation.json)。同进程 48 对合成并发批次，查询 P95 102.77 → 58.27 ms，答题 P95 84.57 → 81.40 ms，但答题 P50 59.83 → 64.62 ms。跨进程首轮未观察到改善。已验证连接生命周期与 Cookie 隔离，下一步再区分锁等待与线程池排队。
