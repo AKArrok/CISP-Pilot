@@ -1,0 +1,18 @@
+{
+  "stage": "review-pending-20261223",
+  "baseline": "2363abd23f0dfb7fa5eebefd71cc10d0403d4ce7",
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "paired_runs": [
+    "paired.json",
+    "repeat.json"
+  ],
+  "faster": 159,
+  "total_pairs": 160,
+  "policy": "policy.json",
+  "next": "Verify CI and implement seven-day review load estimates."
+}

@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · 按线程展开待校准题号
+
+[报告](docs/engineering-delivery/review-pending-20261223/README.md) · [续接](docs/engineering-delivery/review-pending-20261223/continuation.json)。JSON_TABLE 去重后排除校准题。两轮 160 对本地 MySQL 直查中 159 对更快，100 条有效待办的第二轮 P50 从 111.93 ms 降至 3.05 ms。下一步做七天复习量预估，验收覆盖时间边界、空队列、归属隔离、每日结余守恒、手机交互和异常恢复。
+
 ## 2026-12-23 · 排程和作答共享归因条件
 
 [报告](docs/engineering-delivery/review-eligibility-20261223/README.md) · [续接](docs/engineering-delivery/review-eligibility-20261223/continuation.json)。提前排除未确认与待校准题，线程写锁下复查，旧页面四次提交均返回 409，不再产生额外回执。第 101 个校准任务已覆盖。下一步测量待校准证据量上升时查询开销，保留三种策略和旧标签回归。

@@ -161,6 +161,23 @@ def verify_eligibility(cur, internal, token, cards):
 
     expected = [row[2] for row in cards[:10]]
     assert ids() == expected[:5]
+    # Duplicate IDs, closed records and identical IDs from another learner
+    # must not remove the next candidate or multiply the remaining cards.
+    cur.executemany(
+        """INSERT INTO calibration_hypotheses
+        (thread_id,knowledge_point_id,trigger_question_id,trigger_correct,status,evidence_json,
+         calibration_reason,presentation_count,created_at,updated_at)
+        VALUES (%s,'fixture','trigger',0,%s,%s,'',1,0,0)""",
+        [
+            ("one-0", "pending", json.dumps([{"question_id": expected[0]}] * 2)),
+            ("one-0", "pending", "malformed"),
+            ("one-0", "resolved", json.dumps([{"question_id": expected[1]}])),
+            ("one-1", "pending", json.dumps([{"question_id": expected[1]}])),
+        ],
+    )
+    assert ids() == expected[1:6]
+    cur.execute("UPDATE calibration_hypotheses SET status='resolved' WHERE thread_id='one-0'")
+    assert ids() == expected[:5]
     cur.executemany("DELETE FROM question_attributions WHERE question_id=%s",
                     [(qid,) for qid in expected[:5]])
     assert ids() == expected[5:10]

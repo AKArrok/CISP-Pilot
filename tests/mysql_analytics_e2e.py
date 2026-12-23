@@ -42,10 +42,12 @@ def reader(db, work, number, password, review=False):
                 if statement.strip():
                     cur.execute(statement)
             cur.execute((MODULE / "mysql/003_review_eligibility.sql").read_text("utf8"))
+            cur.execute((MODULE / "mysql/004_review_pending.sql").read_text("utf8"))
         cur.execute("CREATE USER 'trend_reader'@'127.0.0.1' IDENTIFIED BY %s", (password,))
         extra_grants = (
             [
-                ("review_eligible_cards", "thread_id,question_id,domain,due,lapses"),
+                ("review_candidates", "thread_id,question_id,domain,due,lapses"),
+                ("review_pending_questions", "thread_id,question_id"),
             ]
             if review
             else []

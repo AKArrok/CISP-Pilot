@@ -120,6 +120,9 @@ jobs:
       - name: Verify Java review ordering against a synthetic reference
         run: python -B -m tests.mysql_review_policy --output "${{ runner.temp }}/mysql-review.json"
 
+      - name: Verify pending review SQL parity on isolated MySQL
+        run: python -B -m tests.mysql_review_pending --output "${{ runner.temp }}/pending.json"
+
       - name: Replay scheduling experiments in an offline browser
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/cisp-browser-runtime/browsers

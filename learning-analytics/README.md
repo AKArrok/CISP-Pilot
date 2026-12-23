@@ -33,8 +33,8 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 
 在启用趋势的基础上，FastAPI 与 Java 同时配置 `ANALYTICS_REVIEW_ENABLED=true`，并保持 FastAPI 的 `ENABLE_FSRS_REVIEW=true`。两端默认关闭新模式，原先只授权两张表的账号仍可使用趋势功能。需要先在获批库审核 [002_due_window.sql](mysql/002_due_window.sql)，旧库的 `learner_review_cards.due` 必须为 DOUBLE。新建表已采用 DOUBLE 时跳过 ALTER。索引为可选优化，优先在到期占比低的长队列测试。额外只读授权限以下列。
 
-- [003_review_eligibility.sql](mysql/003_review_eligibility.sql) 创建的 `review_eligible_cards(thread_id,question_id,domain,due,lapses)`。在获批环境中应由具有必要读取权限的专用视图所有者创建。应用只读账号无需直接查询题库、卡表、纠正或校准原文。旧版本回退需恢复原先的卡表及题库列授权。
-- 视图按线程匹配纠正，排除未确认、待校准、重复或待审题。无归因快照时只接受唯一有效的非启发式主标签。提交端在持有线程锁时再次检查当前归因与校准状态，条件改变时可拒绝过期作答。
+- [003_review_eligibility.sql](mysql/003_review_eligibility.sql) 中的 `review_candidates(thread_id,question_id,domain,due,lapses)` 和 [004_review_pending.sql](mysql/004_review_pending.sql) 中的 `review_pending_questions(thread_id,question_id)`。在获批环境中应由具有必要读取权限的专用视图所有者创建。应用只读账号无需直接查询题库、卡表、纠正或校准原文。旧版的 review_eligible_cards 可与这两个新视图共存，便于版本回退。
+- 候选视图按线程匹配纠正，排除未确认、重复或待审题。无归因快照时只接受唯一有效的非启发式主标签。另一视图用 JSON_TABLE 展开校准证据，按当前线程去重后在窗口排名之前排除。[执行计划和两轮配对结果](../docs/engineering-delivery/review-pending-20261223/README.md)。提交端在持有线程锁时再次检查当前归因与校准状态。
 
 开启后 Spring 启动检查列类型和查询授权。若未准备好，请关闭两端新开关后再启动。表变更、回退及权限调整不会自动执行。
 

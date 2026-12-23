@@ -1,6 +1,6 @@
 -- Install as a dedicated, read-only view owner on a provisioned MySQL 8 database.
 -- Only the five projected columns are needed by the analytics reader.
-CREATE ALGORITHM=MERGE SQL SECURITY DEFINER VIEW review_eligible_cards AS
+CREATE ALGORITHM=MERGE SQL SECURITY DEFINER VIEW review_candidates AS
 SELECT c.thread_id, c.question_id, c.domain, c.due, c.lapses
 FROM learner_review_cards c
 JOIN questions q
@@ -25,11 +25,4 @@ WHERE c.domain IS NOT NULL AND c.domain <> ''
         AND t.is_primary = 1 AND (t.tag_source <> 'heuristic' OR p.status = 'active')
       HAVING COUNT(*) = 1 AND MAX(t.tag_source) <> 'heuristic'
     ))
-  )
-  AND NOT EXISTS (
-    SELECT 1 FROM calibration_hypotheses h
-    WHERE h.thread_id = c.thread_id AND CAST(h.thread_id AS BINARY) = CAST(c.thread_id AS BINARY)
-      AND h.status = 'pending'
-      AND JSON_CONTAINS(IF(JSON_VALID(h.evidence_json), h.evidence_json, '[]'),
-                        JSON_OBJECT('question_id', c.question_id))
   );
