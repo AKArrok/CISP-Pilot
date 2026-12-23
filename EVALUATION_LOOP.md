@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · Java 每日目标保存与冲突恢复
+
+[报告](docs/engineering-delivery/review-goals-20261223/README.md) · [续接](docs/engineering-delivery/review-goals-20261223/continuation.json)。每日容量单独开关，Spring 独立连接池只向 MySQL 新表追加版本。12 组同号重放，12 组版本竞争，模拟插入失败、目标表不可用及浏览器丢回执均通过。下一步做历史版本查询与恢复，检查游标翻页稳定性、跨线程隔离和执行计划。
+
 ## 2026-12-23 · 七天复习量预估
 
 [报告](docs/engineering-delivery/review-outlook-20261223/README.md) · [续接](docs/engineering-delivery/review-outlook-20261223/continuation.json)。[演示](docs/engineering-delivery/review-outlook-20261223/demo.html)。Java 模拟结余并求可清空的最小日容量，2,000 组试算一致。下一步给每日题量增加可选持久化，验收含并发版本冲突、重试、越权、写入权限隔离与中断恢复，默认不开启。

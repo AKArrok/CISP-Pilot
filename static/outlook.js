@@ -12,37 +12,85 @@ window.reviewOutlook = (() => {
   function reset() {
     controller?.abort();
     controller = current = null;
-    panel.hidden = byId("body").hidden = true;
-    for (const id of ["status", "count", "options", "result", "chart", "detail", "advice"]) {
+    panel.hidden = byId("body").hidden = byId("goal").hidden = true;
+    byId("save").onclick = byId("default").onclick = null;
+    for (const id of ["status", "count", "options", "result", "chart", "detail", "advice", "saved", "feedback"]) {
       byId(id).replaceChildren();
     }
   }
 
-  function draw(data) {
+  function goalControls(goal, message) {
+    if (!goal) return () => {};
+    const active = controller, submit = byId("save"), clear = byId("default");
+    const feedback = byId("feedback");
+    byId("goal").hidden = false;
+    byId("saved").textContent = goal.capacity ? "已保存 · 每天 " + goal.capacity + " 题" : "尚未设置每日目标";
+    feedback.textContent = message;
+    let selection, pending, busy = false;
+    function update() {
+      clear.hidden = !goal.capacity || !!pending;
+      submit.disabled = busy || (!pending && selection === goal.capacity);
+      submit.textContent = busy ? "正在保存…" : pending ? "重试原提交" :
+        selection === goal.capacity ? "已保存" : "保存每天 " + selection + " 题";
+      for (const btn of byId("options").children) btn.disabled = !!pending;
+    }
+    async function save(capacity) {
+      if (busy || active !== controller || (!pending && capacity === goal.capacity)) return;
+      pending ||= {thread_id: current, submissionId: crypto.randomUUID(),
+        expectedVersion: goal.version, capacity};
+      busy = true;
+      update();
+      feedback.textContent = "";
+      try {
+        const response = await apiFetch("/api/review/goal", {
+          method: "POST", headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(pending), signal: active.signal
+        });
+        if (active !== controller) return;
+        if (response.status === 409) {
+          await load(current, "目标已在别处修改，已刷新。请确认后再保存。");
+          return;
+        }
+        const receipt = await responsePayload(response);
+        if (active !== controller) return;
+        await load(current, receipt.capacity ? "已保存，以下为当前计划。" : "已恢复默认。");
+      } catch {
+        if (active !== controller) return;
+        feedback.textContent = "未能确认保存结果。可重试原提交，或刷新检查最新目标。";
+        busy = false;
+        update();
+      }
+    }
+    submit.onclick = () => save(selection);
+    clear.onclick = () => save(0);
+    return n => { selection = n; update(); };
+  }
+
+  function draw(data, message) {
     const {dueNow, arrivals, start, projections, minimumDaily, limitingDay} = data;
     const date = day => {
       const d = new Date(Date.parse(start + "T00:00:00Z") + day * 86400000);
       return (d.getUTCMonth() + 1) + "/" + d.getUTCDate();
     };
     const future = arrivals.reduce((a, b) => a + b, 0);
-    if (!dueNow && !future) {
-      byId("status").textContent = "未来七天暂无到期卡片。";
-      return;
-    }
-    byId("status").textContent = "";
+    const empty = !dueNow && !future;
+    byId("status").textContent = empty ? "未来七天暂无到期卡片。" : "";
+    if (empty && !data.goal?.capacity) return;
     byId("count").textContent = "当前到期 " + dueNow + " 题 · 七天内另有 " + future + " 题到期";
     const offset = Math.round((Date.parse(limitingDay) - Date.parse(start)) / 86400000);
     const tail = arrivals.slice(offset).reduce((a, b) => a + b, offset ? 0 : dueNow);
     const reason = offset === 6 ? "有 " + tail + " 题到最后一天才能做。" :
       offset ? "从 " + date(offset) + " 起还有 " + tail + " 题陆续到期，只剩 " + (7 - offset) + " 天可做。" :
       "七天共需完成 " + tail + " 题。";
-    byId("advice").textContent = "要在 " + date(6) + " 当天结束前清空，每天至少留出 " +
+    byId("advice").textContent = empty ? "" : "要在 " + date(6) + " 当天结束前清空，每天至少留出 " +
       minimumDaily + " 题的时间。" + reason;
     let selected = 0;
     const options = byId("options"), chart = byId("chart");
-    const scale = Math.max(...projections.flatMap(p => arrivals.map((n, i) =>
+    const selectCapacity = goalControls(data.goal, message);
+    const scale = Math.max(1, ...projections.flatMap(p => arrivals.map((n, i) =>
       n + (i ? p.remaining[i - 1] : dueNow))));
     function render(p) {
+      selectCapacity(p.capacity);
       for (const btn of options.children) btn.setAttribute("aria-pressed", String(+btn.textContent === p.capacity));
       const left = p.remaining[6];
       byId("result").textContent = left ? "第 7 天结束还剩 " + left + " 题" : "七天内可以清空";
@@ -75,11 +123,11 @@ window.reviewOutlook = (() => {
       btn.onclick = () => render(p);
       return btn;
     }));
-    render(projections.find(p => p.capacity === 5));
+    render(projections.find(p => p.capacity === (data.goal?.capacity || 5)));
     byId("body").hidden = false;
   }
 
-  async function load(thread) {
+  async function load(thread, message = "") {
     reset();
     if (!thread) return;
     current = thread;
@@ -90,7 +138,7 @@ window.reviewOutlook = (() => {
       const params = new URLSearchParams({thread_id: thread});
       const data = await responsePayload(await apiFetch("/api/review/outlook?" + params,
         {signal: active.signal, cache: "no-store"}));
-      if (active === controller) draw(data);
+      if (active === controller) draw(data, message);
     } catch {
       if (active === controller) byId("status").textContent = "暂时无法预估，可刷新重试。当前复习不受影响。";
     }

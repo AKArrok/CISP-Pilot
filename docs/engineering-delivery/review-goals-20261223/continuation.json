@@ -1,0 +1,15 @@
+{
+  "stage": "review-goals-20261223",
+  "baseline": "2db23cf447ebdd83352dc4effe92c14feb1e5fd0",
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "java_tests": 13,
+  "python_tests": 16,
+  "concurrent_pairs_per_run": 24,
+  "history": "browser/revisions.json",
+  "next": "Verify CI then expose paged revision history with conflict-safe restoration."
+}

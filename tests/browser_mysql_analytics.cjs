@@ -6,7 +6,8 @@ const {chromium} = require("playwright");
 async function verify({origin, username, password, thread, second, review, outlook}) {
   const browser = await chromium.launch({executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH});
   try {
-    const page = await browser.newPage({viewport: {width: 1300, height: 970}});
+    const context = await browser.newContext({viewport: {width: 1300, height: 970}});
+    const page = await context.newPage();
     page.setDefaultTimeout(8500);
     const errors = [];
     page.on("pageerror", error => {
@@ -97,6 +98,56 @@ async function verify({origin, username, password, thread, second, review, outlo
     await page.locator("#outlook-options").getByRole("button", {name: "14", exact: true}).click();
     assert.equal(await page.innerText("#outlook-result"), "七天内可以清空");
     assert.equal(requests, 2);
+
+    // Commit in Spring but withhold the first response. A retry must carry the original key.
+    let firstChange;
+    await page.route("**/api/review/goal", async route => {
+      firstChange = route.request().postDataJSON();
+      const saved = await route.fetch();
+      assert.equal(saved.status(), 200);
+      assert.deepEqual(await saved.json(), {version: 1, capacity: 14});
+      await route.fulfill({status: 503, contentType: "application/json", body: "{}"});
+    }, {times: 1});
+    await page.click("#outlook-save");
+    await page.getByRole("button", {name: "重试原提交", exact: true}).waitFor();
+    const retried = page.waitForResponse(r => r.url().endsWith("/api/review/goal"));
+    await page.click("#outlook-save");
+    const duplicate = await retried;
+    assert.deepEqual(duplicate.request().postDataJSON(), firstChange);
+    assert.deepEqual(await duplicate.json(), {version: 1, capacity: 14});
+    await page.getByText("已保存 · 每天 14 题").waitFor();
+    await page.click("#outlook-refresh");
+    await page.getByText("已保存 · 每天 14 题").waitFor();
+    assert.equal(await page.innerText("#outlook-options [aria-pressed=true]"), "14");
+    const otherTab = await context.newPage();
+    otherTab.setDefaultTimeout(8500);
+    await otherTab.goto(origin);
+    await otherTab.selectOption("#thread-select", outlook);
+    await otherTab.click("#tab-quiz");
+    await otherTab.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
+    await otherTab.selectOption("#quiz-mode", "review");
+    await otherTab.getByText("已保存 · 每天 14 题").waitFor();
+    await otherTab.locator("#outlook-options").getByRole("button", {name: "10", exact: true}).click();
+    await otherTab.click("#outlook-save");
+    await otherTab.getByText("已保存 · 每天 10 题").waitFor();
+    await otherTab.close();
+    await page.locator("#outlook-options").getByRole("button", {name: "20", exact: true}).click();
+    const stale = page.waitForResponse(r => r.url().endsWith("/api/review/goal"));
+    await page.click("#outlook-save");
+    assert.equal((await stale).status(), 409);
+    await page.getByText("目标已在别处修改", {exact:false}).waitFor();
+    assert.equal(await page.innerText("#outlook-options [aria-pressed=true]"), "10");
+    for (const width of [320, 390, 1300]) {
+      await page.setViewportSize({width, height: 940});
+      assert.ok(await forecast.evaluate(el => el.scrollWidth <= el.clientWidth));
+      if (process.env.QA_GOAL_DIR) {
+        await forecast.screenshot({path: path.join(process.env.QA_GOAL_DIR, width + ".png")});
+      }
+    }
+    await page.click("#outlook-default");
+    await page.getByText("已恢复默认。").waitFor();
+    assert.equal(await page.innerText("#outlook-options [aria-pressed=true]"), "5");
+    console.log("PASS goal lost receipt, second tab conflict, reload, reset");
     let delivered, resume;
     const captured = new Promise(resolve => { delivered = resolve; });
     const barrier = new Promise(resolve => { resume = resolve; });
@@ -111,6 +162,7 @@ async function verify({origin, username, password, thread, second, review, outlo
     await select(second);
     resume();
     assert.ok(await forecast.isHidden());
+    assert.equal(await page.innerText("#outlook-saved"), "");
     const reviewMode = async () => {
       await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
       await page.selectOption("#quiz-mode", "review");

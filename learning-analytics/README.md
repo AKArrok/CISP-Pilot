@@ -2,7 +2,7 @@
 
 [单文件离线演示](../docs/engineering-delivery/java-mysql-20261222/demo.html) · [真实链路测试与执行计划](../docs/engineering-delivery/java-mysql-20261222/README.md)
 
-刷题页按登录账号和当前线程查询近 7 / 30 个北京时间自然日。页面沿用原生 JS，FastAPI 处理登录、线程校验、作答及幂等，Java 21 + Spring Boot 3.5.14 提供独立的只读统计接口。数据仍由一个写入端维护。
+刷题页按登录账号和当前线程查询近 7 / 30 个北京时间自然日。页面沿用原生 JS，FastAPI 处理登录、线程校验、作答及幂等，Java 21 + Spring Boot 3.5.14 提供只读统计与排程。可选的每日目标由 Java 单独写入新表，学习记录与 FSRS 仍由 Python 维护。
 
 ```text
 浏览器  GET /api/stats/trend?thread_id=…&days=7
@@ -49,6 +49,19 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 `GET /api/review/outlook?thread_id=…` 使用相同开关、会话校验及最小授权。[共用查询](src/main/resources/review-scope.sql)限定合格候选，[日期聚合](src/main/resources/outlook.sql)只返回当前已到期和七个自然日的新到期数。MySQL 不需要加载时区表。Java 以同一时刻计算北京时间边界，按当天结束时能够复习估算。
 
 [ReviewOutlook](src/main/java/com/cisp/analytics/ReviewOutlook.java) 比较从每天开始的剩余需求与可用天数，返回最低日容量和限制日期。每天未使用的额度不能留给以后。用户切换容量直接使用同一份预估。新作答可能改变未来安排。[算法说明、截图和演示](../docs/engineering-delivery/review-outlook-20261223/README.md)。
+
+## 保存每日目标（独立开关）
+
+七天计划默认只提供试算。在获批的 MySQL 8 实例中审核 [005_review_goals.sql](mysql/005_review_goals.sql)，核对线程主键的类型和字符集。表与权限不自动创建。既有分析身份保持只读。额外为专用账号配置以下权限。
+
+- `threads` 的 `id,owner_user_id` 两列可读。
+- `review_goal_revisions` 的 `thread_id,version,submission_id,capacity` 四列可读和插入，不需要更新或删除。
+
+两端均需启用到期复习及 `ANALYTICS_GOALS_ENABLED=true`，仅在 Java 进程设置 `ANALYTICS_GOAL_USER`、`ANALYTICS_GOAL_PASSWORD`。目标账号使用同一 JDBC 地址和独立 HikariCP 池，最多两条连接。回退时关闭目标开关并重启，保留历史。配置错误时不应复用分析账号。
+
+`POST /api/review/goal` 接收 thread_id、expectedVersion、capacity、submissionId。容量 0 表示恢复默认，版本从 0 开始，成功后加一。网络异常用原请求体和同一提交号确认。409 时刷新并让用户确认，禁止自动覆盖。目标存储不可用时七天预估仍可展示。保存容量只改变预估默认选择，不限制实际练习。
+
+[版本并发、回执与回滚实测](../docs/engineering-delivery/review-goals-20261223/README.md)。
 
 ## 从仓库根目录复现
 

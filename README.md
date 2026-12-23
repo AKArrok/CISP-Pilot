@@ -18,6 +18,8 @@
 
 ## Java 排程与 MySQL 到期复习
 
+每日题量可以按线程保存。Spring JDBC 用独立连接池向 MySQL 追加版本，主键限制同一版本的写入，线程内唯一提交号支持丢失回执后的重试。双页面冲突时提示并重新加载。[手机端冲突提示](docs/engineering-delivery/review-goals-20261223/browser/390.png) · [并发及回滚记录](docs/engineering-delivery/review-goals-20261223/README.md)
+
 [七天计划交互演示](docs/engineering-delivery/review-outlook-20261223/demo.html) · [手机预览](docs/engineering-delivery/review-outlook-20261223/390.png) · [MySQL 执行计划](docs/engineering-delivery/review-pending-20261223/README.md)
 
 每天做多少题才能在一周内清空？MySQL 按北京时间统计到期卡，Java 对每个日期计算从当天起必须完成的题量，返回最低固定日容量与限制日期。用户可切换题量、查看每天结转。2,000 组合成输入与逐个试算一致。

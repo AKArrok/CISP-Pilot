@@ -7,7 +7,7 @@ import java.util.stream.LongStream;
 
 /** Daily capacity needed to finish the current snapshot, without serving future cards early. */
 record ReviewOutlook(LocalDate start, long dueNow, List<Long> arrivals, long minimumDaily,
-                     LocalDate limitingDay, List<Projection> projections) {
+                     LocalDate limitingDay, List<Projection> projections, ReviewGoals.Goal goal) {
     static final int DAYS = 7;
     record Bucket(int day, long count) {}
     record Projection(long capacity, List<Long> remaining) {}
@@ -41,7 +41,16 @@ record ReviewOutlook(LocalDate start, long dueNow, List<Long> arrivals, long min
         var projections = LongStream.of(5, 10, 20, minimum).filter(n -> n > 0).distinct().sorted()
                 .mapToObj(n -> project(dueNow, daily, n)).toList();
         return new ReviewOutlook(start, now, LongStream.of(daily).boxed().toList(),
-                minimum, limitingDay, projections);
+                minimum, limitingDay, projections, null);
+    }
+
+    ReviewOutlook withGoal(ReviewGoals.Goal saved) {
+        var choices = new ArrayList<>(projections);
+        if (saved.capacity() > 0 && projections.stream().noneMatch(p -> p.capacity() == saved.capacity())) {
+            choices.add(project(dueNow, arrivals.stream().mapToLong(Long::longValue).toArray(), saved.capacity()));
+            choices.sort(java.util.Comparator.comparingLong(Projection::capacity));
+        }
+        return new ReviewOutlook(start, dueNow, arrivals, minimumDaily, limitingDay, List.copyOf(choices), saved);
     }
 
     private static Projection project(long backlog, long[] arrivals, long capacity) {

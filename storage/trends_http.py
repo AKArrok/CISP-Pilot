@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 import config
 from storage import db
-from storage.http_auth import USER_DEPENDENCY, require_thread
+from storage.http_auth import USER_DEPENDENCY, WRITE_DEPENDENCY, require_thread
 
 router = APIRouter()
 # Optional reports should not tie up every synchronous FastAPI worker during an outage.
@@ -59,7 +59,7 @@ def review_enabled():
     return config.ANALYTICS_REVIEW_ENABLED and config.ENABLE_FSRS_REVIEW and enabled()
 
 
-def _fetch(request: Request, response: Response, user: dict, endpoint: str, **params) -> bytes:
+def _fetch(request: Request, response: Response, user: dict, endpoint: str, *, change=None, **params) -> bytes:
     client = getattr(request.state, "trend_client", None)
     if not enabled() or client is None:
         raise HTTPException(503, "学习趋势未启用")
@@ -69,12 +69,15 @@ def _fetch(request: Request, response: Response, user: dict, endpoint: str, **pa
     try:
         # Send a standalone request. Client.build_request would merge its cookie jar.
         outbound = httpx.Request(
-            "GET",
+            "GET" if change is None else "POST",
             f"http://127.0.0.1:{config.ANALYTICS_PORT}/internal/{endpoint}",
             params=params,
+            json=change,
             headers={"X-Owner-Id": user["id"], "X-Analytics-Key": config.ANALYTICS_TOKEN},
         )
         result = client.send(outbound)
+        if change is not None and result.status_code == 409:
+            raise HTTPException(409, "目标版本或提交号冲突，请刷新后确认。")
         result.raise_for_status()
         return result.content
     except httpx.HTTPError:
@@ -123,16 +126,51 @@ class ReviewProjection(BaseModel):
     remaining: Week
 
 
+class ReviewGoal(BaseModel):
+    version: int = Field(strict=True, ge=0, le=2**31 - 1)
+    capacity: int = Field(strict=True, ge=0, le=2**31 - 1)
+
+
+class GoalChange(BaseModel):
+    thread_id: str = Field(min_length=1, max_length=36)
+    expectedVersion: int = Field(strict=True, ge=0, lt=2**31 - 1)
+    capacity: int = Field(strict=True, ge=0, le=2**31 - 1)
+    submissionId: str = Field(pattern=r"^[A-Za-z0-9_-]{1,64}$")
+
+
+@router.post("/api/review/goal")
+def save_review_goal(
+    update: GoalChange, request: Request, response: Response, user: dict = WRITE_DEPENDENCY,
+) -> ReviewGoal:
+    require_thread(update.thread_id, user)
+    if not review_enabled() or not config.ANALYTICS_GOALS_ENABLED:
+        raise HTTPException(503, "每日目标未启用")
+    body = _fetch(request, response, user, "review/goal", thread=update.thread_id,
+                  change=update.model_dump(exclude={"thread_id"}))
+    try:
+        saved = ReviewGoal.model_validate_json(body)
+        if saved.version != update.expectedVersion + 1 or saved.capacity != update.capacity:
+            raise ValueError("Mismatched receipt")
+        return saved
+    except ValueError:
+        raise HTTPException(503, "无法确认每日目标，请使用原请求重试。") from None
+
+
 class ReviewOutlook(BaseModel):
     start: date
     dueNow: Count
     arrivals: Week
     minimumDaily: Count
     limitingDay: date | None
-    projections: list[ReviewProjection] = Field(min_length=3, max_length=4)
+    projections: list[ReviewProjection] = Field(min_length=3, max_length=5)
+    goal: ReviewGoal | None = None
 
     def check_totals(self):
         capacities = {5, 10, 20, self.minimumDaily} - {0}
+        if self.goal and self.goal.capacity:
+            if not self.goal.version:
+                raise ValueError("Unversioned goal")
+            capacities.add(self.goal.capacity)
         if [p.capacity for p in self.projections] != sorted(capacities):
             raise ValueError("Invalid capacities")
         for p in self.projections:
@@ -170,6 +208,11 @@ def review_outlook(
         body = _fetch(request, response, user, "review/outlook", thread=thread_id)
         outlook = ReviewOutlook.model_validate_json(body)
         outlook.check_totals()
+        if not config.ANALYTICS_GOALS_ENABLED:
+            outlook.goal = None
+            outlook.projections = [
+                p for p in outlook.projections if p.capacity in (5, 10, 20, outlook.minimumDaily)
+            ]
         return outlook
     except ValueError:
         raise HTTPException(503, "复习量预估暂时不可用") from None

@@ -2,12 +2,17 @@ package com.cisp.analytics;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataAccessException;
+import org.springframework.transaction.TransactionException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,8 +24,11 @@ class TrendController {
     private final byte[] key;
 
     private final ReviewPlanner planner;
+    private final Optional<ReviewGoals> goals;
 
-    TrendController(TrendService service, ReviewPlanner planner, @Value("${analytics.token}") String token) {
+    TrendController(TrendService service, ReviewPlanner planner, @Value("${analytics.token}") String token,
+                    Optional<ReviewGoals> goals) {
+        this.goals = goals;
         this.planner = planner;
         if (token.isBlank() || token.length() < 32) throw new IllegalArgumentException("Missing service key");
         this.service = service;
@@ -61,7 +69,38 @@ class TrendController {
         authorize(token, thread);
         var outlook = planner.outlook(owner, thread)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (goals.isPresent()) {
+            try {
+                outlook = outlook.withGoal(goals.get().current(owner, thread));
+            } catch (ReviewGoals.NotOwned missing) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            } catch (DataAccessException unavailable) {
+                // A missing goal must never be mistaken for a fresh writable version zero.
+                org.slf4j.LoggerFactory.getLogger(TrendController.class)
+                        .warn("Goal lookup unavailable: {}", unavailable.getClass().getSimpleName());
+            }
+        }
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(outlook);
+    }
+
+    @PostMapping("/internal/review/goal")
+    ResponseEntity<ReviewGoals.Goal> saveGoal(
+            @RequestHeader(value = "X-Analytics-Key", defaultValue = "") String token,
+            @RequestHeader("X-Owner-Id") String owner,
+            @RequestParam String thread, @RequestBody ReviewGoals.Change change) {
+        authorize(token, thread);
+        var writer = goals.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!change.valid()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        try {
+            var saved = writer.save(owner, thread, change);
+            return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(saved);
+        } catch (ReviewGoals.Conflict conflict) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
+        } catch (ReviewGoals.NotOwned missing) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        } catch (DataAccessException | TransactionException unavailable) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
+        }
     }
 
     private void authorize(String token, String thread) {

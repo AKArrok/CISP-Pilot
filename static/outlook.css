@@ -35,6 +35,12 @@
 #outlook-detail { font-size: 13px; color: #305263; text-align: center; }
 #outlook-advice { margin-top: 14px; line-height: 1.65; border-left: 3px solid var(--sea); padding-left: 10px; }
 .outlook-foot { margin-top: 7px; font-size: 12px; line-height: 1.6; color: #536b76; }
+#outlook-goal { border-top: 1px solid #d9e8e9; padding: 12px 0 5px; margin-top: 14px; }
+#outlook-goal button { font-size: 13px; padding: 8px 10px; border-radius: 6px; }
+#outlook-goal #outlook-save { background: var(--sea); color: white; font-weight: 600; }
+#outlook-goal #outlook-save:disabled { color: #35565d; background: #e3efef; }
+#review-outlook button:disabled { cursor: default; }
+#outlook-feedback:not(:empty) { color: #385663; margin-top: 8px; font-size: 13px; }
 @media (max-width: 520px) {
   #review-outlook { padding: 12px; font-size: 13px; }
   #outlook-chart { gap: 2px; }

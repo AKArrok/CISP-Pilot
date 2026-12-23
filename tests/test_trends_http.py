@@ -111,7 +111,45 @@ def test_outlook_ownership_projection_and_clearance_witness(accounts, monkeypatc
     monkeypatch.setattr(api, "_fetch", fetch)
     for _ in bad:
         assert owner.get(path).status_code == 503
-    assert owner.get(path, headers={"X-Owner-Id": users[1]["id"]}).json() == valid
+    assert owner.get(path, headers={"X-Owner-Id": users[1]["id"]}).json() == dict(valid, goal=None)
+
+
+def test_goal_auth_csrf_validation_and_receipt_binding(accounts, monkeypatch):
+    users, (owner, other), (thread, _) = accounts
+    path = "/api/review/goal"
+    change = dict(expectedVersion=0, capacity=10, submissionId="demo-first")
+    payload = dict(change, thread_id=thread)
+    monkeypatch.setattr(api, "review_enabled", lambda: True)
+    monkeypatch.setattr(config, "ANALYTICS_GOALS_ENABLED", False)
+    assert owner.post(path, json=payload).status_code == 503
+    monkeypatch.setattr(config, "ANALYTICS_GOALS_ENABLED", True)
+    assert other.post(path, json=payload).status_code == 404
+    assert owner.post(path, json=payload, headers={"X-CSRF-Token": "bad"}).status_code == 403
+    for invalid in [dict(capacity=-1), dict(capacity=True), dict(capacity=1.5),
+                    dict(expectedVersion=-1), dict(submissionId="a b")]:
+        assert owner.post(path, json={**payload, **invalid}).status_code == 422
+    monkeypatch.setattr(api, "enabled", lambda: True)
+    monkeypatch.setattr(config, "ANALYTICS_PORT", 9071)
+    monkeypatch.setattr(config, "ANALYTICS_TOKEN", "s" * 32)
+    replies = iter([(409, {}), (200, dict(version=2, capacity=10)),
+                    (200, dict(version=1, capacity=20)), (200, dict(version=1, capacity=10, private=1))])
+
+    def send(req):
+        import json
+        assert req.method == "POST" and req.url.path == "/internal/review/goal"
+        assert req.headers["X-Owner-Id"] == users[0]["id"]
+        assert "cookie" not in req.headers and req.url.params["thread"] == thread
+        assert json.loads(req.content) == change
+        status, data = next(replies)
+        return httpx.Response(status, json=data)
+
+    with httpx.Client(transport=httpx.MockTransport(send)) as client:
+        monkeypatch.setitem(owner.app_state, "trend_client", client)
+        for status in (409, 503, 503):
+            assert owner.post(path, json=payload).status_code == status
+        saved = owner.post(path, json=dict(payload, owner="spoof"))
+        assert saved.json() == dict(version=1, capacity=10)
+        assert saved.headers["Cache-Control"] == "no-store"
 
 
 def test_review_requires_enabled_fsrs_and_filters_private_fields(accounts, monkeypatch):

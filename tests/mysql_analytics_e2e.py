@@ -20,6 +20,7 @@ import httpx
 import pymysql
 
 from tests.linux_runtime_smoke import copy_application, request, stop, wait_ready
+from tests.mysql_review_goals import provision, verify_goals
 from tests.mysql_analytics_smoke import (
     DDL,
     MODULE,
@@ -32,7 +33,7 @@ from tests.mysql_analytics_smoke import (
 )
 
 
-def reader(db, work, number, password, review=False):
+def reader(db, work, number, password, review=False, goals=False):
     with db.cursor() as cur:
         for statement in DDL.read_text("utf8").split(";"):
             if statement.strip():
@@ -83,6 +84,7 @@ def reader(db, work, number, password, review=False):
             "SELECT due FROM learner_review_cards LIMIT 0",
             "SELECT evidence_json FROM calibration_hypotheses LIMIT 0",
             "SELECT reason FROM question_attribution_corrections LIMIT 0",
+            *(["SELECT capacity FROM review_goal_revisions LIMIT 0"] if goals else []),
             "UPDATE learner_attempts SET correct=0 WHERE 1=0",
         ]:
             try:
@@ -475,6 +477,7 @@ def exercise(db, owner, other, internal, origin, token, java):
     assert [item["id"] for item in remaining] == ["demo-q-02-2"]
     stale_review(db, owner, review, remaining[0])
     attribution_change(db, owner, review, second)
+    verify_goals(db, owner, other, internal, token, users)
     print(
         "PASS plan ownership, exclusions, coverage, hidden answers, five FSRS updates and next batch"
     )
@@ -527,17 +530,24 @@ def run(work, db, settings, number, check=exercise, *, review=False):
     migrate(app_env, "d5e6f7a8b9c0")
     subprocess.run([*python, "scripts/import_to_db.py"], cwd=app, env=app_env, check=True)
     password = secrets.token_hex(24)
-    reader(db, work, number, password, review)
+    goals = check is exercise and review
+    goal_password = secrets.token_hex(24)
+    if goals:
+        provision(db, work, number, goal_password)
+    reader(db, work, number, password, review, goals)
     shared = dict(
         ANALYTICS_PORT=str(java_port),
         ANALYTICS_TOKEN=secrets.token_hex(24),
         ANALYTICS_REVIEW_ENABLED="true" if review else "false",
+        ANALYTICS_GOALS_ENABLED="true" if goals else "false",
     )
     java_env = dict(
         env,
         **shared,
         ANALYTICS_DB_USER="trend_reader",
         ANALYTICS_DB_PASSWORD=password,
+        ANALYTICS_GOAL_USER="goal_writer" if goals else "",
+        ANALYTICS_GOAL_PASSWORD=goal_password if goals else "",
         ANALYTICS_JDBC_URL=f"jdbc:mysql://127.0.0.1:{number}/analytics_demo?sslMode=REQUIRED&connectionTimeZone=UTC",
     )
     with ExitStack() as stack:

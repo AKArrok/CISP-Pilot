@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="trends.css?v=1">
-<link rel="stylesheet" href="outlook.css?v=1">
+<link rel="stylesheet" href="outlook.css?v=2">
 </head>
 <body>
 <header>
@@ -144,6 +144,16 @@
       <div id="outlook-chart" role="group" aria-label="选择日期查看当天复习量"></div>
       <p id="outlook-detail" aria-live="polite"></p>
       <p id="outlook-advice"></p>
+      <div id="outlook-goal" hidden>
+        <div class="outlook-line">
+          <strong id="outlook-saved"></strong>
+          <div class="outlook-line">
+            <button type="button" id="outlook-default">恢复默认</button>
+            <button type="button" id="outlook-save">保存目标</button>
+          </div>
+        </div>
+        <p id="outlook-feedback" role="status"></p>
+      </div>
       <p class="outlook-foot">按北京时间每天结束时估算。每张卡只算一次，未计入之后答题产生的新安排。</p>
     </div>
   </section>
@@ -236,7 +246,7 @@
 </main>
 
 <script src="trends.js?v=1"></script>
-<script src="outlook.js?v=1"></script>
+<script src="outlook.js?v=2"></script>
 <script src="app.js?v=22"></script>
 </body>
 </html>
