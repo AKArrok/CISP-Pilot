@@ -136,7 +136,7 @@ def review_plan(
     request: Request,
     response: Response,
     thread_id: str = Query(min_length=1, max_length=64),
-    order: Literal["balanced", "oldest"] = "balanced",
+    order: Literal["balanced", "oldest", "mixed"] = "balanced",
     user: dict = USER_DEPENDENCY,
 ) -> list[ReviewQuestion]:
     require_thread(thread_id, user)

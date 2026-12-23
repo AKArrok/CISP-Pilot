@@ -18,11 +18,11 @@
 
 ## Java 排程与 MySQL 到期复习
 
-**[下载离线演示后打开，比较首批五题](docs/engineering-delivery/review-plan-20261223/lab.html)** · [手机截图](docs/engineering-delivery/review-plan-20261223/mobile.png) · [实验与复现](docs/engineering-delivery/review-plan-20261223/README.md) · [服务配置](learning-analytics/README.md#到期复习独立开关)
+**[离线演示，比较首批五题与 30 天等待](docs/engineering-delivery/review-horizon-20261223/lab.html)** · [演示预览](docs/engineering-delivery/review-horizon-20261223/preview.png) · [刷题页截图](docs/engineering-delivery/review-plan-20261223/mobile.png) · [实验与复现](docs/engineering-delivery/review-horizon-20261223/README.md) · [服务配置](learning-analytics/README.md#到期复习独立开关)
 
-在刷题页选择「到期复习」，可优先清理逾期最久的题，也可让每个知识域先出一道。MySQL 8 用窗口函数挑选候选，Java 21 + Spring Boot 负责编排，FastAPI 校验会话并沿用现有 FSRS 作答事务。复习模式默认关闭。
+在刷题页选择「到期复习」，可选最早到期、兼顾多域或按域轮换。MySQL 8 用窗口函数挑选候选，Java 21 + Spring Boot 负责编排，FastAPI 校验会话并沿用现有 FSRS 作答事务。复习模式默认关闭。
 
-在 8 万张合成卡、160 个线程上对照两种排序。80% 卡片集中于一个域时，按域轮换将首批平均覆盖从 2.13 个域提高到 5 个，同时选中卡的平均逾期时长少了 23.69 小时。部分积压更久的题会推迟到下一批。实验衡量排程取舍，未评估学习效果。
+在 8 万张合成卡、160 个线程上用独立 Python 参考核对三种 Java 排序。80% 卡片集中于一个域时，三种策略的首批平均覆盖分别为 2.13、2.70、5.00 个域。另一组 30 天模拟中，每天新增和完成各 5 题，集中积压时三种策略的等待 P95 均值分别为 12、12.53、15.28 天。实验衡量排程取舍，未评估学习效果。
 
 ## Java 与 MySQL 学习趋势
 

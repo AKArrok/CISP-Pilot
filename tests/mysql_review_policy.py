@@ -102,8 +102,25 @@ def compare(internal, token, queues):
         assert [(v["id"], v["domain"], v["lapses"]) for v in fifo] == [
             (c[2], c[3], -c[1]) for c in oldest
         ]
+        # Reference built from the entire queue, without the SQL candidate cap.
+        seen = {c[3] for c in cards[:4]}
+        nearby = [c for c in cards[4:] if c[3] not in seen and c[0] - cards[4][0] <= 86400]
+        expected = cards[:4] + [min(nearby, default=cards[4])]
+        mixed = request(
+            internal,
+            "GET",
+            "/internal/review",
+            params={"thread": thread, "order": "MIXED"},
+            headers={"X-Owner-Id": "review-owner", "X-Analytics-Key": token},
+        ).json()["items"]
+        assert [(v["id"], v["domain"], v["lapses"]) for v in mixed] == [
+            (c[2], c[3], -c[1]) for c in expected
+        ]
         by_case[thread.split("-")[0]].append(
             dict(
+                mixed=[(i["id"], i["domain"], i["overdueMinutes"] // 60) for i in mixed],
+                mixed_domains=len({c[3] for c in expected}),
+                mixed_swap=int(expected != oldest),
                 fifo=[(i["id"], i["domain"], i["overdueMinutes"] // 60) for i in fifo],
                 balanced=[(i["id"], i["domain"], i["overdueMinutes"] // 60) for i in items],
                 fifo_domains=len({c[3] for c in oldest}),
@@ -120,7 +137,7 @@ def compare(internal, token, queues):
             {
                 k: round(mean(r[k] for r in values), 3)
                 for k in values[0]
-                if k not in ("balanced", "fifo")
+                if k not in ("balanced", "fifo", "mixed")
             },
         )
     return by_case

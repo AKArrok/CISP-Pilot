@@ -30,7 +30,7 @@ jobs:
           cache-dependency-path: learning-analytics/pom.xml
 
       - name: Build and test Spring analytics
-        run: mvn -B -ntp -f learning-analytics/pom.xml verify
+        run: mvn -B -ntp -f learning-analytics/pom.xml "-Dreview.horizon.csv=${{ runner.temp }}/horizon.csv" verify
 
       - name: Lint
         run: ruff check .
@@ -119,6 +119,13 @@ jobs:
 
       - name: Verify Java review ordering against a synthetic reference
         run: python -B -m tests.mysql_review_policy --output "${{ runner.temp }}/mysql-review.json"
+
+      - name: Replay scheduling experiments in an offline browser
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/cisp-browser-runtime/browsers
+        run: |
+          python -B scripts/build_review_lab.py "$RUNNER_TEMP/mysql-review.json" "$RUNNER_TEMP/lab.html" --horizon "$RUNNER_TEMP/horizon.csv"
+          node tests/browser_review_lab.cjs "$RUNNER_TEMP/lab.html"
 
       - name: Preserve browser failure logs
         if: failure()

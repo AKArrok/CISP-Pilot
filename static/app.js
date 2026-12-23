@@ -1084,9 +1084,12 @@ function resetReview(active) {
   $("review-title").textContent = "到期复习";
   $("review-score").textContent = "";
   $("review-steps").replaceChildren();
-  $("review-note").textContent = !active ? "" : $("review-order").value === "oldest"
-    ? "每轮最多 5 题，优先处理逾期最久的卡片，不限制同一知识域的题数。"
-    : "每轮最多 5 题，各知识域先取一题，再取第二题。每轮内按到期时间排序。";
+  const notes = {
+    oldest: "每轮最多 5 题，先做逾期最久的题，同一知识域的题数不限。",
+    balanced: "每轮最多 5 题，各知识域先取一题，再取第二题。同一轮次先选逾期最久的题。",
+    mixed: "先做最早到期的 4 题。第 5 题优先补一个知识域，候选题的到期时间最多比原第 5 题晚 24 小时。",
+  };
+  $("review-note").textContent = active ? notes[$("review-order").value] : "";
   $("quiz-next").textContent = active ? "开始复习" : "出一题";
   $("quiz-next").disabled = false;
   $("q-similar").classList.toggle("hidden", active);

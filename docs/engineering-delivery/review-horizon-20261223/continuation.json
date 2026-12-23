@@ -1,0 +1,22 @@
+{
+  "stage": "review-horizon",
+  "baseline": "cc2805c19be97289a357d4afe59f4778e13e90a2",
+  "previous_ci": 51261966733,
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "demo": "lab.html",
+  "artifacts": [
+    "results.csv",
+    "mixed.csv",
+    "validation.json",
+    "preview.png"
+  ],
+  "java_tests": 8,
+  "trajectories": 960,
+  "mysql_reference_checks": 480,
+  "model_calls": 0,
+  "cost_cny": 0,
+  "next": "Verify CI, then isolate concurrent stale plan submissions with distinct IDs."
+}

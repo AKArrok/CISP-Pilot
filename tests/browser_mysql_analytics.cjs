@@ -84,6 +84,15 @@ async function verify({origin, username, password, thread, second, review}) {
     await page.selectOption("#quiz-mode", "random");
     assert.ok(await page.isHidden("#quiz-question"));
     await page.selectOption("#quiz-mode", "review");
+    await page.selectOption("#review-order", "mixed");
+    assert.match(await page.innerText("#review-note"), /24 小时/);
+    const mixed = page.waitForResponse(res => res.url().includes("/api/review/plan?") && res.url().includes("order=mixed"));
+    await page.click("#quiz-next");
+    assert.deepEqual((await (await mixed).json()).map(c => c.id),
+      ["demo-q-01-1","demo-q-01-2","demo-q-02-1","demo-q-02-2","demo-q-03-1"]);
+    await page.waitForSelector("#review-steps li[aria-current]");
+    await page.selectOption("#quiz-mode", "random");
+    await page.selectOption("#quiz-mode", "review");
     await page.selectOption("#review-order", "balanced");
     // A late plan must not overwrite an ordinary quiz after a mode switch.
     let releasePlan;

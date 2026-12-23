@@ -1,8 +1,10 @@
 """Embed the synthetic Java scheduling export in a self-contained, offline comparison."""
 
 import argparse
+import csv
 import json
 from pathlib import Path
+from statistics import mean
 
 
 PAGE = r"""<!DOCTYPE html>
@@ -28,6 +30,11 @@ button,summary,input{cursor:pointer}
 button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit;font-weight:550;min-height:38px;padding:7px 17px}
 button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
 button:hover{border-color:var(--green)}
+select{font:inherit;background:white;color:var(--ink);padding:5px;border-radius:6px;border:1px solid var(--line)}
+#horizon{padding:17px;margin-top:16px}
+#horizon label{margin:8px 10px 4px 0;display:inline-block}
+#horizon p{font-size:13px}
+#horizon td{background:linear-gradient(to right,var(--pale) var(--value),transparent var(--value)) no-repeat bottom/92% 5px}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1a7f98;outline-offset:2px}
 article{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}
@@ -72,7 +79,7 @@ button{padding:6px}dl{gap:6px}dt{font-size:11px}dd{font-size:17px}
 <main>
 <header><b>CISP Pilot</b><span>Java 21 &nbsp; / &nbsp; MySQL 8 &nbsp; · &nbsp; 离线实验</span></header>
 <h1>五道复习题，先做哪一道？</h1>
-<p>对比优先清理最早到期的卡片和分散复习不同知识域。切换积压情况，再拖动滑块查看同一批卡片的两种排序。</p>
+<p>切换积压情况，拖动滑块对照同一批卡片。绿色标出相对「最早到期」换入的题，横条越长表示逾期越久。</p>
 <nav aria-label="积压情况">
 <button data-case="skew">集中积压</button><button data-case="uniform">均匀分布</button>
 <button data-case="sparse">少量到期</button><button data-case="one">单一知识域</button>
@@ -81,9 +88,9 @@ button{padding:6px}dl{gap:6px}dt{font-size:11px}dd{font-size:17px}
 <div class="overview">
 <p id="scenario"></p>
 <dl>
-<div><dt>平均覆盖域数</dt><dd><span id="old"></span> → <em id="mix"></em></dd></div>
-<div><dt>平均保留原题</dt><dd id="kept"></dd></div>
-<div><dt>逾期时长差</dt><dd id="gap"></dd></div>
+<div><dt>最早到期</dt><dd id="old"></dd></div>
+<div id="mixedMean" hidden><dt>兼顾多域</dt><dd id="mid"></dd></div>
+<div><dt>按域轮换</dt><dd><em id="mix"></em></dd></div>
 </dl>
 </div>
 <div class="view">
@@ -94,19 +101,32 @@ button{padding:6px}dl{gap:6px}dt{font-size:11px}dd{font-size:17px}
 </div>
 <div class="flex"><h2>最早到期</h2><span id="a"></span></div>
 <div class="row" id="fifo"></div>
+<section id="middle" hidden>
+<div class="flex"><h2>兼顾多域</h2><span id="c"></span></div>
+<div class="row" id="mixed"></div>
+</section>
 <div class="flex"><h2>按域轮换</h2><span id="b"></span></div>
 <div class="row" id="balanced"></div>
 <p id="summary" aria-live="polite"></p>
 </div>
 </article>
+<article id="horizon" hidden>
+<h2>每天做 5 题，连续 30 天会怎样？</h2>
+<p>独立模拟从 60 张到期卡开始，每天加入新卡，做完后移出。每个场景用相同的 40 组输入对照三种策略。</p>
+<label>初始与新增分布 <select id="share"><option value="80">八成集中在一域</option><option value="10">十域均匀</option></select></label>
+<label>每天新增 <select id="daily"><option>0</option><option>3</option><option selected>5</option><option>7</option></select> 题</label>
+<table><thead><tr><th>策略</th><th>日均域数</th><th>等待 P95</th><th>清完旧题</th></tr></thead><tbody id="simulation"></tbody></table>
+<p id="queue" aria-live="polite"></p>
+<p>按有题的天数计算覆盖。后两列分别是等待天数的第 95 百分位、清完最初 60 题的天数，均取 40 组平均。未完成的卡只算到第 30 天结束，实际等待可能更久。</p>
+</article>
 <details>
 <summary>MySQL 如何找出到期卡片？</summary>
-<p>先按线程和到期时间筛选，再用 ROW_NUMBER() 按域排序。每域只需保留前五名，Java 就能还原两种策略的首批五题。</p>
+<p>先按线程和到期时间筛选，再用 ROW_NUMBER() 按域排序。每域只需保留前五名，Java 就能还原各策略的首批五题。</p>
 <table><thead><tr><th>到期比例</th><th>索引访问行数</th><th>SQL P95 (ms)</th></tr></thead><tbody id="plans"></tbody></table>
 <p>同一临时库中先隐藏再启用复合索引。每个条件预热后测 30 次。以下为卡片表的实际执行计划片段。</p>
 <pre id="explain"></pre>
 </details>
-<footer>160 个合成线程 · 每线程 500 张卡 · 每个场景 40 个线程。绿色标出新入选的题，横条越长表示逾期越久，单位为小时。上方差值取两种首批的平均逾期时长之差，不代表真实等待时间或学习效果。</footer>
+<footer>首批对照用 160 个合成线程，每线程 500 张卡，卡片上标出逾期小时数。实验仅衡量排程，未评估学习效果。</footer>
 </main>
 <script>
 const data=__PAYLOAD__;
@@ -115,7 +135,7 @@ const notes={
 skew:"80% 的卡片来自同一域，每个线程有 250 张到期。",
 uniform:"从 10 个域等概率抽取，每个线程有 250 张到期。",
 sparse:"从 10 个域等概率抽取，每个线程只有 25 张到期。",
-one:"卡片都属于一个域，两种策略应给出相同的前五题。"
+one:"卡片都属于一个域，各策略应给出相同的前五题。"
 };
 let mode="skew";
 function draw(){
@@ -123,7 +143,9 @@ function draw(){
   $("position").textContent="线程 "+(index+1)+" / "+rows.length;
   $("prev").disabled=index===0;
   $("next").disabled=index===rows.length-1;
-  for(const key of ["fifo","balanced"]){
+  $("middle").hidden=!r.mixed;
+  if(r.mixed) $("c").textContent="覆盖 "+r.mixed_domains+" 个域";
+  for(const key of (r.mixed?["fifo","mixed","balanced"]:["fifo","balanced"])){
     const nodes=r[key].map(([id,domain,hours])=>{
       const box=document.createElement("div");
       box.className="card"+(r.fifo.some(x=>x[0]===id)?"":" fresh");
@@ -140,19 +162,19 @@ function draw(){
   }
   $("a").textContent="覆盖 "+r.fifo_domains+" 个域";
   $("b").textContent="覆盖 "+r.plan_domains+" 个域";
-  $("summary").textContent=r.retained===5?"本组没有换题。两种策略都保留最早到期的一题。":
-    "本组保留 "+r.retained+" 道原题，另选 "+(5-r.retained)+" 道。按域轮换选中的题平均少逾期 "+r.due_gap_hours+" 小时。";
+  $("summary").textContent=(r.mixed?"兼顾多域保留前 4 题，只在到期时间差不超过 24 小时时补一个域。":"")+
+    "按域轮换保留 "+r.retained+" 道原题，入选题的平均逾期时长比最早到期少 "+r.due_gap_hours+" 小时。";
 }
 function choose(key){
   mode=key;
   for(const b of document.querySelectorAll("nav button")) b.setAttribute("aria-pressed",String(b.dataset.case===key));
   const rows=data.cases[key];
   const avg=field=>(rows.reduce((sum,r)=>sum+r[field],0)/rows.length+1e-9).toFixed(2);
-  $("scenario").textContent=notes[key]+" 以下为 40 组平均值。";
+  $("scenario").textContent=notes[key]+" 以下为首批平均覆盖的知识域数（40 组）。";
   $("old").textContent=avg("fifo_domains");
   $("mix").textContent=avg("plan_domains");
-  $("kept").textContent=avg("retained")+" / 5";
-  $("gap").textContent=avg("due_gap_hours")+" h";
+  $("mixedMean").hidden=!rows[0].mixed;
+  if(rows[0].mixed) $("mid").textContent=avg("mixed_domains");
   draw();
 }
 for(const button of document.querySelectorAll("nav button")) button.onclick=()=>choose(button.dataset.case);
@@ -162,24 +184,79 @@ $("next").onclick=()=>{$("sample").stepUp();draw();};
 for(const key of ["sparse","uniform"]){
   const label=key==="sparse"?"5%":"50%";
   const cases=["INVISIBLE","VISIBLE"].map(s=>data[s][key]);
-  const lines=cases.map(m=>m.plan.find(line=>line.includes(" on c using ")).trim());
+  const lines=cases.map(m=>m.plan.find(line=>/ on c (using |\(actual time=)/.test(line))?.trim() || "未识别卡片表访问行");
   const row=document.createElement("tr");
-  for(const text of [label,lines.map(l=>l.match(/actual time=.*?rows=(\d+)/)[1]).join(" → "),
+  for(const text of [label,lines.map(l=>l.match(/actual time=.*?rows=(\d+)/)?.[1] || "未知").join(" → "),
       cases.map(c=>c.p95.toFixed(3)).join(" → ")]){
     const cell=document.createElement("td");cell.textContent=text;row.append(cell);
   }
   $("plans").append(row);
   $("explain").textContent+=label+" · 隐藏索引 / 可见索引\n"+lines.join("\n")+"\n\n";
 }
+function simulate(){
+  const rows=data.horizon[$("share").value+"-"+$("daily").value];
+  $("simulation").replaceChildren();
+  for(const [i,label] of ["最早到期","兼顾多域","按域轮换"].entries()){
+    const line=document.createElement("tr");
+    const title=document.createElement("th");
+    title.scope="row";
+    title.textContent=label;
+    line.append(title);
+    for(const [k,max] of [5,30,30].entries()){
+      const cell=document.createElement("td"), n=rows[i][k];
+      cell.textContent=(n+1e-9).toFixed(2)+(k?" 天":"");
+      cell.style.setProperty("--value",100*n/max+"%");
+      line.append(cell);
+    }
+    $("simulation").append(line);
+  }
+  $("queue").textContent="第 30 天结束，三种策略各剩 "+rows[0][3]+" 题。";
+}
+if(data.horizon){
+  $("horizon").hidden=false;
+  $("daily").onchange=$("share").onchange=simulate;
+  simulate();
+}
 choose(mode);
 </script></html>
 """
 
 
-def build(source):
+def horizon_summary(path):
+    with path.open(encoding="utf8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    if len(rows) != 960:
+        raise ValueError("Expected 960 runs")
+    result = {}
+    for share in ("10", "80"):
+        for daily in ("0", "3", "5", "7"):
+            group = result[f"{share}-{daily}"] = []
+            for order in ("OLDEST", "MIXED", "BALANCED"):
+                runs = [
+                    r for r in rows
+                    if (r["share"], r["daily"], r["order"]) == (share, daily, order)
+                ]
+                if sorted(int(r["seed"]) for r in runs) != list(range(40)):
+                    raise ValueError("Missing or duplicate simulation seeds")
+                remaining = max(0, 60 + 30 * (int(daily) - 5))
+                if any(int(r["remaining"]) != remaining or not int(r["initial_cleared_day"]) for r in runs):
+                    raise ValueError("Incomplete queue or censored clearance date")
+                group.append([
+                    mean(int(r["total_domains"]) / int(r["active_days"]) for r in runs),
+                    mean(int(r["p95_days"]) for r in runs),
+                    mean(int(r["initial_cleared_day"]) for r in runs),
+                    remaining,
+                ])
+    return result
+
+
+def build(source, horizon=None):
     export = json.loads(source.read_text("utf8"))
+    if horizon:
+        export["horizon"] = horizon_summary(horizon)
+    keys = ("balanced", "fifo", "mixed") if horizon else ("balanced", "fifo")
     for rows in export["cases"].values():
-        if len(rows) != 40 or any(len(r[k]) != 5 for r in rows for k in ("balanced", "fifo")):
+        if len(rows) != 40 or any(len(r.get(k, [])) != 5 for r in rows for k in keys):
             raise ValueError("Incomplete review export")
     payload = json.dumps(export, separators=(",", ":")).replace("<", "\\u003c")
     return PAGE.replace("__PAYLOAD__", payload)
@@ -189,6 +266,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--horizon", type=Path)
     args = parser.parse_args()
+    html = build(args.source, args.horizon)
     with args.output.open("x", encoding="utf8", newline="\n") as stream:
-        stream.write(build(args.source))
+        stream.write(html)

@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · 每天五题的 30 天排程
+
+[三策略交互演示](docs/engineering-delivery/review-horizon-20261223/lab.html) · [报告和复现](docs/engineering-delivery/review-horizon-20261223/README.md) · [续接](docs/engineering-delivery/review-horizon-20261223/continuation.json)。上一版 [cc2805c 验证通过](https://github.com/AKArrok/CISP-Pilot/actions/runs/51261966733)。新增「兼顾多域」，保留最早四题，第五题可在 24 小时时间差内补域。三策略 480 次 MySQL 请求与独立参考相符，960 条固定输入轨迹复现。80% 集中且每天新增 5 题时，轮换平均每天只比最早到期多覆盖 0.383 个域，等待 P95 均值多 3.275 天。兼顾多域的等待 P95 均值多 0.525 天。默认策略未变。下一步验证多设备同时拿到同批题时的重复作答边界，不能把本次单队列模拟当作学习效果。
+
 ## 2026-12-23 · Java 到期复习与首批五题对照
 
 [交互演示](docs/engineering-delivery/review-plan-20261223/lab.html) · [报告](docs/engineering-delivery/review-plan-20261223/README.md) · [续接](docs/engineering-delivery/review-plan-20261223/continuation.json)。按域轮换、最早到期均可在刷题页选择，默认关闭。MySQL 窗口查询和 Java 排序已在 160 个合成线程上与独立参考逐题对照。集中积压时首批平均覆盖 2.125 → 5 域，同时平均逾期时长差 23.685 小时。稀疏场景覆盖索引扫描 25 行，半数到期时优化器选主键。下一步可在固定每日题量下测多轮积压和域覆盖，不能将首批覆盖直接当成学习效果。
