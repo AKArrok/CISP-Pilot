@@ -20,6 +20,7 @@ import httpx
 import pymysql
 
 from tests.linux_runtime_smoke import copy_application, request, stop, wait_ready
+from tests.mysql_goal_contention import verify_contention, verify_restart
 from tests.mysql_review_goals import provision, verify_goals
 from tests.mysql_analytics_smoke import (
     DDL,
@@ -478,9 +479,14 @@ def exercise(db, owner, other, internal, origin, token, java):
     stale_review(db, owner, review, remaining[0])
     attribution_change(db, owner, review, second)
     verify_goals(db, owner, other, internal, token, users)
+    verify_contention(db, owner, other, internal, token, users)
     print(
         "PASS plan ownership, exclusions, coverage, hidden answers, five FSRS updates and next batch"
     )
+    # Discard the first receipt and deliberately stop its JVM before retry.
+    fresh = request(owner, "POST", "/api/threads", 201).json()["id"]
+    original = dict(expectedVersion=0, capacity=12, submissionId="restart-1")
+    request(owner, "POST", "/api/review/goal", json=dict(original, thread_id=fresh))
     stop(java)
     request(owner, "GET", "/api/review/outlook", 503, params={"thread_id": review})
     request(owner, "GET", "/api/review/plan", 503, params={"thread_id": review})
@@ -492,6 +498,7 @@ def exercise(db, owner, other, internal, origin, token, java):
             json.dump(aggregates, out, ensure_ascii=False, indent=2)
             out.write("\n")
     print("PASS reader, authorization, replay, boundaries, browser, outage and subsequent answer")
+    return users[0], fresh, original
 
 
 def run(work, db, settings, number, check=exercise, *, review=False):
@@ -564,15 +571,18 @@ def run(work, db, settings, number, check=exercise, *, review=False):
             stack.callback(stop, proc)
             return proc
 
-        java = launch(
-            [
-                str(Path(env["JAVA_HOME"]) / "bin/java"),
-                "-jar",
-                str(MODULE / "target/learning-analytics-1.0.0.jar"),
-            ],
-            java_env,
-            "java.log",
-        )
+        def launch_java(number):
+            return launch(
+                [
+                    str(Path(env["JAVA_HOME"]) / "bin/java"),
+                    "-jar",
+                    str(MODULE / "target/learning-analytics-1.0.0.jar"),
+                ],
+                dict(java_env, ANALYTICS_PORT=str(number)),
+                "java.log",
+            )
+
+        java = launch_java(java_port)
         stack.callback(report_java_failure)
         web = launch(
             [
@@ -596,28 +606,42 @@ def run(work, db, settings, number, check=exercise, *, review=False):
             )
             for _ in range(2)
         ]
-        internal = stack.enter_context(
-            httpx.Client(base_url=f"http://127.0.0.1:{java_port}", trust_env=False)
-        )
+        def connect_java(number, process):
+            internal = stack.enter_context(
+                httpx.Client(base_url=f"http://127.0.0.1:{number}", trust_env=False)
+            )
+            for _ in range(120):
+                if process.poll() is not None:
+                    raise RuntimeError("Java exited")
+                try:
+                    request(
+                        internal,
+                        "GET",
+                        "/internal/trends",
+                        403,
+                        params=dict(thread="fake", days=7),
+                        headers={"X-Owner-Id": "fake"},
+                    )
+                    break
+                except httpx.TransportError:
+                    time.sleep(0.25)
+            else:
+                raise RuntimeError("Spring startup timeout")
+            return internal
+
         wait_ready(owner, web)
-        for _ in range(120):
-            if java.poll() is not None:
-                raise RuntimeError("Java exited")
-            try:
-                request(
-                    internal,
-                    "GET",
-                    "/internal/trends",
-                    403,
-                    params=dict(thread="fake", days=7),
-                    headers={"X-Owner-Id": "fake"},
-                )
-                break
-            except httpx.TransportError:
-                time.sleep(0.25)
-        else:
-            raise RuntimeError("Spring startup timeout")
-        check(db, owner, other, internal, origin, shared["ANALYTICS_TOKEN"], java)
+        internal = connect_java(java_port, java)
+        token = shared["ANALYTICS_TOKEN"]
+        context = check(db, owner, other, internal, origin, token, java)
+        if goals:
+            # The original service has exited. New instances share only the database.
+            one = launch_java(java_port)
+            second_port = port()
+            while second_port == java_port:
+                second_port = port()
+            two = launch_java(second_port)
+            clients = [connect_java(java_port, one), connect_java(second_port, two)]
+            verify_restart(db, clients, token, context)
 
 
 if __name__ == "__main__":

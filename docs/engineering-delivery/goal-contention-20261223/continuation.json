@@ -1,0 +1,21 @@
+{
+  "stage": "goal-contention-20261223",
+  "baseline": "daa64087c7f3f1cc2f0d7c67b7cb67f3edf1c16b",
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "java_tests": 14,
+  "clients": 12,
+  "rounds": 8,
+  "request_replays": 96,
+  "versions": 8,
+  "lock_baseline": "baseline.json",
+  "lock_replay": "nowait.json",
+  "prior_ci_failure": 51336171418,
+  "restart": "restart.json",
+  "demo": "demo.html",
+  "next": "Verify push CI then test isolation of trend reads under slow goal inserts."
+}

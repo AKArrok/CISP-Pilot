@@ -52,6 +52,8 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 
 ## 保存每日目标（独立开关）
 
+每次保存以 `FOR SHARE NOWAIT` 校验线程归属。排他锁占用时返回 503，原提交可以使用同一提交号重试。版本或提交内容冲突才返回 409。[两条连接被占满的复现和双 JVM 验证](../docs/engineering-delivery/goal-contention-20261223/README.md)。
+
 七天计划默认只提供试算。在获批的 MySQL 8 实例中审核 [005_review_goals.sql](mysql/005_review_goals.sql)，核对线程主键的类型和字符集。表与权限不自动创建。既有分析身份保持只读。额外为专用账号配置以下权限。
 
 - `threads` 的 `id,owner_user_id` 两列可读。

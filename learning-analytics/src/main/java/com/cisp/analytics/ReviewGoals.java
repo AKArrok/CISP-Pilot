@@ -137,9 +137,11 @@ class ReviewGoals {
     }
 
     private void lockOwner(String owner, String thread) {
+        // A busy owner row must not tie up both connections. Keep the shared lock
+        // on success and surface contention as temporary unavailability, not 409.
         var rows = jdbc.queryForList("""
                 SELECT id FROM threads WHERE id = ? AND CAST(id AS BINARY) = CAST(? AS BINARY)
-                  AND CAST(owner_user_id AS BINARY) = CAST(? AS BINARY) FOR SHARE
+                  AND CAST(owner_user_id AS BINARY) = CAST(? AS BINARY) FOR SHARE NOWAIT
                 """, String.class, thread, thread, owner);
         if (rows.isEmpty()) throw new NotOwned();
     }

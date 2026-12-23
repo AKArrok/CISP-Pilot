@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISP Pilot · 从复习队列到并发写入</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#142f37;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:980px;margin:auto;padding:5vh 5vw}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,small,footer{font:13px/1.7 Consolas,monospace;color:#426166}header{border-bottom:1px solid #b2c6bf;padding-bottom:14px}
+header b{font-size:17px;letter-spacing:.1em;color:#0a7868}h1{font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;margin:30px 0 22px}
+nav{display:flex;gap:4px}button{font:inherit;cursor:pointer;border:none;border-radius:5px;padding:7px 14px;color:inherit;background:#ecf1ef;font-weight:600}
+nav button{flex:1;background:none;border-radius:8px 8px 0 0;padding:14px 4px}
+button[aria-pressed=true]{background:#0c7365;color:white}nav button[aria-pressed=true]{background:#15333c}
+button:hover{box-shadow:inset 0 0 0 1px #0c7365}button:focus-visible{outline:3px solid #cb6c2b}
+article{background:white;border:1px solid #c7d4cf;border-top:4px solid #15333c;padding:clamp(14px,4vw,38px);border-radius:0 0 9px 9px}
+h2{font-size:clamp(19px,2.5vw,25px);line-height:1.45;margin:0 0 8px}p{margin:8px 0 20px;color:#415c61}
+#choices,.group{display:flex;gap:4px;flex-wrap:wrap}.row{margin:20px 0 0;font-variant-numeric:tabular-nums}
+.track{background:#f1f3ee;margin-top:5px;border-radius:3px;overflow:hidden}.bar{height:19px;background:#82939c}
+.row:last-child .bar{background:#078678}.value{font:bold 21px Consolas,monospace}
+#result{margin:24px 0 8px;padding:15px;border-left:4px solid #078678;background:#edf7f3}
+#source{color:#0c7365}footer{margin-top:17px}#metric{font-size:14px}#chart{margin-top:22px}
+@media(max-width:500px){main{padding:20px 4vw}nav button,button{font-size:14px;padding:9px}h1{margin:20px 0}body{font-size:15px}.value{font-size:18px}}
+</style>
+<main>
+<header><b>CISP / PILOT</b><span>JAVA 21 &nbsp; + &nbsp; MYSQL 8.0.44</span></header>
+<h1>从复习队列到并发写入</h1>
+<nav aria-label="实验"><button>复习筛选</button><button>历史翻页</button><button>并发保存</button></nav>
+<article>
+<h2 id="title"></h2><p id="desc"></p>
+<div class="line"><div id="choices"></div><div class="group" id="metric"></div></div>
+<div aria-live="polite"><div id="chart"></div><div id="result"></div></div>
+<small id="method"></small>
+</article>
+<footer><span>2026.12.23 · 本机合成实验 · 离线回放</span><a id="source">查看原始记录 ↗</a></footer>
+</main>
+<script>
+const values={"queue":{"0":[[2.64815,3.1909],[1.8801,1.9829]],"3":[[6.80725,7.5618],[2.12765,2.6297]],"30":[[40.6806,43.7774],[2.6048,2.9424]],"100":[[111.92585,124.0378],[3.05065,4.0011]]},"history":{"0":[[0.5889,0.6214],[0.5882,0.6283]],"10000":[[3.85715,4.2617],[0.69165,0.8664]],"19900":[[7.1891,7.5513],[0.56015,0.6723]]}};
+const races=[[200,200],[409,200],[200,200],[409,200],[200,200],[409,200],[200,200],[200,409]];
+const el=id=>document.getElementById(id);
+const experiments=[
+ ["为什么待校准任务越多，筛选越慢？","8 万张合成卡中，一个线程有 250 张到期卡。切换该线程的待校准任务数，比较逐卡查找和先展开题号再排除的开销。",
+ ["逐卡查找","JSON_TABLE 去重"],"../review-pending-20261223/repeat.json"],
+ ["翻到第 19,901 条需要读多少行？","同一线程有 2 万个版本。选择要跳过的条数，每次取 5 条历史并多读 1 条判断是否还有下一页。",
+ ["OFFSET","主键游标"],"../goal-history-20261223/range.json"],
+ ["两个实例同时保存，谁会写入？","旧进程保存第 1 版后退出。两个新 JVM 找回原回执，再竞争同一个版本。选择一轮查看两个实例实际返回的 HTTP 状态。",
+ ["实例 A","实例 B"],"restart.json"]
+];
+let tab=0, index=0, metric=0;
+function select(buttons,i){buttons.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)))}
+function options(id,labels,chosen,callback){
+ const buttons=labels.map((label,i)=>{
+   const b=document.createElement("button");b.textContent=label;
+   b.onclick=()=>{select(buttons,i);callback(i);draw()};return b;
+ });
+ el(id).replaceChildren(...buttons);select(buttons,chosen);
+}
+function draw(){
+ const racing=tab===2;
+ const key=tab===0?values.queue:values.history;
+ const skip=Number(Object.keys(key)[index]);
+ const nums=racing?races[index]:key[skip].map(pair=>pair[metric]);
+ el("chart").replaceChildren(...nums.map((n,i)=>{
+  const row=document.createElement("div");row.className="row";
+  const value=racing?(n===200?"200 · 已保存":"409 · 版本冲突"):n.toFixed(3)+" ms";
+  row.innerHTML='<div class="line"><b>'+experiments[tab][2][i]+'</b><span class="value">'+value+'</span></div>';
+  if(!racing)row.innerHTML+='<div class="track"><div class="bar" style="width:'+n/Math.max(...nums)*100+'%"></div></div>';
+  return row;
+ }));
+ el("result").textContent=racing?
+  "第 "+(index+2)+" 版 · "+(nums.includes(409)?"两个提交号竞争。仅成功方新增记录，另一方需要刷新。":"提交号相同。两端拿到相同回执，数据库只增加一条记录。"):
+  tab===0?"先提取本线程的待校准题号，去重后从到期卡中排除。两种查询返回的题目一致。":
+  "主键实际读取 "+(skip+6).toLocaleString("en-US")+" 行与 6 行。翻页时插入一个新版本，OFFSET 重复了第 19996 版，游标从第 19995 版继续。";
+ el("method").textContent=racing?"8 轮双实例写入后共 9 个版本，交换实例重试结果一致。":"每组 20 对交替执行的 SQL 直查，横条以组内较慢值为上限。未测线上延迟。";
+}
+const nav=document.querySelectorAll("nav button");
+function openTab(i){
+ tab=i;metric=0;select(nav,i);
+ const [name,desc,,file]=experiments[i];
+ el("title").textContent=name;el("desc").textContent=desc;el("source").href=file;
+ const labels=i===2?races.map((_,j)=>"第 "+(j+1)+" 轮"):Object.keys(i?values.history:values.queue).map(n=>n+" 条");
+ index=labels.length-1;
+ options("choices",labels,index,n=>index=n);
+ options("metric",i===2?[]:["P50","P95"],0,n=>metric=n);
+ draw();
+}
+nav.forEach((b,i)=>b.onclick=()=>openTab(i));openTab(0);
+</script>
+</html>

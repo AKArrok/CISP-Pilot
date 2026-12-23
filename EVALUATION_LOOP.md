@@ -1,40 +1,26 @@
 # 当前目标与续跑路线图
 
-## 2026-12-23 · 目标历史与恢复
+## 2026-12-23 · Java 与 MySQL
 
-[报告](docs/engineering-delivery/goal-history-20261223/README.md) · [续接](docs/engineering-delivery/goal-history-20261223/continuation.json)。Java 通过复合主键按版本翻页，旧容量恢复为新版本。两万条合成历史最深页读取 19,906 → 6 行，保留初版首页变慢的执行计划。下一步验证多客户端竞争和连接池繁忙时的行为，要求同号重放一致、异号同版单一赢家、故障恢复无额外版本。
+- **目标保存的行锁隔离**。[报告](docs/engineering-delivery/goal-contention-20261223/README.md) · [续接](docs/engineering-delivery/goal-contention-20261223/continuation.json)。独占单个线程时，另一个用户保存从 503 变为 200。12 路并发与逐个回放只提交预期的八个版本。两个新 JVM 在重启后重放一致。[交互演示](docs/engineering-delivery/goal-contention-20261223/demo.html)。下一步验证目标插入变慢时趋势读取是否可用，核对回执、超时、降级和恢复。
 
-## 2026-12-23 · Java 每日目标保存与冲突恢复
+- **目标历史与恢复**。[报告](docs/engineering-delivery/goal-history-20261223/README.md) · [续接](docs/engineering-delivery/goal-history-20261223/continuation.json)。Java 通过复合主键按版本翻页，旧容量恢复为新版本。两万条合成历史最深页读取 19,906 → 6 行，保留初版首页变慢的执行计划。下一步验证多客户端竞争和连接池繁忙时的行为，要求同号重放一致、异号同版单一赢家、故障恢复无额外版本。
 
-[报告](docs/engineering-delivery/review-goals-20261223/README.md) · [续接](docs/engineering-delivery/review-goals-20261223/continuation.json)。每日容量单独开关，Spring 独立连接池只向 MySQL 新表追加版本。12 组同号重放，12 组版本竞争，模拟插入失败、目标表不可用及浏览器丢回执均通过。下一步做历史版本查询与恢复，检查游标翻页稳定性、跨线程隔离和执行计划。
+- **Java 每日目标保存与冲突恢复**。[报告](docs/engineering-delivery/review-goals-20261223/README.md) · [续接](docs/engineering-delivery/review-goals-20261223/continuation.json)。每日容量单独开关，Spring 独立连接池只向 MySQL 新表追加版本。12 组同号重放，12 组版本竞争，模拟插入失败、目标表不可用及浏览器丢回执均通过。下一步做历史版本查询与恢复，检查游标翻页稳定性、跨线程隔离和执行计划。
 
-## 2026-12-23 · 七天复习量预估
+- **七天复习量预估**。[报告](docs/engineering-delivery/review-outlook-20261223/README.md) · [续接](docs/engineering-delivery/review-outlook-20261223/continuation.json)。[演示](docs/engineering-delivery/review-outlook-20261223/demo.html)。Java 模拟结余并求可清空的最小日容量，2,000 组试算一致。下一步给每日题量增加可选持久化，验收含并发版本冲突、重试、越权、写入权限隔离与中断恢复，默认不开启。
 
-[报告](docs/engineering-delivery/review-outlook-20261223/README.md) · [续接](docs/engineering-delivery/review-outlook-20261223/continuation.json)。[演示](docs/engineering-delivery/review-outlook-20261223/demo.html)。Java 模拟结余并求可清空的最小日容量，2,000 组试算一致。下一步给每日题量增加可选持久化，验收含并发版本冲突、重试、越权、写入权限隔离与中断恢复，默认不开启。
+- **按线程展开待校准题号**。[报告](docs/engineering-delivery/review-pending-20261223/README.md) · [续接](docs/engineering-delivery/review-pending-20261223/continuation.json)。JSON_TABLE 去重后排除校准题。两轮 160 对本地 MySQL 直查中 159 对更快，100 条有效待办的第二轮 P50 从 111.93 ms 降至 3.05 ms。下一步做七天复习量预估，验收覆盖时间边界、空队列、归属隔离、每日结余守恒、手机交互和异常恢复。
 
-## 2026-12-23 · 按线程展开待校准题号
+- **排程和作答共享归因条件**。[报告](docs/engineering-delivery/review-eligibility-20261223/README.md) · [续接](docs/engineering-delivery/review-eligibility-20261223/continuation.json)。提前排除未确认与待校准题，线程写锁下复查，旧页面四次提交均返回 409，不再产生额外回执。第 101 个校准任务已覆盖。下一步测量待校准证据量上升时查询开销，保留三种策略和旧标签回归。
 
-[报告](docs/engineering-delivery/review-pending-20261223/README.md) · [续接](docs/engineering-delivery/review-pending-20261223/continuation.json)。JSON_TABLE 去重后排除校准题。两轮 160 对本地 MySQL 直查中 159 对更快，100 条有效待办的第二轮 P50 从 111.93 ms 降至 3.05 ms。下一步做七天复习量预估，验收覆盖时间边界、空队列、归属隔离、每日结余守恒、手机交互和异常恢复。
+- **复习快照并发提交**。[失败与复测](docs/engineering-delivery/review-stale-20261223/README.md) · [续接](docs/engineering-delivery/review-stale-20261223/continuation.json)。同一张到期卡、两个不同提交号，原版写入两次。加入线程锁内快照检查后，一次成功、一次 409，同号重试仍可返回回执。普通练习保持原语义。下一步核实归因变化使 FSRS 未推进时的处理。
 
-## 2026-12-23 · 排程和作答共享归因条件
+- **每天五题的 30 天排程**。[三策略交互演示](docs/engineering-delivery/review-horizon-20261223/lab.html) · [报告和复现](docs/engineering-delivery/review-horizon-20261223/README.md) · [续接](docs/engineering-delivery/review-horizon-20261223/continuation.json)。上一版 [cc2805c 验证通过](https://github.com/AKArrok/CISP-Pilot/actions/runs/51261966733)。新增「兼顾多域」，保留最早四题，第五题可在 24 小时时间差内补域。三策略 480 次 MySQL 请求与独立参考相符，960 条固定输入轨迹复现。80% 集中且每天新增 5 题时，轮换平均每天只比最早到期多覆盖 0.383 个域，等待 P95 均值多 3.275 天。兼顾多域的等待 P95 均值多 0.525 天。默认策略未变。下一步验证多设备同时拿到同批题时的重复作答边界，不能把本次单队列模拟当作学习效果。
 
-[报告](docs/engineering-delivery/review-eligibility-20261223/README.md) · [续接](docs/engineering-delivery/review-eligibility-20261223/continuation.json)。提前排除未确认与待校准题，线程写锁下复查，旧页面四次提交均返回 409，不再产生额外回执。第 101 个校准任务已覆盖。下一步测量待校准证据量上升时查询开销，保留三种策略和旧标签回归。
+- **Java 到期复习与首批五题对照**。[交互演示](docs/engineering-delivery/review-plan-20261223/lab.html) · [报告](docs/engineering-delivery/review-plan-20261223/README.md) · [续接](docs/engineering-delivery/review-plan-20261223/continuation.json)。按域轮换、最早到期均可在刷题页选择，默认关闭。MySQL 窗口查询和 Java 排序已在 160 个合成线程上与独立参考逐题对照。集中积压时首批平均覆盖 2.125 → 5 域，同时平均逾期时长差 23.685 小时。稀疏场景覆盖索引扫描 25 行，半数到期时优化器选主键。下一步可在固定每日题量下测多轮积压和域覆盖，不能将首批覆盖直接当成学习效果。
 
-## 2026-12-23 · 复习快照并发提交
-
-[失败与复测](docs/engineering-delivery/review-stale-20261223/README.md) · [续接](docs/engineering-delivery/review-stale-20261223/continuation.json)。同一张到期卡、两个不同提交号，原版写入两次。加入线程锁内快照检查后，一次成功、一次 409，同号重试仍可返回回执。普通练习保持原语义。下一步核实归因变化使 FSRS 未推进时的处理。
-
-## 2026-12-23 · 每天五题的 30 天排程
-
-[三策略交互演示](docs/engineering-delivery/review-horizon-20261223/lab.html) · [报告和复现](docs/engineering-delivery/review-horizon-20261223/README.md) · [续接](docs/engineering-delivery/review-horizon-20261223/continuation.json)。上一版 [cc2805c 验证通过](https://github.com/AKArrok/CISP-Pilot/actions/runs/51261966733)。新增「兼顾多域」，保留最早四题，第五题可在 24 小时时间差内补域。三策略 480 次 MySQL 请求与独立参考相符，960 条固定输入轨迹复现。80% 集中且每天新增 5 题时，轮换平均每天只比最早到期多覆盖 0.383 个域，等待 P95 均值多 3.275 天。兼顾多域的等待 P95 均值多 0.525 天。默认策略未变。下一步验证多设备同时拿到同批题时的重复作答边界，不能把本次单队列模拟当作学习效果。
-
-## 2026-12-23 · Java 到期复习与首批五题对照
-
-[交互演示](docs/engineering-delivery/review-plan-20261223/lab.html) · [报告](docs/engineering-delivery/review-plan-20261223/README.md) · [续接](docs/engineering-delivery/review-plan-20261223/continuation.json)。按域轮换、最早到期均可在刷题页选择，默认关闭。MySQL 窗口查询和 Java 排序已在 160 个合成线程上与独立参考逐题对照。集中积压时首批平均覆盖 2.125 → 5 域，同时平均逾期时长差 23.685 小时。稀疏场景覆盖索引扫描 25 行，半数到期时优化器选主键。下一步可在固定每日题量下测多轮积压和域覆盖，不能将首批覆盖直接当成学习效果。
-
-## 2026-12-23 · 拆分行锁和工作线程等待
-
-[四轮测量](docs/engineering-delivery/mysql-waits-20261223/README.md) · [续接](docs/engineering-delivery/mysql-waits-20261223/continuation.json)。跨四账号的混合读写没有观察到行锁等待，同键重放则存在等待。MySQL 写入就绪检查使用单连接查询指定版本表，不再枚举整库。40 对的作答 P95 从 56.51 降至 51.47 ms，重采样区间包含零，保留不确定性。迁移版本缺失与过期均阻止写入。
+- **拆分行锁和工作线程等待**。[四轮测量](docs/engineering-delivery/mysql-waits-20261223/README.md) · [续接](docs/engineering-delivery/mysql-waits-20261223/continuation.json)。跨四账号的混合读写没有观察到行锁等待，同键重放则存在等待。MySQL 写入就绪检查使用单连接查询指定版本表，不再枚举整库。40 对的作答 P95 从 56.51 降至 51.47 ms，重采样区间包含零，保留不确定性。迁移版本缺失与过期均阻止写入。
 
 ## 2026-12-22 · Java 趋势接口连接复用
 

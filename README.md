@@ -18,6 +18,8 @@
 
 ## Java 排程与 MySQL 到期复习
 
+[下载后离线体验三个实验](docs/engineering-delivery/goal-contention-20261223/demo.html) · [并发写入与重启记录](docs/engineering-delivery/goal-contention-20261223/README.md)。用两个新 JVM 重放旧回执，交叉验证同号幂等与异号冲突。通过 MySQL 行锁复现单用户占满两条连接，再用 `FOR SHARE NOWAIT` 让忙碌请求及时返回 503，另一用户在锁释放前保存成功。
+
 [查看历史与恢复旧目标](docs/engineering-delivery/goal-history-20261223/history-390.png) · [游标翻页实验与失败分析](docs/engineering-delivery/goal-history-20261223/README.md)。恢复会追加一个版本。翻页中途有新提交时，按最后一个版本号继续读取，避免记录重复。2 万条合成记录的深页对照中，主键访问行数从 19,906 降至 6。
 
 每日题量可以按线程保存。Spring JDBC 用独立连接池向 MySQL 追加版本，主键限制同一版本的写入，线程内唯一提交号支持丢失回执后的重试。双页面冲突时提示并重新加载。[手机端冲突提示](docs/engineering-delivery/review-goals-20261223/browser/390.png) · [并发及回滚记录](docs/engineering-delivery/review-goals-20261223/README.md)
