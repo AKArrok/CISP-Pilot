@@ -362,6 +362,50 @@ def attribution_change(db, owner, thread, other_thread):
     print("PASS correction scope, calibration release and durable retry")
 
 
+def check_outlook(db, owner, other, internal, token, users):
+    thread = request(owner, "POST", "/api/threads", 201).json()["id"]
+    path = "/api/review/outlook"
+    params = dict(thread_id=thread)
+    request(other, "GET", path, 404, params=params, headers={"X-Owner-Id": users[0]})
+    for key, user, status in [("invalid", users[0], 403), (token, users[1], 404)]:
+        request(internal, "GET", "/internal/review/outlook", status, params={"thread": thread},
+                headers={"X-Analytics-Key": key, "X-Owner-Id": user})
+    empty = request(owner, "GET", path, params=params).json()
+    assert not empty["dueNow"] and not any(empty["arrivals"]) and not empty["minimumDaily"]
+    assert empty["limitingDay"] is None
+    start = datetime.now(ZONE).replace(hour=0, minute=0, second=0, microsecond=0)
+    midnight = start.timestamp()
+    day = 86400
+    times = [midnight - 1] * 12 + [midnight + day - .125]
+    for i, count in enumerate([4, 1, 9, 2, 0, 13], 1):
+        times.extend([midnight + day * i] * count)
+    times.extend([midnight + day * 7 - .125, midnight + day * 7])
+    with db.cursor() as cur:
+        cur.execute("SELECT id,domain FROM questions WHERE needs_review=0 AND dup_of IS NULL "
+                    "ORDER BY id LIMIT %s", (len(times),))
+        keys = cur.fetchall()
+        cur.executemany(
+            """INSERT INTO learner_review_cards
+            (thread_id,question_id,domain,due,lapses,state,stability,difficulty,reps)
+            VALUES (%s,%s,%s,%s,1,2,1,5,6)""",
+            [(thread, key, domain, due) for (key, domain), due in zip(keys, times, strict=True)],
+        )
+    res = request(owner, "GET", path, params=params)
+    assert "no-store" in res.headers["cache-control"]
+    data = res.json()
+    assert data["start"] == start.date().isoformat()
+    assert data["dueNow"] == 12 and data["arrivals"] == [1, 4, 1, 9, 2, 0, 14]
+    assert data["minimumDaily"] == 14 and data["limitingDay"] == (start.date() + timedelta(days=6)).isoformat()
+    assert [p["capacity"] for p in data["projections"]] == [5, 10, 14, 20]
+    assert data["projections"][0]["remaining"] == [8, 7, 3, 7, 4, 0, 9]
+    if target := os.getenv("QA_OUTLOOK_DIR"):
+        with (Path(target) / "outlook.json").open("x", encoding="utf8") as out:
+            json.dump(data, out, indent=2)
+            out.write("\n")
+    print("PASS seven-day ownership, midnight cutoffs, empty, capacity and daily balances")
+    return thread
+
+
 def exercise(db, owner, other, internal, origin, token, java):
     creds = dict(username="demo-" + secrets.token_hex(6), password=secrets.token_urlsafe(24))
     users = []
@@ -410,13 +454,16 @@ def exercise(db, owner, other, internal, origin, token, java):
         verify(db, thread, end, days, res.json())
         aggregates[str(days)] = res.json()
     review = prepare_review(db, owner, other, internal, token, users)
+    outlook = check_outlook(db, owner, other, internal, token, users)
+    request(owner, "GET", "/api/ready")
+    assert request(owner, "GET", "/api/review/outlook", params={"thread_id": review}).json()["dueNow"] == 6
     subprocess.run(
         ["node", "tests/browser_mysql_analytics.cjs"],
         cwd=ROOT,
         check=True,
         timeout=90,
         input=json.dumps(
-            dict(**creds, origin=origin, thread=thread, second=second, review=review)
+            dict(**creds, origin=origin, thread=thread, second=second, review=review, outlook=outlook)
         ).encode(),
     )
     with db.cursor() as cur:
@@ -432,6 +479,7 @@ def exercise(db, owner, other, internal, origin, token, java):
         "PASS plan ownership, exclusions, coverage, hidden answers, five FSRS updates and next batch"
     )
     stop(java)
+    request(owner, "GET", "/api/review/outlook", 503, params={"thread_id": review})
     request(owner, "GET", "/api/review/plan", 503, params={"thread_id": review})
     request(owner, "GET", path, 503, params=params)
     request(owner, "GET", "/api/stats", params=params)
@@ -466,7 +514,8 @@ def run(work, db, settings, number, check=exercise, *, review=False):
         CISP_PUBLIC_ORIGIN=origin,
     )
     subprocess.run(
-        [*python, "scripts/prepare_demo.py", "--output-dir", str(work / "demo")],
+        [*python, "scripts/prepare_demo.py", "--output-dir", str(work / "demo"),
+         "--variants-per-topic", "5" if check is exercise else "2"],
         cwd=app,
         env=env,
         check=True,

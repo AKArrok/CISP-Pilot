@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · 七天复习量预估
+
+[报告](docs/engineering-delivery/review-outlook-20261223/README.md) · [续接](docs/engineering-delivery/review-outlook-20261223/continuation.json)。[演示](docs/engineering-delivery/review-outlook-20261223/demo.html)。Java 模拟结余并求可清空的最小日容量，2,000 组试算一致。下一步给每日题量增加可选持久化，验收含并发版本冲突、重试、越权、写入权限隔离与中断恢复，默认不开启。
+
 ## 2026-12-23 · 按线程展开待校准题号
 
 [报告](docs/engineering-delivery/review-pending-20261223/README.md) · [续接](docs/engineering-delivery/review-pending-20261223/continuation.json)。JSON_TABLE 去重后排除校准题。两轮 160 对本地 MySQL 直查中 159 对更快，100 条有效待办的第二轮 P50 从 111.93 ms 降至 3.05 ms。下一步做七天复习量预估，验收覆盖时间边界、空队列、归属隔离、每日结余守恒、手机交互和异常恢复。

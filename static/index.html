@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="trends.css?v=1">
+<link rel="stylesheet" href="outlook.css?v=1">
 </head>
 <body>
 <header>
@@ -122,6 +123,31 @@
     </div>
   </section>
 
+  <section id="review-outlook" class="card" aria-labelledby="outlook-title" hidden>
+    <div class="outlook-line">
+      <h2 id="outlook-title">七天复习计划</h2>
+      <button type="button" id="outlook-refresh">刷新预估</button>
+    </div>
+    <p id="outlook-status" role="status"></p>
+    <div id="outlook-body" hidden>
+      <div class="outlook-line outlook-settings">
+        <span id="outlook-count"></span>
+        <div class="outlook-line">每天最多
+          <div id="outlook-options" role="group" aria-label="每天最多复习多少题"></div>
+          题
+        </div>
+      </div>
+      <div class="outlook-line">
+        <strong id="outlook-result" aria-live="polite"></strong>
+        <div id="outlook-legend"><span>预计完成</span><span>留到次日</span></div>
+      </div>
+      <div id="outlook-chart" role="group" aria-label="选择日期查看当天复习量"></div>
+      <p id="outlook-detail" aria-live="polite"></p>
+      <p id="outlook-advice"></p>
+      <p class="outlook-foot">按北京时间每天结束时估算。每张卡只算一次，未计入之后答题产生的新安排。</p>
+    </div>
+  </section>
+
   <section id="quiz-question" class="card hidden">
     <div class="q-meta">
       <span id="q-domain" class="badge"></span>
@@ -210,6 +236,7 @@
 </main>
 
 <script src="trends.js?v=1"></script>
-<script src="app.js?v=21"></script>
+<script src="outlook.js?v=1"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

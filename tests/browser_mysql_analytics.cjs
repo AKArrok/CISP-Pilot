@@ -3,13 +3,16 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const {chromium} = require("playwright");
 
-async function verify({origin, username, password, thread, second, review}) {
+async function verify({origin, username, password, thread, second, review, outlook}) {
   const browser = await chromium.launch({executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH});
   try {
     const page = await browser.newPage({viewport: {width: 1300, height: 970}});
     page.setDefaultTimeout(8500);
     const errors = [];
-    page.on("pageerror", error => errors.push(error.name));
+    page.on("pageerror", error => {
+      errors.push(error.name);
+      console.error("Client error", error.name, error.stack?.match(/\w+\.js[^:]*:\d+:\d+/)?.[0]);
+    });
     const panel = page.locator("#trends");
     const select = value => page.selectOption("#thread-select", value);
     const switchTo = n => page.click('#trend-periods [data-days="' + n + '"]');
@@ -23,6 +26,10 @@ async function verify({origin, username, password, thread, second, review}) {
     }
 
     await page.goto(origin);
+    await page.waitForSelector("#auth-username:enabled", {state: "visible"}).catch(async error => {
+      console.error("Login readiness", await page.locator("#auth-status").textContent());
+      throw error;
+    });
     await page.fill("#auth-username", username);
     await page.fill("#auth-password", password);
     await page.click("#auth-login");
@@ -64,13 +71,56 @@ async function verify({origin, username, password, thread, second, review}) {
     await select(thread);
     await page.click("#trend-retry");
     await bars(7);
+    await select(outlook);
+    const forecast = page.locator("#review-outlook");
+    const forecastUrl = "**/api/review/outlook?*";
+    let requests = 0;
+    page.on("request", req => { if (req.url().includes("/api/review/outlook?")) requests++; });
+    await page.route(forecastUrl, route => route.fulfill({status: 503}), {times: 1});
+    await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
+    await page.selectOption("#quiz-mode", "review");
+    await page.getByText("暂时无法预估", {exact: false}).waitFor();
+    assert.ok(await page.isEnabled("#quiz-next"));
+    await page.click("#outlook-refresh");
+    await page.waitForSelector("#outlook-chart button");
+    assert.equal(await page.innerText("#outlook-result"), "第 7 天结束还剩 9 题");
+    await page.click("#outlook-chart button:last-child");
+    assert.match(await page.innerText("#outlook-detail"), /新到期 14/);
+    for (const width of [320, 390, 1300]) {
+      await page.setViewportSize({width, height: 950});
+      assert.ok(await forecast.evaluate(el => el.scrollWidth <= el.clientWidth &&
+        el.getBoundingClientRect().right <= innerWidth));
+      if (process.env.QA_OUTLOOK_DIR) {
+        await forecast.screenshot({path: path.join(process.env.QA_OUTLOOK_DIR, width + ".png")});
+      }
+    }
+    await page.locator("#outlook-options").getByRole("button", {name: "14", exact: true}).click();
+    assert.equal(await page.innerText("#outlook-result"), "七天内可以清空");
+    assert.equal(requests, 2);
+    let delivered, resume;
+    const captured = new Promise(resolve => { delivered = resolve; });
+    const barrier = new Promise(resolve => { resume = resolve; });
+    await page.route(forecastUrl, async route => {
+      const response = await route.fetch();
+      delivered();
+      await barrier;
+      await route.fulfill({response}).catch(() => {});
+    }, {times: 1});
+    await page.click("#outlook-refresh");
+    await captured;
+    await select(second);
+    resume();
+    assert.ok(await forecast.isHidden());
     const reviewMode = async () => {
       await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
       await page.selectOption("#quiz-mode", "review");
       await page.click("#quiz-next");
     };
-    await select(second);
-    await reviewMode();
+    await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});
+    await page.selectOption("#quiz-mode", "review");
+    await page.getByText("未来七天暂无到期卡片。").waitFor();
+    assert.equal(await page.locator("#outlook-chart button").count(), 0);
+    await page.click("#quiz-next");
     await page.getByText("当前没有可复习的到期题。", {exact: false}).waitFor();
     await select(review);
     await page.waitForSelector("#review-mode:not([hidden])", {state: "attached"});

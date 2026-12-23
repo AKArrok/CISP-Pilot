@@ -18,6 +18,10 @@
 
 ## Java 排程与 MySQL 到期复习
 
+[七天计划交互演示](docs/engineering-delivery/review-outlook-20261223/demo.html) · [手机预览](docs/engineering-delivery/review-outlook-20261223/390.png) · [MySQL 执行计划](docs/engineering-delivery/review-pending-20261223/README.md)
+
+每天做多少题才能在一周内清空？MySQL 按北京时间统计到期卡，Java 对每个日期计算从当天起必须完成的题量，返回最低固定日容量与限制日期。用户可切换题量、查看每天结转。2,000 组合成输入与逐个试算一致。
+
 **[离线演示，比较首批五题与 30 天等待](docs/engineering-delivery/review-horizon-20261223/lab.html)** · [演示预览](docs/engineering-delivery/review-horizon-20261223/preview.png) · [刷题页截图](docs/engineering-delivery/review-plan-20261223/mobile.png) · [实验与复现](docs/engineering-delivery/review-horizon-20261223/README.md) · [服务配置](learning-analytics/README.md#到期复习独立开关)
 
 在刷题页选择「到期复习」，可选最早到期、兼顾多域或按域轮换。MySQL 8 用窗口函数挑选候选，Java 21 + Spring Boot 负责编排，FastAPI 校验会话并沿用现有 FSRS 作答事务。复习模式默认关闭。

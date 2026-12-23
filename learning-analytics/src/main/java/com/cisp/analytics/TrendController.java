@@ -53,6 +53,17 @@ class TrendController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(plan);
     }
 
+    @GetMapping("/internal/review/outlook")
+    ResponseEntity<ReviewOutlook> outlook(
+            @RequestHeader(value = "X-Analytics-Key", defaultValue = "") String token,
+            @RequestHeader("X-Owner-Id") String owner,
+            @RequestParam String thread) {
+        authorize(token, thread);
+        var outlook = planner.outlook(owner, thread)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(outlook);
+    }
+
     private void authorize(String token, String thread) {
         if (!MessageDigest.isEqual(key, token.getBytes(StandardCharsets.UTF_8))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);

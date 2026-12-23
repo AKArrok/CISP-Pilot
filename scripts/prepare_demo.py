@@ -57,7 +57,9 @@ def fixture_vector(text: str) -> list[float]:
     return [(digest[i % len(digest)] - 127.5) / 127.5 for i in range(1024)]
 
 
-def prepare(output_dir: Path) -> dict:
+def prepare(output_dir: Path, *, variants_per_topic: int = 2) -> dict:
+    if variants_per_topic < 2:
+        raise ValueError("Each demo topic needs both answer variants")
     target = output_dir.resolve()
     protected = (ROOT / "data").resolve()
     if target == protected or protected in target.parents or target in protected.parents:
@@ -74,14 +76,14 @@ def prepare(output_dir: Path) -> dict:
                        "source": "合成工程演示资料", "page": number, "kind": "summary",
                        "text": f"合成演示定义：{concept}的目标是{fact}。本例仅用于工程演示。"})
         points.append({"id": point_id, "domain": domain, "name": concept, "description": fact,
-                       "evidence_count": 1, "question_count": 2, "status": "active"})
-        for variant in range(2):
+                       "evidence_count": 1, "question_count": variants_per_topic, "status": "active"})
+        for variant in range(variants_per_topic):
             qid = f"demo-q-{number:02}-{variant + 1}"
-            answer = "A" if variant == 0 else "B"
+            answer = "A" if variant % 2 == 0 else "B"
             questions.append({"id": qid, "source": "合成工程演示", "num": len(questions) + 1,
                               "stem": f"根据合成演示定义，{concept}应采用哪种做法？（情景{variant + 1}）",
-                              "options": {"A": fact if variant == 0 else wrong,
-                                          "B": wrong if variant == 0 else fact,
+                              "options": {"A": fact if answer == "A" else wrong,
+                                          "B": wrong if answer == "A" else fact,
                                           "C": "跳过所有确认步骤", "D": "不记录任何结果"},
                               "answer": answer, "analysis": f"本演示定义为：{fact}。", "domain": domain,
                               "needs_review": False})
@@ -122,7 +124,7 @@ def prepare(output_dir: Path) -> dict:
         connection.executemany("INSERT INTO kb_chunks (id,domain,source,page,kind,text) VALUES (?,?,?,?,?,?)",
             [(c["id"], c["domain"], c["source"], c["page"], c["kind"], c["text"]) for c in chunks])
         connection.executemany("INSERT INTO knowledge_points (id,domain,name,description,evidence_count,question_count,status) VALUES (?,?,?,?,?,?,?)",
-            [(p["id"], p["domain"], p["name"], p["description"], 1, 2, "active") for p in points])
+            [(p["id"], p["domain"], p["name"], p["description"], 1, variants_per_topic, "active") for p in points])
         connection.executemany("INSERT INTO question_attributions (question_id,candidate_point_id,candidate_domain,attribution_status,agreement_count,evidence_json,reason,classifier_version,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
             [(a["question_id"], a["candidate_point_id"], a["candidate_domain"], "confirmed", 0, json.dumps(a["evidence"]), a["reason"], a["classifier_version"], 0, 0) for a in attributions])
         connection.executemany("INSERT INTO question_attribution_events (question_id,attribution_status,payload,classifier_version,created_at) VALUES (?,?,?,?,?)",
@@ -134,5 +136,6 @@ def prepare(output_dir: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--variants-per-topic", type=int, default=2)
     args = parser.parse_args()
-    print(json.dumps(prepare(args.output_dir), ensure_ascii=False))
+    print(json.dumps(prepare(args.output_dir, variants_per_topic=args.variants_per_topic), ensure_ascii=False))

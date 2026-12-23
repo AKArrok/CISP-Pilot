@@ -30,13 +30,16 @@ class ReviewPlanner {
     private final Clock clock;
     private final boolean enabled;
     private final String sql;
+    private final String outlookSql;
 
     ReviewPlanner(NamedParameterJdbcTemplate jdbc, Clock clock,
                   @Value("${analytics.review-enabled}") boolean enabled) throws IOException {
         this.jdbc = jdbc;
         this.clock = clock;
         this.enabled = enabled;
-        sql = new ClassPathResource("review.sql").getContentAsString(StandardCharsets.UTF_8);
+        String scope = new ClassPathResource("review-scope.sql").getContentAsString(StandardCharsets.UTF_8);
+        sql = scope + "\n" + new ClassPathResource("review.sql").getContentAsString(StandardCharsets.UTF_8);
+        outlookSql = scope + "\n" + new ClassPathResource("outlook.sql").getContentAsString(StandardCharsets.UTF_8);
     }
 
     @PostConstruct
@@ -49,6 +52,20 @@ class ReviewPlanner {
             throw new IllegalStateException("Expected DOUBLE for learner_review_cards.due");
         }
         load("", "", Order.BALANCED);
+        outlook("", "");
+    }
+
+    Optional<ReviewOutlook> outlook(String owner, String thread) {
+        if (!enabled) return Optional.empty();
+        var instant = clock.instant();
+        var zone = clock.getZone();
+        var today = instant.atZone(zone).toLocalDate();
+        var params = Map.of("thread", thread, "owner", owner, "now", instant.toEpochMilli() / 1000.0,
+                "start", today.atStartOfDay(zone).toEpochSecond(),
+                "end", today.plusDays(ReviewOutlook.DAYS).atStartOfDay(zone).toEpochSecond());
+        var rows = jdbc.query(outlookSql, params, (rs, i) ->
+                new ReviewOutlook.Bucket(rs.getInt("day_no"), rs.getLong("cards")));
+        return rows.isEmpty() ? Optional.empty() : Optional.of(ReviewOutlook.calculate(today, rows));
     }
 
     Optional<Plan> load(String owner, String thread, Order order) {

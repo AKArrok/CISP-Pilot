@@ -1075,6 +1075,7 @@ let quizRevision = 0;
 let reviewBatch = null;
 
 function resetReview(active) {
+  window.reviewOutlook?.reset();
   quizRevision++;
   reviewBatch = null;
   $("quiz-domain-label").hidden = active;
@@ -1113,6 +1114,7 @@ function reviewProgress() {
   });
   $("review-steps").replaceChildren(...steps);
   if (finished) {
+    window.reviewOutlook?.load(threadId);
     $("review-order").disabled = false;
     $("review-note").textContent = "已更新复习卡。重新检查可查看其余到期题。";
   } else {
@@ -1140,6 +1142,7 @@ async function nextReview() {
       const cards = await responsePayload(await apiFetch("/api/review/plan?" + params, {cache: "no-store"}));
       if (loading !== quizRevision) return;
       if (!cards.length) {
+        window.reviewOutlook?.load(threadId);
         $("review-note").textContent = "当前没有可复习的到期题。可以切换到随机练习。";
         button.textContent = "重新检查";
         button.disabled = false;
@@ -1246,6 +1249,7 @@ async function choose(letter, el) {
       $("quiz-question").classList.add("hidden");
       $("q-feedback").classList.add("hidden");
       $("review-note").textContent = "复习卡已更新，本次未重复计分。请重新检查到期题。";
+      window.reviewOutlook?.load(threadId);
       $("quiz-next").textContent = "重新检查";
       return;
     }
@@ -1818,6 +1822,7 @@ $("review-order").onchange = () => {
   currentQuestion = quizSubmission = null;
   $("quiz-question").classList.add("hidden");
   resetReview(true);
+  window.reviewOutlook?.load(threadId);
 };
 $("quiz-mode").onchange = () => {
   const mode = $("quiz-mode").value;
@@ -1826,6 +1831,7 @@ $("quiz-mode").onchange = () => {
     $("quiz-question").classList.add("hidden");
   }
   resetReview(mode === "review");
+  if (mode === "review") window.reviewOutlook?.load(threadId);
   setDiagnosticMode(mode === "diagnostic");
 };
 $("diagnostic-start").onclick = startDiagnostic;

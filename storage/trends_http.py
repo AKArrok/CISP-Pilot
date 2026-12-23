@@ -3,7 +3,7 @@
 from contextlib import nullcontext
 from datetime import date, timedelta
 from threading import BoundedSemaphore
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 import httpx
@@ -112,6 +112,67 @@ def trend(
         return data
     except ValueError:
         raise HTTPException(503, "学习趋势暂时不可用") from None
+
+
+Count = Annotated[int, Field(strict=True, ge=0, le=2**53 - 1)]
+Week = Annotated[list[Count], Field(min_length=7, max_length=7)]
+
+
+class ReviewProjection(BaseModel):
+    capacity: Count
+    remaining: Week
+
+
+class ReviewOutlook(BaseModel):
+    start: date
+    dueNow: Count
+    arrivals: Week
+    minimumDaily: Count
+    limitingDay: date | None
+    projections: list[ReviewProjection] = Field(min_length=3, max_length=4)
+
+    def check_totals(self):
+        capacities = {5, 10, 20, self.minimumDaily} - {0}
+        if [p.capacity for p in self.projections] != sorted(capacities):
+            raise ValueError("Invalid capacities")
+        for p in self.projections:
+            pending = self.dueNow
+            for new, left in zip(self.arrivals, p.remaining, strict=True):
+                pending = max(0, pending + new - p.capacity)
+                if left != pending:
+                    raise ValueError("Invalid daily balance")
+            if (pending == 0) != (p.capacity >= self.minimumDaily):
+                raise ValueError("Invalid clearance")
+        if self.minimumDaily == 0:
+            if self.limitingDay is not None or self.dueNow or any(self.arrivals):
+                raise ValueError("Invalid empty week")
+            return
+        # Verify the witness for minimality: one less per day cannot clear this suffix.
+        offset = (self.limitingDay - self.start).days if self.limitingDay else -1
+        if not 0 <= offset < 7:
+            raise ValueError("Invalid limiting day")
+        needed = sum(self.arrivals[offset:]) + (self.dueNow if offset == 0 else 0)
+        if needed <= (7 - offset) * (self.minimumDaily - 1):
+            raise ValueError("Unsupported minimum")
+
+
+@router.get("/api/review/outlook")
+def review_outlook(
+    request: Request,
+    response: Response,
+    thread_id: str = Query(min_length=1, max_length=64),
+    user: dict = USER_DEPENDENCY,
+) -> ReviewOutlook:
+    require_thread(thread_id, user)
+    if not review_enabled():
+        raise HTTPException(503, "到期复习未启用")
+    try:
+        body = _fetch(request, response, user, "review/outlook", thread=thread_id)
+        outlook = ReviewOutlook.model_validate_json(body)
+        outlook.check_totals()
+        return outlook
+    except ValueError:
+        raise HTTPException(503, "复习量预估暂时不可用") from None
 
 
 class ReviewItem(BaseModel):

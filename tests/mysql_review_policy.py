@@ -17,6 +17,8 @@ from tests.mysql_analytics_e2e import run
 from tests.mysql_analytics_smoke import MODULE, instance
 
 SQL = MODULE / "src/main/resources/review.sql"
+SCOPE = SQL.with_name("review-scope.sql")
+REVIEW_QUERY = SCOPE.read_text("utf8") + "\n" + SQL.read_text("utf8")
 SCENARIOS = ("one", "uniform", "skew", "sparse")
 SEED = 20261223
 
@@ -198,7 +200,7 @@ def verify_eligibility(cur, internal, token, cards):
 
 
 def measure(cur, thread, now):
-    stmt = re.sub(r":(\w+)", r"%(\1)s", SQL.read_text("utf8"))
+    stmt = re.sub(r":(\w+)", r"%(\1)s", REVIEW_QUERY)
     params = dict(thread=thread, owner="review-owner", now=now, batchSize=5)
     cur.execute("EXPLAIN ANALYZE " + stmt, params)
     plan = cur.fetchone()[0].splitlines()
@@ -222,7 +224,7 @@ def measure(cur, thread, now):
 
 def experiment(out, db, owner, other, internal, origin, token, java):
     now = int(time.time())
-    result = dict(seed=SEED, now=now, sql_sha256=sha256(SQL.read_bytes()).hexdigest())
+    result = dict(seed=SEED, now=now, sql_sha256=sha256(REVIEW_QUERY.encode()).hexdigest())
     with db.cursor() as cur:
         queues = fixtures(cur, now)
         for state in ("INVISIBLE", "VISIBLE"):

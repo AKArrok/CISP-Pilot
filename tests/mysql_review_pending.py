@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 from tests.mysql_analytics_smoke import MODULE, ROOT, instance, migrate
-from tests.mysql_review_policy import fixtures, SQL, SEED
+from tests.mysql_review_policy import fixtures, REVIEW_QUERY, SCOPE, SQL, SEED
 
 ARCHIVE = ROOT / "docs/engineering-delivery/review-pending-20261223"
 NOW = 1_790_000_000
@@ -87,8 +87,8 @@ def benchmark(cur, version):
     for path in with_files:
         cur.execute(path.read_text("utf8"))
     statements = {
-        k: re.sub(r":(\w+)", r"%(\1)s", path.read_text("utf8"))
-        for k, path in (("before", ARCHIVE / "baseline.sql"), ("after", SQL))
+        k: re.sub(r":(\w+)", r"%(\1)s", query)
+        for k, query in (("before", (ARCHIVE / "baseline.sql").read_text("utf8")), ("after", REVIEW_QUERY))
     }
     cards = fixtures(cur, NOW)[THREAD]
     ids = [row[2] for row in cards]
@@ -103,7 +103,7 @@ def benchmark(cur, version):
     )
     result = dict(version=version, seed=SEED, now=NOW, rounds=ROUNDS, cases={})
     result["files"] = {p.name: sha256(p.read_bytes()).hexdigest()
-                       for p in [*with_files, SQL, ARCHIVE / "baseline.sql", Path(__file__)]}
+                       for p in [*with_files, SCOPE, SQL, ARCHIVE / "baseline.sql", Path(__file__)]}
     last = 0
     for n in (0, 3, 30, 100):
         insert_tasks(cur, THREAD, ids, last, n)

@@ -80,6 +80,40 @@ def test_only_session_identity_and_valid_projection(accounts, monkeypatch):
     assert pool.is_closed
 
 
+def test_outlook_ownership_projection_and_clearance_witness(accounts, monkeypatch):
+    users, (owner, other), (thread, _) = accounts
+    path = f"/api/review/outlook?thread_id={thread}"
+    monkeypatch.setattr(api, "review_enabled", lambda: False)
+    assert owner.get(path).status_code == 503
+    assert other.get(path).status_code == 404
+    monkeypatch.setattr(api, "review_enabled", lambda: True)
+    projections = [
+        dict(capacity=n, remaining=[0] * 6 + [max(0, 12 - n)]) for n in (5, 10, 12, 20)
+    ]
+    valid = dict(start="2026-12-29", dueNow=2, arrivals=[0] * 6 + [12],
+                 minimumDaily=12, limitingDay="2027-01-04", projections=projections)
+    bad = [
+        dict(valid, arrivals=[0] * 6),
+        dict(valid, dueNow=-1),
+        dict(valid, minimumDaily=0, limitingDay=None, projections=projections[:2] + projections[3:]),
+        dict(valid, projections=projections[::-1]),
+        dict(valid, projections=[dict(projections[0], remaining=[0] * 7), *projections[1:]]),
+        dict(valid, limitingDay="2027-01-05"),
+        dict(valid, limitingDay="2026-12-29"),
+    ]
+    results = iter([*bad, dict(valid, private="excluded")])
+
+    def fetch(request, response, user, endpoint, **params):
+        assert user["id"] == users[0]["id"] and endpoint == "review/outlook"
+        assert params == {"thread": thread}
+        return httpx.Response(200, json=next(results)).content
+
+    monkeypatch.setattr(api, "_fetch", fetch)
+    for _ in bad:
+        assert owner.get(path).status_code == 503
+    assert owner.get(path, headers={"X-Owner-Id": users[1]["id"]}).json() == valid
+
+
 def test_review_requires_enabled_fsrs_and_filters_private_fields(accounts, monkeypatch):
     from quiz.selector import QuestionBank
 

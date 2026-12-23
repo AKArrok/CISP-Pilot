@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CISP Pilot · 七天复习计划</title>
+<style>
+*{margin:0;box-sizing:border-box}
+body{background:#f0f5f6;font:15px/1.55 'Microsoft YaHei',sans-serif;color:#143448}
+main{margin:auto;max-width:880px;padding:clamp(14px,4vw,32px)}
+header{font-size:14px;font-weight:bold;color:#096c66;padding-bottom:14px;border-bottom:1px solid #b0cace}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.3;margin:24px 0 12px}
+.card{background:white;border:1px solid;border-radius:14px;margin:22px 0}
+footer{font-size:13px;color:#405568}
+#review-outlook {
+  --ink: #173a51; --sea: #087d76; --sand: #ecae56;
+  color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums;
+  background: linear-gradient(110deg, #f4fbfa 0%, #fff 42%);
+  border-color: #c4deda; padding: 18px 22px;
+}
+#outlook-title { font-size: 17px; letter-spacing: .03em; }
+.outlook-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+#review-outlook button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+#review-outlook button:focus-visible { outline: solid 3px #137fb2; outline-offset: 2px; }
+#review-outlook #outlook-refresh { color: #066963; padding: 5px 0; font-size: 13px; }
+#outlook-status:not(:empty) { padding-block: 12px 4px; }
+.outlook-settings { margin: 10px 0 16px; padding-bottom: 14px; border-bottom: 1px solid #d9e8e9; }
+#outlook-options { display: flex; padding: 3px; background: #e3efef; border-radius: 8px; flex-wrap: wrap; }
+#outlook-options button { border-radius: 6px; padding: 6px 8px; min-width: 35px; font-weight: 600; }
+#outlook-options button[aria-pressed=true] { color: white; background: var(--ink); }
+#outlook-result { font-size: 16px; }
+#outlook-legend { display: flex; gap: 11px; color: #385663; font-size: 12px; }
+#outlook-legend span::before { content: ""; display: inline-block; margin-right: 5px; width: 9px; height: 9px; border-radius: 2px; background: var(--sea); }
+#outlook-legend span + span::before, .outlook-bar::before {
+  background: repeating-linear-gradient(135deg, var(--sand) 0 4px, #ffce8c 4px 6px);
+}
+#outlook-chart { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 5px; margin: 12px 0; }
+#outlook-chart button { border-radius: 8px; padding: 6px 0; display: grid; gap: 6px; justify-items: center; }
+#outlook-chart button:hover { background: #edf6f5; }
+#outlook-chart button[aria-pressed=true] { background: #e2f2f0; box-shadow: inset 0 0 0 1px #75b4b0; }
+#outlook-chart b { font-size: 14px; overflow-wrap: anywhere; max-width: 100%; }
+#outlook-chart small { font-size: 12px; }
+.outlook-bar {
+  width: min(58%, 38px); height: 90px; display: flex; flex-direction: column;
+  justify-content: flex-end; border-radius: 4px; overflow: hidden; background: #eaf0f3;
+}
+.outlook-bar::before, .outlook-bar::after { content: ""; height: var(--left); }
+.outlook-bar::after { height: var(--done); background: var(--sea); }
+#outlook-detail { font-size: 13px; color: #305263; text-align: center; }
+#outlook-advice { margin-top: 14px; line-height: 1.65; border-left: 3px solid var(--sea); padding-left: 10px; }
+.outlook-foot { margin-top: 7px; font-size: 12px; line-height: 1.6; color: #536b76; }
+@media (max-width: 520px) {
+  #review-outlook { padding: 12px; font-size: 13px; }
+  #outlook-chart { gap: 2px; }
+  #outlook-chart b, #outlook-detail { font-size: 12px; }
+  #outlook-chart small { font-size: 10px; }
+  #outlook-options button { min-width: 31px; padding: 7px 5px; }
+  .outlook-bar { width: 64%; height: 72px; }
+}
+</style>
+<main>
+<header>CISP Pilot　/　Java 21 + MySQL 8　·　离线回放</header>
+<h1>43 道题，平均每天做 7 道够吗？</h1>
+<p>点选每日题量，看看最后一天还剩多少题。再点任意一天，查看新到期和从前一天累积的题量。</p>
+<section id="review-outlook" class="card" aria-labelledby="outlook-title" hidden>
+    <div class="outlook-line">
+      <h2 id="outlook-title">七天复习计划</h2>
+      <button type="button" id="outlook-refresh">重置</button>
+    </div>
+    <p id="outlook-status" role="status"></p>
+    <div id="outlook-body" hidden>
+      <div class="outlook-line outlook-settings">
+        <span id="outlook-count"></span>
+        <div class="outlook-line">每天最多
+          <div id="outlook-options" role="group" aria-label="每天最多复习多少题"></div>
+          题
+        </div>
+      </div>
+      <div class="outlook-line">
+        <strong id="outlook-result" aria-live="polite"></strong>
+        <div id="outlook-legend"><span>预计完成</span><span>留到次日</span></div>
+      </div>
+      <div id="outlook-chart" role="group" aria-label="选择日期查看当天复习量"></div>
+      <p id="outlook-detail" aria-live="polite"></p>
+      <p id="outlook-advice"></p>
+      <p class="outlook-foot">按北京时间每天结束时估算。每张卡只算一次，未计入之后答题产生的新安排。</p>
+    </div>
+  </section>
+<footer>合成快照 · 2026-12-23　最后一天才会到期的 14 题无法提前做，因此即使每天能做 10 题，最后仍会剩 4 题。这里回放的是隔离 MySQL 经 Spring 和 FastAPI 实际返回的结果，不会更改学习记录。</footer>
+</main>
+<script>
+const snapshot={"start":"2026-12-23","dueNow":12,"arrivals":[1,4,1,9,2,0,14],"minimumDaily":14,"limitingDay":"2026-12-29","projections":[{"capacity":5,"remaining":[8,7,3,7,4,0,9]},{"capacity":10,"remaining":[3,0,0,0,0,0,4]},{"capacity":14,"remaining":[0,0,0,0,0,0,0]},{"capacity":20,"remaining":[0,0,0,0,0,0,0]}]};
+async function apiFetch(){return snapshot}
+async function responsePayload(value){return value}
+/* One server snapshot powers every capacity comparison. No answers or card IDs are sent here. */
+window.reviewOutlook = (() => {
+  const byId = name => document.getElementById("outlook-" + name);
+  const panel = document.getElementById("review-outlook");
+  let current, controller;
+  const node = (type, text) => {
+    const el = document.createElement(type);
+    el.textContent = text;
+    return el;
+  };
+
+  function reset() {
+    controller?.abort();
+    controller = current = null;
+    panel.hidden = byId("body").hidden = true;
+    for (const id of ["status", "count", "options", "result", "chart", "detail", "advice"]) {
+      byId(id).replaceChildren();
+    }
+  }
+
+  function draw(data) {
+    const {dueNow, arrivals, start, projections, minimumDaily, limitingDay} = data;
+    const date = day => {
+      const d = new Date(Date.parse(start + "T00:00:00Z") + day * 86400000);
+      return (d.getUTCMonth() + 1) + "/" + d.getUTCDate();
+    };
+    const future = arrivals.reduce((a, b) => a + b, 0);
+    if (!dueNow && !future) {
+      byId("status").textContent = "未来七天暂无到期卡片。";
+      return;
+    }
+    byId("status").textContent = "";
+    byId("count").textContent = "当前到期 " + dueNow + " 题 · 七天内另有 " + future + " 题到期";
+    const offset = Math.round((Date.parse(limitingDay) - Date.parse(start)) / 86400000);
+    const tail = arrivals.slice(offset).reduce((a, b) => a + b, offset ? 0 : dueNow);
+    const reason = offset === 6 ? "有 " + tail + " 题到最后一天才能做。" :
+      offset ? "从 " + date(offset) + " 起还有 " + tail + " 题陆续到期，只剩 " + (7 - offset) + " 天可做。" :
+      "七天共需完成 " + tail + " 题。";
+    byId("advice").textContent = "要在 " + date(6) + " 当天结束前清空，每天至少留出 " +
+      minimumDaily + " 题的时间。" + reason;
+    let selected = 0;
+    const options = byId("options"), chart = byId("chart");
+    const scale = Math.max(...projections.flatMap(p => arrivals.map((n, i) =>
+      n + (i ? p.remaining[i - 1] : dueNow))));
+    function render(p) {
+      for (const btn of options.children) btn.setAttribute("aria-pressed", String(+btn.textContent === p.capacity));
+      const left = p.remaining[6];
+      byId("result").textContent = left ? "第 7 天结束还剩 " + left + " 题" : "七天内可以清空";
+      function select(i) {
+        selected = i;
+        for (const [index, btn] of [...chart.children].entries()) btn.setAttribute("aria-pressed", String(index === i));
+        byId("detail").textContent = chart.children[i].getAttribute("aria-label");
+      }
+      chart.replaceChildren(...arrivals.map((newDue, i) => {
+        const carry = i ? p.remaining[i - 1] : dueNow;
+        const total = carry + newDue, done = total - p.remaining[i];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", date(i) + (i ? " 结转 " : " 已到期 ") + carry +
+          " · 新到期 " + newDue + " · 完成 " + done + " · 剩余 " + p.remaining[i]);
+        const bar = document.createElement("span");
+        bar.className = "outlook-bar";
+        bar.style.setProperty("--done", 100 * done / scale + "%");
+        bar.style.setProperty("--left", 100 * p.remaining[i] / scale + "%");
+        btn.append(node("b", total), bar, node("small", i ? date(i) : "今天"));
+        btn.onclick = () => select(i);
+        return btn;
+      }));
+      select(selected);
+    }
+    options.replaceChildren(...projections.map(p => {
+      const btn = node("button", p.capacity);
+      btn.type = "button";
+      if (p.capacity === minimumDaily) btn.title = "七天清空所需的最低日容量";
+      btn.onclick = () => render(p);
+      return btn;
+    }));
+    render(projections.find(p => p.capacity === 5));
+    byId("body").hidden = false;
+  }
+
+  async function load(thread) {
+    reset();
+    if (!thread) return;
+    current = thread;
+    const active = controller = new AbortController();
+    panel.hidden = false;
+    byId("status").textContent = "正在统计七天复习量…";
+    try {
+      const params = new URLSearchParams({thread_id: thread});
+      const data = await responsePayload(await apiFetch("/api/review/outlook?" + params,
+        {signal: active.signal, cache: "no-store"}));
+      if (active === controller) draw(data);
+    } catch {
+      if (active === controller) byId("status").textContent = "暂时无法预估，可刷新重试。当前复习不受影响。";
+    }
+  }
+  byId("refresh").onclick = () => load(current);
+  return {load, reset};
+})();
+window.reviewOutlook.load("offline");
+</script>
+</html>

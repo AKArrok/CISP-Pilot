@@ -44,6 +44,12 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 4. [Java 排程器](src/main/java/com/cisp/analytics/ReviewPlanner.java)将候选放进一个全局队列或多个域队列，按轮取队首。FastAPI 以当前题库再过滤无效项目，排除标准答案、解析。若题库变更使候选无效，这一批可能不足 5 题。
 5. 通过原 `/quiz/answer` 提交。新版复习页把 Java 返回的到期秒 `due` 原样作为 `expected_due` 传回。先重放已有回执，再在线程写锁内检查新提交的卡仍到期且时间未变，条件不符返回 409 并提示重新加载。FSRS 和回执在同一事务中更新。普通练习不传该条件。到期秒相同的两个状态无法据此区分。
 
+## 七天复习量预估
+
+`GET /api/review/outlook?thread_id=…` 使用相同开关、会话校验及最小授权。[共用查询](src/main/resources/review-scope.sql)限定合格候选，[日期聚合](src/main/resources/outlook.sql)只返回当前已到期和七个自然日的新到期数。MySQL 不需要加载时区表。Java 以同一时刻计算北京时间边界，按当天结束时能够复习估算。
+
+[ReviewOutlook](src/main/java/com/cisp/analytics/ReviewOutlook.java) 比较从每天开始的剩余需求与可用天数，返回最低日容量和限制日期。每天未使用的额度不能留给以后。用户切换容量直接使用同一份预估。新作答可能改变未来安排。[算法说明、截图和演示](../docs/engineering-delivery/review-outlook-20261223/README.md)。
+
 ## 从仓库根目录复现
 
 准备已安装 CI 依赖的 Python 3.11、JDK 21（设置 JAVA_HOME）、Maven、Node.js、Playwright Chromium、PATH 内的 MySQL 8.0.44 服务端程序。可设置 PLAYWRIGHT_EXECUTABLE_PATH 指向本地 Chrome。无需现成数据库、模型密钥或私有课件。

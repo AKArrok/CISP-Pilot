@@ -1,0 +1,17 @@
+{
+  "stage": "review-outlook-20261223",
+  "baseline": "721c1f1ff71ea0e1124eb3bf1b6dd677bcd4de32",
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "demo": "demo.html",
+  "snapshot": "outlook.json",
+  "java_tests": 11,
+  "python_tests": 22,
+  "local_skips": 1,
+  "exhaustive_comparisons": 2000,
+  "next": "Verify CI then support optional thread-scoped daily capacity."
+}

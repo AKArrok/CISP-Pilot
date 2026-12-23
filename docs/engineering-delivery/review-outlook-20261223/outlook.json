@@ -1,0 +1,65 @@
+{
+  "start": "2026-12-23",
+  "dueNow": 12,
+  "arrivals": [
+    1,
+    4,
+    1,
+    9,
+    2,
+    0,
+    14
+  ],
+  "minimumDaily": 14,
+  "limitingDay": "2026-12-29",
+  "projections": [
+    {
+      "capacity": 5,
+      "remaining": [
+        8,
+        7,
+        3,
+        7,
+        4,
+        0,
+        9
+      ]
+    },
+    {
+      "capacity": 10,
+      "remaining": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "capacity": 14,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "capacity": 20,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
