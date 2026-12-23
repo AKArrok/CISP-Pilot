@@ -1,6 +1,7 @@
 """Opt-in end-to-end test. Only synthetic fixtures and disposable loopback services."""
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from datetime import datetime, timedelta
 import json
@@ -11,6 +12,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+from threading import Barrier
 from tempfile import TemporaryDirectory
 import time
 
@@ -221,7 +223,7 @@ def prepare_review(db, owner, other, internal, token, users):
     assert [c["id"] for c in cards] == [qids[i] for i in (0, 2, 4, 5, 1)]
     assert len({c["domain"] for c in cards}) == 4 and cards[0]["lapses"] == 1
     assert all(
-        set(c) == {"id", "domain", "overdueMinutes", "lapses", "source", "stem", "options"}
+        set(c) == {"id", "domain", "overdueMinutes", "lapses", "due", "source", "stem", "options"}
         for c in cards
     )
     assert request(owner, "GET", endpoint, params=params).json()[0]["id"] == qids[0]
@@ -237,6 +239,48 @@ def prepare_review(db, owner, other, internal, token, users):
         headers={"X-Analytics-Key": token, "X-Owner-Id": users[0]},
     )
     return thread
+
+
+def stale_review(db, owner, thread, item):
+    key = (thread, item["id"])
+    with db.cursor() as cur:
+        cur.execute("SELECT due FROM learner_review_cards WHERE thread_id=%s AND question_id=%s", key)
+        due = cur.fetchone()[0]
+        assert due == item["due"]
+    barrier = Barrier(2)
+
+    def submit(index):
+        payload = dict(thread_id=thread, question_id=item["id"], choice="A",
+                       submission_id=f"stale-{index}", expected_due=due)
+        barrier.wait(timeout=10)
+        return payload, owner.post("/quiz/answer", json=payload)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        attempts = list(pool.map(submit, range(2)))
+    statuses = sorted(response.status_code for _, response in attempts)
+    with db.cursor() as cur:
+        cur.execute("SELECT reps FROM learner_review_cards WHERE thread_id=%s AND question_id=%s", key)
+        reps = cur.fetchone()[0]
+        cur.execute("SELECT COUNT(*) FROM answer_submissions WHERE thread_id=%s "
+                    "AND submission_id IN ('stale-0','stale-1')", (thread,))
+        receipts = cur.fetchone()[0]
+    print("Concurrent review", statuses, "reps", reps, "receipts", receipts)
+    assert (statuses, reps, receipts) == ([200, 409], 2, 1)
+    winner, original = next(pair for pair in attempts if pair[1].status_code == 200)
+    assert request(owner, "POST", "/quiz/answer", json=winner).json() == original.json()
+    loser = next(pair[0] for pair in attempts if pair[1].status_code == 409)
+    with db.cursor() as cur:
+        # A newly due card must not revive the old snapshot.
+        cur.execute("UPDATE learner_review_cards SET due=%s WHERE thread_id=%s AND question_id=%s",
+                    (due + .125, *key))
+    request(owner, "POST", "/quiz/answer", 409, json=loser)
+    with db.cursor() as cur:
+        cur.execute("SELECT COUNT(*) FROM learner_attempts WHERE thread_id=%s AND question_id=%s", key)
+        assert cur.fetchone()[0] == 2  # one seed and one winner
+    fresh = request(owner, "GET", "/api/review/plan", params={"thread_id": thread}).json()[0]
+    assert fresh["due"] == due + .125
+    request(owner, "POST", "/quiz/answer", json={**loser, "expected_due": fresh["due"]})
+    print("PASS durable retry, stale re-due rejection and refreshed fractional snapshot")
 
 
 def exercise(db, owner, other, internal, origin, token, java):
@@ -303,6 +347,7 @@ def exercise(db, owner, other, internal, origin, token, java):
         assert cur.fetchone() == (9, 14)
     remaining = request(owner, "GET", "/api/review/plan", params={"thread_id": review}).json()
     assert [item["id"] for item in remaining] == ["demo-q-02-2"]
+    stale_review(db, owner, review, remaining[0])
     print(
         "PASS plan ownership, exclusions, coverage, hidden answers, five FSRS updates and next batch"
     )

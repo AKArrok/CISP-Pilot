@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · 复习快照并发提交
+
+[失败与复测](docs/engineering-delivery/review-stale-20261223/README.md) · [续接](docs/engineering-delivery/review-stale-20261223/continuation.json)。同一张到期卡、两个不同提交号，原版写入两次。加入线程锁内快照检查后，一次成功、一次 409，同号重试仍可返回回执。普通练习保持原语义。下一步核实归因变化使 FSRS 未推进时的处理。
+
 ## 2026-12-23 · 每天五题的 30 天排程
 
 [三策略交互演示](docs/engineering-delivery/review-horizon-20261223/lab.html) · [报告和复现](docs/engineering-delivery/review-horizon-20261223/README.md) · [续接](docs/engineering-delivery/review-horizon-20261223/continuation.json)。上一版 [cc2805c 验证通过](https://github.com/AKArrok/CISP-Pilot/actions/runs/51261966733)。新增「兼顾多域」，保留最早四题，第五题可在 24 小时时间差内补域。三策略 480 次 MySQL 请求与独立参考相符，960 条固定输入轨迹复现。80% 集中且每天新增 5 题时，轮换平均每天只比最早到期多覆盖 0.383 个域，等待 P95 均值多 3.275 天。兼顾多域的等待 P95 均值多 0.525 天。默认策略未变。下一步验证多设备同时拿到同批题时的重复作答边界，不能把本次单队列模拟当作学习效果。

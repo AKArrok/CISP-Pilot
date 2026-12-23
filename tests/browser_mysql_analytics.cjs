@@ -152,6 +152,23 @@ async function verify({origin, username, password, thread, second, review}) {
     assert.equal(await page.innerText("#review-title"), "本轮完成");
     assert.ok(await page.isEnabled("#review-order"));
     assert.equal(await page.innerText("#review-score"), "已答对 5 题");
+    await page.click("#quiz-next");
+    await page.waitForSelector("#review-steps li[aria-current]");
+    // Send an older timestamp through the real endpoint, then verify clean recovery.
+    await page.route("**/quiz/answer", route => {
+      const data = route.request().postDataJSON();
+      assert.ok(Number.isFinite(data.expected_due));
+      return route.continue({postData: JSON.stringify({...data, expected_due: data.expected_due - 1})});
+    }, {times: 1});
+    const rejected = page.waitForResponse(r => r.url().endsWith("/quiz/answer"));
+    await page.locator("#q-options .option").first().click();
+    assert.equal((await rejected).status(), 409);
+    await page.getByText("复习卡已更新", {exact: false}).waitFor();
+    assert.ok(await page.isHidden("#quiz-question"));
+    assert.ok(await page.isHidden("#q-feedback"));
+    assert.equal(await page.innerText("#review-score"), "");
+    await page.click("#quiz-next");
+    await page.waitForSelector("#review-steps li[aria-current]");
     await select(second);
     assert.ok(await page.isHidden("#review-strip"));
     assert.equal(await page.locator("#review-steps li").count(), 0);

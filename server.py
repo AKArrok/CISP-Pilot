@@ -341,6 +341,7 @@ class QuizNextRequest(BaseModel):
 
 class QuizAnswerRequest(BaseModel):
     question_id: str
+    expected_due: float | None = Field(default=None, allow_inf_nan=False)
     choice: str = Field(min_length=1, max_length=4, pattern=r"^[A-Da-d]+$")
     thread_id: str = Field(min_length=1, max_length=64)
     submission_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
@@ -387,7 +388,7 @@ def quiz_answer(req: QuizAnswerRequest, user: dict = WRITE_DEPENDENCY):
     from storage.submissions import SubmissionConflict
     try:
         return submit_answer(req.question_id, req.choice, req.thread_id,
-                             submission_id=req.submission_id)
+                             submission_id=req.submission_id, expected_due=req.expected_due)
     except SubmissionConflict as e:
         raise HTTPException(status_code=409, detail=str(e)) from e
     except KeyError as e:

@@ -95,7 +95,7 @@ def test_review_requires_enabled_fsrs_and_filters_private_fields(accounts, monke
     monkeypatch.setattr(config, "ENABLE_FSRS_REVIEW", True)
     assert owner.get(path + "&order=typo").status_code == 422
 
-    card = dict(id="card", domain="A", overdueMinutes=0, lapses=1)
+    card = dict(id="card", domain="A", overdueMinutes=0, lapses=1, due=140.25)
 
     def bank_question(self, qid):
         if qid == "missing":

@@ -41,8 +41,8 @@ class ReviewPlannerTest {
         var plan = schedule(List.of(new Card("b","A",20,2), new Card("a","A",20,2),
                 new Card("z","A",20,3), new Card("now","B",140.25,0),
                 new Card("later","C",140.26,0)),140.25, Order.BALANCED);
-        assertEquals(List.of(new Item("z","A",2,3),new Item("now","B",0,0),
-                new Item("a","A",2,2),new Item("b","A",2,2)),plan.items());
+        assertEquals(List.of(new Item("z","A",2,3,20),new Item("now","B",0,0,140.25),
+                new Item("a","A",2,2,20),new Item("b","A",2,2,20)),plan.items());
     }
 
     @Test

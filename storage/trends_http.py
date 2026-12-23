@@ -116,6 +116,7 @@ def trend(
 
 class ReviewItem(BaseModel):
     id: str = Field(min_length=1, max_length=64)
+    due: float = Field(allow_inf_nan=False)
     domain: str = Field(min_length=1, max_length=32)
     overdueMinutes: int = Field(ge=0)
     lapses: int = Field(ge=0)

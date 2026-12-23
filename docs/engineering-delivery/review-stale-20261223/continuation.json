@@ -1,0 +1,28 @@
+{
+  "stage": "review-stale",
+  "baseline": "105b8c527f818fef0f87f669d07e76ca0ac0117f",
+  "baseline_ci": 51263504786,
+  "status": "local_passed",
+  "deployment": "disabled",
+  "report": "README.md",
+  "before": {
+    "status": [
+      200,
+      200
+    ],
+    "reps": 3,
+    "receipts": 2
+  },
+  "after": {
+    "status": [
+      200,
+      409
+    ],
+    "reps": 2,
+    "receipts": 1
+  },
+  "java_tests": 8,
+  "python_focus": 14,
+  "cost_cny": 0,
+  "next": "Verify CI, then check reviews with changed attribution."
+}

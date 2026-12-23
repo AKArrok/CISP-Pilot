@@ -1222,6 +1222,8 @@ async function choose(letter, el) {
     submission.payload ||= {
       question_id: question.id, choice: letter, thread_id: threadId,
       submission_id: submission.id,
+      ...(reviewBatch?.waiting && reviewBatch.cards[reviewBatch.results.length] === question
+        ? {expected_due: question.due} : {}),
     };
   }
   answered = true;
@@ -1236,6 +1238,17 @@ async function choose(letter, el) {
       body: JSON.stringify(submission.payload),
       ...(isDiagnostic ? { signal: diagnosticController.signal } : {}),
     });
+    if (resp.status === 409 && !isDiagnostic && submission.payload.expected_due != null) {
+      if (epoch !== sessionEpoch || currentQuestion !== question || quizSubmission !== submission) return;
+      currentQuestion = null;
+      quizSubmission = null;
+      resetReview(true);
+      $("quiz-question").classList.add("hidden");
+      $("q-feedback").classList.add("hidden");
+      $("review-note").textContent = "复习卡已更新，本次未重复计分。请重新检查到期题。";
+      $("quiz-next").textContent = "重新检查";
+      return;
+    }
     if (!resp.ok) throw new Error((await resp.json()).detail || resp.statusText);
     const payload = await resp.json();
     if (epoch !== sessionEpoch || currentQuestion !== question || diagnosticMode !== isDiagnostic

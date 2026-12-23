@@ -23,7 +23,7 @@ class ReviewPlanner {
     static final int BATCH_SIZE = 5;
     enum Order { BALANCED, OLDEST, MIXED }
     record Card(String id, String domain, double due, int lapses) {}
-    record Item(String id, String domain, long overdueMinutes, int lapses) {}
+    record Item(String id, String domain, long overdueMinutes, int lapses, double due) {}
     record Plan(List<Item> items) {}
 
     private final NamedParameterJdbcTemplate jdbc;
@@ -86,7 +86,8 @@ class ReviewPlanner {
             if (heads.isEmpty()) break;
             heads.sort(priority);
             for (Card card : heads) {
-                result.add(new Item(card.id(), card.domain(), (long) ((now - card.due()) / 60), card.lapses()));
+                result.add(new Item(card.id(), card.domain(), (long) ((now - card.due()) / 60),
+                        card.lapses(), card.due()));
                 if (result.size() == BATCH_SIZE) return new Plan(List.copyOf(result));
             }
         }

@@ -111,12 +111,13 @@ def _last_wrong_choice(thread_id: str, question_id: str) -> str | None:
 def submit_answer(
     question_id: str, choice: str, thread_id: str = "default",
     submission_id: str | None = None,
+    *, expected_due: float | None = None,
 ) -> dict:
     """Commit one practice and its receipt; internal callers may omit the key."""
     from quiz.grader import related_chunks, validate_choice
     from quiz.store import stats_cache_key
     from storage import cache, db
-    from storage.models import AnswerSubmission
+    from storage.models import AnswerSubmission, LearnerReviewCard
     from storage.submissions import SubmissionConflict, answer_transaction
 
     choice = validate_choice(choice)
@@ -144,6 +145,11 @@ def submit_answer(
                     raise SubmissionConflict("submission_id was already used for another answer")
                 response = json.loads(receipt.result_json)
             else:
+                # Check the snapshot under the thread lock, after durable retry lookup.
+                if expected_due is not None:
+                    card = session.get(LearnerReviewCard, (thread_id, question_id))
+                    if card is None or card.due != expected_due or card.due > time.time():
+                        raise SubmissionConflict("复习卡已更新，请重新获取到期题。")
                 response = _apply_answer(
                     question_id, choice, thread_id, session, question=question, related=related,
                 )
