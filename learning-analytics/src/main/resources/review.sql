@@ -9,12 +9,9 @@ WITH owned AS (
                ORDER BY c.due, c.lapses DESC, CAST(c.question_id AS BINARY)
            ) AS position_in_domain
     FROM owned t
-    JOIN learner_review_cards c
+    JOIN review_eligible_cards c
       ON c.thread_id = :thread AND CAST(c.thread_id AS BINARY) = CAST(t.id AS BINARY)
-    JOIN questions q
-      ON q.id = c.question_id AND CAST(q.id AS BINARY) = CAST(c.question_id AS BINARY)
-    WHERE c.due <= :now AND c.domain IS NOT NULL AND c.domain <> ''
-      AND q.needs_review = 0 AND (q.dup_of IS NULL OR q.dup_of = '')
+    WHERE c.due <= :now
 )
 SELECT r.question_id, r.domain, r.due, r.lapses
 FROM owned t LEFT JOIN ranked r ON r.position_in_domain <= :batchSize

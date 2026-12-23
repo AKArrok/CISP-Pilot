@@ -1712,9 +1712,23 @@ def pending_calibrations(thread_id: str, limit: int = 20, *, session=None) -> li
 
 
 def calibration_for_question(thread_id: str, question_id: str, *, session=None) -> dict | None:
-    for row in pending_calibrations(thread_id, limit=100, session=session):
-        if any(item.get("question_id") == question_id for item in row["evidence"]):
-            return row
+    # A displayed question can belong to a hypothesis outside the first queue page.
+    h = CalibrationHypothesis
+    stmt = (
+        select(h)
+        .where(h.thread_id == thread_id, h.status == "pending")
+        .order_by(h.created_at, h.id)
+    )
+    with db.session_scope(session) as s:
+        if s.get_bind().dialect.name == "mysql":
+            evidence = func.if_(func.json_valid(h.evidence_json), h.evidence_json, "[]")
+            match = func.json_contains(evidence, func.json_object("question_id", question_id))
+            row = s.scalar(stmt.where(match == 1).limit(1))
+            return _calibration_dict(row, session=s) if row is not None else None
+        for row in s.scalars(stmt.execution_options(yield_per=50)):
+            items = _loads_json(row.evidence_json, [])
+            if any(item.get("question_id") == question_id for item in items):
+                return _calibration_dict(row, session=s)
     return None
 
 

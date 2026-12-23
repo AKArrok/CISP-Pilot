@@ -56,6 +56,12 @@ def fixtures(cur, now):
         ],
     )
     cur.executemany(
+        """INSERT INTO question_attributions
+        (question_id,attribution_status,agreement_count,evidence_json,reason,classifier_version,created_at,updated_at)
+        VALUES (%s,'confirmed',1,'{}','','fixture',%s,%s)""",
+        [(qid, now, now) for qid in questions],
+    )
+    cur.executemany(
         """INSERT INTO learner_review_cards
         (thread_id,question_id,domain,due,lapses,state,stability,difficulty,reps)
         VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
@@ -143,6 +149,37 @@ def compare(internal, token, queues):
     return by_case
 
 
+def verify_eligibility(cur, internal, token, cards):
+    # Use the single-domain queue after comparison. Removing five eligible rows
+    # must pull in the next five, not leave the page empty after window ranking.
+    def ids():
+        response = request(
+            internal, "GET", "/internal/review", params={"thread": "one-0"},
+            headers={"X-Owner-Id": "review-owner", "X-Analytics-Key": token},
+        )
+        return [item["id"] for item in response.json()["items"]]
+
+    expected = [row[2] for row in cards[:10]]
+    assert ids() == expected[:5]
+    cur.executemany("DELETE FROM question_attributions WHERE question_id=%s",
+                    [(qid,) for qid in expected[:5]])
+    assert ids() == expected[5:10]
+    cur.executemany(
+        """INSERT INTO knowledge_points
+           (id,domain,name,evidence_count,question_count,status)
+           VALUES (%s,'d-0','test',1,1,'active')""", [("kp-a",), ("kp-b",)]
+    )
+    cur.executemany(
+        """INSERT INTO question_knowledge_points
+           (question_id,knowledge_point_id,confidence,is_primary,tag_source)
+           VALUES (%s,%s,1,1,%s)""",
+        [(expected[0], "kp-a", "heuristic"), (expected[1], "kp-a", "manual"),
+         (expected[1], "kp-b", "manual"), (expected[2], "kp-a", "manual")],
+    )
+    assert ids() == [expected[2], *expected[5:9]]
+    print("PASS pre-window refill, missing attribution, heuristic, ambiguous and single manual tag")
+
+
 def measure(cur, thread, now):
     stmt = re.sub(r":(\w+)", r"%(\1)s", SQL.read_text("utf8"))
     params = dict(thread=thread, owner="review-owner", now=now, batchSize=5)
@@ -179,6 +216,7 @@ def experiment(out, db, owner, other, internal, origin, token, java):
         for name, metrics in result["VISIBLE"].items():
             assert metrics["digest"] == result["INVISIBLE"][name]["digest"]
         result["cases"] = compare(internal, token, queues)
+        verify_eligibility(cur, internal, token, queues["one-0"])
     json.dump(result, out, indent=2)
     out.write("\n")
 

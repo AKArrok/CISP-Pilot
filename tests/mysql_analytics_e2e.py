@@ -41,11 +41,11 @@ def reader(db, work, number, password, review=False):
             for statement in (MODULE / "mysql/002_due_window.sql").read_text("utf8").split(";"):
                 if statement.strip():
                     cur.execute(statement)
+            cur.execute((MODULE / "mysql/003_review_eligibility.sql").read_text("utf8"))
         cur.execute("CREATE USER 'trend_reader'@'127.0.0.1' IDENTIFIED BY %s", (password,))
         extra_grants = (
             [
-                ("learner_review_cards", "thread_id,question_id,domain,due,lapses"),
-                ("questions", "id,needs_review,dup_of"),
+                ("review_eligible_cards", "thread_id,question_id,domain,due,lapses"),
             ]
             if review
             else []
@@ -78,6 +78,9 @@ def reader(db, work, number, password, review=False):
             "SELECT choice FROM learner_attempts LIMIT 0",
             "SELECT answer FROM questions LIMIT 0",
             "SELECT stem FROM questions LIMIT 0",
+            "SELECT due FROM learner_review_cards LIMIT 0",
+            "SELECT evidence_json FROM calibration_hypotheses LIMIT 0",
+            "SELECT reason FROM question_attribution_corrections LIMIT 0",
             "UPDATE learner_attempts SET correct=0 WHERE 1=0",
         ]:
             try:
@@ -283,6 +286,80 @@ def stale_review(db, owner, thread, item):
     print("PASS durable retry, stale re-due rejection and refreshed fractional snapshot")
 
 
+def attribution_change(db, owner, thread, other_thread):
+    key = (thread, "demo-q-02-2")
+    endpoint = "/api/review/plan"
+
+    def plan():
+        return request(owner, "GET", endpoint, params={"thread_id": thread}).json()
+
+    def counts():
+        with db.cursor() as cur:
+            values = []
+            for table in ("learner_attempts", "answer_submissions", "learner_review_cards"):
+                field = "reps" if table == "learner_review_cards" else "COUNT(*)"
+                cur.execute(f"SELECT {field} FROM {table} WHERE thread_id=%s AND question_id=%s", key)
+                values.append(cur.fetchone()[0])
+            return values
+
+    with db.cursor() as cur:
+        cur.execute("UPDATE learner_review_cards SET due=%s WHERE thread_id=%s AND question_id=%s",
+                    (int(time.time()) - 3600 + .125, *key))
+    card = plan()[0]
+    assert card["id"] == key[1]
+    payload = dict(thread_id=thread, question_id=card["id"], choice="A", expected_due=card["due"])
+    with db.cursor() as cur:
+        cur.execute("UPDATE question_attributions SET attribution_status='probable' "
+                    "WHERE question_id=%s AND attribution_status='confirmed'", (key[1],))
+        assert cur.rowcount == 1
+    before = counts()
+    statuses = []
+    for i, choice in enumerate("AABB"):
+        body = {**payload, "choice": choice, "submission_id": f"drift-{i}"}
+        res = owner.post("/quiz/answer", json=body)
+        statuses.append(res.status_code)
+        if res.status_code == 422:
+            print("Unexpected drift response", res.json().get("detail"))
+    after, remaining = counts(), plan()
+    print("Attribution drift", statuses, before, after, "queued", len(remaining))
+    assert statuses == [409] * 4 and before == after and not remaining
+
+    with db.cursor() as cur:
+        # Only a correction from this thread can overrule an unconfirmed snapshot.
+        correction = """INSERT INTO question_attribution_corrections
+            (thread_id,question_id,corrected_point_id,corrected_domain,previous_status,reason,
+             replayed_attempts,retracted_calibrations,created_at)
+            VALUES (%s,%s,'fixture-point',%s,'probable','',0,0,1)"""
+        cur.execute(correction, (other_thread, key[1], card["domain"]))
+        assert not plan()
+        cur.execute(correction, (*key, card["domain"]))
+        assert plan()[0]["id"] == key[1]
+
+        # A calibration can be added after the plan was already shown.
+        cur.executemany(
+            """INSERT INTO calibration_hypotheses
+            (thread_id,knowledge_point_id,trigger_question_id,trigger_correct,status,evidence_json,
+             calibration_reason,presentation_count,created_at,updated_at)
+            VALUES (%s,%s,'trigger',0,'pending',%s,'',1,%s,%s)""",
+            [(thread, f"test-{i}", json.dumps([{"question_id": key[1] if i == 100 else "other",
+                                               "correct": None}]), i, i) for i in range(101)],
+        )
+        assert not plan()
+        pending = owner.post("/quiz/answer", json=dict(**payload, submission_id="pending"))
+        print("Calibration 101", pending.status_code, counts())
+        assert pending.status_code == 409 and counts() == before
+        cur.execute("UPDATE calibration_hypotheses SET status='resolved' WHERE thread_id=%s",
+                    (thread,))
+        assert plan()[0]["id"] == key[1]
+        cur.execute("UPDATE question_attributions SET attribution_status='confirmed' "
+                    "WHERE question_id=%s", (key[1],))
+    accepted = dict(**payload, submission_id="after-calibration")
+    receipt = request(owner, "POST", "/quiz/answer", json=accepted).json()
+    assert request(owner, "POST", "/quiz/answer", json=accepted).json() == receipt
+    assert counts() == [n + 1 for n in before]
+    print("PASS correction scope, calibration release and durable retry")
+
+
 def exercise(db, owner, other, internal, origin, token, java):
     creds = dict(username="demo-" + secrets.token_hex(6), password=secrets.token_urlsafe(24))
     users = []
@@ -348,6 +425,7 @@ def exercise(db, owner, other, internal, origin, token, java):
     remaining = request(owner, "GET", "/api/review/plan", params={"thread_id": review}).json()
     assert [item["id"] for item in remaining] == ["demo-q-02-2"]
     stale_review(db, owner, review, remaining[0])
+    attribution_change(db, owner, review, second)
     print(
         "PASS plan ownership, exclusions, coverage, hidden answers, five FSRS updates and next batch"
     )

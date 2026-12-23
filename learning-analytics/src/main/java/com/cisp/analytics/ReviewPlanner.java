@@ -43,7 +43,7 @@ class ReviewPlanner {
     void verifyDatabase() {
         if (!enabled) return;
         Integer type = jdbc.getJdbcTemplate().query(
-                "SELECT due FROM learner_review_cards WHERE 1 = 0",
+                "SELECT due FROM review_eligible_cards WHERE 1 = 0",
                 rs -> { return rs.getMetaData().getColumnType(1); });
         if (type == null || type != Types.DOUBLE) {
             throw new IllegalStateException("Expected DOUBLE for learner_review_cards.due");

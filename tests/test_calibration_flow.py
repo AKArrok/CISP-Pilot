@@ -32,6 +32,21 @@ def calibration_store(tmp_path, monkeypatch):
     engine.dispose()
 
 
+def test_calibration_lookup_finds_first_match_beyond_queue_page(calibration_store):
+    with db.session() as session:
+        for i in range(102):
+            session.add(CalibrationHypothesis(
+                thread_id="owner", knowledge_point_id=f"point-{i}", trigger_question_id="trigger",
+                trigger_correct=False, created_at=min(i, 100), updated_at=i,
+                evidence_json='[{"question_id":"target"}]' if i >= 100 else '[]',
+            ))
+        session.commit()
+    match = repos.calibration_for_question("owner", "target")
+    assert match["knowledge_point_id"] == "point-100"
+    assert repos.calibration_for_question("other", "target") is None
+    assert repos.calibration_for_question("owner", "missing") is None
+
+
 def _add_point(point_id: str, domain: str = "信息安全管理") -> None:
     with db.session() as session:
         session.add(KnowledgePoint(

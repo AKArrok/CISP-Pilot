@@ -117,7 +117,7 @@ def submit_answer(
     from quiz.grader import related_chunks, validate_choice
     from quiz.store import stats_cache_key
     from storage import cache, db
-    from storage.models import AnswerSubmission, LearnerReviewCard
+    from storage.models import AnswerSubmission, LearnerReviewCard, QuestionAttribution
     from storage.submissions import SubmissionConflict, answer_transaction
 
     choice = validate_choice(choice)
@@ -139,6 +139,10 @@ def submit_answer(
         # a write lock; a concurrent receipt is checked again before any write.
         related = related_chunks(question)
         with answer_transaction(thread_id) as session:
+            if expected_due is not None:
+                # The thread lock serializes learner updates, but the base attribution
+                # is shared across threads. Lock it before the first snapshot read.
+                session.get(QuestionAttribution, question_id, with_for_update={"read": True})
             receipt = session.get(AnswerSubmission, (thread_id, submission_id))
             if receipt is not None:
                 if receipt.question_id != question_id or receipt.choice != choice:
@@ -152,6 +156,7 @@ def submit_answer(
                         raise SubmissionConflict("复习卡已更新，请重新获取到期题。")
                 response = _apply_answer(
                     question_id, choice, thread_id, session, question=question, related=related,
+                    require_review=expected_due is not None,
                 )
                 session.add(AnswerSubmission(
                     thread_id=thread_id, submission_id=submission_id,
@@ -168,6 +173,7 @@ def submit_answer(
 
 def _apply_answer(
     question_id: str, choice: str, thread_id: str, session, *, question: dict, related: list,
+    require_review: bool,
 ) -> dict:
     """作答判分。真题从内存题库取，AI 题从 SQLite 取。"""
     from storage import repos
@@ -184,6 +190,9 @@ def _apply_answer(
     )
     # 校准题本身的标签已 confirmed，但证据在假设解决前暂存，避免一题改变画像。
     profile_applied = attribution_status == "confirmed" and calibration_hypothesis is None
+    if require_review and not profile_applied:
+        from storage.submissions import SubmissionConflict
+        raise SubmissionConflict("题目归因已改变，请重新获取到期题。")
     result = grade(
         question, choice, include_related=False, thread_id=thread_id, profile_domain=profile_domain,
         attribution_status=attribution_status,

@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-23 · 排程和作答共享归因条件
+
+[报告](docs/engineering-delivery/review-eligibility-20261223/README.md) · [续接](docs/engineering-delivery/review-eligibility-20261223/continuation.json)。提前排除未确认与待校准题，线程写锁下复查，旧页面四次提交均返回 409，不再产生额外回执。第 101 个校准任务已覆盖。下一步测量待校准证据量上升时查询开销，保留三种策略和旧标签回归。
+
 ## 2026-12-23 · 复习快照并发提交
 
 [失败与复测](docs/engineering-delivery/review-stale-20261223/README.md) · [续接](docs/engineering-delivery/review-stale-20261223/continuation.json)。同一张到期卡、两个不同提交号，原版写入两次。加入线程锁内快照检查后，一次成功、一次 409，同号重试仍可返回回执。普通练习保持原语义。下一步核实归因变化使 FSRS 未推进时的处理。

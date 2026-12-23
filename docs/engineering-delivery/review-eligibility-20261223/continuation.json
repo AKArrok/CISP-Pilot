@@ -1,0 +1,30 @@
+{
+  "stage": "review-eligibility-20261223",
+  "baseline": "69e94ceedaabdea1975714beb80762a130730972",
+  "status": "local_passed",
+  "deployment": "disabled",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "cost_cny": 0,
+  "model_calls": 0,
+  "before": [
+    422,
+    422,
+    200,
+    200
+  ],
+  "after": [
+    409,
+    409,
+    409,
+    409
+  ],
+  "calibration_101": [
+    200,
+    409
+  ],
+  "java_tests": 8,
+  "python_tests": 64,
+  "policy": "policy.json",
+  "next": "Check CI. Measure pending JSON lookup scaling."
+}
