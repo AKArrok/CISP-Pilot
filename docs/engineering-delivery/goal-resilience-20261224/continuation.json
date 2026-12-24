@@ -1,0 +1,22 @@
+{
+  "stage": "goal-resilience",
+  "baseline": "25ab60cdfee6594cb921f564b8ccef20022bd7ed",
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "status": "local_passed",
+  "failed": [
+    "baseline.json",
+    "baseline-waits.json",
+    "admission.json"
+  ],
+  "passed": [
+    "bounded.json",
+    "repeat.json"
+  ],
+  "java_tests": 17,
+  "python_tests": 28,
+  "model_calls": 0,
+  "cost_cny": 0,
+  "deployment": "disabled",
+  "next": "Verify CI and exercise crash recovery on a disposable MySQL process."
+}

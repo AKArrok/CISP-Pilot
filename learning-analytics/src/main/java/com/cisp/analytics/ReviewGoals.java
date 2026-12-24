@@ -42,6 +42,11 @@ class ReviewGoals {
     static class Conflict extends RuntimeException {}
     static class NotOwned extends RuntimeException {}
 
+    record PoolStatus(int limit, int active, int idle, int waitingForConnection,
+                      int queued, long rejectedReads, long rejectedWrites) {}
+
+    private static final int POOL_SIZE = 2;
+    private final GoalAdmission admission = new GoalAdmission(POOL_SIZE, 300);
     private final HikariDataSource pool;
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transaction;
@@ -60,7 +65,9 @@ class ReviewGoals {
         config.setJdbcUrl(url);
         config.setUsername(writer);
         config.setPassword(password);
-        config.setMaximumPoolSize(2);
+        config.setMaximumPoolSize(POOL_SIZE);
+        // Bound server-side waits even if a JDBC socket is closed during the statement.
+        config.setConnectionInitSql("SET SESSION innodb_lock_wait_timeout=1, SESSION lock_wait_timeout=1");
         config.setMinimumIdle(0);
         config.setConnectionTimeout(1000);
         config.addDataSourceProperty("connectTimeout", 1000);
@@ -80,7 +87,18 @@ class ReviewGoals {
         pool.close();
     }
 
+    PoolStatus poolStatus() {
+        var stats = pool.getHikariPoolMXBean();
+        return new PoolStatus(POOL_SIZE, stats.getActiveConnections(), stats.getIdleConnections(),
+                stats.getThreadsAwaitingConnection(), admission.queued(),
+                admission.readRejections(), admission.writeRejections());
+    }
+
     Goal current(String owner, String thread) {
+        return admission.read(() -> latest(owner, thread));
+    }
+
+    private Goal latest(String owner, String thread) {
         var rows = read(owner, thread, FIRST, 1);
         if (rows.isEmpty()) return new Goal(0, 0);
         var latest = rows.getFirst();
@@ -88,7 +106,7 @@ class ReviewGoals {
     }
 
     History history(String owner, String thread, long before) {
-        return page(read(owner, thread, before, PAGE_SIZE + 1));
+        return admission.read(() -> page(read(owner, thread, before, PAGE_SIZE + 1)));
     }
 
     static History page(List<Revision> rows) {
@@ -111,12 +129,16 @@ class ReviewGoals {
 
     Goal save(String owner, String thread, Change change) {
         if (!change.valid()) throw new IllegalArgumentException("Invalid goal");
+        return admission.write(() -> persist(owner, thread, change));
+    }
+
+    private Goal persist(String owner, String thread, Change change) {
         try {
             return transaction.execute(status -> {
                 lockOwner(owner, thread);
                 // At READ COMMITTED the receipt must be read after the version:
                 // an identical writer may have committed between the two reads.
-                int latest = current(owner, thread).version();
+                int latest = latest(owner, thread).version();
                 var existing = receipt(thread, change);
                 if (existing.isPresent()) return existing.get();
                 if (latest != change.expectedVersion()) throw new Conflict();

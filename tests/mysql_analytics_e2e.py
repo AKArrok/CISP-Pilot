@@ -501,7 +501,7 @@ def exercise(db, owner, other, internal, origin, token, java):
     return users[0], fresh, original
 
 
-def run(work, db, settings, number, check=exercise, *, review=False):
+def run(work, db, settings, number, check=exercise, *, review=False, with_goals=False):
     python = [sys.executable, "-B"]
     java_port, web_port = port(), port()
     origin = f"http://127.0.0.1:{web_port}"
@@ -537,7 +537,7 @@ def run(work, db, settings, number, check=exercise, *, review=False):
     migrate(app_env, "d5e6f7a8b9c0")
     subprocess.run([*python, "scripts/import_to_db.py"], cwd=app, env=app_env, check=True)
     password = secrets.token_hex(24)
-    goals = check is exercise and review
+    goals = review and (check is exercise or with_goals)
     goal_password = secrets.token_hex(24)
     if goals:
         provision(db, work, number, goal_password)
@@ -633,7 +633,7 @@ def run(work, db, settings, number, check=exercise, *, review=False):
         internal = connect_java(java_port, java)
         token = shared["ANALYTICS_TOKEN"]
         context = check(db, owner, other, internal, origin, token, java)
-        if goals:
+        if goals and check is exercise:
             # The original service has exited. New instances share only the database.
             one = launch_java(java_port)
             second_port = port()

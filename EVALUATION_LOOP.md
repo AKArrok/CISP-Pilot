@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-24 · 慢写入隔离与恢复
+
+- **目标池饱和**。[报告](docs/engineering-delivery/goal-resilience-20261224/README.md) · [续接](docs/engineering-delivery/goal-resilience-20261224/continuation.json)。公开入口保留读取名额，Java 对目标事务限流，MySQL 目标连接限制锁等待。两轮测试中趋势、计划、预估从三个 503 恢复为三个 200。超时和强制断连后没有残留版本，原提交可安全重放。下一步在独立临时库模拟进程崩溃，核对已提交与未提交数据、不可用响应、连接重建及应用无需重启。
+
 ## 2026-12-23 · Java 与 MySQL
 
 - **目标保存的行锁隔离**。[报告](docs/engineering-delivery/goal-contention-20261223/README.md) · [续接](docs/engineering-delivery/goal-contention-20261223/continuation.json)。独占单个线程时，另一个用户保存从 503 变为 200。12 路并发与逐个回放只提交预期的八个版本。两个新 JVM 在重启后重放一致。[交互演示](docs/engineering-delivery/goal-contention-20261223/demo.html)。下一步验证目标插入变慢时趋势读取是否可用，核对回执、超时、降级和恢复。

@@ -114,6 +114,9 @@ jobs:
           mysqld --version
           python -B -m tests.mysql_analytics_e2e
 
+      - name: Verify slow goal inserts, pool isolation and connection recovery
+        run: python -B -m tests.mysql_goal_resilience --output "${{ runner.temp }}/goal-resilience.json"
+
       - name: MySQL concurrent replay and transaction rollback
         run: python -B -m tests.mysql_analytics_mix --output "${{ runner.temp }}/mysql-mix.jsonl"
 

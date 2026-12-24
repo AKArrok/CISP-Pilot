@@ -1,0 +1,128 @@
+{
+  "sha256": {
+    "mysql_goal_resilience.py": "3c49827577a8b1948552d02572965cf76556da4d0391c78bf5a859a3b0a09e9b",
+    "learning-analytics-1.0.0.jar": "c422bbd9e213b9bd99bfb3a0f8626ef80d15d2564a07542a185b6730d5a47fb2",
+    "trends_http.py": "6710fe6ccdd075d43085b53a682af183f64c179d6512526f81c74fc70402603f"
+  },
+  "mysql": "8.0.44",
+  "release": {
+    "before": null,
+    "waiters": 2,
+    "during": null,
+    "trend": {
+      "status": 503,
+      "ms": 15.0,
+      "matched": false
+    },
+    "plan": {
+      "status": 503,
+      "ms": 15.0,
+      "matched": false
+    },
+    "outlook": {
+      "status": 503,
+      "ms": 15.0,
+      "matched": false
+    },
+    "history": {
+      "status": 503,
+      "ms": 15.0
+    },
+    "java_history": {
+      "status": 503,
+      "ms": 1015.0
+    },
+    "java_save": {
+      "status": 503,
+      "ms": 1015.0
+    },
+    "java_outlook": {
+      "status": 200,
+      "ms": 1015.0,
+      "degraded": true
+    },
+    "overflow": [
+      {
+        "status": 503,
+        "ms": 1063.0
+      },
+      {
+        "status": 503,
+        "ms": 63.0
+      },
+      {
+        "status": 503,
+        "ms": 47.0
+      },
+      {
+        "status": 503,
+        "ms": 63.0
+      },
+      {
+        "status": 503,
+        "ms": 63.0
+      },
+      {
+        "status": 503,
+        "ms": 1047.0
+      },
+      {
+        "status": 503,
+        "ms": 47.0
+      },
+      {
+        "status": 503,
+        "ms": 47.0
+      },
+      {
+        "status": 503,
+        "ms": 47.0
+      },
+      {
+        "status": 503,
+        "ms": 47.0
+      }
+    ],
+    "still_waiting": 2,
+    "initial": [
+      {
+        "status": 200,
+        "ms": 1172.0
+      },
+      {
+        "status": 200,
+        "ms": 1172.0
+      }
+    ],
+    "committed": [
+      [
+        1,
+        5,
+        "hold-0"
+      ],
+      [
+        1,
+        6,
+        "hold-1"
+      ]
+    ],
+    "recovered": [
+      [
+        1,
+        5,
+        "hold-0"
+      ],
+      [
+        1,
+        6,
+        "hold-1"
+      ]
+    ],
+    "after": null
+  },
+  "timeout": {
+    "before": null,
+    "waiters": 2,
+    "during": null
+  }
+}

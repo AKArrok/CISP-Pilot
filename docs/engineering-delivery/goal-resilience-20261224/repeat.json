@@ -1,0 +1,274 @@
+{
+  "sha256": {
+    "mysql_goal_resilience.py": "9f17dd7d55616810b187c3681e413e6ca0520de5b59a4080fb9f434160452c0e",
+    "learning-analytics-1.0.0.jar": "631e19223f75d912430aca7c7a816a2240a8da9c520d8e9623bdb9ed0f90034f",
+    "trends_http.py": "e99aec6399c156c39aaf5066d1c6a522c032fd3fd8477e37000297a69f9ffee6"
+  },
+  "mysql": "8.0.44",
+  "release": {
+    "before": {
+      "limit": 2,
+      "active": 0,
+      "idle": 1,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 0
+    },
+    "waiters": 2,
+    "during": {
+      "limit": 2,
+      "active": 2,
+      "idle": 0,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 0
+    },
+    "trend": {
+      "status": 200,
+      "ms": 31.084,
+      "matched": true
+    },
+    "plan": {
+      "status": 200,
+      "ms": 27.213,
+      "matched": true
+    },
+    "outlook": {
+      "status": 200,
+      "ms": 32.195,
+      "matched": true
+    },
+    "history": {
+      "status": 503,
+      "ms": 19.919,
+      "retry_after": "1"
+    },
+    "java_history": {
+      "status": 503,
+      "ms": 7.879,
+      "retry_after": "1"
+    },
+    "java_save": {
+      "status": 503,
+      "ms": 316.233,
+      "retry_after": "1"
+    },
+    "java_outlook": {
+      "status": 200,
+      "ms": 16.246,
+      "degraded": true
+    },
+    "overflow": [
+      {
+        "status": 503,
+        "ms": 26.19,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 79.798,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 108.867,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 65.295,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 68.493,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 94.361,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 101.829,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 90.043,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 93.257,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 95.635,
+        "retry_after": "1"
+      }
+    ],
+    "still_waiting": 2,
+    "initial": [
+      {
+        "status": 200,
+        "ms": 549.62
+      },
+      {
+        "status": 200,
+        "ms": 540.149
+      }
+    ],
+    "committed": [
+      [
+        1,
+        5,
+        "hold-0"
+      ],
+      [
+        1,
+        6,
+        "hold-1"
+      ]
+    ],
+    "recovered": [
+      [
+        1,
+        5,
+        "hold-0"
+      ],
+      [
+        1,
+        6,
+        "hold-1"
+      ]
+    ],
+    "after": {
+      "limit": 2,
+      "active": 0,
+      "idle": 2,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 3,
+      "rejectedWrites": 1
+    }
+  },
+  "timeout": {
+    "before": {
+      "limit": 2,
+      "active": 0,
+      "idle": 2,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 3,
+      "rejectedWrites": 1
+    },
+    "waiters": 2,
+    "during": {
+      "limit": 2,
+      "active": 2,
+      "idle": 0,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 3,
+      "rejectedWrites": 1
+    },
+    "initial": [
+      {
+        "status": 503,
+        "ms": 1603.007,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 1602.711,
+        "retry_after": "1"
+      }
+    ],
+    "waiters_at_reply": 0,
+    "waiters_at_deadline": 0,
+    "committed": [],
+    "recovered": [
+      [
+        1,
+        5,
+        "hold-0"
+      ],
+      [
+        1,
+        6,
+        "hold-1"
+      ]
+    ],
+    "after": {
+      "limit": 2,
+      "active": 0,
+      "idle": 2,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 3,
+      "rejectedWrites": 1
+    }
+  },
+  "disconnect": {
+    "before": {
+      "limit": 2,
+      "active": 0,
+      "idle": 2,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 3,
+      "rejectedWrites": 1
+    },
+    "waiters": 2,
+    "during": {
+      "limit": 2,
+      "active": 2,
+      "idle": 0,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 3,
+      "rejectedWrites": 1
+    },
+    "initial": [
+      {
+        "status": 503,
+        "ms": 61.569,
+        "retry_after": "1"
+      },
+      {
+        "status": 503,
+        "ms": 57.958,
+        "retry_after": "1"
+      }
+    ],
+    "waiters_at_reply": 0,
+    "waiters_at_deadline": 0,
+    "committed": [],
+    "recovered": [
+      [
+        1,
+        5,
+        "hold-0"
+      ],
+      [
+        1,
+        6,
+        "hold-1"
+      ]
+    ],
+    "after": {
+      "limit": 2,
+      "active": 0,
+      "idle": 1,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 3,
+      "rejectedWrites": 1
+    }
+  }
+}

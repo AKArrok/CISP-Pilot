@@ -18,6 +18,8 @@
 
 ## Java 排程与 MySQL 到期复习
 
+[慢写入隔离与故障恢复](docs/engineering-delivery/goal-resilience-20261224/README.md)。通过 MySQL 锁等待和 HikariCP 连接计数验证两条写连接满载。限制目标请求并为普通读取保留容量后，另一用户的趋势、复习计划与预估在两轮隔离实验中均可用。测试同时校验超时、强制断连与原提交重放。
+
 [下载后离线体验三个实验](docs/engineering-delivery/goal-contention-20261223/demo.html) · [并发写入与重启记录](docs/engineering-delivery/goal-contention-20261223/README.md)。用两个新 JVM 重放旧回执，交叉验证同号幂等与异号冲突。通过 MySQL 行锁复现单用户占满两条连接，再用 `FOR SHARE NOWAIT` 让忙碌请求及时返回 503，另一用户在锁释放前保存成功。
 
 [查看历史与恢复旧目标](docs/engineering-delivery/goal-history-20261223/history-390.png) · [游标翻页实验与失败分析](docs/engineering-delivery/goal-history-20261223/README.md)。恢复会追加一个版本。翻页中途有新提交时，按最后一个版本号继续读取，避免记录重复。2 万条合成记录的深页对照中，主键访问行数从 19,906 降至 6。

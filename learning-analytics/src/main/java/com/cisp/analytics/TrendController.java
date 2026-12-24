@@ -10,6 +10,7 @@ import org.springframework.transaction.TransactionException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -74,6 +75,8 @@ class TrendController {
                 outlook = outlook.withGoal(goals.get().current(owner, thread));
             } catch (ReviewGoals.NotOwned missing) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            } catch (GoalAdmission.Busy busy) {
+                // Saturation is counted at admission. The plan is still useful without a goal.
             } catch (DataAccessException unavailable) {
                 // A missing goal must never be mistaken for a fresh writable version zero.
                 org.slf4j.LoggerFactory.getLogger(TrendController.class)
@@ -96,8 +99,6 @@ class TrendController {
             return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(history);
         } catch (ReviewGoals.NotOwned missing) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        } catch (DataAccessException unavailable) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
         }
     }
 
@@ -116,15 +117,31 @@ class TrendController {
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         } catch (ReviewGoals.NotOwned missing) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        } catch (DataAccessException | TransactionException unavailable) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
+        }
+    }
+
+    @GetMapping("/internal/review/goal/pool")
+    ResponseEntity<ReviewGoals.PoolStatus> goalPool(
+            @RequestHeader(value = "X-Analytics-Key", defaultValue = "") String token) {
+        authorizeService(token);
+        var store = goals.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(store.poolStatus());
+    }
+
+    @ExceptionHandler({DataAccessException.class, TransactionException.class})
+    ResponseEntity<Void> unavailable() {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .cacheControl(CacheControl.noStore()).header("Retry-After", "1").build();
+    }
+
+    private void authorizeService(String token) {
+        if (!MessageDigest.isEqual(key, token.getBytes(StandardCharsets.UTF_8))) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
     }
 
     private void authorize(String token, String thread) {
-        if (!MessageDigest.isEqual(key, token.getBytes(StandardCharsets.UTF_8))) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        }
+        authorizeService(token);
         if (thread.isBlank() || thread.length() > 64) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }

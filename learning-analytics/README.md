@@ -20,7 +20,7 @@ FastAPI  校验连续日期、计数、两组汇总一致性，投影后返回
 
 - 采用固定 UTC+8，包含今天，区间从首日零点起至明天零点前。查询不对 WHERE 中的时间列做日期转换。只统计有域、归因 confirmed、profile_applied=1 的作答，与画像一致。错题次数受练习量影响，不能直接推断掌握度。
 - [一条查询](src/main/resources/trend.sql)用 LEFT JOIN 保留合法空线程。使用线程与所有者的字节比较，避免大小写不敏感排序规则引发误匹配。浏览器无权指定用户 ID。内部服务只绑定本机，禁用请求转发和代理，不传 Cookie。数据库账号限两张表的指定列。
-- FastAPI 每进程最多 4 个在途趋势请求，超限快速返回 503。Java 连接池上限 4、取连接等待上限 1 秒、查询超时 2 秒。故障时可手动重试，主业务可继续。多实例环境需要另行评估总连接数。
+- FastAPI 每进程最多向 Java 转发 4 个在途请求。其中目标保存和历史合计最多 2 个，满时返回 503。普通读取最多额外排队 2 个，等待上限 250 ms。Java 统计池上限 4，目标池另有 2 条连接。多实例需按进程数核算总连接数。
 - SQLite 或未同时配置端口、令牌时隐藏入口。选用同主机部署，独立容器的回环地址无法互通。默认 Python 镜像只包含前端和代理，没有启动 JVM。
 
 Spring 初始化时先验证时间列为 DOUBLE，并以空标识执行实际只读查询以验证授权和连接。未达到条件会阻止统计服务启动，主应用仍可使用。HikariCP 保留 1 个空闲连接，上限仍为 4。旧 MySQL 需在批准的维护窗口升级精度后才能启动该服务。
@@ -51,6 +51,12 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 [ReviewOutlook](src/main/java/com/cisp/analytics/ReviewOutlook.java) 比较从每天开始的剩余需求与可用天数，返回最低日容量和限制日期。每天未使用的额度不能留给以后。用户切换容量直接使用同一份预估。新作答可能改变未来安排。[算法说明、截图和演示](../docs/engineering-delivery/review-outlook-20261223/README.md)。
 
 ## 保存每日目标（独立开关）
+
+### 故障排查
+
+- 内部 `GET /internal/review/goal/pool` 只接受现有服务密钥头 `X-Analytics-Key`，目标未启用返回 404。FastAPI 不代理此路径。采样 Hikari 的 active、idle、waitingForConnection 以及 Java 准入队列 queued。rejectedReads 与 rejectedWrites 是本进程自启动起的准入拒绝次数，未包含 FastAPI 拒绝和执行中的 SQL 错误。采样值独立读取，不能当作同一时间点的原子快照。
+- 目标池满时，预估仍展示试算，goal 为 null，历史读取返回 503。Java 写入最多等待 300 ms 获取准入许可，事务与重复键回执查询共用一次许可。目标连接的 InnoDB 行锁与元数据锁会话等待各为 1 秒，取连接上限 1 秒，驱动读超时 2.5 秒，事务超时 3 秒。各阶段上限不能推导出端到端延迟保证。
+- 遇到 503 先核实当前目标，保留同一提交号和原内容以便手动重试。Retry-After 是建议间隔，服务器不自动重发写入。版本冲突返回 409，需要刷新后确认。[复现实验](../docs/engineering-delivery/goal-resilience-20261224/README.md)。
 
 每次保存以 `FOR SHARE NOWAIT` 校验线程归属。排他锁占用时返回 503，原提交可以使用同一提交号重试。版本或提交内容冲突才返回 409。[两条连接被占满的复现和双 JVM 验证](../docs/engineering-delivery/goal-contention-20261223/README.md)。
 

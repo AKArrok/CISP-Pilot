@@ -1,6 +1,6 @@
-"""Optional read-only Spring analytics. Never forward cookies or accept an owner from the browser."""
+"""Optional Spring analytics and goals. Never forward cookies or accept an owner from the browser."""
 
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from datetime import date, timedelta
 from itertools import pairwise
 from threading import BoundedSemaphore
@@ -17,6 +17,31 @@ from storage.http_auth import USER_DEPENDENCY, WRITE_DEPENDENCY, require_thread
 router = APIRouter()
 # Optional reports should not tie up every synchronous FastAPI worker during an outage.
 _slots = BoundedSemaphore(4)
+# Saves and history share the two-connection goal pool. Keep capacity for independent reads.
+_goal_slots = BoundedSemaphore(2)
+_read_waiters = BoundedSemaphore(2)
+
+
+def _unavailable():
+    return HTTPException(503, "学习服务暂时繁忙，请稍后重试", headers={
+        "Retry-After": "1", "Cache-Control": "no-store",
+    })
+
+
+@contextmanager
+def _reserve(slots, *, allow_read_wait=False):
+    if not slots.acquire(blocking=False):
+        if not allow_read_wait:
+            raise _unavailable()
+        # A single page requests trend, plan and outlook together. Bound both
+        # the number of waiting FastAPI workers and how long they can wait.
+        with _reserve(_read_waiters):
+            if not slots.acquire(timeout=0.25):
+                raise _unavailable()
+    try:
+        yield
+    finally:
+        slots.release()
 
 
 class Day(BaseModel):
@@ -65,9 +90,8 @@ def _fetch(request: Request, response: Response, user: dict, endpoint: str, *, c
     if not enabled() or client is None:
         raise HTTPException(503, "学习趋势未启用")
     response.headers["Cache-Control"] = "no-store"
-    if not _slots.acquire(blocking=False):
-        raise HTTPException(503, "学习趋势繁忙，请稍后重试")
-    try:
+    goal = endpoint in {"review/goal", "review/goal/history"}
+    with (_reserve(_goal_slots) if goal else nullcontext()), _reserve(_slots, allow_read_wait=not goal):
         # Send a standalone request. Client.build_request would merge its cookie jar.
         outbound = httpx.Request(
             "GET" if change is None else "POST",
@@ -76,15 +100,14 @@ def _fetch(request: Request, response: Response, user: dict, endpoint: str, *, c
             json=change,
             headers={"X-Owner-Id": user["id"], "X-Analytics-Key": config.ANALYTICS_TOKEN},
         )
-        result = client.send(outbound)
-        if change is not None and result.status_code == 409:
-            raise HTTPException(409, "目标版本或提交号冲突，请刷新后确认。")
-        result.raise_for_status()
-        return result.content
-    except httpx.HTTPError:
-        raise HTTPException(503, "学习服务暂时不可用") from None
-    finally:
-        _slots.release()
+        try:
+            result = client.send(outbound)
+            if change is not None and result.status_code == 409:
+                raise HTTPException(409, "目标版本或提交号冲突，请刷新后确认。")
+            result.raise_for_status()
+            return result.content
+        except httpx.HTTPError:
+            raise _unavailable() from None
 
 
 @router.get("/api/stats/trend")

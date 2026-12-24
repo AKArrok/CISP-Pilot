@@ -1,8 +1,10 @@
 """Offline contract for the optional analytics boundary."""
 
-from threading import BoundedSemaphore
+from concurrent.futures import ThreadPoolExecutor
+from threading import BoundedSemaphore, Event
 
 import httpx
+import pytest
 
 import config
 from storage import trends_http as api
@@ -150,6 +152,74 @@ def test_goal_auth_csrf_validation_and_receipt_binding(accounts, monkeypatch):
         saved = owner.post(path, json=dict(payload, owner="spoof"))
         assert saved.json() == dict(version=1, capacity=10)
         assert saved.headers["Cache-Control"] == "no-store"
+
+
+def test_read_queue_is_bounded_and_releases_on_timeout(monkeypatch):
+    slots = BoundedSemaphore(1)
+    queue = BoundedSemaphore(1)
+    monkeypatch.setattr(api, "_read_waiters", queue)
+    entered = Event()
+
+    def contend():
+        with api._reserve(slots, allow_read_wait=True):
+            entered.set()
+
+    with slots, queue:
+        with pytest.raises(api.HTTPException) as full:
+            contend()
+        assert full.value.status_code == 503 and not entered.is_set()
+    with slots:
+        with pytest.raises(api.HTTPException) as timed_out:
+            contend()
+        assert timed_out.value.status_code == 503 and not entered.is_set()
+    assert queue.acquire(blocking=False)
+    queue.release()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with slots:
+            future = pool.submit(contend)
+        future.result(timeout=2)
+    assert entered.is_set()
+    assert slots.acquire(blocking=False)
+    slots.release()
+
+
+def test_goal_pressure_preserves_read_slots_and_returns_permits(accounts, monkeypatch):
+    _, (owner, other), (thread, _) = accounts
+    monkeypatch.setattr(api, "enabled", lambda: True)
+    monkeypatch.setattr(api, "review_enabled", lambda: True)
+    monkeypatch.setattr(config, "ANALYTICS_GOALS_ENABLED", True)
+    monkeypatch.setattr(config, "ANALYTICS_PORT", 9071)
+    monkeypatch.setattr(config, "ANALYTICS_TOKEN", "s" * 32)
+    all_slots, goals = BoundedSemaphore(1), BoundedSemaphore(1)
+    monkeypatch.setattr(api, "_slots", all_slots)
+    monkeypatch.setattr(api, "_goal_slots", goals)
+    path = "/api/review/goal"
+    body = dict(thread_id=thread, expectedVersion=0, capacity=10, submissionId="pressure")
+    days = [dict(date=f"2026-12-0{i}", attempts=0, correct=0) for i in range(1, 8)]
+    failures = iter([True, False])
+
+    def send(req):
+        if req.url.path == "/internal/trends":
+            return httpx.Response(200, json=dict(daily=days, domains=[]))
+        assert req.method == "POST"
+        if next(failures):
+            raise httpx.ReadTimeout("internal details")
+        return httpx.Response(200, json=dict(version=1, capacity=10))
+
+    with httpx.Client(transport=httpx.MockTransport(send)) as client:
+        monkeypatch.setitem(owner.app_state, "trend_client", client)
+        with goals:
+            assert other.post(path, json=body).status_code == 404
+            assert owner.get(path + "/history", params={"thread_id": thread}).status_code == 503
+            busy = owner.post(path, json=body)
+            assert busy.status_code == 503 and busy.headers["Retry-After"] == "1"
+            assert busy.headers["Cache-Control"] == "no-store"
+            assert owner.get("/api/stats/trend", params={"thread_id": thread}).status_code == 200
+        with all_slots:
+            assert owner.post(path, json=body).status_code == 503
+        timeout = owner.post(path, json=body)
+        assert timeout.status_code == 503 and "internal" not in timeout.text
+        assert owner.post(path, json=body).json() == dict(version=1, capacity=10)
 
 
 def test_goal_page_rejects_repeats_skips_and_invalid_cursors(accounts, monkeypatch):
