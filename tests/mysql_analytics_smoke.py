@@ -31,16 +31,26 @@ def port():
 
 @contextmanager
 def instance(work):
+    with recovery_instance(work) as (db, env, number, version, _outage):
+        yield db, env, number, version
+
+
+@contextmanager
+def recovery_instance(work):
+    """The outage hook can only stop the subprocess launched in this fresh directory."""
     executable = shutil.which("mysqld")
     if not executable:
         raise RuntimeError("MySQL 8 server binary required")
     data = work / "mysql"
     data.mkdir()
     common = [executable, "--no-defaults", f"--datadir={data}", "--secure-file-priv=NULL"]
+    pid_file = work / "mysql.pid"
+    common.append(f"--pid-file={pid_file}")
     if os.name == "nt":
-        common.append("--console")
+        # Keep the Popen handle on the database, not Windows' separate monitor.
+        common.extend(["--console", "--no-monitor"])
     else:
-        common.extend([f"--socket={work}/test.sock", f"--pid-file={work}/mysql.pid"])
+        common.append(f"--socket={work}/test.sock")
     number = port()
     secret = secrets.token_hex(24)
     with (work / "mysql.log").open("xb") as log:
@@ -49,47 +59,64 @@ def instance(work):
         init.write_text(
             f"ALTER USER 'root'@'localhost' IDENTIFIED BY '{secret}';\n", encoding="ascii"
         )
-        server = subprocess.Popen(
-            [
-                *common,
-                "--bind-address=127.0.0.1",
-                "--mysqlx=OFF",
-                "--skip-log-bin",
-                f"--port={number}",
-                f"--init-file={init}",
-            ],
-            stdout=log,
-            stderr=log,
-        )
+        command = [*common, "--bind-address=127.0.0.1", "--mysqlx=OFF",
+                   "--skip-log-bin", f"--port={number}"]
         db = None
-        try:
+
+        def identify():
+            with db.cursor() as cur:
+                cur.execute("SELECT @@datadir, @@port, VERSION(), @@server_uuid")
+                path, bound_port, version, uuid = cur.fetchone()
+            if (Path(path).resolve() != data.resolve() or bound_port != number
+                    or not version.startswith("8.") or server.poll() is not None):
+                raise RuntimeError("Unexpected database")
+            return version, uuid
+
+        def connect():
+            nonlocal db
             for _ in range(120):
                 if server.poll() is not None:
                     raise RuntimeError("Isolated MySQL startup failed")
-                if (data / "ca.pem").exists():
-                    try:
-                        db = pymysql.connect(
-                            host="127.0.0.1",
-                            port=number,
-                            user="root",
-                            password=secret,
-                            autocommit=True,
-                            ssl_ca=str(data / "ca.pem"),
-                            ssl_verify_cert=True,
-                            ssl_verify_identity=False,
-                            connect_timeout=1,
-                        )
-                        break
-                    except pymysql.OperationalError:
-                        pass
-                time.sleep(0.25)
-            if db is None:
-                raise RuntimeError("Isolated MySQL did not become ready")
+                if db is None:
+                    if not (data / "ca.pem").exists():
+                        time.sleep(.25)
+                        continue
+                    db = pymysql.connect(
+                        host="127.0.0.1", port=number, user="root", password=secret, autocommit=True,
+                        ssl_ca=str(data / "ca.pem"), ssl_verify_cert=True, ssl_verify_identity=False,
+                        connect_timeout=1, defer_connect=True,
+                    )
+                try:
+                    db.connect()
+                    return identify()
+                except pymysql.OperationalError:
+                    if db.open:
+                        db.close()
+                    time.sleep(0.25)
+            raise RuntimeError("Isolated MySQL did not become ready")
+
+        @contextmanager
+        def outage():
+            nonlocal server
+            if identify() != identity or int(pid_file.read_text("ascii").strip()) != server.pid:
+                raise RuntimeError("Cannot verify disposable database")
+            server.kill()
+            server.wait(timeout=10)
+            db.close()
+            try:
+                yield
+            finally:
+                # Keep the same port, data, TLS material and users. Never rerun bootstrap.sql.
+                server = subprocess.Popen(command, stdout=log, stderr=log)
+                if connect() != identity:
+                    raise RuntimeError("Database identity changed after restart")
+                with db.cursor() as cur:
+                    cur.execute("USE analytics_demo")
+
+        server = subprocess.Popen([*command, f"--init-file={init}"], stdout=log, stderr=log)
+        try:
+            identity = connect()
             with db.cursor() as cur:
-                cur.execute("SELECT @@datadir, VERSION()")
-                path, version = cur.fetchone()
-                if Path(path).resolve() != data.resolve() or not version.startswith("8."):
-                    raise RuntimeError("Unexpected database")
                 cur.execute(
                     "CREATE DATABASE analytics_demo CHARACTER SET utf8mb4 COLLATE utf8mb4_bin"
                 )
@@ -101,13 +128,14 @@ def instance(work):
                 PYTHON_DOTENV_DISABLED="1",
                 CISP_DB_PATH=str(work / "unused.db"),
             )
-            yield db, env, number, version
+            yield db, env, number, identity[0], outage
         finally:
-            if db:
+            if db is not None and db.open:
                 try:
+                    identify()
                     with db.cursor() as cur:
                         cur.execute("SHUTDOWN")
-                except pymysql.Error:
+                except (pymysql.Error, RuntimeError):
                     pass
                 db.close()
             try:

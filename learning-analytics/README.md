@@ -54,6 +54,10 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 
 ### 故障排查
 
+如果 MySQL 进程异常退出，先检查应用存活与主库就绪，再用自有测试账号读取趋势、七天预估和目标历史。主库就绪后 Java 连接仍可能正在恢复。原先保存过目标的线程若出现 goal=null，应等待目标可读再确认版本。提交结果未知时，复用原提交号及完整请求，避免改用新号覆盖别处的修改。出现 409 时停止重发，按当前版本重新确认。
+
+[单机中断与恢复实验](../docs/engineering-delivery/mysql-recovery-20261224/README.md) 通过测试脚本自动初始化临时目录。脚本不会接入正在运行的数据库。只在测试进程中使用强制退出，切勿对业务实例执行。
+
 - 内部 `GET /internal/review/goal/pool` 只接受现有服务密钥头 `X-Analytics-Key`，目标未启用返回 404。FastAPI 不代理此路径。采样 Hikari 的 active、idle、waitingForConnection 以及 Java 准入队列 queued。rejectedReads 与 rejectedWrites 是本进程自启动起的准入拒绝次数，未包含 FastAPI 拒绝和执行中的 SQL 错误。采样值独立读取，不能当作同一时间点的原子快照。
 - 目标池满时，预估仍展示试算，goal 为 null，历史读取返回 503。Java 写入最多等待 300 ms 获取准入许可，事务与重复键回执查询共用一次许可。目标连接的 InnoDB 行锁与元数据锁会话等待各为 1 秒，取连接上限 1 秒，驱动读超时 2.5 秒，事务超时 3 秒。各阶段上限不能推导出端到端延迟保证。
 - 遇到 503 先核实当前目标，保留同一提交号和原内容以便手动重试。Retry-After 是建议间隔，服务器不自动重发写入。版本冲突返回 409，需要刷新后确认。[复现实验](../docs/engineering-delivery/goal-resilience-20261224/README.md)。

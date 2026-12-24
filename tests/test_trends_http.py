@@ -11,6 +11,27 @@ from storage import trends_http as api
 from test_http_identity import accounts as accounts
 
 
+def test_database_unavailable_during_authentication_is_not_a_missing_goal(accounts, monkeypatch):
+    from unittest.mock import Mock
+
+    from sqlalchemy.exc import OperationalError, ProgrammingError, TimeoutError
+
+    _, (owner, _), (thread, _) = accounts
+    unavailable = OperationalError("private statement", {}, Exception("internal address"))
+    paths = ("stats/trend", "review/plan", "review/outlook", "review/goal/history")
+    for error in (unavailable, TimeoutError("pool exhausted")):
+        monkeypatch.setattr("storage.auth.current_user", Mock(side_effect=error))
+        for path in paths:
+            response = owner.get(f"/api/{path}", params={"thread_id": thread})
+            assert response.status_code == 503
+            assert response.headers["Cache-Control"] == "no-store"
+            assert response.json() == {"status": "unavailable", "message": "Service unavailable"}
+    error = ProgrammingError("bad query", {}, Exception("bad column"))
+    monkeypatch.setattr("storage.auth.current_user", Mock(side_effect=error))
+    with pytest.raises(ProgrammingError):
+        owner.get("/api/stats/trend", params={"thread_id": thread})
+
+
 def test_default_disabled_and_ownership_first(accounts, monkeypatch):
     _, (owner, other), (thread, _) = accounts
 

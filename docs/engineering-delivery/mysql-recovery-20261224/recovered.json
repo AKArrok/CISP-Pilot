@@ -1,0 +1,138 @@
+{
+  "sha256": {
+    "mysql_goal_crash.py": "7a3047709f4099e88d275d5ac798c4d9c7151d3d7ee0a1bcadff3f9d596828c7",
+    "learning-analytics-1.0.0.jar": "631e19223f75d912430aca7c7a816a2240a8da9c520d8e9623bdb9ed0f90034f",
+    "server.py": "167f7f904dd60b0e3adfbd887bfdd7f3d59c657510272cb2dea413d0e38da77b",
+    "mysql_analytics_smoke.py": "f30c17cd680ed91a9b4a025402e3162b447f0f2ad9f950984a0fc94e503ef5fe",
+    "mysql_goal_resilience.py": "9f17dd7d55616810b187c3681e413e6ca0520de5b59a4080fb9f434160452c0e"
+  },
+  "mysql": "8.0.44",
+  "before": [
+    [
+      1,
+      10,
+      "saved"
+    ]
+  ],
+  "inflight": {
+    "limit": 2,
+    "active": 1,
+    "idle": 0,
+    "waitingForConnection": 0,
+    "queued": 0,
+    "rejectedReads": 0,
+    "rejectedWrites": 0
+  },
+  "interrupted": {
+    "status": 503,
+    "ms": 45.49,
+    "retry_after": "1",
+    "no_store": true,
+    "redacted": true
+  },
+  "live": 200,
+  "ready": 503,
+  "offline": {
+    "trend": {
+      "status": 503,
+      "ms": 2020.137,
+      "no_store": true,
+      "redacted": true
+    },
+    "plan": {
+      "status": 503,
+      "ms": 2019.716,
+      "no_store": true,
+      "redacted": true
+    },
+    "outlook": {
+      "status": 503,
+      "ms": 2032.575,
+      "no_store": true,
+      "redacted": true
+    },
+    "history": {
+      "status": 503,
+      "ms": 2046.24,
+      "no_store": true,
+      "redacted": true
+    },
+    "save": {
+      "status": 503,
+      "ms": 2030.117,
+      "no_store": true,
+      "redacted": true
+    },
+    "java_save": {
+      "status": 503,
+      "ms": 1011.316,
+      "retry_after": "1",
+      "no_store": true,
+      "redacted": true
+    },
+    "java_history": {
+      "status": 503,
+      "ms": 1009.395,
+      "retry_after": "1",
+      "no_store": true,
+      "redacted": true
+    },
+    "java_trend": {
+      "status": 503,
+      "ms": 1009.0,
+      "retry_after": "1",
+      "no_store": true,
+      "redacted": true
+    }
+  },
+  "offline_pool": {
+    "limit": 2,
+    "active": 0,
+    "idle": 0,
+    "waitingForConnection": 0,
+    "queued": 0,
+    "rejectedReads": 0,
+    "rejectedWrites": 0
+  },
+  "mysql_ms": 1780.261,
+  "restored": [
+    [
+      1,
+      10,
+      "saved"
+    ]
+  ],
+  "read_probes": [
+    {
+      "ready": 200,
+      "trend": 503
+    },
+    {
+      "ready": 200,
+      "trend": 200,
+      "outlook": 200
+    }
+  ],
+  "readable_ms": 3193.504,
+  "final": [
+    [
+      1,
+      10,
+      "saved"
+    ],
+    [
+      2,
+      15,
+      "inflight"
+    ]
+  ],
+  "after": {
+    "limit": 2,
+    "active": 0,
+    "idle": 1,
+    "waitingForConnection": 0,
+    "queued": 0,
+    "rejectedReads": 0,
+    "rejectedWrites": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "stage": "mysql-recovery",
+  "baseline": "1ce40691a2d1368d727be1f3c6c7bcbfde2fdba3",
+  "prior_ci_run": 51535110124,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "status": "local_passed",
+  "failed": [
+    "baseline.json",
+    "outage.json"
+  ],
+  "passed": [
+    "recovered.json",
+    "repeat.json",
+    "pressure.json",
+    "pressure-repeat.json"
+  ],
+  "python_tests": 39,
+  "pressure_batches": 120,
+  "pressure_reads": 360,
+  "pressure_saves": 120,
+  "crash_tests_passed": 2,
+  "model_calls": 0,
+  "cost_cny": 0,
+  "deployment": "disabled",
+  "pause_remaining_percent": 30,
+  "next": "Confirm exact remote CI. Keep core readiness and optional analytics recovery distinct."
+}

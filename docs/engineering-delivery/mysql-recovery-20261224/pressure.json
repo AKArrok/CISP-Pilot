@@ -1,0 +1,1558 @@
+{
+  "seed": 20261224,
+  "samples": [
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.997
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.633
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 17.606
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 47.884
+        },
+        {
+          "status": 200,
+          "ms": 47.156
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.44
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.104
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 16.25
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 47.095
+        },
+        {
+          "status": 200,
+          "ms": 46.85
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 14.774
+        },
+        "plan": {
+          "status": 200,
+          "ms": 16.415
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 16.515
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 46.453
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.809
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.169
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.741
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.538
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.776
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.724
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.691
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.605
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.277
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 43.105
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.126
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.044
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.985
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 32.075
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.642
+        },
+        "plan": {
+          "status": 200,
+          "ms": 16.904
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.095
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 48.335
+        },
+        {
+          "status": 200,
+          "ms": 47.585
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.757
+        },
+        "plan": {
+          "status": 200,
+          "ms": 14.287
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.94
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 44.706
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 15.532
+        },
+        "plan": {
+          "status": 200,
+          "ms": 15.169
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 16.324
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.726
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.994
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.403
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.432
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.018
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.608
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.056
+        },
+        "plan": {
+          "status": 200,
+          "ms": 14.358
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.371
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 44.842
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.312
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.175
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.944
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.336
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.14
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.424
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.47
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.12
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.793
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 14.573
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.118
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.254
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 44.466
+        },
+        {
+          "status": 200,
+          "ms": 43.891
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.157
+        },
+        "plan": {
+          "status": 200,
+          "ms": 15.987
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.241
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 45.819
+        },
+        {
+          "status": 200,
+          "ms": 45.368
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.068
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.46
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 15.943
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 46.113
+        },
+        {
+          "status": 200,
+          "ms": 46.075
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 15.117
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.889
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.022
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 43.816
+        },
+        {
+          "status": 200,
+          "ms": 43.859
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.442
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.726
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.716
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 29.479
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.974
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.324
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.145
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 31.645
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.444
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.531
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.013
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 40.68
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.274
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.812
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.043
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.653
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.895
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.703
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 43.987
+        },
+        {
+          "status": 200,
+          "ms": 43.854
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.439
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.973
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.827
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 32.2
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.177
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.043
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.871
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.552
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.409
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.111
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 42.821
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.963
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.842
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.686
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.158
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.338
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.472
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.159
+        },
+        "plan": {
+          "status": 200,
+          "ms": 13.992
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.428
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 42.244
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.475
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.502
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 14.235
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 44.034
+        },
+        {
+          "status": 200,
+          "ms": 43.503
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.823
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.156
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.916
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 15.94
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.501
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.6
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 46.486
+        },
+        {
+          "status": 200,
+          "ms": 46.668
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.838
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.84
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.74
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 31.053
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.437
+        },
+        "plan": {
+          "status": 200,
+          "ms": 14.471
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.881
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 44.539
+        },
+        {
+          "status": 200,
+          "ms": 44.391
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.3
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.856
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.899
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.162
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.415
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 15.508
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 45.521
+        },
+        {
+          "status": 200,
+          "ms": 45.09
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.637
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.747
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.319
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.406
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.172
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.383
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 31.729
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 14.76
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.677
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.385
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 45.939
+        },
+        {
+          "status": 200,
+          "ms": 45.681
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.382
+        },
+        "plan": {
+          "status": 200,
+          "ms": 14.013
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.998
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 43.919
+        },
+        {
+          "status": 200,
+          "ms": 43.772
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.463
+        },
+        "plan": {
+          "status": 200,
+          "ms": 10.965
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.182
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 28.167
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.573
+        },
+        "plan": {
+          "status": 200,
+          "ms": 10.261
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.377
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.652
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.896
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.408
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 41.61
+        },
+        {
+          "status": 200,
+          "ms": 41.241
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 9.724
+        },
+        "plan": {
+          "status": 200,
+          "ms": 10.368
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.039
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.713
+        },
+        "plan": {
+          "status": 200,
+          "ms": 12.352
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.913
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 29.484
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 13.013
+        },
+        "plan": {
+          "status": 200,
+          "ms": 14.098
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 15.35
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 45.095
+        },
+        {
+          "status": 200,
+          "ms": 44.899
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.281
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.391
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.511
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 42.167
+        },
+        {
+          "status": 200,
+          "ms": 41.087
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 11.338
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.679
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.502
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 28.506
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.703
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.438
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.625
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 42.609
+        },
+        {
+          "status": 200,
+          "ms": 41.905
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.546
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.27
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.913
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 29.931
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.625
+        },
+        "plan": {
+          "status": 200,
+          "ms": 14.857
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.194
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 45.691
+        },
+        {
+          "status": 200,
+          "ms": 45.572
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.371
+        },
+        "plan": {
+          "status": 200,
+          "ms": 10.046
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 10.475
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 2,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.701
+        },
+        "plan": {
+          "status": 200,
+          "ms": 10.576
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 10.557
+        }
+      },
+      "still_waiting": 2,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 42.101
+        },
+        {
+          "status": 200,
+          "ms": 41.866
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 12.022
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.616
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.642
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 29.266
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.486
+        },
+        "plan": {
+          "status": 200,
+          "ms": 10.774
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.954
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 0,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.052
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.108
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 11.921
+        }
+      },
+      "still_waiting": 0,
+      "saves": [],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.884
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.178
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 12.043
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 28.27
+        }
+      ],
+      "active_after": 0
+    },
+    {
+      "held": 1,
+      "reads": {
+        "trend": {
+          "status": 200,
+          "ms": 10.862
+        },
+        "plan": {
+          "status": 200,
+          "ms": 11.963
+        },
+        "outlook": {
+          "status": 200,
+          "ms": 13.343
+        }
+      },
+      "still_waiting": 1,
+      "saves": [
+        {
+          "status": 200,
+          "ms": 30.335
+        }
+      ],
+      "active_after": 0
+    }
+  ],
+  "summary": {
+    "0": {
+      "trend": {
+        "p50_ms": 12.305,
+        "p95_ms": 13.47
+      },
+      "plan": {
+        "p50_ms": 12.166,
+        "p95_ms": 13.994
+      },
+      "outlook": {
+        "p50_ms": 12.994,
+        "p95_ms": 14.686
+      }
+    },
+    "1": {
+      "trend": {
+        "p50_ms": 12.283,
+        "p95_ms": 13.757
+      },
+      "plan": {
+        "p50_ms": 12.381,
+        "p95_ms": 14.358
+      },
+      "outlook": {
+        "p50_ms": 13.561,
+        "p95_ms": 14.94
+      }
+    },
+    "2": {
+      "trend": {
+        "p50_ms": 12.16,
+        "p95_ms": 15.117
+      },
+      "plan": {
+        "p50_ms": 12.289,
+        "p95_ms": 15.987
+      },
+      "outlook": {
+        "p50_ms": 13.319,
+        "p95_ms": 16.25
+      }
+    }
+  },
+  "sha256": {
+    "mysql_goal_pressure.py": "854139528581507beb77a48170ffe96cea31d54c0e7b059cfa11468993a07415",
+    "learning-analytics-1.0.0.jar": "631e19223f75d912430aca7c7a816a2240a8da9c520d8e9623bdb9ed0f90034f",
+    "trends_http.py": "e99aec6399c156c39aaf5066d1c6a522c032fd3fd8477e37000297a69f9ffee6",
+    "mysql_goal_resilience.py": "9f17dd7d55616810b187c3681e413e6ca0520de5b59a4080fb9f434160452c0e"
+  },
+  "mysql": "8.0.44",
+  "start": {
+    "limit": 2,
+    "active": 0,
+    "idle": 2,
+    "waitingForConnection": 0,
+    "queued": 0,
+    "rejectedReads": 1,
+    "rejectedWrites": 0
+  },
+  "end": {
+    "limit": 2,
+    "active": 0,
+    "idle": 2,
+    "waitingForConnection": 0,
+    "queued": 0,
+    "rejectedReads": 21,
+    "rejectedWrites": 0
+  },
+  "versions_including_warmup": [
+    42,
+    21
+  ]
+}

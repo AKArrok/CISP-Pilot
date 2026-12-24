@@ -1,0 +1,33 @@
+{
+  "sha256": {
+    "mysql_goal_crash.py": "7a3047709f4099e88d275d5ac798c4d9c7151d3d7ee0a1bcadff3f9d596828c7",
+    "learning-analytics-1.0.0.jar": "631e19223f75d912430aca7c7a816a2240a8da9c520d8e9623bdb9ed0f90034f",
+    "server.py": "5c879d281ff638d1751295c6f9cc83a6cd4afef25a33e7d87f75e99f2bf6c5e4",
+    "mysql_analytics_smoke.py": "5aed1330e135249c6481bff6cbb4e3815edfc6c4e9ec0297a0fe9052a23fbde0",
+    "mysql_goal_resilience.py": "9f17dd7d55616810b187c3681e413e6ca0520de5b59a4080fb9f434160452c0e"
+  },
+  "mysql": "8.0.44",
+  "before": [
+    [
+      1,
+      10,
+      "saved"
+    ]
+  ],
+  "inflight": {
+    "limit": 2,
+    "active": 1,
+    "idle": 0,
+    "waitingForConnection": 0,
+    "queued": 0,
+    "rejectedReads": 0,
+    "rejectedWrites": 0
+  },
+  "interrupted": {
+    "status": 200,
+    "ms": 30.482,
+    "no_store": true,
+    "redacted": true
+  },
+  "live": 200
+}

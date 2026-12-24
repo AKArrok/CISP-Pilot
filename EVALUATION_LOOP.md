@@ -2,6 +2,8 @@
 
 ## 2026-12-24 · 慢写入隔离与恢复
 
+- **连接池压力和数据库进程恢复**。[报告](docs/engineering-delivery/mysql-recovery-20261224/README.md) · [续接](docs/engineering-delivery/mysql-recovery-20261224/continuation.json)。120 批合成负载中，360 次读取与 120 次写入均返回预期结果。满载时 40 次预估省略已保存目标。临时 MySQL 在提交前退出的两次复测均保留已提交版本、回滚未提交版本，原应用无需重启。主应用就绪可能早于 Java 实际可读。下一项可单独验证多进程共用数据库时的总连接限额和长时间负载下的公平性。
+
 - **目标池饱和**。[报告](docs/engineering-delivery/goal-resilience-20261224/README.md) · [续接](docs/engineering-delivery/goal-resilience-20261224/continuation.json)。公开入口保留读取名额，Java 对目标事务限流，MySQL 目标连接限制锁等待。两轮测试中趋势、计划、预估从三个 503 恢复为三个 200。超时和强制断连后没有残留版本，原提交可安全重放。下一步在独立临时库模拟进程崩溃，核对已提交与未提交数据、不可用响应、连接重建及应用无需重启。
 
 ## 2026-12-23 · Java 与 MySQL

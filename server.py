@@ -77,11 +77,14 @@ app.include_router(auth_router)
 app.include_router(evaluation_router)
 app.include_router(data_router)
 app.include_router(trends_http.router)
+_ANALYTICS_PATHS = frozenset(route.path for route in trends_http.router.routes)
 
 
 @app.middleware("http")
 async def private_responses(request: Request, call_next):
-    from sqlalchemy.exc import SQLAlchemyError
+    from sqlalchemy.exc import (
+        DBAPIError, DisconnectionError, InterfaceError, OperationalError, SQLAlchemyError, TimeoutError,
+    )
 
     private = request.url.path.startswith(("/api/", "/chat/", "/quiz/", "/diagnostic/"))
     write = private and request.method in {"POST", "PUT", "PATCH", "DELETE"}
@@ -96,8 +99,15 @@ async def private_responses(request: Request, call_next):
             )
     try:
         response = await call_next(request)
-    except SQLAlchemyError:
-        if not write and request.url.path not in {"/api/readiness", "/api/diagnostics", "/api/history"} and not request.url.path.startswith("/api/traces/"):
+    except SQLAlchemyError as exc:
+        # Analytics authentication and ownership checks also need the local DB.
+        path = request.url.path
+        analytics_unavailable = path in _ANALYTICS_PATHS and (
+            isinstance(exc, (DisconnectionError, InterfaceError, OperationalError, TimeoutError))
+            or (isinstance(exc, DBAPIError) and exc.connection_invalidated)
+        )
+        if not (write or analytics_unavailable or path.startswith("/api/traces/")
+                or path in {"/api/readiness", "/api/diagnostics", "/api/history"}):
             raise
         response = JSONResponse(
             {"status": "unavailable", "message": "Service unavailable"},

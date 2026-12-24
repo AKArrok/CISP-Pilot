@@ -18,6 +18,8 @@
 
 ## Java 排程与 MySQL 到期复习
 
+[连接池分档压力与 MySQL 进程恢复](docs/engineering-delivery/mysql-recovery-20261224/README.md)。两轮共 120 批本机合成负载，交错占用 0、1、2 条目标连接，逐批核对查询、回执及连接回收。另在提交前终止临时 MySQL，验证恢复后的版本、旧回执和原请求重放。
+
 [慢写入隔离与故障恢复](docs/engineering-delivery/goal-resilience-20261224/README.md)。通过 MySQL 锁等待和 HikariCP 连接计数验证两条写连接满载。限制目标请求并为普通读取保留容量后，另一用户的趋势、复习计划与预估在两轮隔离实验中均可用。测试同时校验超时、强制断连与原提交重放。
 
 [下载后离线体验三个实验](docs/engineering-delivery/goal-contention-20261223/demo.html) · [并发写入与重启记录](docs/engineering-delivery/goal-contention-20261223/README.md)。用两个新 JVM 重放旧回执，交叉验证同号幂等与异号冲突。通过 MySQL 行锁复现单用户占满两条连接，再用 `FOR SHARE NOWAIT` 让忙碌请求及时返回 503，另一用户在锁释放前保存成功。

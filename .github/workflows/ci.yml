@@ -117,6 +117,12 @@ jobs:
       - name: Verify slow goal inserts, pool isolation and connection recovery
         run: python -B -m tests.mysql_goal_resilience --output "${{ runner.temp }}/goal-resilience.json"
 
+      - name: Check read isolation over 60 alternating pool pressure batches
+        run: python -B -m tests.mysql_goal_pressure --output "${{ runner.temp }}/goal-pressure.json"
+
+      - name: Recover committed goals after disposable MySQL process failure
+        run: python -B -m tests.mysql_goal_crash --output "${{ runner.temp }}/goal-crash.json"
+
       - name: MySQL concurrent replay and transaction rollback
         run: python -B -m tests.mysql_analytics_mix --output "${{ runner.temp }}/mysql-mix.jsonl"
 
