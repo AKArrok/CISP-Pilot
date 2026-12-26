@@ -1,0 +1,42 @@
+{
+  "rounds": [],
+  "sha256": {
+    "mysql_goal_replicas.py": "f8c64e72b5f991248c2607c70497454a7eb4fa737e39ae1184f085ee450e270a",
+    "learning-analytics-1.0.0.jar": "d7724909a72ca97ebe1e977e6c033175465c27827e53f778e48fd09260b341ed"
+  },
+  "mysql": "8.0.44",
+  "account_limit": 2,
+  "primed": [
+    {
+      "limit": 2,
+      "active": 0,
+      "idle": 2,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 0
+    },
+    {
+      "limit": 2,
+      "active": 0,
+      "idle": 0,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 0
+    }
+  ],
+  "sessions": {
+    "goal_writer": 2,
+    "trend_reader": 2
+  },
+  "peer": {
+    "status": 503,
+    "ms": 1034.756,
+    "retry_after": "1"
+  },
+  "trend": {
+    "status": 200,
+    "ms": 29.759
+  }
+}

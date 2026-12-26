@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-26 · 多 JVM 共享 MySQL 连接限额
+
+- **连接分配与交替施压**。[报告](docs/engineering-delivery/mysql-replicas-20261226/README.md) · [续接](docs/engineering-delivery/mysql-replicas-20261226/continuation.json)。在临时账号上限 2 的条件下复现空闲连接占满配额，按峰值实例数静态分配后，另一 JVM 保存从 503 恢复为 200。下一步可验证滚动升级期间的第三副本和读账号饱和。独立的离线课件重建和待批准的模型实验仍按原记录跟进。
+
 ## 2026-12-26 · 离线三项核心加固（Responses `json_schema` / PDF 阅读顺序 / 题库清洗）
 
 - **零费用离线工程加固**。[报告](docs/engineering-delivery/offline-hardening-20261226/README.md) · [题库脱敏汇总](docs/engineering-delivery/offline-hardening-20261226/bank-cleanse-summary-20261226.json) · [续接](docs/engineering-delivery/offline-hardening-20261226/continuation.json)。在 0 次付费外调与默认库只读前提下完成三项推进：① 核实 DeepSeek `POST /responses` 支持 `text.format=json_schema`，在 `agents/numbered_selection.py` 与 `llms.py` 实现动态严格 Schema（`additionalProperties: false`）与 `invoke_responses_structured`（27 passed，待批 3 次 ≤¥0.05 冻结实测）；② 修复 `data_ingest/tables.py` 与 `parse_courses.py` 的 PDF 页眉/页脚/双栏留白槽阅读顺序，全库 658 页零丢字、倒序页 **40 → 0**、`安全工程与运营_V4.2` p23 `PA01@L12 < PA11@L32`（16 passed）；③ 新增 `scripts/audit_question_bank_quality.py` 摸底 1,360 题全库（182 组/254 题完全重复、44 组同题答案矛盾、164 对近重复、1 缺图、27 结构缺陷），在隔离副本应用 4 处已证实勘误后净缩至 1,105 题且完全重复清零（3 passed）。`release_gate` 仍维持 `false`。

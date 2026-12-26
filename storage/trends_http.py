@@ -71,7 +71,8 @@ def client_scope():
         timeout=httpx.Timeout(3.5, connect=0.5),
         trust_env=False,
         follow_redirects=False,
-        limits=httpx.Limits(max_connections=4, max_keepalive_connections=4),
+        limits=httpx.Limits(max_connections=config.ANALYTICS_MAX_IN_FLIGHT,
+                            max_keepalive_connections=config.ANALYTICS_MAX_IN_FLIGHT),
     )
 
 

@@ -117,6 +117,9 @@ jobs:
       - name: Verify slow goal inserts, pool isolation and connection recovery
         run: python -B -m tests.mysql_goal_resilience --output "${{ runner.temp }}/goal-resilience.json"
 
+      - name: Check two Spring replicas sharing one MySQL writer quota
+        run: python -B -m tests.mysql_goal_replicas --output "${{ runner.temp }}/goal-replicas.json"
+
       - name: Check read isolation over 60 alternating pool pressure batches
         run: python -B -m tests.mysql_goal_pressure --output "${{ runner.temp }}/goal-pressure.json"
 

@@ -1,0 +1,542 @@
+{
+  "rounds": [
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 9.113
+      },
+      "excess": {
+        "status": 503,
+        "ms": 309.168,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 325.584
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 8.415
+      },
+      "excess": {
+        "status": 503,
+        "ms": 315.394,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 336.461
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.539
+      },
+      "excess": {
+        "status": 503,
+        "ms": 305.23,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 327.23
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 8.843
+      },
+      "excess": {
+        "status": 503,
+        "ms": 329.829,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 351.736
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.849
+      },
+      "excess": {
+        "status": 503,
+        "ms": 304.517,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 327.837
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 8.37
+      },
+      "excess": {
+        "status": 503,
+        "ms": 322.571,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 344.897
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.059
+      },
+      "excess": {
+        "status": 503,
+        "ms": 307.151,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 328.555
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.684
+      },
+      "excess": {
+        "status": 503,
+        "ms": 318.245,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 334.802
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.844
+      },
+      "excess": {
+        "status": 503,
+        "ms": 320.36,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 341.159
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.575
+      },
+      "excess": {
+        "status": 503,
+        "ms": 309.075,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 325.11
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.209
+      },
+      "excess": {
+        "status": 503,
+        "ms": 336.293,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 357.033
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.802
+      },
+      "excess": {
+        "status": 503,
+        "ms": 307.903,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 329.582
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.535
+      },
+      "excess": {
+        "status": 503,
+        "ms": 318.809,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 340.597
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.516
+      },
+      "excess": {
+        "status": 503,
+        "ms": 315.447,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 337.05
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.548
+      },
+      "excess": {
+        "status": 503,
+        "ms": 303.581,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 326.561
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.287
+      },
+      "excess": {
+        "status": 503,
+        "ms": 320.19,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 341.226
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.117
+      },
+      "excess": {
+        "status": 503,
+        "ms": 305.402,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 321.174
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.474
+      },
+      "excess": {
+        "status": 503,
+        "ms": 318.758,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 340.806
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.288
+      },
+      "excess": {
+        "status": 503,
+        "ms": 328.934,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 350.487
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 7.416
+      },
+      "excess": {
+        "status": 503,
+        "ms": 310.004,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 330.92
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.811
+      },
+      "excess": {
+        "status": 503,
+        "ms": 313.91,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 330.064
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.292
+      },
+      "excess": {
+        "status": 503,
+        "ms": 327.66,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 348.679
+      }
+    },
+    {
+      "hot": 0,
+      "ordinary": {
+        "status": 200,
+        "ms": 6.793
+      },
+      "excess": {
+        "status": 503,
+        "ms": 324.142,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 340.088
+      }
+    },
+    {
+      "hot": 1,
+      "ordinary": {
+        "status": 200,
+        "ms": 5.543
+      },
+      "excess": {
+        "status": 503,
+        "ms": 338.379,
+        "retry_after": "1"
+      },
+      "sessions": {
+        "goal_writer": 2,
+        "trend_reader": 2
+      },
+      "held": {
+        "status": 200,
+        "ms": 359.763
+      }
+    }
+  ],
+  "sha256": {
+    "mysql_goal_replicas.py": "f8c64e72b5f991248c2607c70497454a7eb4fa737e39ae1184f085ee450e270a",
+    "learning-analytics-1.0.0.jar": "e235da48137705641f6b519e1f545a53a6a68b25cab65d39da673088100a8d6a"
+  },
+  "mysql": "8.0.44",
+  "account_limit": 2,
+  "primed": [
+    {
+      "limit": 1,
+      "active": 0,
+      "idle": 1,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 0
+    },
+    {
+      "limit": 1,
+      "active": 0,
+      "idle": 0,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 0
+    }
+  ],
+  "sessions": {
+    "goal_writer": 1,
+    "trend_reader": 2
+  },
+  "peer": {
+    "status": 200,
+    "ms": 60.166
+  },
+  "trend": {
+    "status": 200,
+    "ms": 10.299
+  },
+  "final": [
+    {
+      "limit": 1,
+      "active": 0,
+      "idle": 1,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 12
+    },
+    {
+      "limit": 1,
+      "active": 0,
+      "idle": 1,
+      "waitingForConnection": 0,
+      "queued": 0,
+      "rejectedReads": 0,
+      "rejectedWrites": 12
+    }
+  ]
+}

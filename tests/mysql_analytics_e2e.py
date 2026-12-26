@@ -501,7 +501,8 @@ def exercise(db, owner, other, internal, origin, token, java):
     return users[0], fresh, original
 
 
-def run(work, db, settings, number, check=exercise, *, review=False, with_goals=False):
+def run(work, db, settings, number, check=exercise, *, review=False, with_goals=False,
+        shared_limit=False):
     python = [sys.executable, "-B"]
     java_port, web_port = port(), port()
     origin = f"http://127.0.0.1:{web_port}"
@@ -540,7 +541,7 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
     goals = review and (check is exercise or with_goals)
     goal_password = secrets.token_hex(24)
     if goals:
-        provision(db, work, number, goal_password)
+        provision(db, work, number, goal_password, shared_limit=shared_limit)
     reader(db, work, number, password, review, goals)
     shared = dict(
         ANALYTICS_PORT=str(java_port),
@@ -557,6 +558,11 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
         ANALYTICS_GOAL_PASSWORD=goal_password if goals else "",
         ANALYTICS_JDBC_URL=f"jdbc:mysql://127.0.0.1:{number}/analytics_demo?sslMode=REQUIRED&connectionTimeZone=UTC",
     )
+    if shared_limit:
+        assert goals and check is not exercise
+        java_env.update(ANALYTICS_PEAK_INSTANCES="2", ANALYTICS_READ_CONNECTION_BUDGET="4",
+                        ANALYTICS_GOAL_CONNECTION_BUDGET="2")
+
     with ExitStack() as stack:
 
         def report_java_failure():
@@ -632,6 +638,10 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
         wait_ready(owner, web)
         internal = connect_java(java_port, java)
         token = shared["ANALYTICS_TOKEN"]
+        if shared_limit:
+            peer_port = port()
+            peer = connect_java(peer_port, launch_java(peer_port))
+            return check(db, owner, other, [internal, peer], origin, token, java)
         context = check(db, owner, other, internal, origin, token, java)
         if goals and check is exercise:
             # The original service has exited. New instances share only the database.

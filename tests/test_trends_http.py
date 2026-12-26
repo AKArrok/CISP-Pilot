@@ -175,6 +175,39 @@ def test_goal_auth_csrf_validation_and_receipt_binding(accounts, monkeypatch):
         assert saved.headers["Cache-Control"] == "no-store"
 
 
+def test_transport_honors_configured_parallelism(monkeypatch):
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Barrier, BrokenBarrierError, Thread
+
+    gate = Barrier(6, timeout=2.5)
+
+    class Probe(BaseHTTPRequestHandler):
+        def do_GET(self):
+            try:
+                gate.wait()
+                self.send_response(204)
+            except BrokenBarrierError:
+                self.send_response(503)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    monkeypatch.setattr(config, "ANALYTICS_MAX_IN_FLIGHT", 6)
+    with ThreadingHTTPServer(("127.0.0.1", 0), Probe) as server:
+        monkeypatch.setattr(config, "ANALYTICS_PORT", server.server_port)
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            url = f"http://127.0.0.1:{server.server_port}/"
+            with api.client_scope() as client, ThreadPoolExecutor(max_workers=6) as pool:
+                responses = list(pool.map(client.get, [url] * 6))
+                assert [r.status_code for r in responses] == [204] * 6
+        finally:
+            server.shutdown()
+            thread.join()
+
+
 def test_read_queue_is_bounded_and_releases_on_timeout(monkeypatch):
     slots = BoundedSemaphore(1)
     queue = BoundedSemaphore(1)

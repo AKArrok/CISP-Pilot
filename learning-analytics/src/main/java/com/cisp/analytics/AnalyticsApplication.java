@@ -9,7 +9,9 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 public class AnalyticsApplication {
     public static void main(String[] args) {
-        SpringApplication.run(AnalyticsApplication.class, args);
+        var application = new SpringApplication(AnalyticsApplication.class);
+        application.addInitializers(context -> PoolBudget.configure(context.getEnvironment()));
+        application.run(args);
     }
 
     @Bean
