@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-26",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "stream": false,
+  "retries": 0,
+  "authorized_cap_calls": 40,
+  "authorized_cap_cny": "0.50",
+  "actual_calls": 33,
+  "unique_receipt_ids": 33,
+  "reasoning_tokens_total": 0,
+  "selection_batch": {
+    "calls": 17,
+    "input_tokens": 25520,
+    "output_tokens": 1191,
+    "usd": "0.0090852",
+    "cny": "0.06056830",
+    "freeze_sha256": "f0b19a9856f3468443dcbdfdaa34028cc7c23bedb045682c209b129d6e09549d"
+  },
+  "review_batch": {
+    "calls": 16,
+    "input_tokens": 19686,
+    "output_tokens": 879,
+    "usd": "0.0069606",
+    "cny": "0.04640423",
+    "freeze_sha256": "e61cb8f67d37c96a528b098cbcd3af33484aa37b71bd45197224566fe33b3063"
+  },
+  "totals": {
+    "calls": 33,
+    "input_tokens": 45206,
+    "output_tokens": 2070,
+    "usd": "0.0160458",
+    "cny": "0.10697253",
+    "rate_cny_per_usd": "6.6667",
+    "prior_new_budget_remaining_cny": "3.69759949",
+    "new_budget_remaining_cny": "3.59062696"
+  },
+  "paired_15": {
+    "rendered": 14,
+    "rejected_indices": [35],
+    "controls_total": 8,
+    "controls_strict_passed": 8,
+    "prior_failed_total": 7,
+    "prior_failed_rendered": 6,
+    "prior_failed_strict_passed": 3,
+    "prior_failed_strict_passed_indices": [49, 55, 60],
+    "prior_failed_honest_gap_indices": [25, 28, 37],
+    "hypothesis_result": "falsified_for_prompt_only_q35_still_emitted_extra_key_2_null"
+  },
+  "open_cases_numbered_protocol": {
+    "CISP-06-02": {
+      "protocol_compliant": true,
+      "raw_keys": ["1"],
+      "empty_ranges_violation": false,
+      "verdict": {"support": true, "complete": true, "citation": true, "gap": true, "strict": false}
+    },
+    "NEXT-SEALED-02": {
+      "protocol_compliant": true,
+      "raw_keys": ["1", "2", "3"],
+      "empty_ranges_violation": false,
+      "verdict": {"support": true, "complete": true, "citation": true, "gap": true, "strict": false}
+    }
+  },
+  "blind_preaudit_local_only": {
+    "queue_96_integrity": "blind.json contains only id/options/question",
+    "open_review_19_ai_preaudit": {
+      "material_sufficient_yes": 11,
+      "material_sufficient_partial_or_check": 5,
+      "material_sufficient_no": 3,
+      "rendered_complete_and_supported": 8,
+      "rendered_with_defects": 4,
+      "unrendered_no_answer": 7
+    },
+    "independent_human_verified": 0
+  },
+  "release_gate_passed": false,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62"
+}
