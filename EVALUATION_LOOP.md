@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-27 · Java 接流权限与代理故障切换
+
+- [报告](docs/engineering-delivery/mysql-proxy-20261227/README.md) · [续接](docs/engineering-delivery/mysql-proxy-20261227/continuation.json)。已复核 aaafa35 的 CI。主代理停机时趋势由 503 恢复至 200。撤销目标表单列 INSERT 权限复现就绪误报，Java 复用写入 SQL 做 EXPLAIN 后拒绝接流。已提交但回执丢失的保存不自动补写，原号重放取得同一版本。三实例混合构建回归通过。仅隔离环境，默认不开启备用入口。下一步可验证接流之后发生权限变化时如何区分单节点故障与共享库故障，避免全体切换加重过载。
+
 ## 2026-12-26 · Java 滚动升级和接流检查
 
 - **第三实例加入和旧实例排空**。[报告](docs/engineering-delivery/mysql-rollout-20261226/README.md) · [续接](docs/engineering-delivery/mysql-rollout-20261226/continuation.json)。已核对上次 CI。两个账号各限 3 条，连接从各 2 条升至 3 条并恢复。新实例目标池不可用时拒绝接流，原事务排空后退出，在同一登录会话验证切换。下一项可评估代理自身中断时的回退。

@@ -1,0 +1,27 @@
+{
+  "baseline": "aaafa358db07b324272fa0ea97e588a32db7a5b2",
+  "prior_ci_run": 51947718026,
+  "status": "local_passed",
+  "report": "README.md",
+  "blocked": [
+    "baseline.json"
+  ],
+  "reproduced": [
+    "baseline2.json",
+    "grant-red.json"
+  ],
+  "passed": [
+    "switch.json",
+    "grant-check.json",
+    "public.json",
+    "rolling.json"
+  ],
+  "java_tests": 25,
+  "python_targeted": 37,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "deployment": "disabled",
+  "model_calls": 0,
+  "cost_cny": 0,
+  "release_gate": false,
+  "next": "Verify push CI. Investigate grant loss after admission separately."
+}

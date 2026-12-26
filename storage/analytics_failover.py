@@ -1,0 +1,111 @@
+"""Optional, per-worker routing between two trusted loopback analytics listeners."""
+
+from dataclasses import dataclass
+from threading import Condition
+from time import monotonic
+
+import httpx
+
+COOLDOWN_SECONDS = 2
+
+
+@dataclass(frozen=True)
+class _Admission:
+    port: int
+
+
+class Failover:
+    """A new admission object prevents late failures from retiring a recovered peer."""
+
+    def __init__(self, client, primary, standby, token, require_goals):
+        self.client = client
+        self.token = token
+        self.require_goals = require_goals
+        self._retry_at = {primary: 0.0, standby: 0.0}
+        self._active = None
+        self._checking = False
+        self._condition = Condition()
+
+    def _ready(self, port):
+        probe = httpx.Request(
+            "GET", f"http://127.0.0.1:{port}/internal/rollout/ready",
+            headers={"X-Analytics-Key": self.token},
+            extensions={"timeout": httpx.Timeout(1, connect=0.5).as_dict()},
+        )
+        try:
+            result = self.client.send(probe)
+            if result.status_code != 200:
+                return False
+            if self.require_goals and result.headers.get("X-Analytics-Goals") != "true":
+                return False
+            status = result.json()
+            return (isinstance(status, dict) and status.get("ready") is True
+                    and status.get("draining") is False)
+        except (httpx.HTTPError, ValueError):
+            return False
+
+    def _choose(self, excluded):
+        with self._condition:
+            if self._checking:
+                # During recovery everyone else can still use the current standby.
+                if self._active is None:
+                    self._condition.wait_for(lambda: not self._checking, timeout=3)
+                return self._active
+            now = monotonic()
+            candidates = [p for p, retry in self._retry_at.items() if p != excluded and now >= retry]
+            if not candidates:
+                return None
+            if self._active:
+                if self._active.port == candidates[0]:
+                    return self._active
+                # Only probe the preferred listener. Keep serving on the admitted standby.
+                candidates = candidates[:1]
+            self._checking = True
+
+        # The I/O must not hold the routing lock or a blocked primary stalls both paths.
+        try:
+            for port in candidates:
+                healthy = self._ready(port)
+                with self._condition:
+                    if healthy:
+                        self._active = _Admission(port)
+                        break
+                    self._retry_at[port] = monotonic() + COOLDOWN_SECONDS
+        finally:
+            with self._condition:
+                self._checking = False
+                self._condition.notify_all()
+                active = self._active
+        return active
+
+    def send(self, request):
+        excluded = None
+        for _ in range(2):
+            admission = self._choose(excluded)
+            if admission is None or admission.port == excluded:
+                break
+            excluded = admission.port
+            outbound = httpx.Request(
+                request.method, request.url.copy_with(port=admission.port),
+                headers=[(k, v) for k, v in request.headers.items() if k != "host"],
+                content=request.content,
+            )
+            try:
+                response = self.client.send(outbound)
+                draining = (response.status_code == 503
+                            and response.headers.get("X-Analytics-Draining") == "true")
+                if not draining and response.status_code not in (502, 504):
+                    return response
+                safe = request.method == "GET"
+            except httpx.PoolTimeout:
+                raise
+            except httpx.TransportError as exc:
+                # Only a failed TCP connect proves no write was sent.
+                safe = request.method == "GET" or isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout))
+            with self._condition:
+                if self._active is admission:
+                    self._active = None
+                    self._retry_at[admission.port] = monotonic() + COOLDOWN_SECONDS
+            if not safe:
+                break
+        raise httpx.TransportError("Analytics unavailable", request=request)

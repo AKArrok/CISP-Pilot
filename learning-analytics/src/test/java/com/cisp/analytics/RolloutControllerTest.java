@@ -13,6 +13,36 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RolloutControllerTest {
     @Test
+    void readinessDistinguishesMissingWriterFromBusyWriterAndDrain() {
+        String token = "a".repeat(32);
+        class Probe extends TrendController {
+            int calls;
+            Probe() { super(null, null, token, java.util.Optional.empty()); }
+            @Override void probePools() { calls++; }
+        }
+        var reader = new RolloutController(new Probe());
+        var readOnly = reader.readiness(token);
+        assertTrue(readOnly.getBody().ready());
+        assertEquals("false", readOnly.getHeaders().getFirst("X-Analytics-Goals"));
+
+        var goals = new Probe() {
+            @Override boolean hasGoals() { return true; }
+            @Override void probePools() {
+                if (++calls == 1) throw new GoalAdmission.Busy();
+            }
+        };
+        var writer = new RolloutController(goals);
+        var busy = writer.readiness(token);
+        assertEquals(503, busy.getStatusCode().value());
+        assertFalse(busy.getBody().draining());
+        assertEquals("true", busy.getHeaders().getFirst("X-Analytics-Goals"));
+        assertTrue(writer.readiness(token).getBody().ready());
+        writer.drain(token);
+        assertTrue(writer.readiness(token).getBody().draining());
+        assertEquals(2, goals.calls);
+    }
+
+    @Test
     void surgeRequiresThreeSharesForBothEnabledAccounts() {
         for (String shortAccount : new String[] {READ, GOAL}) {
             var env = new MockEnvironment().withProperty(PEAK, "3")

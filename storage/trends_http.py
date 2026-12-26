@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 import config
 from storage import db
+from storage.analytics_failover import Failover
 from storage.http_auth import USER_DEPENDENCY, WRITE_DEPENDENCY, require_thread
 
 router = APIRouter()
@@ -64,16 +65,23 @@ class Trend(BaseModel):
     domains: list[Subject]
 
 
+@contextmanager
 def client_scope():
     if not config.ANALYTICS_PORT:
-        return nullcontext(None)
-    return httpx.Client(
+        yield None
+        return
+    with httpx.Client(
         timeout=httpx.Timeout(3.5, connect=0.5),
         trust_env=False,
         follow_redirects=False,
         limits=httpx.Limits(max_connections=config.ANALYTICS_MAX_IN_FLIGHT,
                             max_keepalive_connections=config.ANALYTICS_MAX_IN_FLIGHT),
-    )
+    ) as client:
+        if config.ANALYTICS_STANDBY_PORT:
+            yield Failover(client, config.ANALYTICS_PORT, config.ANALYTICS_STANDBY_PORT,
+                           config.ANALYTICS_TOKEN, config.ANALYTICS_GOALS_ENABLED)
+        else:
+            yield client
 
 
 def enabled() -> bool:

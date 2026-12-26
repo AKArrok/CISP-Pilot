@@ -24,7 +24,7 @@ DRAIN = "/internal/rollout/drain"
 
 
 @contextmanager
-def traffic_switch():
+def traffic_switch(address=0):
     """A test-only stable address. Forward each request exactly once to the selected local port."""
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -32,6 +32,7 @@ def traffic_switch():
                 self.send_error(503)
                 return
             port = self.server.target
+            self.server.calls.append((self.command, self.path.split("?")[0]))
             headers = {k: self.headers[k] for k in ("X-Analytics-Key", "X-Owner-Id", "Content-Type")
                        if k in self.headers}
             body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
@@ -39,10 +40,18 @@ def traffic_switch():
             try:
                 upstream.request(self.command, self.path, body=body, headers=headers)
                 result = upstream.getresponse()
+                payload = result.read()
+                if self.command == "POST" and self.server.lose_receipt:
+                    self.server.lost_status = result.status
+                    self.close_connection = True
+                    return
                 self.send_response(result.status)
+                for name in ("X-Analytics-Goals", "X-Analytics-Draining"):
+                    if name in result.headers:
+                        self.send_header(name, result.headers[name])
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
-                self.wfile.write(result.read())
+                self.wfile.write(payload)
             finally:
                 upstream.close()
 
@@ -51,9 +60,11 @@ def traffic_switch():
         def log_message(self, *args):
             pass
 
-    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as switch:
+    with ThreadingHTTPServer(("127.0.0.1", address), Handler) as switch:
         switch.target = None
-        worker = Thread(target=switch.serve_forever, daemon=True)
+        switch.calls = []
+        switch.lose_receipt = False
+        worker = Thread(target=switch.serve_forever, args=(0.05,), daemon=True)
         worker.start()
         try:
             yield switch
@@ -146,6 +157,7 @@ def exercise(report, previous, switch, db, owner, reader, a, token, process_a, s
             assert request(a, "GET", READY, 503, headers=auth).json() == draining
             rejection = request(a, "POST", JAVA, 503, json=body, **private)
             assert rejection.headers["Retry-After"] == "1"
+            assert rejection.headers["X-Analytics-Draining"] == "true"
             for node in (b, c):
                 trend(node)
                 history(node, 1)

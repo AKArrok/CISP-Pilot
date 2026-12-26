@@ -503,8 +503,10 @@ def exercise(db, owner, other, internal, origin, token, java):
 
 
 def run(work, db, settings, number, check=exercise, *, review=False, with_goals=False,
-        shared_limit=False, rollout_port=None):
+        shared_limit=False, rollout_port=None, standby_port=None):
     rollout = rollout_port is not None
+    if standby_port:
+        assert rollout and standby_port != rollout_port
     python = [sys.executable, "-B"]
     java_port, web_port = port(), port()
     origin = f"http://127.0.0.1:{web_port}"
@@ -608,7 +610,8 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
                 "--port",
                 str(web_port),
             ],
-            {**app_env, **shared, "ANALYTICS_PORT": str(rollout_port or java_port)},
+            {**app_env, **shared, "ANALYTICS_PORT": str(rollout_port or java_port),
+             "ANALYTICS_STANDBY_PORT": str(standby_port or "")},
             "web.log",
         )
         owner, other = [

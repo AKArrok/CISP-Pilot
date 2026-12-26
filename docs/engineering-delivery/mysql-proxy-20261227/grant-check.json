@@ -1,0 +1,74 @@
+{
+  "baseline": false,
+  "sha256": {
+    "mysql_proxy_failover.py": "6662fcc51caac09a456aa47bbaf05b81f36311eeaeee55e94171312c3911d9e2",
+    "learning-analytics-1.0.0.jar": "4e7587525e5d5a32d1df99b7734743eb02311ac4a684d0cccd84e33d11d37192",
+    "config.py": "fd1e540350b2ae26750fa7d8b2208882f9cd847e732bfd999d93cd1393430f60",
+    "trends_http.py": "d449d072b65ce08ca4ec4271ca137be3ad9427909d24c93d3b352c2ecfe9a889",
+    "analytics_failover.py": "e5b53bb8e15e17d475cd47ff75fd466fda396571366ff3e1315754dc30b0f2f0",
+    "mysql_analytics_e2e.py": "6639b64db440c19534f8107abd2a1a79f2192713444008e9d8cb6e7fff174591",
+    "mysql_rolling_upgrade.py": "bd5712466ac079e5d285e2658f34f0ee7b956a73272536124de2cf2fb4e92a83"
+  },
+  "mysql": "8.0.44",
+  "initial": {
+    "goal_writer": 2,
+    "trend_reader": 2
+  },
+  "primary_offline": 200,
+  "standby_direct": 200,
+  "backup_save": [
+    [
+      1,
+      10,
+      "saved"
+    ],
+    [
+      2,
+      12,
+      "standby"
+    ]
+  ],
+  "lost_reply": {
+    "upstream": 200,
+    "public": 503,
+    "auto_replays": 0,
+    "replay": {
+      "version": 3,
+      "capacity": 14
+    },
+    "stale": 409
+  },
+  "drained_primary": "probe only",
+  "both_drained": 503,
+  "overlap": {
+    "goal_writer": 3,
+    "trend_reader": 3
+  },
+  "missing_insert_grant": {
+    "ready": 503,
+    "save": 503
+  },
+  "final": [
+    [
+      1,
+      10,
+      "saved"
+    ],
+    [
+      2,
+      12,
+      "standby"
+    ],
+    [
+      3,
+      14,
+      "lost"
+    ],
+    [
+      4,
+      16,
+      "returned"
+    ]
+  ],
+  "passed": true
+}

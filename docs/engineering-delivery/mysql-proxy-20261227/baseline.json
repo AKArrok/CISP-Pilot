@@ -1,0 +1,11 @@
+{
+  "baseline": true,
+  "sha256": {
+    "mysql_proxy_failover.py": "1efaf3b0c512b0bd0423c8d7804aec1665fbf0aeda853a3632992b5dedce0e90",
+    "learning-analytics-1.0.0.jar": "01f9d3f1b355edf4aafaac11e2d65826602b6da04606b4029769590eff2a0cf5",
+    "config.py": "5c00daacf9655ed25cd6a5b5832e89d1780a3800c586d0bc033dc19cc61b107c",
+    "trends_http.py": "955015d5598f2166c28063dd0e9a33f9ac6f9a7b9a7d16d14ef0c2261a85c794",
+    "mysql_analytics_e2e.py": "6639b64db440c19534f8107abd2a1a79f2192713444008e9d8cb6e7fff174591",
+    "mysql_rolling_upgrade.py": "1e588c861c59e323bd3ca0e7b11c0ae8abdf5652b02a0d0e1c0044e1008ef05e"
+  }
+}

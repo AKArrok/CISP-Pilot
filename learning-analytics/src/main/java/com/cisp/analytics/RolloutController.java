@@ -66,6 +66,7 @@ class RolloutController implements WebMvcConfigurer {
                                      Object handler) {
                 if (!business(handler) || gate.enter()) return true;
                 response.setStatus(503);
+                response.setHeader("X-Analytics-Draining", "true");
                 response.setHeader("Retry-After", "1");
                 response.setHeader("Cache-Control", "no-store");
                 return false;
@@ -97,6 +98,7 @@ class RolloutController implements WebMvcConfigurer {
         }
         Status status = gate.status(healthy);
         return ResponseEntity.status(status.ready() ? 200 : 503)
+                .header("X-Analytics-Goals", Boolean.toString(analytics.hasGoals()))
                 .cacheControl(CacheControl.noStore()).body(status);
     }
 

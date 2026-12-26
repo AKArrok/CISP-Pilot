@@ -134,6 +134,10 @@ class TrendController {
                 .cacheControl(CacheControl.noStore()).header("Retry-After", "1").build();
     }
 
+    boolean hasGoals() {
+        return goals.isPresent();
+    }
+
     void probePools() {
         service.load("", "", 7);
         goals.ifPresent(ReviewGoals::probe);

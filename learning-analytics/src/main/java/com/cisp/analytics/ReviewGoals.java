@@ -23,6 +23,10 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Service
 @ConditionalOnProperty(name = {"analytics.review-enabled", "analytics.goals-enabled"}, havingValue = "true")
 class ReviewGoals {
+    private static final String INSERT_REVISION = """
+            INSERT INTO review_goal_revisions (thread_id, version, submission_id, capacity)
+            VALUES (?, ?, ?, ?)
+            """;
     static final int PAGE_SIZE = 5;
     static final int MAX_CAPACITY = 10_000;
     static final int DEFAULT_POOL_SIZE = 2;
@@ -102,12 +106,15 @@ class ReviewGoals {
     }
 
     void probe() {
-        // Exercise the goal identity and all columns used for replay without inserting a receipt.
-        admission.read(() -> jdbc.queryForList("""
-                SELECT g.version, g.capacity, g.created_at, g.submission_id, t.owner_user_id
-                FROM review_goal_revisions g JOIN threads t ON t.id = g.thread_id
-                WHERE 1 = 0
-                """));
+        admission.read(() -> {
+            jdbc.queryForList("""
+                    SELECT g.version, g.capacity, g.created_at, g.submission_id, t.owner_user_id
+                    FROM review_goal_revisions g JOIN threads t ON t.id = g.thread_id
+                    WHERE 1 = 0
+                    """);
+            // Plain EXPLAIN checks the actual INSERT column grants without creating a revision.
+            return jdbc.queryForList("EXPLAIN " + INSERT_REVISION, "probe", 1, "probe", 0);
+        });
     }
 
     PoolStatus poolStatus() {
@@ -167,10 +174,7 @@ class ReviewGoals {
                 if (existing.isPresent()) return existing.get();
                 if (latest != change.expectedVersion()) throw new Conflict();
                 Goal result = change.next();
-                jdbc.update("""
-                        INSERT INTO review_goal_revisions (thread_id, version, submission_id, capacity)
-                        VALUES (?, ?, ?, ?)
-                        """, thread, result.version(), change.submissionId(), result.capacity());
+                jdbc.update(INSERT_REVISION, thread, result.version(), change.submissionId(), result.capacity());
                 return result;
             });
         } catch (DuplicateKeyException raced) {

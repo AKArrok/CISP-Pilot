@@ -104,6 +104,11 @@ try:
     ANALYTICS_PORT = int(os.getenv("ANALYTICS_PORT", ""))
 except ValueError:
     ANALYTICS_PORT = None
+ANALYTICS_STANDBY_PORT = int(os.getenv("ANALYTICS_STANDBY_PORT") or 0)
+if ANALYTICS_STANDBY_PORT and (
+    not 0 < ANALYTICS_STANDBY_PORT < 65536 or ANALYTICS_STANDBY_PORT == ANALYTICS_PORT
+):
+    raise ValueError("Expected a distinct valid analytics standby port")
 ANALYTICS_TOKEN = os.getenv("ANALYTICS_TOKEN", "")
 ANALYTICS_REVIEW_ENABLED = os.getenv("ANALYTICS_REVIEW_ENABLED", "false").lower() == "true"
 ANALYTICS_GOALS_ENABLED = os.getenv("ANALYTICS_GOALS_ENABLED", "false").lower() == "true"
