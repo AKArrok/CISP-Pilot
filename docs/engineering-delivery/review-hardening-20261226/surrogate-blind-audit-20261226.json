@@ -1,0 +1,63 @@
+{
+  "blind_mcq_agreed_with_bank": 85,
+  "blind_mcq_agreement_rate": 0.8947,
+  "blind_mcq_bank_key_errors_confirmed_count": 4,
+  "blind_mcq_disagreed_with_bank": 10,
+  "blind_mcq_duplicate_pair_count": 2,
+  "blind_mcq_solvability_checked": 95,
+  "blind_mcq_structural_clean": 94,
+  "blind_mcq_total": 96,
+  "blind_mcq_unanswerable_count": 1,
+  "blind_seal_sha256": "3993738c0ba350b2:ea26c0d0952a8aac",
+  "cost_cny": 0,
+  "evaluation_tier": "surrogate_blind_audit",
+  "independent_human_verified": 0,
+  "mcq_blind_seal_sha256": "3993738c0ba350b20a4b43145942478faaff46308cc380a03388cb631304ecc7",
+  "qa_blind_seal_sha256": "ea26c0d0952a8aacab2657bd823765f3ddc5f33de8cc8a381752845d1324c1f5",
+  "qa_calibration": {
+    "evaluation_tier": "surrogate_blind_audit",
+    "independent_human_verified": 0,
+    "compared": 100,
+    "agree": 95,
+    "agreement_rate": 0.95,
+    "compared_rendered": 93,
+    "agree_rendered": 88,
+    "rendered_agreement_rate": 0.9462,
+    "compared_rejected": 7,
+    "agree_rejected": 7,
+    "judge_pass_but_surrogate_fail": [],
+    "judge_fail_but_surrogate_pass": [
+      31,
+      32,
+      72,
+      79,
+      97
+    ],
+    "defect_counts": {
+      "duplicate_category_mapping_PA07": 1,
+      "garbled_explanation_prose": 1,
+      "omitted_key_evidence_line_L11_dos": 1,
+      "omitted_key_evidence_line_L18_tool_errors": 1,
+      "rejected_context_insufficient": 2,
+      "rejected_despite_sufficient_context": 5,
+      "title_and_statute_number_only_no_body": 1
+    }
+  },
+  "qa_citation_ok_count": 93,
+  "qa_mechanical_defects": {
+    "garbled_explanation_prose": 1,
+    "rejected_context_insufficient": 2,
+    "rejected_despite_sufficient_context": 5
+  },
+  "qa_rejected_checked": 7,
+  "qa_rejected_lacking_context_count": 2,
+  "qa_rejected_with_sufficient_context_count": 5,
+  "qa_rendered_checked": 93,
+  "qa_semantic_blind_defects": {
+    "duplicate_category_mapping_PA07": 1,
+    "omitted_key_evidence_line_L11_dos": 1,
+    "omitted_key_evidence_line_L18_tool_errors": 1,
+    "title_and_statute_number_only_no_body": 1
+  },
+  "qa_windows_total": 100
+}
