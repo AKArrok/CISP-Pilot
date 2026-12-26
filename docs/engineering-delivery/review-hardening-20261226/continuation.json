@@ -1,0 +1,23 @@
+{
+  "stage": "review-hardening",
+  "date": "2026-12-26",
+  "baseline": "0303ddef15fbb3444e448c5baa02e475f2afe7bb",
+  "verified_prior_ci_run": 51536834132,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "frozen_plan": "FROZEN_VALIDATION_PLAN.md",
+  "status": "local_verified_push_pending",
+  "adopted_tests_count": 32,
+  "p1_python_tests_passed": 36,
+  "route_b_python_tests_passed": 56,
+  "output_bundle_sha256": "5e86dcbaa88c802fd1bfdb135a028a166179133cb3d356a16354ffdfede7b8f5",
+  "output_pdf_sha256": "29bfdc68189a12502e3ceb9b0a33464a79efe582bf8787efa48471d7e5ed817a",
+  "output_pdf_pages": 1,
+  "blind_review_queue_count": 96,
+  "independent_human_verified": 0,
+  "release_gate": false,
+  "model_calls": 0,
+  "cost_cny": 0,
+  "budget_remaining_estimate_cny": "3.69759948803",
+  "next": "Verify exact remote CI for this commit (including mvn verify on learning-analytics). Pending explicit user approval: (1) run FROZEN_VALIDATION_PLAN.md batch (<=40 calls, <=0.50 CNY), (2) human blind review on data/evaluation/qa-splits-20261219-v2/review.html, (3) merge codex/nist-evaluation-20261030 into main."
+}

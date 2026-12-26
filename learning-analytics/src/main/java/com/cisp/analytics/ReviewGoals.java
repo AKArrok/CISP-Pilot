@@ -8,6 +8,7 @@ import java.util.Optional;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import jakarta.annotation.PreDestroy;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.ClassPathResource;
@@ -23,6 +24,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 @ConditionalOnProperty(name = {"analytics.review-enabled", "analytics.goals-enabled"}, havingValue = "true")
 class ReviewGoals {
     static final int PAGE_SIZE = 5;
+    static final int MAX_CAPACITY = 10_000;
+    static final int DEFAULT_POOL_SIZE = 2;
     static final long FIRST = 1L + Integer.MAX_VALUE;
     record Goal(int version, int capacity) {}
     record Revision(int version, int capacity, long changedAt) {}
@@ -30,7 +33,7 @@ class ReviewGoals {
     record Change(Integer expectedVersion, Integer capacity, String submissionId) {
         boolean valid() {
             return expectedVersion != null && expectedVersion >= 0 && expectedVersion < Integer.MAX_VALUE
-                    && capacity != null && capacity >= 0 && submissionId != null
+                    && capacity != null && capacity >= 0 && capacity <= MAX_CAPACITY && submissionId != null
                     && submissionId.matches("[A-Za-z0-9_-]{1,64}");
         }
 
@@ -45,27 +48,38 @@ class ReviewGoals {
     record PoolStatus(int limit, int active, int idle, int waitingForConnection,
                       int queued, long rejectedReads, long rejectedWrites) {}
 
-    private static final int POOL_SIZE = 2;
-    private final GoalAdmission admission = new GoalAdmission(POOL_SIZE, 300);
+    private final int poolSize;
+    private final GoalAdmission admission;
     private final HikariDataSource pool;
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transaction;
     private final String historySql;
 
+    ReviewGoals(String url, String reader, String writer, String password) throws IOException {
+        this(url, reader, writer, password, DEFAULT_POOL_SIZE);
+    }
+
+    @Autowired
     ReviewGoals(@Value("${spring.datasource.url}") String url,
                 @Value("${spring.datasource.username}") String reader,
                 @Value("${analytics.goal-user}") String writer,
-                @Value("${analytics.goal-password}") String password) throws IOException {
+                @Value("${analytics.goal-password}") String password,
+                @Value("${analytics.goal-pool-size:2}") int poolSize) throws IOException {
         if (writer.isBlank() || password.isBlank() || reader.equals(writer)) {
             throw new IllegalArgumentException("A separate goal writer is required");
         }
+        if (poolSize < 1 || poolSize > 32) {
+            throw new IllegalArgumentException("Goal pool size must be between 1 and 32");
+        }
+        this.poolSize = poolSize;
+        this.admission = new GoalAdmission(poolSize, 300);
         historySql = new ClassPathResource("goal-history.sql").getContentAsString(StandardCharsets.UTF_8);
         var config = new HikariConfig();
         config.setPoolName("review-goals");
         config.setJdbcUrl(url);
         config.setUsername(writer);
         config.setPassword(password);
-        config.setMaximumPoolSize(POOL_SIZE);
+        config.setMaximumPoolSize(poolSize);
         // Bound server-side waits even if a JDBC socket is closed during the statement.
         config.setConnectionInitSql("SET SESSION innodb_lock_wait_timeout=1, SESSION lock_wait_timeout=1");
         config.setMinimumIdle(0);
@@ -89,7 +103,7 @@ class ReviewGoals {
 
     PoolStatus poolStatus() {
         var stats = pool.getHikariPoolMXBean();
-        return new PoolStatus(POOL_SIZE, stats.getActiveConnections(), stats.getIdleConnections(),
+        return new PoolStatus(poolSize, stats.getActiveConnections(), stats.getIdleConnections(),
                 stats.getThreadsAwaitingConnection(), admission.queued(),
                 admission.readRejections(), admission.writeRejections());
     }
@@ -138,7 +152,8 @@ class ReviewGoals {
                 lockOwner(owner, thread);
                 // At READ COMMITTED the receipt must be read after the version:
                 // an identical writer may have committed between the two reads.
-                int latest = latest(owner, thread).version();
+                // Ownership is already verified by lockOwner; avoid re-joining threads.
+                int latest = latestVersion(thread);
                 var existing = receipt(thread, change);
                 if (existing.isPresent()) return existing.get();
                 if (latest != change.expectedVersion()) throw new Conflict();
@@ -156,6 +171,16 @@ class ReviewGoals {
                 return receipt(thread, change).orElseThrow(Conflict::new);
             });
         }
+    }
+
+    private int latestVersion(String thread) {
+        var rows = jdbc.query("""
+                SELECT version FROM review_goal_revisions
+                WHERE thread_id = ?
+                ORDER BY version DESC
+                LIMIT 1
+                """, (rs, i) -> rs.getInt(1), thread);
+        return rows.isEmpty() ? 0 : rows.getFirst();
     }
 
     private void lockOwner(String owner, String thread) {

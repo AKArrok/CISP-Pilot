@@ -78,3 +78,20 @@ def test_memory_increment_keeps_persistent_keys_persistent(monkeypatch):
     assert client.incr("persistent") == 1
     assert client.incr("persistent") == 2
     assert client._data["persistent"][0] is None
+
+
+def test_memory_cache_bounds_entries_with_lru_eviction(monkeypatch):
+    monkeypatch.setattr(cache, "_mem_store", {})
+    client = cache._MemClient(max_entries=3)
+    client.set("a", b"1")
+    client.set("b", b"2")
+    client.set("c", b"3")
+    # Reading "a" refreshes its recency so "b" becomes the eviction target.
+    assert client.get("a") == b"1"
+    client.set("d", b"4")
+    assert len(client._data) == 3
+    assert client.get("b") is None
+    assert client.get("a") == b"1"
+    assert client.get("c") == b"3"
+    assert client.get("d") == b"4"
+

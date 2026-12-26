@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 import re
+import threading
 from array import array
 from collections import Counter
 
@@ -127,6 +128,7 @@ class BM25Index:
         # 降级通道用混词打分（词 + bigram 单一分数）：typo 实测优于双通道 RRF
         self._mixed = _BM25Core([t + _word_tokens_to_bigrams(t) for t in docs_tokens])
         self._vocab = {t for tokens in docs_tokens for t in tokens if len(t) >= 2}
+        self._title_lock = threading.Lock()
 
     @classmethod
     def build(cls, chunks: list[dict]) -> "BM25Index":
@@ -141,9 +143,18 @@ class BM25Index:
 
     def rank_with_titles(self, query: str, top_k: int, base: list[dict]) -> list[dict]:
         """Fuse a complete, already ranked body pool with titles."""
-        if not hasattr(self, "_title_index"):
-            self._title_index = BM25Index(
-                [tokenize(c.get("title", "")) for c in self.metadata], self.metadata)
+        title_index = getattr(self, "_title_index", None)
+        if title_index is None:
+            lock = getattr(self, "_title_lock", None)
+            if lock is None:
+                lock = threading.Lock()
+                self._title_lock = lock
+            with lock:
+                title_index = getattr(self, "_title_index", None)
+                if title_index is None:
+                    title_index = BM25Index(
+                        [tokenize(c.get("title", "")) for c in self.metadata], self.metadata)
+                    self._title_index = title_index
         pool_size = max(30, top_k)
         titles = self._title_index.search(query, pool_size)
         if not titles:

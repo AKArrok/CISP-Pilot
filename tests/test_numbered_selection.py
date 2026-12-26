@@ -2,8 +2,13 @@ import json
 
 import pytest
 
-from agents.numbered_selection import bind, spans
-from scripts.course_excerpt_answer import CourseSelectionRejected, render_course_question_parts
+from agents.numbered_selection import SYSTEM, bind, messages, spans
+from scripts.course_excerpt_answer import (
+    COURSE_COMPOSED_PARTS_SYSTEM,
+    COURSE_SELECTION_EMPTY_RANGES_BAN,
+    CourseSelectionRejected,
+    render_course_question_parts,
+)
 
 
 def test_anchors_exact_even_when_repeated():
@@ -44,3 +49,15 @@ def test_original_range_and_window_limits_still_apply():
     raw["1"]["ranges"][0]["end"] = 3
     with pytest.raises(ValueError, match="out of bounds"):
         render_course_question_parts(bind(json.dumps(raw), q), q, cs, allow_explanation=True)
+
+
+def test_messages_declare_exact_keys_without_two_item_example_contamination():
+    single = messages("对应哪一项？", [dict(source="合成", page=1, text="仅一行。")])
+    assert '["1"]' in single[1]["content"]
+    assert '"2":null' not in single[1]["content"]
+    assert "严禁输出" in SYSTEM
+    assert COURSE_SELECTION_EMPTY_RANGES_BAN in COURSE_COMPOSED_PARTS_SYSTEM
+    # Fail-closed contract must stay strict: extra key on single-clause question is still rejected.
+    with pytest.raises(CourseSelectionRejected):
+        bind('{"1":null,"2":null}', "对应哪一项？")
+

@@ -123,6 +123,15 @@ flowchart LR
 
 原始材料留在本机。公开代码可核查[检索与选段](../tests/eval_qa_windows.py)、[评审配对](../tests/eval_qa_verdict.py)、[浏览器出处](../tests/browser_structured_sources_e2e.cjs)及[HTTP 实验](../tests/eval_qa_http.py)。从公开汇总重算无需密钥，重放真实问题则依赖本机私有资产。
 
+### 为什么选段协议要动态声明编号，还要隔离 Java 慢写入？
+
+1. **编号选段协议（14/15 拒绝归因与离线修复）**：[12 月 20 日配对实验](engineering-delivery/selection-contract-20261220/README.md)中，7 个原失败样例有 6 个恢复可渲染，第 35 题仅 1 个子句却多输出了 `"2": null`。根因假设指向系统提示中写死的“两项示例”。[agents/numbered_selection.py](../agents/numbered_selection.py) 已改为在用户消息动态声明必需编号键集合、移除固定两键示例，同时保留 `bind()` 严格拒收多余键的 fail-closed 契约；[scripts/course_excerpt_answer.py](../scripts/course_excerpt_answer.py) 的 `COURSE_COMPOSED_PARTS_SYSTEM` 也同步并入字段级 `COURSE_SELECTION_EMPTY_RANGES_BAN`。该修复目前仅通过离线单测，真实模型复测待新冻结批授权。
+2. **Java 21 / Spring Boot + MySQL 8 统计、排程与连接池隔离（默认关闭）**：[learning-analytics/](../learning-analytics/README.md) 以独立只读连接池（`ANALYTICS_READ_POOL_SIZE`，默认 4）和独立目标写池（`ANALYTICS_GOAL_POOL_SIZE`，默认 2）接入 MySQL 8，经 [storage/trends_http.py](../storage/trends_http.py) 鉴权代理，避免把浏览器 Cookie 或用户 ID 透传到上游。核心验证包括：
+   - **索引与翻页**：6 万行合成作答 7 天查询 P95 `47.28 → 0.98 ms`（扫描行 `56,470 → 506`），2 万行目标历史主键游标翻页读取 `19,906 → 6` 行；
+   - **并发与隔离**：目标保存用 `FOR SHARE NOWAIT` + 公平信号量 + 会话级 `innodb_lock_wait_timeout=1` 隔离慢写，120 批交替负载（360 次读 / 120 次写）下满载时普通趋势、计划、预估仍全部返回 200；
+   - **进程崩溃恢复**：在提交前强制终止一次性 MySQL 子进程，恢复后只保留已提交第 1 版、回滚未提交第 2 版，原 Java 与 FastAPI 会话无需重启即可通过原提交号安全重放（[详细记录](engineering-delivery/mysql-recovery-20261224/README.md)）。
+   - **边界**：默认关闭，未迁移默认业务库 `data/cisp_qa.db`；多 worker 部署需按进程数对齐 `ANALYTICS_MAX_IN_FLIGHT` / `ANALYTICS_GOAL_MAX_IN_FLIGHT` 与 Java 池大小；默认 Python Docker 镜像不包含 JVM，双服务编排见 [docker-compose.yml](../docker-compose.yml) 的 `analytics` profile。
+
 ### 结果缓存怎样影响用户等待时间？
 
 运行 `python -B -m scripts.qa_scorecard` 可重算[分项实验](engineering-delivery/qa-splits-20261219/README.md)。先看缓存读路径。Redis 不可用时，旧内存实现读取一个键就扫描所有键。改为读取时只核对当前键、写入时定期清扫。在本机 3 万个合成背景键和 100 道历史题下，三轮单线程热检索 P95 中位数从 1.103 降到 0.0738 毫秒，完整结果指纹一致。写入时清扫仍可能暂时阻塞其他请求。
@@ -144,6 +153,7 @@ flowchart LR
 - 通过混合检索消融与来源级追踪，定位前五命中率保持 98% 时不同版本页面折叠造成的召回损失。
 - 为课程问答加入逐行证据检查，在 10 道开发题中识别出 3 道同模型双审未标出的解释越界风险，按问项回退至带出处的原文。
 - 在合成 SQLite 环境验证并发提交、重启回放与账号隔离，检查 HTTP 回执和实际落库次数。
+- 为可选学习统计与到期复习服务引入 Java 21 / Spring Boot 3.5 + MySQL 8 双连接池架构，完成 6 万行趋势覆盖索引优化（7 天 P95 `47.28 → 0.98 ms`）、2 万行主键游标翻页（`19,906 → 6` 行）、`FOR SHARE NOWAIT` 与信号量慢写隔离（120 批 / 360 读 / 120 写）及临时 MySQL 进程强杀恢复验证（默认关闭、仅合成数据）。
 - 沿 100 道历史题追踪检索、证据选段与引用展示，定位前端截取前四条来源导致的漏链，在本机 Chrome 回放中将漏链响应从 19/93 降至 0/93。
 - 将内存降级缓存的全表过期扫描改为按键读取和定期回收，3 万背景键下本机热检索 P95 的三轮中位数从 1.103 降至 0.074 毫秒，验证检索结果指纹一致。
 

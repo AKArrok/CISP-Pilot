@@ -1,4 +1,7 @@
-# 开发/部署编排：redis 必起；mysql 可选（本机已装 MySQL80 服务时无需启动）
+# 开发/部署编排：
+# 默认形态（Python 单体）：仅起 redis（docker compose up），SQLite/外部 MySQL 由 DATABASE_URL / CISP_DB_PATH 指定。
+# 可选形态（Python + Java 分析 + MySQL 8）：显式启用 `docker compose --profile analytics up`，
+# 并须先完成 Alembic d5e6f7a8b9c0 及 learning-analytics/mysql/001..005 审核与手工迁移。
 services:
   redis:
     image: redis:7-alpine
@@ -9,20 +12,48 @@ services:
       - redis_data:/data
     restart: unless-stopped
 
-  # 本机没有 MySQL 服务时取消注释
-  # mysql:
-  #   image: mysql:8.0
-  #   container_name: cisp-mysql
-  #   environment:
-  #     MYSQL_ROOT_PASSWORD: cisp_qa_dev
-  #     MYSQL_DATABASE: cisp_qa
-  #   ports:
-  #     - "3306:3306"
-  #   volumes:
-  #     - mysql_data:/var/lib/mysql
-  #   command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
-  #   restart: unless-stopped
+  # 本机没有 MySQL 服务时取消注释，或在 --profile analytics 下启用
+  mysql:
+    profiles: ["analytics"]
+    image: mysql:8.0
+    container_name: cisp-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-cisp_qa_dev}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cisp_qa}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    restart: unless-stopped
+
+  # 可选 Java 21 学习统计与到期复习服务（仅同网络或显式受控回环通信；
+  # 若与容器化 FastAPI 联动，请勿暴露公网端口并按 learning-analytics/README.md 核算总连接上限）
+  learning-analytics:
+    profiles: ["analytics"]
+    image: eclipse-temurin:21-jre
+    container_name: cisp-learning-analytics
+    depends_on:
+      - mysql
+    environment:
+      ANALYTICS_PORT: ${ANALYTICS_PORT:-9071}
+      ANALYTICS_TOKEN: ${ANALYTICS_TOKEN:?set >=32-char ANALYTICS_TOKEN}
+      ANALYTICS_JDBC_URL: ${ANALYTICS_JDBC_URL:?set ANALYTICS_JDBC_URL}
+      ANALYTICS_DB_USER: ${ANALYTICS_DB_USER:?set ANALYTICS_DB_USER}
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?set ANALYTICS_DB_PASSWORD}
+      ANALYTICS_READ_POOL_SIZE: ${ANALYTICS_READ_POOL_SIZE:-4}
+      ANALYTICS_REVIEW_ENABLED: ${ANALYTICS_REVIEW_ENABLED:-false}
+      ANALYTICS_GOALS_ENABLED: ${ANALYTICS_GOALS_ENABLED:-false}
+      ANALYTICS_GOAL_POOL_SIZE: ${ANALYTICS_GOAL_POOL_SIZE:-2}
+      ANALYTICS_GOAL_USER: ${ANALYTICS_GOAL_USER:-}
+      ANALYTICS_GOAL_PASSWORD: ${ANALYTICS_GOAL_PASSWORD:-}
+    volumes:
+      - ./learning-analytics/target/learning-analytics-1.0.0.jar:/app/learning-analytics.jar:ro
+    command: ["java", "-jar", "/app/learning-analytics.jar"]
+    ports:
+      - "127.0.0.1:${ANALYTICS_PORT:-9071}:${ANALYTICS_PORT:-9071}"
+    restart: unless-stopped
 
 volumes:
   redis_data:
-  # mysql_data:
+  mysql_data:

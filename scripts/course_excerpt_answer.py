@@ -93,8 +93,8 @@ COURSE_QUALIFIED_PARTS_SYSTEM = COURSE_QUESTION_PARTS_SYSTEM + """
 COURSE_COMPOSED_PARTS_SYSTEM = COURSE_QUALIFIED_PARTS_SYSTEM + """
 完整问答的关系或比较问项在选好依据后，还要用 explanation 给出一段清楚的关系说明（最多360字），说明双方如何关联。
 只能综合该问项选中的原文，保留前提、联合主体、范围和原强度。不要把联合效果写成单方保证或把并列定义写成因果关系。
-explanation 不写编号或出处标记，程序会附上相关原文及出处。没有选段的问项不能输出 explanation。
-如果选中的定义在前一问已经完整呈现，仍可作为关系说明的依据，原文只展示一次。"""
+explanation 不写编号或出处标记，程序会附上相关原文及出处。
+""" + COURSE_SELECTION_EMPTY_RANGES_BAN + """如果选中的定义在前一问已经完整呈现，仍可作为关系说明的依据，原文只展示一次。"""
 
 COURSE_REVIEW_COVERAGE = COURSE_REVIEW_SCOPE + """
 独立按题目逐项核对待审回答，不要直接沿用回答给出的分项。另输出 coverage_status（pass、fail 或 uncertain）

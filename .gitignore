@@ -4,7 +4,10 @@ __pycache__/
 *.pyc
 server.log
 .pytest_cache/
+.pytest-*/
+.venv/
 .zcode/
 node_modules/
 .venv-win/
+output/
 docs/rag-complex-experiment/**/operator-private/

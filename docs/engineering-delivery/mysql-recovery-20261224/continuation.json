@@ -4,7 +4,7 @@
   "prior_ci_run": 51535110124,
   "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
   "report": "README.md",
-  "status": "local_passed",
+  "status": "ci_passed",
   "failed": [
     "baseline.json",
     "outage.json"
@@ -24,5 +24,11 @@
   "cost_cny": 0,
   "deployment": "disabled",
   "pause_remaining_percent": 30,
-  "next": "Confirm exact remote CI. Keep core readiness and optional analytics recovery distinct."
+  "next": "See review-hardening-20261226 for post-review hardening, error mapping, configurable pools and tracked test backfill.",
+  "pushed_commit": "0303ddef15fbb3444e448c5baa02e475f2afe7bb",
+  "ci_run": 51536834132,
+  "ci_job": 159276014987,
+  "ci_conclusion": "success",
+  "ci_verified_at": "2026-12-26",
+  "observed_remaining_percent": 25
 }

@@ -59,6 +59,8 @@ FastAPI 在应用生命周期内复用到 Spring 的 HTTP 连接，每进程最�
 [单机中断与恢复实验](../docs/engineering-delivery/mysql-recovery-20261224/README.md) 通过测试脚本自动初始化临时目录。脚本不会接入正在运行的数据库。只在测试进程中使用强制退出，切勿对业务实例执行。
 
 - 内部 `GET /internal/review/goal/pool` 只接受现有服务密钥头 `X-Analytics-Key`，目标未启用返回 404。FastAPI 不代理此路径。采样 Hikari 的 active、idle、waitingForConnection 以及 Java 准入队列 queued。rejectedReads 与 rejectedWrites 是本进程自启动起的准入拒绝次数，未包含 FastAPI 拒绝和执行中的 SQL 错误。采样值独立读取，不能当作同一时间点的原子快照。
+- 多进程与连接池配额：Java 读池由 `ANALYTICS_READ_POOL_SIZE`（默认 4）、目标池由 `ANALYTICS_GOAL_POOL_SIZE`（默认 2，允许 1–32）配置；FastAPI 每进程在途名额由 `ANALYTICS_MAX_IN_FLIGHT`（默认 4）和 `ANALYTICS_GOAL_MAX_IN_FLIGHT`（默认 2）配置。若 FastAPI 启动 `W` 个 worker，应确保 `W * ANALYTICS_MAX_IN_FLIGHT` 与 `W * ANALYTICS_GOAL_MAX_IN_FLIGHT` 匹配对应 Java 连接池与 MySQL `max_connections` 预算，否则跨进程争用会削弱单进程内的慢写隔离效果。每日目标容量 `capacity` 上限为 `10000`；上游返回 `400` 或 `404` 时原样映射为 `400`/`404` 并携带 `Cache-Control: no-store`，不再伪装为 `503`。
+- `003_review_eligibility.sql` 与 `004_review_pending.sql` 使用 `SQL SECURITY DEFINER` 视图。运维中变更、重命名或删除视图创建者账号（definer）会导致视图访问报 MySQL `ERROR 1449`，须提前重建视图并同步校验最小列权限。
 - 目标池满时，预估仍展示试算，goal 为 null，历史读取返回 503。Java 写入最多等待 300 ms 获取准入许可，事务与重复键回执查询共用一次许可。目标连接的 InnoDB 行锁与元数据锁会话等待各为 1 秒，取连接上限 1 秒，驱动读超时 2.5 秒，事务超时 3 秒。各阶段上限不能推导出端到端延迟保证。
 - 遇到 503 先核实当前目标，保留同一提交号和原内容以便手动重试。Retry-After 是建议间隔，服务器不自动重发写入。版本冲突返回 409，需要刷新后确认。[复现实验](../docs/engineering-delivery/goal-resilience-20261224/README.md)。
 

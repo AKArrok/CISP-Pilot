@@ -23,10 +23,14 @@ class ReviewGoalsTest {
     void requireDistinctWriterAndValidRevision() {
         assertThrows(IllegalArgumentException.class, () -> new ReviewGoals("unused","same","same","test"));
         assertThrows(IllegalArgumentException.class, () -> new ReviewGoals("unused","r","w",""));
+        assertThrows(IllegalArgumentException.class, () -> new ReviewGoals("unused","r","w","pw", 0));
+        assertThrows(IllegalArgumentException.class, () -> new ReviewGoals("unused","r","w","pw", 33));
         assertFalse(new Change(-1, 10, "a").valid());
         assertFalse(new Change(Integer.MAX_VALUE, 10, "a").valid());
         assertFalse(new Change(0, null, "a").valid());
         assertFalse(new Change(1, -1, "a").valid());
+        assertFalse(new Change(1, MAX_CAPACITY + 1, "a").valid());
+        assertTrue(new Change(1, MAX_CAPACITY, "ok_max").valid());
         assertFalse(new Change(1, 10, "x".repeat(65)).valid());
         assertFalse(new Change(1, 10, "a b").valid());
         assertTrue(new Change(5, 0, "restore_default").valid());

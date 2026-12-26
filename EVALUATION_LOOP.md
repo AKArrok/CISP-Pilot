@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-26 · 独立审阅加固、测试纳管与交付刷新
+
+- **审阅修复、32 项未跟踪测试纳管与交付同步**。[报告](docs/engineering-delivery/review-hardening-20261226/README.md) · [续接](docs/engineering-delivery/review-hardening-20261226/continuation.json) · [零外发验证计划](docs/engineering-delivery/review-hardening-20261226/FROZEN_VALIDATION_PLAN.md)。核实 `0303dde` 远端 CI（run `51536834132`）已通过。盘点 47 个未跟踪测试，将隔离无跳过且零外部依赖的 32 个核心测试纳管入库并补全 `.gitignore`。修复 `storage/trends_http.py` 吞 400/404 为 503 与未启用分支缺 `no-store`、解除 Java/FastAPI 连接池硬编码单进程假设并加 `capacity<=10000` 上界、修复 `static/outlook.js` 空队列 `Date.parse(null)` 的 `NaN` 边界、为 `BM25Index._title_index` 加双检锁、为 `_MemClient` 增加 50,000 条 LRU 上限。离线修复编号选段协议（Q35）两键示例干扰并将字段级 `COURSE_SELECTION_EMPTY_RANGES_BAN` 并入 `COURSE_COMPOSED_PARTS_SYSTEM`（`bind()` fail-closed 契约不放宽）。对齐 `docker-compose.yml` 双形态部署，更新 `docs/CISP-Pilot-工程导读.md` 与本机 `output/` 交付包（1 页 A4 PDF 与离线 zip 均校验通过）。零模型调用（费用 ¥0），默认库 SHA256 未变。下一步核实本次提交远端 CI，待用户批复后执行冻结验证批（≤40 次 / ¥0.50）、人工盲审与 `main` 分支整合。
+
 ## 2026-12-24 · 慢写入隔离与恢复
 
 - **连接池压力和数据库进程恢复**。[报告](docs/engineering-delivery/mysql-recovery-20261224/README.md) · [续接](docs/engineering-delivery/mysql-recovery-20261224/continuation.json)。120 批合成负载中，360 次读取与 120 次写入均返回预期结果。满载时 40 次预估省略已保存目标。临时 MySQL 在提交前退出的两次复测均保留已提交版本、回滚未提交版本，原应用无需重启。主应用就绪可能早于 Java 实际可读。下一项可单独验证多进程共用数据库时的总连接限额和长时间负载下的公平性。

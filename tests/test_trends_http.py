@@ -322,3 +322,39 @@ def test_review_requires_enabled_fsrs_and_filters_private_fields(accounts, monke
     assert owner.get(path + "&order=oldest").json() == [
         dict(card, source="fixture", stem="sample", options={"A": "one", "B": "two"})
     ]
+
+
+def test_upstream_400_and_404_do_not_masquerade_as_503_and_disabled_sets_no_store(accounts, monkeypatch):
+    _, (owner, _), (thread, _) = accounts
+    monkeypatch.setattr(api, "enabled", lambda: False)
+    disabled = owner.get(f"/api/stats/trend?thread_id={thread}")
+    assert disabled.status_code == 503
+    assert disabled.headers["Cache-Control"] == "no-store"
+
+    monkeypatch.setattr(api, "enabled", lambda: True)
+    monkeypatch.setattr(api, "review_enabled", lambda: True)
+    monkeypatch.setattr(config, "ANALYTICS_GOALS_ENABLED", True)
+    monkeypatch.setattr(config, "ANALYTICS_PORT", 9071)
+    monkeypatch.setattr(config, "ANALYTICS_TOKEN", "s" * 32)
+
+    too_large = owner.post(
+        "/api/review/goal",
+        json=dict(thread_id=thread, expectedVersion=0, capacity=api.MAX_GOAL_CAPACITY + 1, submissionId="too-big"),
+    )
+    assert too_large.status_code == 422
+
+    replies = iter([404, 400, 502])
+
+    def send(req):
+        return httpx.Response(next(replies), json={"error": "upstream"})
+
+    with httpx.Client(transport=httpx.MockTransport(send)) as client:
+        monkeypatch.setitem(owner.app_state, "trend_client", client)
+        r404 = owner.get(f"/api/review/goal/history?thread_id={thread}")
+        assert r404.status_code == 404 and r404.headers["Cache-Control"] == "no-store"
+        r400 = owner.get(f"/api/review/goal/history?thread_id={thread}")
+        assert r400.status_code == 400 and r400.headers["Cache-Control"] == "no-store"
+        r502 = owner.get(f"/api/review/goal/history?thread_id={thread}")
+        assert r502.status_code == 503 and r502.headers["Cache-Control"] == "no-store"
+        assert r502.headers["Retry-After"] == "1"
+

@@ -145,13 +145,17 @@ window.reviewOutlook = (() => {
     byId("status").textContent = empty ? "未来七天暂无到期卡片。" : "";
     if (empty && !data.goal?.version) return;
     byId("count").textContent = "当前到期 " + dueNow + " 题 · 七天内另有 " + future + " 题到期";
-    const offset = Math.round((Date.parse(limitingDay) - Date.parse(start)) / 86400000);
-    const tail = arrivals.slice(offset).reduce((a, b) => a + b, offset ? 0 : dueNow);
-    const reason = offset === 6 ? "有 " + tail + " 题到最后一天才能做。" :
-      offset ? "从 " + date(offset) + " 起还有 " + tail + " 题陆续到期，只剩 " + (7 - offset) + " 天可做。" :
-      "七天共需完成 " + tail + " 题。";
-    byId("advice").textContent = empty ? "" : "要在 " + date(6) + " 当天结束前清空，每天至少留出 " +
-      minimumDaily + " 题的时间。" + reason;
+    if (empty) {
+      byId("advice").textContent = "";
+    } else {
+      const offset = Math.round((Date.parse(limitingDay) - Date.parse(start)) / 86400000);
+      const tail = arrivals.slice(offset).reduce((a, b) => a + b, offset ? 0 : dueNow);
+      const reason = offset === 6 ? "有 " + tail + " 题到最后一天才能做。" :
+        offset ? "从 " + date(offset) + " 起还有 " + tail + " 题陆续到期，只剩 " + (7 - offset) + " 天可做。" :
+        "七天共需完成 " + tail + " 题。";
+      byId("advice").textContent = "要在 " + date(6) + " 当天结束前清空，每天至少留出 " +
+        minimumDaily + " 题的时间。" + reason;
+    }
     let selected = 0;
     const options = byId("options"), chart = byId("chart");
     const selectCapacity = goalControls(data.goal, message);

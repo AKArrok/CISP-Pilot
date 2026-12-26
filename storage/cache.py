@@ -16,7 +16,8 @@ logger = logging.getLogger(__name__)
 
 _client = None
 _live = False  # True = 真 Redis；False = 内存降级
-_mem_store: dict[str, tuple[float, bytes]] = {}
+_mem_store: dict[str, tuple[float | None, bytes]] = {}
+_MEM_MAX_ENTRIES = 50_000
 _lock = threading.Lock()
 _counter_lock = threading.Lock()
 _mem_lock = threading.Lock()
@@ -43,11 +44,17 @@ def _init():
 
 
 class _MemClient:
-    """进程内降级实现，接口对齐 redis-py 的子集。"""
+    """进程内降级实现，接口对齐 redis-py 的子集，带最大容量淘汰避免 OOM。"""
 
-    def __init__(self):
+    def __init__(self, max_entries: int = _MEM_MAX_ENTRIES):
         self._data = _mem_store
         self._sweep_at = 0.0
+        self._max_entries = max(1, max_entries)
+
+    def _evict_if_full(self, key: str) -> None:
+        if key not in self._data and len(self._data) >= self._max_entries:
+            oldest = next(iter(self._data))
+            del self._data[oldest]
 
     def _lookup(self, key: str, now: float):
         item = self._data.get(key)
@@ -67,12 +74,19 @@ class _MemClient:
         with _mem_lock:
             now = time.time()
             self._sweep(now)
+            self._evict_if_full(key)
+            # Re-insert to refresh insertion-order recency in plain dict.
+            self._data.pop(key, None)
             self._data[key] = (now + ex if ex is not None else None, value)
 
     def get(self, key: str) -> bytes | None:
         with _mem_lock:
             item = self._lookup(key, time.time())
-            return item[1] if item else None
+            if item is None:
+                return None
+            self._data.pop(key, None)
+            self._data[key] = item
+            return item[1]
 
     def delete(self, *keys: str) -> None:
         with _mem_lock:
@@ -83,8 +97,10 @@ class _MemClient:
         with _mem_lock:
             now = time.time()
             self._sweep(now)
+            self._evict_if_full(key)
             exp, val = self._lookup(key, now) or (None, b"0")
             n = int(val) + 1
+            self._data.pop(key, None)
             self._data[key] = (exp, str(n).encode())
             return n
 

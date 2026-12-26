@@ -24,3 +24,28 @@ def test_ties_mixed_oov_title_and_body():
     chunks.append(dict(id="last", text="", title="无关"))
     result = benchmark(chunks, ["", "故障 故障", "ABC v9", "演练新增生词", "计划", "故张演练"])
     assert len(result["search_with_titles"]["rounds"]) == 3
+
+
+def test_title_index_lazy_init_is_thread_safe(monkeypatch):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from retrieval import bm25 as bm25_mod
+
+    chunks = [dict(id=f"c{i}", text=f"安全 控制 演练 {i}", title=f"指南 {i % 4}") for i in range(20)]
+    index = bm25_mod.BM25Index.build(chunks)
+    orig_cls = bm25_mod.BM25Index
+    builds = []
+
+    class CountingBM25(orig_cls):
+        def __init__(self, docs_tokens, metadata):
+            builds.append(len(docs_tokens))
+            time.sleep(0.02)
+            super().__init__(docs_tokens, metadata)
+
+    monkeypatch.setattr(bm25_mod, "BM25Index", CountingBM25)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda _: index.search_with_titles("安全 演练", 5), range(6)))
+    assert len(builds) == 1
+    assert all(r == results[0] for r in results)
+

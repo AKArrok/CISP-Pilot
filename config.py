@@ -107,6 +107,10 @@ except ValueError:
 ANALYTICS_TOKEN = os.getenv("ANALYTICS_TOKEN", "")
 ANALYTICS_REVIEW_ENABLED = os.getenv("ANALYTICS_REVIEW_ENABLED", "false").lower() == "true"
 ANALYTICS_GOALS_ENABLED = os.getenv("ANALYTICS_GOALS_ENABLED", "false").lower() == "true"
+ANALYTICS_MAX_IN_FLIGHT = max(1, int(os.getenv("ANALYTICS_MAX_IN_FLIGHT", "4")))
+ANALYTICS_GOAL_MAX_IN_FLIGHT = max(
+    1, min(ANALYTICS_MAX_IN_FLIGHT, int(os.getenv("ANALYTICS_GOAL_MAX_IN_FLIGHT", "2")))
+)
 DENSE_K = int(os.getenv("DENSE_K", "10"))
 SPARSE_K = int(os.getenv("SPARSE_K", "20"))
 RRF_K = int(os.getenv("RRF_K", "20"))

@@ -15,10 +15,13 @@ from storage import db
 from storage.http_auth import USER_DEPENDENCY, WRITE_DEPENDENCY, require_thread
 
 router = APIRouter()
+MAX_GOAL_CAPACITY = 10_000
 # Optional reports should not tie up every synchronous FastAPI worker during an outage.
-_slots = BoundedSemaphore(4)
-# Saves and history share the two-connection goal pool. Keep capacity for independent reads.
-_goal_slots = BoundedSemaphore(2)
+# Multi-worker deployments should size ANALYTICS_MAX_IN_FLIGHT / ANALYTICS_GOAL_MAX_IN_FLIGHT
+# per worker so total in-flight requests across workers align with the Spring JDBC pools.
+_slots = BoundedSemaphore(config.ANALYTICS_MAX_IN_FLIGHT)
+# Saves and history share the goal pool. Keep capacity for independent reads.
+_goal_slots = BoundedSemaphore(config.ANALYTICS_GOAL_MAX_IN_FLIGHT)
 _read_waiters = BoundedSemaphore(2)
 
 
@@ -86,10 +89,10 @@ def review_enabled():
 
 
 def _fetch(request: Request, response: Response, user: dict, endpoint: str, *, change=None, **params) -> bytes:
+    response.headers["Cache-Control"] = "no-store"
     client = getattr(request.state, "trend_client", None)
     if not enabled() or client is None:
         raise HTTPException(503, "学习趋势未启用")
-    response.headers["Cache-Control"] = "no-store"
     goal = endpoint in {"review/goal", "review/goal/history"}
     with (_reserve(_goal_slots) if goal else nullcontext()), _reserve(_slots, allow_read_wait=not goal):
         # Send a standalone request. Client.build_request would merge its cookie jar.
@@ -104,6 +107,10 @@ def _fetch(request: Request, response: Response, user: dict, endpoint: str, *, c
             result = client.send(outbound)
             if change is not None and result.status_code == 409:
                 raise HTTPException(409, "目标版本或提交号冲突，请刷新后确认。")
+            if result.status_code == 404:
+                raise HTTPException(404, "学习记录或目标未找到")
+            if result.status_code == 400:
+                raise HTTPException(400, "学习分析请求参数无效")
             result.raise_for_status()
             return result.content
         except httpx.HTTPError:
@@ -118,9 +125,12 @@ def trend(
     days: int = 7,
     user: dict = USER_DEPENDENCY,
 ) -> Trend:
+    response.headers["Cache-Control"] = "no-store"
     require_thread(thread_id, user)
     if days not in (7, 30):
         raise HTTPException(422, "仅支持最近 7 天或 30 天")
+    if not enabled():
+        raise HTTPException(503, "学习趋势未启用")
     try:
         body = _fetch(request, response, user, "trends", thread=thread_id, days=days)
         data = Trend.model_validate_json(body)
@@ -152,7 +162,7 @@ class ReviewProjection(BaseModel):
 
 class ReviewGoal(BaseModel):
     version: int = Field(strict=True, ge=0, le=2**31 - 1)
-    capacity: int = Field(strict=True, ge=0, le=2**31 - 1)
+    capacity: int = Field(strict=True, ge=0, le=MAX_GOAL_CAPACITY)
 
 
 class GoalRevision(ReviewGoal):
@@ -173,6 +183,7 @@ def goal_history(
     before: int | None = Query(default=None, ge=1, lt=2**31),
     user: dict = USER_DEPENDENCY,
 ) -> GoalHistory:
+    response.headers["Cache-Control"] = "no-store"
     require_thread(thread_id, user)
     if not review_enabled() or not config.ANALYTICS_GOALS_ENABLED:
         raise HTTPException(503, "每日目标未启用")
@@ -199,7 +210,7 @@ def goal_history(
 class GoalChange(BaseModel):
     thread_id: str = Field(min_length=1, max_length=36)
     expectedVersion: int = Field(strict=True, ge=0, lt=2**31 - 1)
-    capacity: int = Field(strict=True, ge=0, le=2**31 - 1)
+    capacity: int = Field(strict=True, ge=0, le=MAX_GOAL_CAPACITY)
     submissionId: str = Field(pattern=r"^[A-Za-z0-9_-]{1,64}$")
 
 
@@ -207,6 +218,7 @@ class GoalChange(BaseModel):
 def save_review_goal(
     update: GoalChange, request: Request, response: Response, user: dict = WRITE_DEPENDENCY,
 ) -> ReviewGoal:
+    response.headers["Cache-Control"] = "no-store"
     require_thread(update.thread_id, user)
     if not review_enabled() or not config.ANALYTICS_GOALS_ENABLED:
         raise HTTPException(503, "每日目标未启用")
@@ -266,6 +278,7 @@ def review_outlook(
     thread_id: str = Query(min_length=1, max_length=64),
     user: dict = USER_DEPENDENCY,
 ) -> ReviewOutlook:
+    response.headers["Cache-Control"] = "no-store"
     require_thread(thread_id, user)
     if not review_enabled():
         raise HTTPException(503, "到期复习未启用")
@@ -309,6 +322,7 @@ def review_plan(
     order: Literal["balanced", "oldest", "mixed"] = "balanced",
     user: dict = USER_DEPENDENCY,
 ) -> list[ReviewQuestion]:
+    response.headers["Cache-Control"] = "no-store"
     require_thread(thread_id, user)
     if not review_enabled():
         raise HTTPException(503, "到期复习未启用")
