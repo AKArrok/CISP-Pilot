@@ -1,0 +1,43 @@
+{
+  "stage": "offline-hardening",
+  "date": "2026-12-26",
+  "baseline_commit": "163be7991e0ea1abef00dc4a884933fff5473999",
+  "baseline_main_ci_run": 51932499183,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "report": "README.md",
+  "bank_cleanse_summary": "bank-cleanse-summary-20261226.json",
+  "external_calls": 0,
+  "cost_cny": 0,
+  "budget_remaining_estimate_cny": "3.59062696",
+  "release_gate": false,
+  "responses_json_schema": {
+    "status": "implemented_and_unit_tested_offline",
+    "unit_tests_passed": 27,
+    "live_probe_status": "awaiting_approval_3_call_cap_0.05_cny"
+  },
+  "pdf_reading_order": {
+    "status": "implemented_and_verified_on_658_pages",
+    "unit_tests_passed": 16,
+    "corpus_pages_checked": 658,
+    "char_preservation_mismatches": 0,
+    "upside_down_pages_before": 40,
+    "upside_down_pages_after": 0,
+    "two_column_pages_detected": 33,
+    "p23_pa01_line": 12,
+    "p23_pa11_line": 32
+  },
+  "question_bank_cleanse": {
+    "status": "isolated_copy_verified",
+    "input_total": 1360,
+    "output_total": 1105,
+    "exact_duplicate_groups": 182,
+    "exact_duplicate_dropped": 254,
+    "contradictory_exact_groups": 44,
+    "near_duplicate_pairs": 164,
+    "contradictory_near_pairs": 57,
+    "missing_figure_dropped": 1,
+    "errata_applied": 4,
+    "post_cleanse_exact_duplicates": 0
+  },
+  "next": "Approve 3-call <=¥0.05 frozen live validation on DeepSeek POST /responses strict json_schema (Q35 + CISP-06-02 + NEXT-SEALED-02) to verify 15/15 protocol compliance, or rebuild isolated kb_chunks index using the fixed PDF reading-order extractor."
+}

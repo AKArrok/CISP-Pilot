@@ -318,6 +318,89 @@ def _invoke_structured(llm, output_class, messages, max_retries, *, method=None)
         raise
 
 
+def _extract_response_text(response) -> str:
+    text = getattr(response, "output_text", None)
+    if isinstance(text, str):
+        return text
+    output = response.get("output") if isinstance(response, dict) else getattr(response, "output", None)
+    parts: list[str] = []
+    for item in output or []:
+        content = item.get("content") if isinstance(item, dict) else getattr(item, "content", None)
+        for block in content or []:
+            block_text = block.get("text") if isinstance(block, dict) else getattr(block, "text", None)
+            if isinstance(block_text, str):
+                parts.append(block_text)
+    return "".join(parts)
+
+
+def invoke_responses_structured(
+    instructions: str,
+    user_input: str,
+    text_format: dict,
+    *,
+    temperature: float = 0.2,
+    max_output_tokens: int | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    timeout: float | None = None,
+    client=None,
+) -> tuple[str, dict]:
+    """Invoke the OpenAI/DeepSeek POST /responses API with strict json_schema and zero retries."""
+    from agents.usage import service_receipt
+
+    resolved_base = base_url or config.LLM_BASE_URL
+    resolved_key = api_key or config.LLM_API_KEY
+    resolved_model = model or config.LLM_MODEL
+    extra_body: dict = {}
+    if urlsplit(str(resolved_base)).hostname == "api.deepseek.com":
+        resolved_model = "deepseek-flash"
+        extra_body["thinking"] = {"type": "disabled"}
+
+    budget = current_budget.get()
+    effective_timeout = timeout if timeout is not None else 60
+    effective_max_tokens = max_output_tokens
+    if budget is not None:
+        budget.check()
+        budget.reserve("chat")
+        cap = budget.max_output_tokens
+        effective_max_tokens = cap if effective_max_tokens is None else min(effective_max_tokens, cap)
+        effective_timeout = min(effective_timeout, budget.remaining_seconds)
+
+    if client is None:
+        client = OpenAI(api_key=resolved_key, base_url=resolved_base, max_retries=0)
+
+    request_kwargs: dict = {
+        "model": resolved_model,
+        "instructions": instructions,
+        "input": user_input,
+        "text": {"format": text_format},
+        "temperature": temperature,
+        "store": False,
+    }
+    if effective_max_tokens is not None:
+        request_kwargs["max_output_tokens"] = effective_max_tokens
+    if extra_body:
+        request_kwargs["extra_body"] = extra_body
+
+    trace, call = _start_service("responses_structured", resolved_base, resolved_model)
+    try:
+        response = client.with_options(max_retries=0, timeout=effective_timeout).responses.create(**request_kwargs)
+    except BaseException:
+        if trace is not None:
+            trace.finish_service_call(call, "failed")
+        raise
+
+    if trace is not None:
+        trace.finish_service_call(call, "completed", response)
+    usage = service_receipt(response)
+    if budget is not None:
+        if usage["completion_tokens"] is not None and usage["completion_tokens"] > budget.max_output_tokens:
+            budget.cancel("output_limit")
+        budget.check()
+    return _extract_response_text(response), usage
+
+
 def _json_fallback_invoke(llm: ChatOpenAI, output_class: Type[T],
                           messages: list[BaseMessage],
                           max_retries: int = 3) -> T:

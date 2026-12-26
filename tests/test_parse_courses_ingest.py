@@ -2,6 +2,7 @@
 
 import config
 from data_ingest.parse_courses import build_legacy_chunks, domain_from_filename, parse_all
+from data_ingest.tables import body_text_without_tables, order_page_text_blocks
 from domains import FILENAME_DOMAINS
 
 
@@ -91,3 +92,48 @@ def test_parse_all_empty_document_set_returns_empty(monkeypatch):
         chunks, removed = parse_all(strategy)
         assert chunks == []
         assert removed == 0
+
+
+def test_order_page_text_blocks_fixes_two_column_interleaving_and_upside_down_stream():
+    # Mirrors a two-column slide with a title, interleaved left paragraphs,
+    # upside-down right diagram items (PA03..PA01), and a bottom page-number footer.
+    # PyMuPDF block tuple shape: (x0, y0, x1, y1, text, block_no, block_type=0 for text).
+    blocks = [
+        (49.0, 26.0, 400.0, 58.0, "域维-过程控制", 0, 0),
+        (49.0, 110.0, 160.0, 140.0, "工程类", 1, 0),
+        (468.0, 334.0, 628.0, 350.0, "PA03 评估风险", 2, 0),
+        (85.0, 150.0, 420.0, 178.0, "11个PA，描述与安全直接相关的活动。", 3, 0),
+        (468.0, 208.0, 628.0, 224.0, "PA02 评估威胁", 4, 0),
+        (49.0, 185.0, 420.0, 260.0, "组织类：11个PA用于度量过程能力成熟度。", 5, 0),
+        (468.0, 114.0, 628.0, 130.0, "PA01 管理安全控制", 6, 0),
+        (357.0, 514.0, 700.0, 528.0, "风险过程 | 23", 7, 0),
+    ]
+    ordered = order_page_text_blocks(blocks, 720.0, 540.0)
+    texts = [b[4] for b in ordered]
+    assert texts == [
+        "域维-过程控制",
+        "工程类",
+        "11个PA，描述与安全直接相关的活动。",
+        "组织类：11个PA用于度量过程能力成熟度。",
+        "PA01 管理安全控制",
+        "PA02 评估威胁",
+        "PA03 评估风险",
+        "风险过程 | 23",
+    ]
+
+
+def test_order_page_text_blocks_keeps_footer_last_and_body_text_without_tables_two_col():
+    blocks = [
+        (357.0, 516.0, 368.0, 528.0, "15", 0, 0),
+        (50.0, 200.0, 300.0, 230.0, "第二段说明", 1, 0),
+        (50.0, 120.0, 300.0, 150.0, "第一段说明", 2, 0),
+        (50.0, 26.0, 380.0, 58.0, "分层结构", 3, 0),
+        (50.0, 300.0, 300.0, 330.0, "图片说明不应出现", 4, 1),
+    ]
+    ordered = order_page_text_blocks(blocks, 720.0, 540.0)
+    assert [b[4] for b in ordered] == ["分层结构", "第一段说明", "第二段说明", "15"]
+
+    # body_text_without_tables remains backward-compatible without page dimensions
+    body = body_text_without_tables(blocks, [])
+    assert body.splitlines() == ["分层结构", "第一段说明", "第二段说明", "15"]
+

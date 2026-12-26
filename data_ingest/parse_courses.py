@@ -19,6 +19,7 @@ from data_ingest.chunking import (
 from data_ingest.tables import (
     body_text_without_tables,
     extract_page_tables,
+    extract_page_text_ordered,
     find_caption,
 )
 from domains import FILENAME_DOMAINS
@@ -47,14 +48,16 @@ def extract_pdf(path: str, kind: str) -> tuple[list[dict], int]:
             "source": source,
             "page": page_no,
             "kind": kind,
-            "text": page.get_text(),
+            "text": extract_page_text_ordered(page),
         }
         if config.ENABLE_TABLE_CHUNKING:
             tables = extract_page_tables(page)
             if tables:
                 text_blocks = [b for b in page.get_text("blocks") if b[6] == 0]
                 bboxes = [pymupdf.Rect(t["bbox"]) for t in tables]
-                entry["body_text"] = body_text_without_tables(text_blocks, bboxes)
+                entry["body_text"] = body_text_without_tables(
+                    text_blocks, bboxes, page.rect.width, page.rect.height
+                )
                 for table in tables:
                     table["caption"] = find_caption(text_blocks, pymupdf.Rect(table["bbox"]))
                 entry["tables"] = tables

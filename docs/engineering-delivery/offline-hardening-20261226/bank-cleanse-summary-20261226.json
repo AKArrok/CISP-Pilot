@@ -1,0 +1,13 @@
+{
+  "input_total": 1360,
+  "output_total": 1105,
+  "exact_duplicate_groups": 182,
+  "exact_duplicate_dropped": 254,
+  "contradictory_exact_groups": 44,
+  "near_duplicate_pairs": 164,
+  "contradictory_near_pairs": 57,
+  "missing_figure_dropped": 1,
+  "structural_defect_items": 27,
+  "errata_applied": 4,
+  "changelog_sha256": "68736f0c604f248652d1ec8751c7ff918af9b11599c556fc4d8ca9fa7b216b97"
+}
