@@ -101,6 +101,15 @@ class ReviewGoals {
         pool.close();
     }
 
+    void probe() {
+        // Exercise the goal identity and all columns used for replay without inserting a receipt.
+        admission.read(() -> jdbc.queryForList("""
+                SELECT g.version, g.capacity, g.created_at, g.submission_id, t.owner_user_id
+                FROM review_goal_revisions g JOIN threads t ON t.id = g.thread_id
+                WHERE 1 = 0
+                """));
+    }
+
     PoolStatus poolStatus() {
         var stats = pool.getHikariPoolMXBean();
         return new PoolStatus(poolSize, stats.getActiveConnections(), stats.getIdleConnections(),

@@ -1,0 +1,18 @@
+{
+  "current_jar": "e235da48137705641f6b519e1f545a53a6a68b25cab65d39da673088100a8d6a",
+  "peer_jar": "e235da48137705641f6b519e1f545a53a6a68b25cab65d39da673088100a8d6a",
+  "script": "10b762f8b794482274f1add8266862b7a3b828061aa924d0f5e80c06bfa1d5ac",
+  "mysql": "8.0.44",
+  "steady": [
+    2,
+    2
+  ],
+  "blocked": {
+    "sessions": [
+      3,
+      3
+    ],
+    "readiness": 404,
+    "save": 503
+  }
+}

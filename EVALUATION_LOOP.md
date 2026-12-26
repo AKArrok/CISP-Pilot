@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-26 · Java 滚动升级和接流检查
+
+- **第三实例加入和旧实例排空**。[报告](docs/engineering-delivery/mysql-rollout-20261226/README.md) · [续接](docs/engineering-delivery/mysql-rollout-20261226/continuation.json)。已核对上次 CI。两个账号各限 3 条，连接从各 2 条升至 3 条并恢复。新实例目标池不可用时拒绝接流，原事务排空后退出，在同一登录会话验证切换。下一项可评估代理自身中断时的回退。
+
 ## 2026-12-26 · 多 JVM 共享 MySQL 连接限额
 
 - **连接分配与交替施压**。[报告](docs/engineering-delivery/mysql-replicas-20261226/README.md) · [续接](docs/engineering-delivery/mysql-replicas-20261226/continuation.json)。在临时账号上限 2 的条件下复现空闲连接占满配额，按峰值实例数静态分配后，另一 JVM 保存从 503 恢复为 200。下一步可验证滚动升级期间的第三副本和读账号饱和。独立的离线课件重建和待批准的模型实验仍按原记录跟进。

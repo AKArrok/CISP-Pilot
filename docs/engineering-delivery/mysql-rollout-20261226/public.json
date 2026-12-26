@@ -1,0 +1,57 @@
+{
+  "current_jar": "01f9d3f1b355edf4aafaac11e2d65826602b6da04606b4029769590eff2a0cf5",
+  "peer_jar": "e235da48137705641f6b519e1f545a53a6a68b25cab65d39da673088100a8d6a",
+  "script": "261c79321397e3c822eaaab19f60fc2cfe96d650f8b81e0fedcc2ec5d7d275e6",
+  "mysql": "8.0.44",
+  "steady": [
+    2,
+    2
+  ],
+  "blocked": {
+    "sessions": [
+      3,
+      3
+    ],
+    "readiness": 503,
+    "save": 503
+  },
+  "overlap": [
+    3,
+    3
+  ],
+  "goal_writer": 1226,
+  "trend_reader": 1226,
+  "draining": {
+    "ready": false,
+    "draining": true,
+    "inFlight": 1
+  },
+  "public_trend_during_drain": 200,
+  "drained": {
+    "ready": false,
+    "draining": true,
+    "inFlight": 0
+  },
+  "retired": [
+    2,
+    2
+  ],
+  "public_save_after_retirement": 200,
+  "versions": [
+    [
+      1,
+      10,
+      "saved"
+    ],
+    [
+      2,
+      12,
+      "handoff"
+    ],
+    [
+      3,
+      14,
+      "after"
+    ]
+  ]
+}

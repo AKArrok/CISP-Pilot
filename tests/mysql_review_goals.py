@@ -12,10 +12,10 @@ from tests.linux_runtime_smoke import request
 from tests.mysql_analytics_smoke import MODULE
 
 
-def provision(db, work, port, password, *, shared_limit=False):
+def provision(db, work, port, password, *, connection_limit=None):
     with db.cursor() as cur:
         cur.execute((MODULE / "mysql/005_review_goals.sql").read_text("utf8"))
-        cap = " WITH MAX_USER_CONNECTIONS 2" if shared_limit else ""
+        cap = f" WITH MAX_USER_CONNECTIONS {int(connection_limit)}" if connection_limit else ""
         cur.execute("CREATE USER 'goal_writer'@'127.0.0.1' IDENTIFIED BY %s" + cap, (password,))
         cur.execute("GRANT SELECT (id,owner_user_id) ON analytics_demo.threads "
                     "TO 'goal_writer'@'127.0.0.1'")

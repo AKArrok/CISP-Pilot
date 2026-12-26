@@ -34,7 +34,7 @@ from tests.mysql_analytics_smoke import (
 )
 
 
-def reader(db, work, number, password, review=False, goals=False):
+def reader(db, work, number, password, review=False, goals=False, *, rollout=False):
     with db.cursor() as cur:
         for statement in DDL.read_text("utf8").split(";"):
             if statement.strip():
@@ -45,7 +45,8 @@ def reader(db, work, number, password, review=False, goals=False):
                     cur.execute(statement)
             cur.execute((MODULE / "mysql/003_review_eligibility.sql").read_text("utf8"))
             cur.execute((MODULE / "mysql/004_review_pending.sql").read_text("utf8"))
-        cur.execute("CREATE USER 'trend_reader'@'127.0.0.1' IDENTIFIED BY %s", (password,))
+        cap = " WITH MAX_USER_CONNECTIONS 3" if rollout else ""
+        cur.execute("CREATE USER 'trend_reader'@'127.0.0.1' IDENTIFIED BY %s" + cap, (password,))
         extra_grants = (
             [
                 ("review_candidates", "thread_id,question_id,domain,due,lapses"),
@@ -502,7 +503,8 @@ def exercise(db, owner, other, internal, origin, token, java):
 
 
 def run(work, db, settings, number, check=exercise, *, review=False, with_goals=False,
-        shared_limit=False):
+        shared_limit=False, rollout_port=None):
+    rollout = rollout_port is not None
     python = [sys.executable, "-B"]
     java_port, web_port = port(), port()
     origin = f"http://127.0.0.1:{web_port}"
@@ -541,8 +543,9 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
     goals = review and (check is exercise or with_goals)
     goal_password = secrets.token_hex(24)
     if goals:
-        provision(db, work, number, goal_password, shared_limit=shared_limit)
-    reader(db, work, number, password, review, goals)
+        provision(db, work, number, goal_password,
+                  connection_limit=3 if rollout else 2 if shared_limit else None)
+    reader(db, work, number, password, review, goals, rollout=rollout)
     shared = dict(
         ANALYTICS_PORT=str(java_port),
         ANALYTICS_TOKEN=secrets.token_hex(24),
@@ -558,6 +561,10 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
         ANALYTICS_GOAL_PASSWORD=goal_password if goals else "",
         ANALYTICS_JDBC_URL=f"jdbc:mysql://127.0.0.1:{number}/analytics_demo?sslMode=REQUIRED&connectionTimeZone=UTC",
     )
+    if rollout:
+        assert goals and not shared_limit and check is not exercise
+        java_env.update(ANALYTICS_PEAK_INSTANCES="3", ANALYTICS_READ_CONNECTION_BUDGET="3",
+                        ANALYTICS_GOAL_CONNECTION_BUDGET="3", ANALYTICS_ROLLOUT_ENABLED="true")
     if shared_limit:
         assert goals and check is not exercise
         java_env.update(ANALYTICS_PEAK_INSTANCES="2", ANALYTICS_READ_CONNECTION_BUDGET="4",
@@ -577,12 +584,12 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
             stack.callback(stop, proc)
             return proc
 
-        def launch_java(number):
+        def launch_java(number, jar=None):
             return launch(
                 [
                     str(Path(env["JAVA_HOME"]) / "bin/java"),
                     "-jar",
-                    str(MODULE / "target/learning-analytics-1.0.0.jar"),
+                    str(jar or MODULE / "target/learning-analytics-1.0.0.jar"),
                 ],
                 dict(java_env, ANALYTICS_PORT=str(number)),
                 "java.log",
@@ -601,7 +608,7 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
                 "--port",
                 str(web_port),
             ],
-            dict(app_env, **shared),
+            {**app_env, **shared, "ANALYTICS_PORT": str(rollout_port or java_port)},
             "web.log",
         )
         owner, other = [
@@ -638,6 +645,21 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
         wait_ready(owner, web)
         internal = connect_java(java_port, java)
         token = shared["ANALYTICS_TOKEN"]
+        if rollout:
+            def spawn(jar=None):
+                address = port()
+                proc = launch_java(address, jar)
+                return proc, connect_java(address, proc)
+
+            def connect_account(role):
+                credentials = {"goal_writer": goal_password, "trend_reader": password}
+                return pymysql.connect(
+                    host="127.0.0.1", port=number, user=role, password=credentials[role],
+                    database="analytics_demo", ssl_ca=str(work / "mysql/ca.pem"),
+                    ssl_verify_cert=True, ssl_verify_identity=False, connect_timeout=2,
+                )
+
+            return check(db, owner, other, internal, token, java, spawn, connect_account)
         if shared_limit:
             peer_port = port()
             peer = connect_java(peer_port, launch_java(peer_port))

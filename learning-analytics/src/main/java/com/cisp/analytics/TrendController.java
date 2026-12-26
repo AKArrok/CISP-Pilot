@@ -134,7 +134,12 @@ class TrendController {
                 .cacheControl(CacheControl.noStore()).header("Retry-After", "1").build();
     }
 
-    private void authorizeService(String token) {
+    void probePools() {
+        service.load("", "", 7);
+        goals.ifPresent(ReviewGoals::probe);
+    }
+
+    void authorizeService(String token) {
         if (!MessageDigest.isEqual(key, token.getBytes(StandardCharsets.UTF_8))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }

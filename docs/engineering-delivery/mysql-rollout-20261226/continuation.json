@@ -1,0 +1,20 @@
+{
+  "baseline": "4c5c8593ccc1fce9f2861967c420b331df90913a",
+  "prior_ci_run": 51943645104,
+  "status": "local_passed",
+  "report": "README.md",
+  "failed": [
+    "baseline.json"
+  ],
+  "passed": [
+    "mixed.json",
+    "public.json"
+  ],
+  "java_tests": 24,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "deployment": "disabled",
+  "model_calls": 0,
+  "cost_cny": 0,
+  "release_gate": false,
+  "next": "Verify exact CI including same-build rolling handoff."
+}
