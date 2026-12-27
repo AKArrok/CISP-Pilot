@@ -13,22 +13,24 @@ FAILURE_WINDOW_SECONDS = 30
 @dataclass(frozen=True)
 class _Admission:
     port: int
+    trends_only: bool = False
 
 
 class Failover:
     """A new admission object prevents late failures from retiring a recovered peer."""
 
-    def __init__(self, client, primary, standby, token, require_goals):
+    def __init__(self, client, primary, standby, token, require_goals, *, trend_fallback=False):
         self.client = client
         self.token = token
         self.require_goals = require_goals
+        self.trend_fallback = trend_fallback and require_goals
         self._retry_at = {primary: 0.0, standby: 0.0}
         self._active = None
         self._failures = {}
         self._checking = False
         self._condition = Condition()
 
-    def _ready(self, port):
+    def _probe(self, port):
         probe = httpx.Request(
             "GET", f"http://127.0.0.1:{port}/internal/rollout/ready",
             headers={"X-Analytics-Key": self.token},
@@ -37,15 +39,19 @@ class Failover:
         )
         try:
             result = self.client.send(probe)
-            if result.status_code != 200:
-                return False
             if self.require_goals and result.headers.get("X-Analytics-Goals") != "true":
-                return False
+                return None
             status = result.json()
-            return (isinstance(status, dict) and status.get("ready") is True
-                    and status.get("draining") is False)
+            if not isinstance(status, dict) or status.get("draining") is not False:
+                return None
+            if result.status_code == 200 and status.get("ready") is True:
+                return _Admission(port)
+            if (self.trend_fallback and result.status_code == 503 and status.get("ready") is False
+                    and result.headers.get("X-Analytics-Trends") == "true"):
+                return _Admission(port, trends_only=True)
         except (httpx.HTTPError, ValueError):
-            return False
+            return None
+        return None
 
     def _choose(self, excluded):
         with self._condition:
@@ -57,7 +63,10 @@ class Failover:
             now = monotonic()
             candidates = [p for p, retry in self._retry_at.items() if p != excluded and now >= retry]
             if not candidates:
-                return None
+                return self._active
+            if self._active and self._active.trends_only:
+                # A partial admission lasts only until the next full readiness check.
+                self._active = None
             if self._active:
                 if self._active.port == candidates[0]:
                     return self._active
@@ -67,16 +76,21 @@ class Failover:
 
         # The I/O must not hold the routing lock or a blocked primary stalls both paths.
         failed = []
+        selected = None
         try:
             for port in candidates:
-                if self._ready(port):
-                    with self._condition:
-                        self._active = _Admission(port)
-                        self._failures.clear()
+                candidate = self._probe(port)
+                if candidate and not candidate.trends_only:
+                    selected = candidate
                     break
+                selected = selected or candidate
                 failed.append(port)
         finally:
             with self._condition:
+                # A partial primary must never replace an already healthy standby.
+                if selected and (not selected.trends_only or self._active is None):
+                    self._active = selected
+                    self._failures.clear()
                 # A slow second probe must not consume the first listener's cooldown.
                 retry_at = monotonic() + COOLDOWN_SECONDS
                 for port in failed:
@@ -108,6 +122,10 @@ class Failover:
             admission = self._choose(excluded)
             if admission is None or admission.port == excluded:
                 break
+            if admission.trends_only:
+                path = request.url.raw_path.partition(b"?")[0]
+                if request.method != "GET" or path != b"/internal/trends":
+                    break
             excluded = admission.port
             outbound = httpx.Request(
                 request.method, request.url.copy_with(port=admission.port),

@@ -79,7 +79,8 @@ def client_scope():
     ) as client:
         if config.ANALYTICS_STANDBY_PORT:
             yield Failover(client, config.ANALYTICS_PORT, config.ANALYTICS_STANDBY_PORT,
-                           config.ANALYTICS_TOKEN, config.ANALYTICS_GOALS_ENABLED)
+                           config.ANALYTICS_TOKEN, config.ANALYTICS_GOALS_ENABLED,
+                           trend_fallback=config.ANALYTICS_TREND_FALLBACK)
         else:
             yield client
 

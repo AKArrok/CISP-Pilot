@@ -11,6 +11,7 @@ from storage import analytics_failover as routes
 PRIMARY, STANDBY = 9071, 9072
 READY = "/internal/rollout/ready"
 GOAL = "/internal/review/goal"
+TREND = "/internal/trends"
 KEY = "x" * 32
 
 
@@ -19,8 +20,8 @@ def ready():
                           headers={"X-Analytics-Goals": "true", "Set-Cookie": "secret=x; Path=/"})
 
 
-def business(method="GET"):
-    return httpx.Request(method, f"http://127.0.0.1:{PRIMARY}{GOAL}?thread=test",
+def business(method="GET", path=GOAL):
+    return httpx.Request(method, f"http://127.0.0.1:{PRIMARY}{path}?thread=test",
                          headers={"X-Owner-Id": "alice", "X-Analytics-Key": KEY},
                          json={"submissionId": "fixed"} if method == "POST" else None)
 
@@ -221,6 +222,58 @@ def test_no_ping_pong_between_two_bad_gateways(scenario):
 
 def dependency_failure():
     return httpx.Response(503, headers={"X-Analytics-Dependency": "mysql"})
+
+
+def readable():
+    return httpx.Response(503, json={"ready": False, "draining": False},
+                          headers={"X-Analytics-Goals": "true", "X-Analytics-Trends": "true"})
+
+
+def test_trends_only_opt_in_and_full_standby_preferred(scenario):
+    route, calls, replies, now = scenario
+    replies[PRIMARY, READY] = readable
+    replies[STANDBY, READY] = readable
+    with pytest.raises(httpx.TransportError):
+        route.send(business(path=TREND))
+    assert calls == [(PRIMARY, READY), (STANDBY, READY)]
+    route = routes.Failover(route.client, PRIMARY, STANDBY, KEY, True, trend_fallback=True)
+    calls.clear()
+    for req in (business("POST"), business(path=GOAL + "/history"), business("POST", TREND),
+                business(path=TREND + "/"), business(path="/internal/review/outlook")):
+        with pytest.raises(httpx.TransportError):
+            route.send(req)
+    assert route.send(business(path=TREND)).status_code == 200
+    assert calls == [(PRIMARY, READY), (STANDBY, READY), (PRIMARY, TREND)]
+    replies[STANDBY, READY] = ready
+    now[0] += 2
+    assert route.send(business("POST")).status_code == 200
+    assert calls[3:] == [(PRIMARY, READY), (STANDBY, READY), (STANDBY, GOAL)]
+    now[0] += 2
+    assert route.send(business("POST")).status_code == 200
+    assert calls[6:] == [(PRIMARY, READY), (STANDBY, GOAL)]
+
+
+@pytest.mark.parametrize("bad", [
+    httpx.Response(503, json={"ready": False, "draining": False}, headers={"X-Analytics-Goals": "true"}),
+    httpx.Response(503, json={"ready": False, "draining": False}, headers={"X-Analytics-Trends": "true"}),
+    httpx.Response(503, headers=readable().headers, json={"ready": False, "draining": True}),
+    httpx.Response(503, headers=readable().headers, json={"ready": True, "draining": False}),
+    httpx.Response(403, headers=readable().headers, json={"ready": False, "draining": False}),
+    httpx.Response(503, headers=readable().headers, content=b"not-json"),
+])
+def test_failed_recheck_retires_trend_fallback(scenario, bad):
+    base, calls, replies, now = scenario
+    route = routes.Failover(base.client, PRIMARY, STANDBY, KEY, True, trend_fallback=True)
+    replies[PRIMARY, READY] = readable
+    replies[STANDBY, READY] = lambda: httpx.Response(503)
+    assert route.send(business(path=TREND)).status_code == 200
+    replies[PRIMARY, READY] = lambda: bad
+    now[0] += 2
+    calls.clear()
+    for _ in range(3):
+        with pytest.raises(httpx.TransportError):
+            route.send(business(path=TREND))
+    assert calls == [(PRIMARY, READY), (STANDBY, READY)]
 
 
 def test_only_consecutive_recent_dependency_errors_on_same_operation_count(scenario):

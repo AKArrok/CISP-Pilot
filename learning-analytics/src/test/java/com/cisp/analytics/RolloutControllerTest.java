@@ -48,7 +48,7 @@ class RolloutControllerTest {
         class Probe extends TrendController {
             int calls;
             Probe() { super(null, null, token, java.util.Optional.empty()); }
-            @Override void probePools() { calls++; }
+            @Override void probeTrends() { calls++; }
         }
         var reader = new RolloutController(new Probe());
         var readOnly = reader.readiness(token);
@@ -57,8 +57,8 @@ class RolloutControllerTest {
 
         var goals = new Probe() {
             @Override boolean hasGoals() { return true; }
-            @Override void probePools() {
-                if (++calls == 1) throw new GoalAdmission.Busy();
+            @Override void probeGoals() {
+                if (calls == 1) throw new GoalAdmission.Busy();
             }
         };
         var writer = new RolloutController(goals);
@@ -66,10 +66,61 @@ class RolloutControllerTest {
         assertEquals(503, busy.getStatusCode().value());
         assertFalse(busy.getBody().draining());
         assertEquals("true", busy.getHeaders().getFirst("X-Analytics-Goals"));
+        assertEquals("true", busy.getHeaders().getFirst("X-Analytics-Trends"));
         assertTrue(writer.readiness(token).getBody().ready());
         writer.drain(token);
-        assertTrue(writer.readiness(token).getBody().draining());
+        var drained = writer.readiness(token);
+        assertTrue(drained.getBody().draining());
+        assertEquals("false", drained.getHeaders().getFirst("X-Analytics-Trends"));
         assertEquals(2, goals.calls);
+    }
+
+    @Test
+    void failedReadGrantsNoCapabilitiesAndDoesNotProbeWriter() {
+        String token = "a".repeat(32);
+        var fixture = new TrendController(null, null, token, java.util.Optional.empty()) {
+            int goalCalls;
+            @Override void probeTrends() { throw new CannotGetJdbcConnectionException("offline"); }
+            @Override void probeGoals() { goalCalls++; }
+        };
+        var result = new RolloutController(fixture).readiness(token);
+        assertEquals(503, result.getStatusCode().value());
+        assertFalse(result.getBody().ready());
+        assertEquals("false", result.getHeaders().getFirst("X-Analytics-Trends"));
+        assertEquals(0, fixture.goalCalls);
+    }
+
+    @Test
+    void drainWinsEvenWhenAReadProbeWasAlreadySuccessful() throws Exception {
+        String token = "a".repeat(32);
+        var started = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var fixture = new TrendController(null, null, token, java.util.Optional.empty()) {
+            @Override void probeTrends() {}
+            @Override void probeGoals() {
+                started.countDown();
+                try {
+                    release.await(4, TimeUnit.SECONDS);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+                throw new GoalAdmission.Busy();
+            }
+        };
+        var controller = new RolloutController(fixture);
+        try (var pool = Executors.newSingleThreadExecutor()) {
+            var pending = pool.submit(() -> controller.readiness(token));
+            try {
+                assertTrue(started.await(2, TimeUnit.SECONDS));
+                assertEquals(1, controller.drain(token).getBody().inFlight());
+            } finally {
+                release.countDown();
+            }
+            var result = pending.get(2, TimeUnit.SECONDS);
+            assertTrue(result.getBody().draining());
+            assertEquals(0, result.getBody().inFlight());
+            assertEquals("false", result.getHeaders().getFirst("X-Analytics-Trends"));
+        }
     }
 
     @Test

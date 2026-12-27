@@ -1,5 +1,9 @@
 # 当前目标与续跑路线图
 
+## 2026-12-27 · 目标故障时保留趋势读取与合并 JVM 就绪检查
+
+- [报告](docs/engineering-delivery/mysql-trend-fallback-20261227/README.md) · [续接](docs/engineering-delivery/mysql-trend-fallback-20261227/continuation.json)。已复核 bf6a328 的 CI。显式开启只读降级后，本机双端写失权下三次趋势均从 503 恢复为 200，目标写入仍阻断。三个路由进程同时恢复时趋势 SELECT 从 4 次降至 1 次，严格模式回归通过。下一步可查临时 MySQL 重新授权后列权限仍被拒绝的原因。无部署或模型调用，发布门槛仍未通过。
+
 ## 2026-12-27 · 接流后的单节点与共享 MySQL 故障
 
 - [报告](docs/engineering-delivery/mysql-runtime-20261227/README.md) · [续接](docs/engineering-delivery/mysql-runtime-20261227/continuation.json)。已核实 84ff0b9 的 CI。本机两 JVM 隔离复验通过。单端失权时第三次显式保存由 503 恢复为 200，两端同时失权时 8 次请求仅转发 2 次业务保存。普通池忙不切换。停库恢复后验证双端就绪、原回执及版本唯一，保留首次备用未就绪的失败。下一项可验证写权限同时丢失时趋势只读服务及多 worker 探测预算。默认关闭备用，未部署，发布门槛仍未通过。

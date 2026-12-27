@@ -155,8 +155,11 @@ class TrendController {
         return goals.isPresent();
     }
 
-    void probePools() {
+    void probeTrends() {
         service.load("", "", 7);
+    }
+
+    void probeGoals() {
         goals.ifPresent(ReviewGoals::probe);
     }
 

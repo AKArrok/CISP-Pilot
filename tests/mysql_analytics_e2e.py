@@ -503,7 +503,7 @@ def exercise(db, owner, other, internal, origin, token, java):
 
 
 def run(work, db, settings, number, check=exercise, *, review=False, with_goals=False,
-        shared_limit=False, rollout_port=None, standby_port=None):
+        shared_limit=False, rollout_port=None, standby_port=None, trend_fallback=False):
     rollout = rollout_port is not None
     if standby_port:
         assert rollout and standby_port != rollout_port
@@ -614,6 +614,7 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
                 str(web_port),
             ],
             {**app_env, **shared, "ANALYTICS_PORT": str(rollout_port or java_port),
+             "ANALYTICS_TREND_FALLBACK": str(trend_fallback).lower(),
              "ANALYTICS_STANDBY_PORT": str(standby_port or "")},
             "web.log",
         )

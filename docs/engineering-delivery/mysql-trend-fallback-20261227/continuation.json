@@ -1,0 +1,25 @@
+{
+  "baseline": "bf6a328e7dfd3198278b80d3aa837124cef7a93a",
+  "prior_ci_run": 52064562001,
+  "status": "local_passed",
+  "report": "README.md",
+  "failed": [
+    "baseline.json",
+    "baseline-counts.json",
+    "precheck.json",
+    "columns.json",
+    "verified-baseline.json"
+  ],
+  "passed": [
+    "retest.json",
+    "strict.json"
+  ],
+  "java_tests": 28,
+  "python_targeted": 48,
+  "default_db_sha256": "3d6d78663b9378d8791f1692afcdd702c9476866d5458c3492f307766e9d5b62",
+  "deployment": "disabled",
+  "model_calls": 0,
+  "cost_cny": 0,
+  "release_gate": false,
+  "next": "Isolate the observed 1143 after re-grant of the domain column on disposable MySQL versions."
+}

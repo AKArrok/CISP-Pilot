@@ -126,6 +126,9 @@ jobs:
       - name: Check admitted JVM failures, pool pressure and shared database recovery
         run: python -B -m tests.mysql_runtime_failover --output "${{ runner.temp }}/runtime.json"
 
+      - name: Check trend fallback and concurrent worker probes
+        run: python -B -m tests.mysql_trend_fallback --output "${{ runner.temp }}/trend-fallback.json"
+
       - name: Check two Spring replicas sharing one MySQL writer quota
         run: python -B -m tests.mysql_goal_replicas --output "${{ runner.temp }}/goal-replicas.json"
 

@@ -1,0 +1,108 @@
+{
+  "passed": false,
+  "sha256": {
+    "mysql_trend_fallback.py": "90f83ad112f742d96ed5acf11dc67db0a2f41a7f4c8905abe1a458e9419d86bd",
+    "learning-analytics-1.0.0.jar": "3615577c5adee75677f22223a22c7d8692713a058865387a74464ef45721066f",
+    "analytics_failover.py": "481fe98ebf7c4cc8c98cde75a2d316e1359d5eaf82f8da75d9057b07170ed90c",
+    "trends_http.py": "d449d072b65ce08ca4ec4271ca137be3ad9427909d24c93d3b352c2ecfe9a889",
+    "config.py": "fd1e540350b2ae26750fa7d8b2208882f9cd847e732bfd999d93cd1393430f60",
+    "mysql_analytics_e2e.py": "422f5862cb1dcc7dcef27c2bf9cc5092a454c5184bb3aadcc8c15b62d8ec0a30",
+    "mysql_rolling_upgrade.py": "53b75f01ea05d691f1efb64e86de1fd62f3d240c269f986d43a0811362b7e610",
+    "mysql_goal_resilience.py": "9f17dd7d55616810b187c3681e413e6ca0520de5b59a4080fb9f434160452c0e"
+  },
+  "mysql": "8.0.44",
+  "initial": {
+    "goal_writer": 2,
+    "trend_reader": 2
+  },
+  "fallback": {
+    "saves": [
+      503,
+      503,
+      503,
+      503
+    ],
+    "trends": [
+      503,
+      503,
+      503
+    ],
+    "blocked": [
+      503,
+      503,
+      503
+    ],
+    "other_user": 404,
+    "signals": [
+      null,
+      null
+    ],
+    "a": [
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "b": [
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "rows": [
+      [
+        1,
+        10,
+        "saved"
+      ]
+    ]
+  },
+  "read_denied": {
+    "status": 503,
+    "forwarded": 0
+  },
+  "workers_denied": {
+    "blocked": [
+      4,
+      4,
+      4
+    ],
+    "a": [
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "b": [
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "trend_selects": 6
+  }
+}
