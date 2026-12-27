@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="356" viewBox="0 0 1120 356" role="img" aria-labelledby="head desc">
+<title id="head">How a question and a quiz submission travel through CISP Pilot</title>
+<desc id="desc">FastAPI verifies the session. LangGraph orchestrates retrieval and checks citations. A separate transaction stores answers, progress and review cards. An optional Java service reads MySQL for scheduling and trends.</desc>
+<style>
+text{font-family:'Segoe UI',sans-serif;font-size:20px;font-weight:600;fill:#f8fbff;text-anchor:middle}
+.caption{font-weight:400;fill:#c4d9e9;font-size:17px}
+.tag{fill:#91d1ff;font-size:15px;font-weight:700;letter-spacing:2px;text-anchor:start}
+.gold{fill:#ffcd76}
+.box{fill:#112f4c;stroke:#44637c;stroke-width:1.4}
+.edge{fill:none;stroke:#87ceff;stroke-width:2}
+.pulse{fill:none;stroke:white;stroke-width:3;stroke-dasharray:7 170;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-177}}
+@media(prefers-reduced-motion:reduce){.pulse{display:none}}
+</style>
+<rect width="1120" height="356" rx="16" fill="#081c31"/>
+<path class="edge" d="M216 178H246V102H300M517 102H575M804 102H862"/>
+<path class="edge" style="stroke:#ffcd76" d="M246 178V262H300M517 262H575M804 262H862"/>
+<path class="pulse" d="M216 178H246V102H300M216 178H246V262H300"/>
+<g fill="#87ceff"><path id="tip" d="M288 96L300 102 288 108Z M563 96L575 102 563 108Z M850 96L862 102 850 108Z"/></g>
+<path fill="#ffcd76" d="M288 256L300 262 288 268Z M563 256L575 262 563 268Z M850 256L862 262 850 268Z"/>
+<rect class="box" x="28" y="122" width="188" height="112" rx="10"/>
+<text x="122" y="173">FastAPI</text><text x="122" y="201" class="caption">Session &amp; thread</text>
+<text x="300" y="35" class="tag">01  /  QUESTION</text>
+<rect x="300" y="51" width="217" height="102" rx="10" class="box"/>
+<text x="408" y="97">LangGraph</text><text x="408" y="125" class="caption">Route the question</text>
+<rect x="575" y="51" width="229" height="102" rx="10" class="box"/>
+<text x="689" y="97">Hybrid retrieval</text><text x="689" y="125" class="caption">BM25 + vectors · RRF</text>
+<rect x="862" y="51" width="228" height="102" rx="10" class="box"/>
+<text x="976" y="97">Evidence check</text><text x="976" y="125" class="caption">Excerpts &amp; citations</text>
+<text x="300" y="195" class="tag gold">02  /  PRACTICE</text>
+<rect x="300" y="211" width="217" height="102" rx="10" class="box"/>
+<text x="408" y="257">Quiz submission</text><text x="408" y="285" class="caption">Idempotent receipt</text>
+<rect x="575" y="211" width="229" height="102" rx="10" class="box"/>
+<text x="689" y="257">SQL transaction</text><text x="689" y="285" class="caption">Progress &amp; FSRS cards</text>
+<rect x="862" y="211" width="228" height="102" rx="10" class="box" style="stroke:#ffcd76;stroke-dasharray:5 5"/>
+<text x="976" y="257">Java + MySQL</text><text x="976" y="285" class="caption">Optional analytics</text>
+</svg>
