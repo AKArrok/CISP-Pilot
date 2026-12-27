@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用十域诊断、逐行引用和并发作答回放，探索 CISP Pilot 怎样辅助信息安全备考。可离线运行。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:">
+<title>CISP Pilot · 信息安全备考助手</title>
+<link rel="stylesheet" href="showcase/pilot.css">
+<script defer src="showcase/results.js"></script>
+<script defer src="showcase/pilot.js"></script>
+</head>
+<body>
+<header class="night" id="top">
+<nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" width="36" aria-hidden="true"><circle cx="18" cy="18" r="16" stroke="#a1c9ee" fill="none"/><path d="M28 6 21 21 8 29 14 14Z" fill="#ffc867"/><path d="M21 21 8 29 14 14Z" fill="#78c6ff"/></svg>CISP Pilot</a>
+<div class="navlinks"><a href="#study">诊断实验</a><a href="#evidence">问答核验</a><a href="#system">系统架构</a><a href="#backend">后端实测</a><a href="#archive">实验档案</a></div>
+<a class="github" href="https://github.com/AKArrok/CISP-Pilot">GitHub ↗</a></nav>
+<div class="wrap hero">
+<div><div class="eyebrow">INFORMATION SECURITY · STUDY LAB</div>
+<h1>CISP Pilot<span>.</span></h1>
+<h2>信息安全备考助手</h2>
+<p>问一个考点，沿着引用回到课件原文。做一组诊断题，找出自评时忽略的弱项，再把它们排进复习计划。</p>
+<div class="actions"><button class="cta" data-time="0">▶　观看演示　03:39</button><a class="outline" href="#study">动手做实验 ↓</a></div>
+</div>
+<figure>
+<div class="row"><b>十域双题覆盖率</b><div class="choice" id="order" role="group" aria-label="复核顺序"><button aria-pressed="true">固定顺序</button><button aria-pressed="false">会话换序</button></div></div>
+<svg id="radar" viewBox="0 0 640 404" aria-label="交互雷达图，选择域名查看获得至少两题的人数，外圈为百分之八十"></svg>
+<figcaption aria-live="polite" id="selected"></figcaption>
+</figure></div>
+<div class="wrap headline">
+<div><small>01　模拟诊断</small><strong>4,000 名模拟学生</strong><p>最多 12 题，稳定作答，自评错两个域</p></div>
+<div><small>02　十域覆盖率极差</small><strong id="spread"></strong><p>单位为百分点，越小表示机会越均衡</p></div>
+<div><small>03　整体弱域召回率</small><strong id="recall"></strong><p>尚无充分证据表明整体识别能力提高</p></div>
+</div></header>
+<noscript>请启用 JavaScript 查看记录，或直接<a href="showcase/pilot.mp4">播放带字幕的短片</a>。</noscript>
+<main>
+<section class="wrap split" id="study">
+<div><div class="eyebrow">01 / DIAGNOSIS</div><h2>同样最多十二题，<br>谁没被问到两次？</h2>
+<p>假设你高估了自己对「信息安全管理」的掌握程度。系统如果总按同一顺序复核，在问到这里之前，可能已经用完了题量。</p>
+<p>选择一个知识域，比较两种顺序下，真正有这项弱点的模拟学生里，多少人至少被问到两次。雷达图中的虚线标记固定顺序，外圈代表 80%。</p>
+<a class="jump" href="engineering-delivery/diagnostic-coverage-20261220/diagnostic.html">切换自评误差与作答条件 ↗</a></div>
+<div class="sheet">
+<label for="domain">复核的知识域</label> <select id="domain"></select>
+<div id="comparison" aria-live="polite"></div>
+<p class="fine">固定与换序使用同一批模拟学生。复核顺序在会话内保持稳定。该策略默认关闭。</p>
+<details><summary>为什么覆盖更均衡，召回却几乎没变？</summary>
+<p>覆盖只看有没有问到两次，召回还要求正确识别弱项。整体召回差为 +0.075 个百分点，配对 95% 区间为 [−0.985, +1.135]，包含零。此实验没有测量真实学习成效。</p></details></div>
+</section>
+<div class="tint"><section class="wrap" id="evidence">
+<div class="eyebrow">02 / EVIDENCE</div>
+<h2>页码对了，为什么时间错了？</h2>
+<p>点击切换示例回答，看同一份出处怎样支持或反驳一句解释。</p>
+<div class="pair">
+<div class="paper"><div class="micro">合成交接手册　/　第 3 页</div>
+<h3>蓝组何时提交日报？</h3>
+<div class="line hot"><b>01</b><span>蓝组每天<mark>九时</mark>提交日报。</span><small>已选</small></div>
+<div class="line" id="other"><b>02</b><span>绿组每天<mark>十时</mark>提交日报。</span><small>未选</small></div>
+</div>
+<div class="reply">
+<div id="answer" class="choice" role="group" aria-label="示例回答"><button aria-pressed="true">跨行解释</button><button aria-pressed="false">启用检查</button><button aria-pressed="false">正确对照</button></div>
+<div aria-live="polite"><h3 id="quote"></h3><p id="why"></p></div>
+</div></div>
+<div class="facts" id="scores"></div>
+<p class="fine">同一批 100 道已曝光历史题，7 题按协议拒绝，仍计入分母。撤下解释会损失部分回答的完整性。连续文字匹配也可能漏掉改写。结果未经独立人工验收。</p>
+<a class="jump" href="engineering-delivery/qa-splits-20261219/walkthrough.html">回放 100 题，查看哪三题从通过变为未通过 ↗</a>
+</section></div>
+<section class="wrap" id="system"><div class="eyebrow">03 / ARCHITECTURE</div>
+<h2>从一次提问，到下一次复习</h2>
+<p>选择节点，查看对应的实现和失败时的处理。</p>
+<div class="flow" id="flow" role="group" aria-label="架构节点">
+<button aria-pressed="true"><small>01　入口</small>FastAPI</button>
+<button aria-pressed="false"><small>02　问答</small>LangGraph</button>
+<button aria-pressed="false"><small>03　检索</small>BM25 + 向量</button>
+<button aria-pressed="false"><small>04　核验</small>证据选段</button>
+<button aria-pressed="false"><small>05　作答</small>画像与 FSRS</button>
+<button aria-pressed="false"><small>06　分析</small>Java + MySQL</button>
+</div>
+<div class="explain" aria-live="polite"><strong id="module"></strong><span id="detail"></span><a id="source" class="jump" href="https://github.com/AKArrok/CISP-Pilot/blob/main/server.py">查看源码 ↗</a></div>
+</section>
+<div class="night"><section class="wrap" id="backend"><div class="eyebrow">04 / ENGINEERING</div>
+<h2>读得更快，写入多花了多久？</h2>
+<div class="pair">
+<div><p>MySQL 8 中存有 6 万条合成作答记录。把线程、归因状态、画像标记和作答时间放进联合索引，比较同一窗口下的访问行数和查询延迟。</p>
+<div id="days" class="choice" role="group" aria-label="趋势窗口"><button aria-pressed="true">近 7 天</button><button aria-pressed="false">近 30 天</button></div></div>
+<div id="sql" aria-live="polite"></div></div>
+<p class="fine">本机单连接，预热后查询 30 次。两个窗口的查询结果摘要在建索引前后分别一致。批量写入另取 5 轮中位数，不含事务提交。时间均为 SQL 实验结果。</p>
+<div class="rule"></div>
+<div class="pair"><div><h3>同一个提交号，四次并发请求</h3><p id="replay"></p><a class="jump" href="engineering-delivery/java-mysql-20261222/demo.html">查看合成账号的趋势页 ↗</a></div>
+<div><h3>如果回执写入失败呢？</h3><div class="sequence" id="sequence"></div><p class="fine">独立的合成故障探针。回滚后计数为零，解除故障并用原号重试，再次回放后仍只记一次。</p></div></div>
+</section></div>
+<section class="wrap" id="archive"><div class="eyebrow">05 / FIELD NOTES</div><h2>自己动手复盘</h2>
+<div class="records">
+<a href="engineering-delivery/retrieval-lab-20261220/lab.html"><b>检索</b><span>第 16 题里，屏蔽「员工」和「培训」分别会发生什么？</span><strong>32 道公开题 ↗</strong></a>
+<a href="engineering-delivery/review-horizon-20261223/lab.html"><b>排程</b><span>多覆盖几个知识域，最晚复习的卡片要多等几天？</span><strong>30 天模拟 ↗</strong></a>
+<a href="engineering-delivery/diagnostic-coverage-20261220/diagnostic.html"><b>诊断</b><span>如果自评完全正确，打乱顺序还能带来什么？</span><strong>两轮实验 ↗</strong></a>
+<a href="engineering-delivery/qa-splits-20261219/walkthrough.html"><b>问答</b><span>撤下解释影响了哪道题的完整性？</span><strong>同模型评审 ↗</strong></a>
+</div>
+<div class="actions"><a href="showcase/sources.html" class="jump">数据与复算方法 →</a><a href="showcase/pilot.mp4" class="jump">打开中文短片 ↗</a><a href="showcase/pilot.vtt" download class="jump">下载字幕 ↓</a></div>
+</section></main>
+<footer><div class="wrap row"><a class="brand" href="#top">CISP Pilot ↑</a><a href="https://github.com/AKArrok/CISP-Pilot">GitHub ↗</a></div></footer>
+<dialog aria-label="中文演示"><div class="row"><b>从作答到证据　·　普通话讲解</b><button id="close">关闭 ×</button></div>
+<video controls playsinline preload="none" src="showcase/pilot.mp4" aria-label="带中文字幕的讲解"></video>
+<div class="chapters"><button data-time="0">00:00 开始</button><button data-time="23.667">00:24 诊断</button><button data-time="73.542">01:14 引用</button><button data-time="104.292">01:44 评审</button><button data-time="132.542">02:13 并发</button><button data-time="163.417">02:43 索引</button></div>
+</dialog>
+</body></html>

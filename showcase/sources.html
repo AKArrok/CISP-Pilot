@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验记录与复算 · CISP Pilot</title><link rel="stylesheet" href="pilot.css">
+<style>main.wrap{max-width:810px;padding:42px 0}article{padding:24px 0;border-bottom:1px solid #bcccdc}code{overflow-wrap:anywhere}a{color:#135e97;text-decoration:underline}header a{color:white}summary{font-weight:600}</style>
+<header class="night"><nav class="wrap"><a href="../index.html">← CISP Pilot 展示页</a><a href="pilot.mp4">中文讲解 3:39</a></nav></header>
+<main class="wrap"><div class="eyebrow">DATA &amp; METHODS</div>
+<h2>这些数字是怎样得到的？</h2>
+<p>交互页读取<a href="results.js">冻结的汇总数据</a>。链接标有 ↗ 的报告在 GitHub，其他实验可离线使用。下列各组的分母不同，不能合成一个总分。</p>
+<article><h3>诊断机会与识别能力</h3>
+<p>复核轮使用种子 7200 至 11199。每名模拟学生有两个弱域，同一个人可进入两个域的分母。每域覆盖率等于其中获得至少两题的人数除以该域薄弱人数。十域最大值减最小值为极差。召回率衡量识别出的真实弱域占所有真实弱域的比例。</p>
+<p>首轮未能排除预设风险，复核轮扩大样本，未合并两轮。展示站选用稳定作答且自评两个域都错的复核组。切换条件可查看其他组和首轮。</p>
+<a href="../engineering-delivery/diagnostic-coverage-20261220/diagnostic.html">查看两轮曲线</a> · <a href="https://github.com/AKArrok/CISP-Pilot/tree/main/docs/engineering-delivery/diagnostic-coverage-20261220">报告与原始统计 ↗</a></article>
+<article><h3>引用核验</h3><p>蓝组与绿组是可复现的合成反例。100 题统计来自另一批历史题。95 题召回，88 题选中，93 题可渲染，撤下解释 23 题。这些事件可能重叠。50 个回答版本复评时有 2 个判断翻转，均来自同一题。</p>
+<a href="../engineering-delivery/qa-splits-20261219/walkthrough.html">匿名回放</a> · <a href="https://github.com/AKArrok/CISP-Pilot/tree/main/docs/engineering-delivery/qa-splits-20261219">问答报告 ↗</a> · <a href="https://github.com/AKArrok/CISP-Pilot/blob/main/tests/demo_course_guard.py">合成案例 ↗</a></article>
+<article><h3>作答与查询</h3><p>趋势查询取第二轮批插实验的实际执行计划、30 个预热后样本的第 29 个有序值，以及 5 个批插计时的中位数。并发作答取第三轮的 48 组运行期和 48 组停机期数据，排除预热。写入失败另用故障探针验证。</p>
+<a href="https://github.com/AKArrok/CISP-Pilot/tree/main/docs/engineering-delivery/java-mysql-20261222">SQL 实验 ↗</a> · <a href="https://github.com/AKArrok/CISP-Pilot/tree/main/docs/engineering-delivery/mysql-mixed-20261222">并发与回滚 ↗</a></article>
+<article><h3>离线复算</h3><p>在完整仓库根目录运行 <code>python -B -m scripts.qa_scorecard</code>，可用标准库重算问答和缓存回放。下载的展示包只含演示材料，运行脚本需另取仓库代码。</p><a href="../index.html#archive">返回实验档案</a></article></main></html>
