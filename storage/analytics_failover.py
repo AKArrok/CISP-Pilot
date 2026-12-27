@@ -7,6 +7,7 @@ from time import monotonic
 import httpx
 
 COOLDOWN_SECONDS = 2
+FAILURE_WINDOW_SECONDS = 30
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class Failover:
         self.require_goals = require_goals
         self._retry_at = {primary: 0.0, standby: 0.0}
         self._active = None
+        self._failures = {}
         self._checking = False
         self._condition = Condition()
 
@@ -30,7 +32,8 @@ class Failover:
         probe = httpx.Request(
             "GET", f"http://127.0.0.1:{port}/internal/rollout/ready",
             headers={"X-Analytics-Key": self.token},
-            extensions={"timeout": httpx.Timeout(1, connect=0.5).as_dict()},
+            # Leave time to return a 503 after the one-second JDBC checkout timeout.
+            extensions={"timeout": httpx.Timeout(1.25, connect=0.5).as_dict()},
         )
         try:
             result = self.client.send(probe)
@@ -63,20 +66,41 @@ class Failover:
             self._checking = True
 
         # The I/O must not hold the routing lock or a blocked primary stalls both paths.
+        failed = []
         try:
             for port in candidates:
-                healthy = self._ready(port)
-                with self._condition:
-                    if healthy:
+                if self._ready(port):
+                    with self._condition:
                         self._active = _Admission(port)
-                        break
-                    self._retry_at[port] = monotonic() + COOLDOWN_SECONDS
+                        self._failures.clear()
+                    break
+                failed.append(port)
         finally:
             with self._condition:
+                # A slow second probe must not consume the first listener's cooldown.
+                retry_at = monotonic() + COOLDOWN_SECONDS
+                for port in failed:
+                    self._retry_at[port] = retry_at
                 self._checking = False
                 self._condition.notify_all()
                 active = self._active
         return active
+
+    def _observe(self, admission, request, response):
+        # Only fixed internal operations, never user IDs, query strings or request bodies.
+        operation = (request.method, request.url.path)
+        with self._condition:
+            if self._active is not admission:
+                return
+            previous = self._failures.pop(operation, None)
+            if response.status_code != 503 or response.headers.get("X-Analytics-Dependency") != "mysql":
+                return
+            now = monotonic()
+            if previous is None or now - previous > FAILURE_WINDOW_SECONDS:
+                self._failures[operation] = now
+                return
+            # Revalidate on the next call. Never replay this operation or infer peer health.
+            self._active = None
 
     def send(self, request):
         excluded = None
@@ -95,6 +119,7 @@ class Failover:
                 draining = (response.status_code == 503
                             and response.headers.get("X-Analytics-Draining") == "true")
                 if not draining and response.status_code not in (502, 504):
+                    self._observe(admission, request, response)
                     return response
                 safe = request.method == "GET"
             except httpx.PoolTimeout:

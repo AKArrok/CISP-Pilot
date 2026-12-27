@@ -1,0 +1,253 @@
+{
+  "passed": true,
+  "sha256": {
+    "mysql_runtime_failover.py": "e09ebaf403e79138e9adaee41e159ad7ad0af5c496ba4716e58010456ccfb025",
+    "learning-analytics-1.0.0.jar": "3615577c5adee75677f22223a22c7d8692713a058865387a74464ef45721066f",
+    "analytics_failover.py": "481fe98ebf7c4cc8c98cde75a2d316e1359d5eaf82f8da75d9057b07170ed90c",
+    "mysql_analytics_e2e.py": "50e5822c140b9cf2cc67effe9c0c9a04e3a5e96da62f9ef8a6f6f24b4918c18b",
+    "mysql_rolling_upgrade.py": "d88a3d25b468d5de3073b8c2ce3eb6a1a3ecb8f06daaac95763cbb7e4d4c288b",
+    "mysql_goal_resilience.py": "9f17dd7d55616810b187c3681e413e6ca0520de5b59a4080fb9f434160452c0e"
+  },
+  "mysql": "8.0.44",
+  "initial": {
+    "goal_writer": 1,
+    "peer_writer": 1,
+    "trend_reader": 2
+  },
+  "busy": {
+    "status": [
+      503,
+      503
+    ],
+    "a": [
+      [
+        "GET",
+        "/internal/review/goal/history"
+      ],
+      [
+        "GET",
+        "/internal/review/goal/history"
+      ],
+      [
+        "GET",
+        "/internal/review/goal/history"
+      ]
+    ],
+    "b": []
+  },
+  "single": {
+    "status": [
+      503,
+      503,
+      200
+    ],
+    "a": [
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "GET",
+        "/internal/trends"
+      ],
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "b": [
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ],
+      [
+        "POST",
+        "/internal/review/goal"
+      ]
+    ],
+    "rows": [
+      [
+        1,
+        10,
+        "saved"
+      ],
+      [
+        2,
+        11,
+        "held"
+      ],
+      [
+        3,
+        12,
+        "single"
+      ]
+    ],
+    "connections": {
+      "goal_writer": 1,
+      "peer_writer": 1,
+      "trend_reader": 2
+    }
+  },
+  "failback": {
+    "replay": 200,
+    "stale": 409,
+    "rows": [
+      [
+        1,
+        10,
+        "saved"
+      ],
+      [
+        2,
+        11,
+        "held"
+      ],
+      [
+        3,
+        12,
+        "single"
+      ]
+    ]
+  },
+  "shared": {
+    "status": [
+      503,
+      503,
+      503,
+      503,
+      503,
+      503,
+      503,
+      503
+    ],
+    "a": [
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "b": [
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "connections": {
+      "goal_writer": 1,
+      "peer_writer": 1,
+      "trend_reader": 2
+    },
+    "rows": [
+      [
+        1,
+        10,
+        "saved"
+      ],
+      [
+        2,
+        11,
+        "held"
+      ],
+      [
+        3,
+        12,
+        "single"
+      ]
+    ]
+  },
+  "outage": {
+    "status": [
+      503,
+      503,
+      "unavailable",
+      "unavailable",
+      "unavailable",
+      "unavailable"
+    ],
+    "a": [
+      [
+        "GET",
+        "/internal/trends"
+      ],
+      [
+        "GET",
+        "/internal/trends"
+      ],
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ],
+    "b": [
+      [
+        "GET",
+        "/internal/rollout/ready"
+      ]
+    ]
+  },
+  "recovery": [
+    {
+      "ms": 1141,
+      "routed": 200,
+      "ready": [
+        200,
+        503
+      ]
+    },
+    {
+      "ms": 3203,
+      "routed": 200,
+      "ready": [
+        200,
+        200
+      ]
+    }
+  ],
+  "restored": {
+    "rows": [
+      [
+        1,
+        10,
+        "saved"
+      ],
+      [
+        2,
+        11,
+        "held"
+      ],
+      [
+        3,
+        12,
+        "single"
+      ],
+      [
+        4,
+        13,
+        "shared"
+      ]
+    ],
+    "connections": {
+      "goal_writer": 1,
+      "peer_writer": 1,
+      "trend_reader": 2
+    },
+    "trend": 200,
+    "replay": 200,
+    "peer_receipt": {
+      "version": 4,
+      "capacity": 13
+    }
+  }
+}

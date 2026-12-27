@@ -1,17 +1,47 @@
 package com.cisp.analytics;
 
+import java.sql.SQLException;
+import java.sql.SQLTransientConnectionException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.mock.env.MockEnvironment;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.server.ResponseStatusException;
 
 import static com.cisp.analytics.PoolBudget.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RolloutControllerTest {
+    @Test
+    void dependencySignalRequiresConnectionOrGrantEvidence() {
+        var controller = new TrendController(null, null, "a".repeat(32), java.util.Optional.empty());
+        String header = "X-Analytics-Dependency";
+        for (var cause : new SQLException[] {
+                new SQLException("private", "42000", 1143),
+                new SQLException("private", "28000", 1045),
+                new SQLTransientConnectionException("checkout", new SQLException("private", "08S01"))}) {
+            var result = controller.unavailable(new CannotCreateTransactionException("begin", cause));
+            assertEquals(503, result.getStatusCode().value());
+            assertEquals("mysql", result.getHeaders().getFirst(header));
+            assertEquals("1", result.getHeaders().getFirst("Retry-After"));
+            assertNull(result.getBody());
+            assertFalse(result.getHeaders().toString().contains("private"));
+        }
+        assertFalse(controller.unavailable(new GoalAdmission.Busy()).getHeaders().containsKey(header));
+        for (var cause : new SQLException[] {
+                new SQLTransientConnectionException("checkout"),
+                new SQLException("lock timeout", "HY000", 1205),
+                new SQLException("deadlock", "40001", 1213),
+                new SQLException("syntax", "42000", 1064)}) {
+            var result = controller.unavailable(new CannotGetJdbcConnectionException("failed", cause));
+            assertFalse(result.getHeaders().containsKey(header));
+        }
+    }
+
     @Test
     void readinessDistinguishesMissingWriterFromBusyWriterAndDrain() {
         String token = "a".repeat(32);

@@ -2,6 +2,7 @@ package com.cisp.analytics;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.sql.SQLException;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -129,9 +130,25 @@ class TrendController {
     }
 
     @ExceptionHandler({DataAccessException.class, TransactionException.class})
-    ResponseEntity<Void> unavailable() {
-        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                .cacheControl(CacheControl.noStore()).header("Retry-After", "1").build();
+    ResponseEntity<Void> unavailable(RuntimeException failure) {
+        var response = ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .cacheControl(CacheControl.noStore()).header("Retry-After", "1");
+        // A full pool or a contended row says nothing about another JVM's readiness.
+        // Hikari can wrap the actual connection failure in a checkout timeout.
+        for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+            if (cause instanceof SQLException sql && dependencyFailure(sql)) {
+                response.header("X-Analytics-Dependency", "mysql");
+                break;
+            }
+        }
+        return response.build();
+    }
+
+    private static boolean dependencyFailure(SQLException sql) {
+        return switch (sql.getErrorCode()) {
+            case 1044, 1045, 1142, 1143 -> true; // Database, login, table or column access denied.
+            default -> sql.getSQLState() != null && sql.getSQLState().startsWith("08");
+        };
     }
 
     boolean hasGoals() {

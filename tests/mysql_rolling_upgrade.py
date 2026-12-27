@@ -46,7 +46,7 @@ def traffic_switch(address=0):
                     self.close_connection = True
                     return
                 self.send_response(result.status)
-                for name in ("X-Analytics-Goals", "X-Analytics-Draining"):
+                for name in ("X-Analytics-Goals", "X-Analytics-Draining", "X-Analytics-Dependency"):
                     if name in result.headers:
                         self.send_header(name, result.headers[name])
                 self.send_header("Content-Type", "application/json")

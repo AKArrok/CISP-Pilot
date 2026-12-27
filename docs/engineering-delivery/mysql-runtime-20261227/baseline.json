@@ -1,0 +1,81 @@
+{
+  "passed": false,
+  "sha256": {
+    "mysql_runtime_failover.py": "7fa5b7186d5db0f7293fe44f55b5ce6e3b5fe9ec93bf84b7bbd255f06e9feb1d",
+    "learning-analytics-1.0.0.jar": "4e7587525e5d5a32d1df99b7734743eb02311ac4a684d0cccd84e33d11d37192",
+    "analytics_failover.py": "fbbe97bafd27e02bb2f5253030030b8c186a00ca7916a787b03b5a35f4086ec1",
+    "mysql_analytics_e2e.py": "50e5822c140b9cf2cc67effe9c0c9a04e3a5e96da62f9ef8a6f6f24b4918c18b",
+    "mysql_rolling_upgrade.py": "d88a3d25b468d5de3073b8c2ce3eb6a1a3ecb8f06daaac95763cbb7e4d4c288b",
+    "mysql_goal_resilience.py": "9f17dd7d55616810b187c3681e413e6ca0520de5b59a4080fb9f434160452c0e"
+  },
+  "mysql": "8.0.44",
+  "initial": {
+    "goal_writer": 1,
+    "peer_writer": 1,
+    "trend_reader": 2
+  },
+  "busy": {
+    "status": [
+      503,
+      503
+    ],
+    "a": [
+      [
+        "GET",
+        "/internal/review/goal/history"
+      ],
+      [
+        "GET",
+        "/internal/review/goal/history"
+      ],
+      [
+        "GET",
+        "/internal/review/goal/history"
+      ]
+    ],
+    "b": []
+  },
+  "single": {
+    "status": [
+      503,
+      503,
+      503
+    ],
+    "a": [
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "GET",
+        "/internal/trends"
+      ],
+      [
+        "POST",
+        "/internal/review/goal"
+      ],
+      [
+        "POST",
+        "/internal/review/goal"
+      ]
+    ],
+    "b": [],
+    "rows": [
+      [
+        1,
+        10,
+        "saved"
+      ],
+      [
+        2,
+        11,
+        "held"
+      ]
+    ],
+    "connections": {
+      "goal_writer": 1,
+      "peer_writer": 1,
+      "trend_reader": 2
+    }
+  }
+}

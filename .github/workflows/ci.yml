@@ -123,6 +123,9 @@ jobs:
       - name: Verify proxy failover, lost receipt and MySQL write admission
         run: python -B -m tests.mysql_proxy_failover --output "${{ runner.temp }}/proxy.json"
 
+      - name: Check admitted JVM failures, pool pressure and shared database recovery
+        run: python -B -m tests.mysql_runtime_failover --output "${{ runner.temp }}/runtime.json"
+
       - name: Check two Spring replicas sharing one MySQL writer quota
         run: python -B -m tests.mysql_goal_replicas --output "${{ runner.temp }}/goal-replicas.json"
 

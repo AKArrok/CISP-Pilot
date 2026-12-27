@@ -217,3 +217,100 @@ def test_no_ping_pong_between_two_bad_gateways(scenario):
     with pytest.raises(httpx.TransportError):
         route.send(business())
     assert calls == [(PRIMARY, READY), (PRIMARY, GOAL), (STANDBY, READY), (STANDBY, GOAL)]
+
+
+def dependency_failure():
+    return httpx.Response(503, headers={"X-Analytics-Dependency": "mysql"})
+
+
+def test_only_consecutive_recent_dependency_errors_on_same_operation_count(scenario):
+    route, calls, replies, now = scenario
+    replies[PRIMARY, GOAL] = dependency_failure
+    assert route.send(business("POST")).status_code == 503
+    now[0] += routes.FAILURE_WINDOW_SECONDS + 1
+    assert route.send(business("POST")).status_code == 503
+    replies.clear()
+    assert route.send(business("POST")).status_code == 200
+    replies[PRIMARY, GOAL] = dependency_failure
+    assert route.send(business("POST")).status_code == 503
+    assert route.send(business()).status_code == 503
+    assert route.send(business("POST")).status_code == 503
+    assert calls == [(PRIMARY, READY)] + [(PRIMARY, GOAL)] * 6
+    replies.clear()
+    assert route.send(business("POST")).status_code == 200
+    assert calls[7:] == [(PRIMARY, READY), (PRIMARY, GOAL)]
+
+
+def test_shared_failure_cooldown_starts_after_slow_peer_check(scenario):
+    route, calls, replies, now = scenario
+    replies[PRIMARY, GOAL] = dependency_failure
+    for _ in range(2):
+        assert route.send(business()).status_code == 503
+
+    def slow():
+        now[0] += 2
+        return httpx.Response(503)
+
+    replies[PRIMARY, READY] = dependency_failure
+    replies[STANDBY, READY] = slow
+    calls.clear()
+    for _ in range(6):
+        with pytest.raises(httpx.TransportError):
+            route.send(business())
+    assert calls == [(PRIMARY, READY), (STANDBY, READY)]
+    now[0] += 2
+    replies.clear()
+    assert route.send(business()).status_code == 200
+    assert calls[2:] == [(PRIMARY, READY), (PRIMARY, GOAL)]
+
+
+def test_late_dependency_error_does_not_poison_recovered_primary(scenario):
+    route, calls, replies, _ = scenario
+    started, finish = Event(), Event()
+
+    def delayed():
+        started.set()
+        assert finish.wait(4)
+        return dependency_failure()
+
+    replies[PRIMARY, GOAL] = delayed
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(route.send, business())
+        try:
+            assert started.wait(2)
+            replies[PRIMARY, GOAL] = dependency_failure
+            for _ in range(3):
+                assert route.send(business()).status_code == 503
+        finally:
+            finish.set()
+        assert pending.result().status_code == 503
+    replies.clear()
+    assert route.send(business()).status_code == 200
+    assert calls.count((PRIMARY, READY)) == 2
+    assert calls[-2:] == [(PRIMARY, GOAL)] * 2
+
+
+def test_concurrent_saves_share_revalidation_without_replaying_failed_posts(scenario):
+    route, calls, replies, _ = scenario
+    replies[PRIMARY, GOAL] = dependency_failure
+    for _ in range(2):
+        assert route.send(business("POST")).status_code == 503
+    assert calls == [(PRIMARY, READY)] + [(PRIMARY, GOAL)] * 2
+    started, finish = Event(), Event()
+
+    def denied():
+        started.set()
+        assert finish.wait(4)
+        return dependency_failure()
+
+    replies[PRIMARY, READY] = denied
+    calls.clear()
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        first = pool.submit(route.send, business("POST"))
+        try:
+            assert started.wait(2)
+            others = [pool.submit(route.send, business("POST")) for _ in range(4)]
+        finally:
+            finish.set()
+        assert all(f.result().status_code == 200 for f in [first, *others])
+    assert calls == [(PRIMARY, READY), (STANDBY, READY)] + [(STANDBY, GOAL)] * 5

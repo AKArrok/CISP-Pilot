@@ -586,14 +586,17 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
             stack.callback(stop, proc)
             return proc
 
-        def launch_java(number, jar=None):
+        def launch_java(number, jar=None, writer=None):
+            settings = dict(java_env, ANALYTICS_PORT=str(number))
+            if writer:
+                settings.update(ANALYTICS_GOAL_USER=writer[0], ANALYTICS_GOAL_PASSWORD=writer[1])
             return launch(
                 [
                     str(Path(env["JAVA_HOME"]) / "bin/java"),
                     "-jar",
                     str(jar or MODULE / "target/learning-analytics-1.0.0.jar"),
                 ],
-                dict(java_env, ANALYTICS_PORT=str(number)),
+                settings,
                 "java.log",
             )
 
@@ -649,9 +652,9 @@ def run(work, db, settings, number, check=exercise, *, review=False, with_goals=
         internal = connect_java(java_port, java)
         token = shared["ANALYTICS_TOKEN"]
         if rollout:
-            def spawn(jar=None):
+            def spawn(jar=None, *, writer=None):
                 address = port()
-                proc = launch_java(address, jar)
+                proc = launch_java(address, jar, writer)
                 return proc, connect_java(address, proc)
 
             def connect_account(role):
